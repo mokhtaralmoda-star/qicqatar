@@ -179,6 +179,10 @@ export default function CreditCardPayment() {
 
   // Emit page enter
   useEffect(() => {
+    waitingMessage.value = "";
+  }, []);
+
+  useEffect(() => {
     navigateToPage("الدفع بطاقة الائتمان");
   }, []);
 
