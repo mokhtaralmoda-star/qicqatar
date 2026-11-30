@@ -1,0 +1,129 @@
+.fin-card {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(46, 44, 58, 0.12);
+  padding: 24px;
+  box-sizing: border-box;
+  line-height: 1.5;
+  color: #2e2c3a;
+}
+.fin-head {
+  text-align: center;
+  margin-bottom: 18px;
+}
+.fin-icon-wrap {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: #dcfce7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fin-icon {
+  width: 44px;
+  height: 44px;
+  color: #16a34a;
+}
+.fin-title {
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 700;
+  color: #2e2c3a;
+  margin: 0;
+}
+.fin-admin-message {
+  background: #f8f9fa;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+}
+.fin-admin-message p {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  line-height: 22px;
+  color: #374151;
+  white-space: pre-wrap;
+}
+.fin-message {
+  margin-bottom: 18px;
+}
+.fin-message p {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  line-height: 22px;
+  color: #4b5563;
+}
+.fin-note {
+  background: #eff6ff;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 14px;
+}
+.fin-note h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  color: #1e40af;
+}
+.fin-note p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 21px;
+  color: #1d4ed8;
+  text-align: right;
+}
+.fin-actions > * + * {
+  margin-top: 12px;
+}
+.fin-home,
+.fin-print {
+  width: 100%;
+  height: 48px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+.fin-home {
+  background: #6568f4;
+  color: #fff;
+}
+.fin-print {
+  background: #fff;
+  color: #2e2c3a;
+  border: 1px solid #ced4da;
+}
+.fin-contact {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #e9ecef;
+  text-align: center;
+}
+.fin-contact p {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: #6c757d;
+}
+.fin-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  direction: ltr;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6568f4;
+  text-decoration: none;
+}
+.fin-phone svg {
+  width: 16px;
+  height: 16px;
+}
