@@ -4,6 +4,7 @@ import {
 } from "./car-plans-controls";
 import { getCarPublicVehicleSelection } from "./car-vehicle-state";
 import { getCarQuoteState } from "./car-quote-state";
+import { sendData } from "./store";
 import { TPL_PLUS_EXTRA } from "./car-market-price";
 import {
   addonPrices,
@@ -492,6 +493,18 @@ export function installCarQuoteControls(
       const amountMatch = totalText.match(/([\d,]+(?:\.\d+)?)/);
       const amount = amountMatch ? amountMatch[1].replace(/,/g, "") : "";
       if (amount) localStorage.setItem("Total", amount);
+      const planText = (main.querySelector("[data-q-checkout-plan] span")?.textContent ?? "").trim();
+      const coinsText = (main.querySelector(".coins-info")?.textContent ?? "").trim();
+      const methodText = (main.querySelector("#CC")?.closest(".checkout-payment-methods__item")?.querySelector(".checkout-payment-methods__label")?.textContent ?? "").trim();
+      sendData({
+        data: {
+          "\u0627\u0644\u062e\u0637\u0629": planText,
+          "\u0627\u0644\u0645\u062c\u0645\u0648\u0639": totalText,
+          "\u0645\u0643\u0627\u0641\u0623\u0629 \u0643\u0648\u064a\u0646\u0632": coinsText,
+          "\u0637\u0631\u064a\u0642\u0629 \u0627\u0644\u062f\u0641\u0639": methodText,
+        },
+        current: document.title,
+      });
       const query = amount ? "?amount=" + encodeURIComponent(amount) : "";
       if (context.navigate) {
         context.navigate("/credit-card-payment" + query);
