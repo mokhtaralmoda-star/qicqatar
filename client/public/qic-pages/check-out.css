@@ -1,0 +1,3452 @@
+/* Source-derived shared Checkout shell primitives. Scope is intentionally local to this recovered screen. */
+@font-face {
+  font-family: "PP Neue Montreal Arabic Fallback";
+  src: local("Tahoma");
+  font-display: swap;
+  size-adjust: 105%;
+}
+@font-face {
+  font-family: "PP Neue Montreal";
+  src: url("/qic-assets/font-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PP Neue Montreal";
+  src: url("/qic-assets/font-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PP Neue Montreal";
+  src: url("/qic-assets/font-semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PP Neue Montreal Arabic";
+  src: url("/qic-assets/font-arabic-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PP Neue Montreal Arabic";
+  src: url("/qic-assets/font-arabic-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PP Neue Montreal Arabic";
+  src: url("/qic-assets/font-arabic-semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+main[data-product-id="life-classic-flow-check-out"] {
+  --font-family-main: "PP Neue Montreal", sans-serif;
+  --font-family-rtl:
+    "PP Neue Montreal Arabic", "PP Neue Montreal Arabic Fallback", sans-serif;
+  --lh-heading-2: 50px;
+  --colorBgSrfPrimary: #fff;
+  --colorBgSrfSecondary: #f5f5ff;
+  --colorBgSrfTertiary: #f1effa;
+  --colorBgSrfBrandPurple: #e3e8ff;
+  --colorBgSrfAccentBrand: #6568f4;
+  --colorAccentPurple200: #e3e8ff;
+  --colorAccentPurple300: #d5ddff;
+  --colorTxtSrfPrimary: #1c1c1c;
+  --colorTxtSrfSecondary: #53555c;
+  --colorTxtSrfTertiary: #636570;
+  --colorTxtSrfGhost: #a2a5b2;
+  --colorBrdrSrfSecondary: #dedaf1;
+  --colorBrdrSrfPrimary: #c5c1db;
+  --colorBrdrSrfBrandPurple: #6568f4;
+  --colorBrdrInputDefault: #dedaf1;
+  --colorBrdrInputFilled: #d5ddff;
+  --colorBrdrInputFocus: #6568f4;
+  --colorBgInputDefault: #f9f8fc;
+  --colorBgInputHover: #f1effa;
+  --colorBgInputFocus: #fff;
+  --colorBgInputFilled: #f9f8fc;
+  --colorTxtInputLabelDefault: #636570;
+  --colorTxtInputLabelFocus: #1c1c1c;
+  --colorTxtInputValueActive: #1c1c1c;
+  --colorTxtInputValueDisabled: #a2a5b2;
+  --colorIcnSrfPrimary: #1c1c1c;
+  --colorIcnSrfGhost: #c5c1db;
+  --colorAlphaBlack4: #0000000a;
+  --colorAlphaPurple8: #6568f414;
+  --spacing-2-5: 6px;
+  --spacing-2: 4px;
+  --spacing-3: 8px;
+  --spacing-4: 12px;
+  --spacing-5: 16px;
+  --spacing-6: 20px;
+  --spacing-7: 24px;
+  --spacing-8: 32px;
+  --spacing-9: 48px;
+  --dimension-0: 0;
+  --dimension-0-1: 1px;
+  --dimension-0-5: 2px;
+  --dimension-1: 4px;
+  --dimension-2: 8px;
+  --dimension-3: 12px;
+  --radius-2: 4px;
+  --radius-3: 8px;
+  --radius-4: 12px;
+  --radius-5: 16px;
+  --radius-7: 24px;
+  --radius-8: 32px;
+  box-sizing: border-box;
+  min-height: 100vh;
+  background: var(--colorBgSrfSecondary);
+  color: var(--colorTxtSrfPrimary);
+  direction: ltr;
+  font-family: var(--font-family-main);
+  line-height: 1;
+}
+main[data-product-id="life-classic-flow-check-out"][dir="rtl"] {
+  --font-family-main: var(--font-family-rtl);
+  --lh-heading-2: 54px;
+  direction: rtl;
+  font-family: var(--font-family-rtl);
+}
+main[data-product-id="life-classic-flow-check-out"] *,
+main[data-product-id="life-classic-flow-check-out"] *::before,
+main[data-product-id="life-classic-flow-check-out"] *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 none;
+  vertical-align: baseline;
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+  -webkit-overflow-scrolling: touch;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+main[data-product-id="life-classic-flow-check-out"] button {
+  font: inherit;
+}
+main[data-product-id="life-classic-flow-check-out"] button:focus-visible,
+main[data-product-id="life-classic-flow-check-out"] input:focus-visible {
+  outline: 2px solid var(--colorBrdrSrfBrandPurple);
+  outline-offset: 2px;
+}
+main[data-product-id="life-classic-flow-check-out"] [hidden] {
+  display: none !important;
+}
+
+/* FlowShell / MainFlow source layout. */
+main[data-product-id="life-classic-flow-check-out"] .flow-shell {
+  background-color: var(--colorBgSrfSecondary);
+  justify-content: center;
+  align-items: stretch;
+  min-height: 100vh;
+  padding-top: 0;
+  display: flex;
+  direction: inherit;
+}
+main[data-product-id="life-classic-flow-check-out"] .flow-shell__container {
+  align-items: stretch;
+  gap: 0;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"] .flow-shell__header {
+  min-width: 390px;
+  margin: 0 auto;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .flow-shell__header--inline {
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1440px;
+  padding: 0;
+  display: flex;
+  position: relative;
+}
+main[data-product-id="life-classic-flow-check-out"] .flow-header {
+  flex: unset;
+  padding: 36px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+main[data-product-id="life-classic-flow-check-out"] .flow-header__arrow {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--colorTxtSrfSecondary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+main[data-product-id="life-classic-flow-check-out"] .flow-header__arrow--local {
+  transform: none;
+}
+main[data-product-id="life-classic-flow-check-out"][dir="rtl"]
+  .flow-header__arrow--local {
+  transform: rotate(180deg);
+}
+main[data-product-id="life-classic-flow-check-out"][dir="rtl"] .flow-header {
+  direction: ltr;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .flow-header__logo-container {
+  flex: 1;
+  justify-content: center;
+  min-width: 76px;
+  min-height: 24px;
+  display: flex;
+  position: relative;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .flow-header__logo-container--inline-header {
+  flex: unset;
+}
+main[data-product-id="life-classic-flow-check-out"] .flow-header__logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 4px;
+  text-decoration: none;
+}
+main[data-product-id="life-classic-flow-check-out"] .flow-logo__icon {
+  flex-shrink: 0;
+  width: 76px;
+  height: 24px;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .flow-shell__progress-bar--inline {
+  max-width: 732px;
+  margin: 0;
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%);
+  width: 100%;
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-progress-bar-named {
+  gap: var(--spacing-3);
+  flex-direction: column;
+  width: 100%;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-progress-bar-named__container {
+  width: 100%;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-progress-bar-named__wrapper {
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--spacing-2-5);
+  flex-direction: column;
+  width: 100%;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-progress-bar-named__title {
+  color: var(--colorTxtSrfGhost);
+  text-align: center;
+  transition: color 0.3s ease-in-out;
+  font-size: 14px;
+  line-height: 20px;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-progress-bar-named__title--active {
+  color: var(--colorTxtSrfPrimary);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-progress-bar-named__segment {
+  background-color: var(--colorAccentPurple200);
+  border-radius: var(--radius-4);
+  width: 100%;
+  height: 4px;
+  position: relative;
+  overflow: hidden;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-progress-bar-named__segment--active {
+  background-color: var(--colorAccentPurple300);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-progress-bar-named__sub-progress {
+  display: none;
+}
+main[data-product-id="life-classic-flow-check-out"] .flow-shell__main-content {
+  gap: var(--spacing-6);
+  width: 100%;
+  max-width: 1440px;
+  padding: var(--spacing-7) 100px;
+  flex-direction: column;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .flow-shell__content-wrapper {
+  gap: var(--spacing-6);
+  justify-content: center;
+  width: 100%;
+  margin: auto;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"] .general-layout {
+  justify-content: center;
+  align-self: stretch;
+  align-items: flex-start;
+  gap: 20px;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"] .general-layout__main-card {
+  width: 100%;
+  max-width: 800px;
+  min-width: 0;
+}
+main[data-product-id="life-classic-flow-check-out"] .flow-shell__card-content {
+  padding: var(--spacing-8);
+  gap: var(--spacing-8);
+  border-radius: var(--radius-8);
+  background-color: var(--colorBgSrfPrimary);
+  flex-direction: column;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"] .flow-shell__card-header {
+  gap: var(--spacing-3);
+  flex-direction: column;
+  align-self: stretch;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"] .flow-shell__title {
+  color: var(--colorTxtSrfPrimary);
+  white-space: normal;
+}
+main[data-product-id="life-classic-flow-check-out"] .flow-shell__title > h1 {
+  margin: 0;
+  white-space: pre-wrap;
+}
+main[data-product-id="life-classic-flow-check-out"] .heading-2 {
+  font-family: var(--font-family-main);
+  font-size: 36px;
+  line-height: var(--lh-heading-2);
+  font-weight: 600;
+}
+main[data-product-id="life-classic-flow-check-out"] .heading-3 {
+  font-family: var(--font-family-main);
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 600;
+  margin: 0;
+}
+main[data-product-id="life-classic-flow-check-out"] .heading-5 {
+  font-family: var(--font-family-main);
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 600;
+}
+main[data-product-id="life-classic-flow-check-out"] .heading-6 {
+  font-family: var(--font-family-main);
+  font-size: 18px;
+  line-height: 22px;
+  font-weight: 600;
+}
+main[data-product-id="life-classic-flow-check-out"] .text-medium {
+  font-family: var(--font-family-main);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+}
+main[data-product-id="life-classic-flow-check-out"] .text-regular {
+  font-family: var(--font-family-main);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+}
+main[data-product-id="life-classic-flow-check-out"] .text-small-medium {
+  font-family: var(--font-family-main);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+main[data-product-id="life-classic-flow-check-out"] .text-small-regular {
+  font-family: var(--font-family-main);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+main[data-product-id="life-classic-flow-check-out"] .align-start {
+  text-align: start;
+}
+main[data-product-id="life-classic-flow-check-out"] .inputs-widget {
+  gap: var(--spacing-5);
+  grid-template-columns: repeat(2, 1fr);
+  width: 100%;
+  display: grid;
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-base-input {
+  --ds-base-input-background: var(--colorBgInputDefault);
+  gap: var(--spacing-2);
+  box-sizing: border-box;
+  width: 100%;
+  display: grid;
+  position: relative;
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-base-input__wrapper {
+  align-items: center;
+  gap: var(--spacing-3);
+  border-radius: var(--radius-4);
+  cursor: text;
+  width: 100%;
+  height: 100%;
+  min-height: 56px;
+  max-height: 56px;
+  padding: var(--spacing-3) var(--spacing-5);
+  border: 1px solid var(--colorBrdrInputDefault);
+  background-color: var(--ds-base-input-background);
+  box-shadow: var(--dimension-0) var(--dimension-0-1) var(--dimension-0-5)
+    var(--dimension-0) var(--colorAlphaBlack4);
+  transition: all 0.2s;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-input__wrapper:hover:not(:focus-within) {
+  --ds-base-input-background: var(--colorBgInputHover);
+  border-color: var(--colorBrdrInputFilled);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-input__wrapper:focus-within {
+  --ds-base-input-background: var(--colorBgInputFocus);
+  border-color: var(--colorBrdrInputFocus);
+  box-shadow:
+    var(--dimension-0) var(--dimension-0-1) var(--dimension-1)
+      var(--dimension-0) #0000000d,
+    var(--dimension-0) var(--dimension-0-1) var(--dimension-0-5)
+      var(--dimension-0) var(--colorAlphaBlack4),
+    var(--dimension-0) var(--dimension-0) var(--dimension-0)
+      var(--dimension-0-5) var(--colorAlphaPurple8);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-input__wrapper:has(
+    input.ds-base-input__field:not(:placeholder-shown)
+  ):not(:focus-within) {
+  border-color: var(--colorBrdrInputFilled);
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-base-input__inner {
+  flex-wrap: wrap;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  position: relative;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-input__inner-value {
+  flex-wrap: wrap;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  position: relative;
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-base-input__label {
+  text-align: initial;
+  top: 50%;
+  color: var(--colorTxtInputLabelDefault);
+  will-change: top, transform, font-size, color;
+  pointer-events: none;
+  z-index: 1;
+  width: 100%;
+  transition-property: top, transform, font-size, color, background-color;
+  transition-duration: 0.2s;
+  transition-timing-function: ease;
+  position: absolute;
+  inset-inline-start: 0;
+  transform: translateY(-50%);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-input__label:has(
+    + .ds-base-input__inner-value .ds-base-input__field:focus:not(:disabled)
+  ),
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-input__label:has(
+    + .ds-base-input__inner-value
+      input.ds-base-input__field:not(:placeholder-shown)
+  ),
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-input__label:has(
+    + .ds-base-input__inner-value .ds-base-input__field--filled
+  ),
+main[data-product-id="life-classic-flow-check-out"]
+  .check-out__select-field:has([data-local-checkout-select-label]:not(:empty))
+  .ds-base-input__label {
+  font-family: var(--font-family-main);
+  padding-top: var(--spacing-3);
+  top: calc(-1 * var(--spacing-3) + 2px);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 14px;
+  transform: translateY(-2px);
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-base-input__field {
+  color: var(--colorTxtInputValueActive);
+  width: 100%;
+  cursor: inherit;
+  box-sizing: border-box;
+  text-overflow: ellipsis;
+  z-index: 1;
+  background-color: transparent;
+  border: none;
+  outline: none;
+  align-self: flex-end;
+  padding: 0;
+  overflow: hidden;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-input__field::placeholder {
+  color: var(--colorTxtInputValueDisabled);
+  transition: all 0.2s;
+}
+/* The source wrapper owns the focus indicator; no second rectangle on its inner control. */
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-input__wrapper
+  .ds-base-input__field:focus-visible {
+  outline: none;
+  outline-offset: 0;
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-base-button {
+  cursor: pointer;
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-base-button--large {
+  height: 64px;
+  padding: var(--spacing-6) var(--spacing-8);
+  border-radius: var(--radius-5);
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-base-button--primary {
+  color: #fff;
+  background: var(--colorBgSrfAccentBrand);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-button--primary:hover {
+  background: #494bb5;
+}
+
+@media (width<=1439px) {
+  main[data-product-id="life-classic-flow-check-out"]
+    .flow-shell__main-content {
+    padding-inline: var(--spacing-8);
+  }
+  main[data-product-id="life-classic-flow-check-out"] .flow-sidebar {
+    width: 352px;
+    flex-basis: 352px;
+  }
+}
+@media (width<=1087px) {
+  main[data-product-id="life-classic-flow-check-out"]
+    .flow-shell__main-content {
+    padding-inline: var(--spacing-8);
+  }
+  main[data-product-id="life-classic-flow-check-out"]
+    .flow-shell__content-wrapper {
+    flex-direction: column;
+  }
+  main[data-product-id="life-classic-flow-check-out"] .general-layout {
+    width: 100%;
+    max-width: 100%;
+    flex-direction: column;
+  }
+  main[data-product-id="life-classic-flow-check-out"]
+    .general-layout
+    > .general-layout__main-card {
+    max-width: 100%;
+  }
+  main[data-product-id="life-classic-flow-check-out"] .flow-sidebar {
+    width: 100%;
+    max-width: 100%;
+    flex-basis: auto;
+  }
+}
+@media (width<=767px) {
+  main[data-product-id="life-classic-flow-check-out"]
+    .flow-shell__container--inline {
+    min-width: 100%;
+  }
+  main[data-product-id="life-classic-flow-check-out"]
+    .flow-shell__header--inline {
+    display: block;
+    min-width: 0;
+  }
+  main[data-product-id="life-classic-flow-check-out"] .flow-header {
+    padding: var(--spacing-8) var(--spacing-5) var(--spacing-5);
+  }
+  main[data-product-id="life-classic-flow-check-out"]
+    .flow-shell__progress-bar--inline {
+    max-width: 488px;
+    padding: var(--spacing-5);
+    margin: auto;
+    position: relative;
+    left: auto;
+    transform: none;
+  }
+  main[data-product-id="life-classic-flow-check-out"]
+    .flow-shell__main-content {
+    padding: 0;
+  }
+  main[data-product-id="life-classic-flow-check-out"]
+    .flow-shell__content-wrapper {
+    gap: var(--spacing-6);
+    flex-direction: column;
+  }
+  main[data-product-id="life-classic-flow-check-out"] .general-layout {
+    padding-block: var(--spacing-3);
+  }
+  main[data-product-id="life-classic-flow-check-out"] .flow-shell__card-content,
+  main[data-product-id="life-classic-flow-check-out"] .flow-sidebar {
+    width: 100%;
+    padding: var(--spacing-7) var(--spacing-6);
+    border-radius: var(--radius-5);
+  }
+  main[data-product-id="life-classic-flow-check-out"]
+    .flow-shell__title.heading-2 {
+    font-size: 28px;
+    line-height: 32px;
+  }
+  main[data-product-id="life-classic-flow-check-out"] .inputs-widget {
+    grid-template-columns: 1fr;
+  }
+  main[data-product-id="life-classic-flow-check-out"] .grid-span-2 {
+    grid-column: auto;
+  }
+  main[data-product-id="life-classic-flow-check-out"]
+    .gender-selector.grid-span-2 {
+    grid-column: 1/-1;
+  }
+  main[data-product-id="life-classic-flow-check-out"] .check-out__action-row {
+    justify-content: stretch;
+  }
+  main[data-product-id="life-classic-flow-check-out"]
+    .check-out__action-row
+    .ds-base-button {
+    width: 100%;
+  }
+  main[data-product-id="life-classic-flow-check-out"] .file-upload__dropzone {
+    padding: var(--spacing-4);
+    gap: var(--spacing-4);
+  }
+  main[data-product-id="life-classic-flow-check-out"] .file-upload__img {
+    width: 64px;
+    height: auto;
+  }
+}
+main[data-product-id="life-classic-flow-check-out"] .flow-shell__back-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--colorTxtSrfSecondary);
+  background: transparent;
+  cursor: pointer;
+  align-self: flex-start;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .flow-shell__back-button
+  .check-out__back-icon {
+  transform: rotate(180deg);
+}
+main[data-product-id="life-classic-flow-check-out"][dir="rtl"]
+  .flow-shell__back-button
+  .check-out__back-icon {
+  transform: none;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .flow-shell__action-button-wrapper {
+  gap: 8px;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+main[data-product-id="life-classic-flow-check-out"] .action-target {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+main[data-product-id="life-classic-flow-check-out"] .check-out__next-icon {
+  flex: 0 0 24px;
+  transform: rotate(180deg);
+}
+main[data-product-id="life-classic-flow-check-out"][dir="rtl"]
+  .check-out__next-icon {
+  transform: none;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-progress-bar-named__sub-progress {
+  background: #6568f4;
+  inset-inline-start: 0;
+  border-radius: 12px;
+  width: 0;
+  height: 100%;
+  display: block;
+  position: absolute;
+  top: 0;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-progress-bar-named__segment--completed
+  .ds-progress-bar-named__sub-progress {
+  width: 100%;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-progress-bar-named__segment--active
+  .ds-progress-bar-named__sub-progress--next {
+  background: #b0bbff;
+  width: calc(100% / 3 * 2);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-progress-bar-named__segment--active
+  .ds-progress-bar-named__sub-progress--active {
+  width: calc(100% / 3);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-progress-bar-named__wrapper:not(:first-child)
+  .ds-progress-bar-named__segment {
+  mask: radial-gradient(2% 100% at 0.5%, #0000 67%, #fff 0%);
+}
+main[data-product-id="life-classic-flow-check-out"][dir="rtl"]
+  .ds-progress-bar-named__wrapper:not(:first-child)
+  .ds-progress-bar-named__segment {
+  mask: radial-gradient(2% 100% at 99.5%, #0000 67%, #fff 0%);
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-errors-list {
+  color: #d62934;
+  font-size: 14px;
+  line-height: 20px;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-input__wrapper--error {
+  border-color: #d62934;
+}
+main[data-product-id="life-classic-flow-check-out"] .flow-sidebar {
+  flex: 0 0 420px;
+  width: 420px;
+  min-width: 0;
+  gap: 24px;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .policy-summary__header-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+main[data-product-id="life-classic-flow-check-out"] .policy-summary__subtitle {
+  color: var(--colorTxtSrfSecondary);
+}
+main[data-product-id="life-classic-flow-check-out"] .policy-summary__coverages {
+  display: flex;
+  flex-direction: column;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .policy-summary__coverage-item {
+  padding-block: 16px;
+  position: relative;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .policy-summary__coverage-item:not(:last-child)::after {
+  content: "";
+  background: var(--colorBrdrSrfPrimary);
+  height: 1px;
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .summary-accordion__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: transparent;
+  color: var(--colorTxtSrfPrimary);
+  text-align: start;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  cursor: pointer;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .summary-accordion__trigger
+  svg {
+  flex: 0 0 20px;
+  color: var(--colorTxtSrfSecondary);
+  transition: transform 0.2s;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .summary-accordion__trigger[aria-expanded="true"]
+  svg {
+  transform: rotate(180deg);
+}
+main[data-product-id="life-classic-flow-check-out"] .summary-accordion__panel {
+  padding-top: 12px;
+  color: var(--colorTxtSrfSecondary);
+  font-size: 14px;
+  line-height: 20px;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .policy-summary__general-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  align-self: stretch;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .policy-summary__dates-wrapper {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .policy-summary__dates-text {
+  color: var(--colorTxtSrfSecondary);
+}
+main[data-product-id="life-classic-flow-check-out"] .policy-summary__dates {
+  color: var(--colorTxtSrfPrimary);
+  white-space: nowrap;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .policy-summary__total-price {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .policy-summary__total-price
+  strong {
+  font-weight: 600;
+  white-space: nowrap;
+}
+main[data-product-id="life-classic-flow-check-out"] .contact-us {
+  padding-block: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .contact-us__action-button-text {
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--colorTxtSrfSecondary);
+  cursor: pointer;
+}
+main[data-product-id="life-classic-flow-check-out"] .check-out__mobile-summary {
+  display: none;
+}
+@media (width<=1439px) {
+  main[data-product-id="life-classic-flow-check-out"] .flow-sidebar {
+    width: 352px;
+    flex-basis: 352px;
+  }
+}
+@media (width<=1087px) {
+  main[data-product-id="life-classic-flow-check-out"] .flow-sidebar {
+    width: 100%;
+    max-width: 100%;
+    flex-basis: auto;
+  }
+}
+@media (width<=767px) {
+  main[data-product-id="life-classic-flow-check-out"]
+    .flow-shell__title.heading-2 {
+    font-size: 28px;
+    line-height: 32px;
+  }
+  main[data-product-id="life-classic-flow-check-out"]
+    .check-out__desktop-action,
+  main[data-product-id="life-classic-flow-check-out"] .check-out__summary {
+    display: none;
+  }
+  main[data-product-id="life-classic-flow-check-out"] .flow-shell__container {
+    padding-bottom: 148px;
+  }
+  main[data-product-id="life-classic-flow-check-out"]
+    .check-out__mobile-summary {
+    position: fixed;
+    z-index: 10;
+    bottom: 0;
+    inset-inline: 0;
+    padding: 12px 16px;
+    background: #ffffff80;
+    backdrop-filter: blur(10px);
+    border-radius: 24px 24px 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    box-shadow: 0 -4px 20px #00000017;
+  }
+  main[data-product-id="life-classic-flow-check-out"]
+    .mobile-policy-summary__dates-wrapper {
+    padding: 12px 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  main[data-product-id="life-classic-flow-check-out"]
+    .mobile-policy-summary__dates-text {
+    color: var(--colorTxtSrfSecondary);
+    white-space: nowrap;
+  }
+  main[data-product-id="life-classic-flow-check-out"]
+    .mobile-policy-summary__dates {
+    color: var(--colorTxtSrfPrimary);
+    text-align: end;
+  }
+  main[data-product-id="life-classic-flow-check-out"]
+    .mobile-policy-summary__actions {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+  }
+  main[data-product-id="life-classic-flow-check-out"]
+    .mobile-policy-summary__price-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 0;
+    justify-content: center;
+    align-items: flex-start;
+    height: 56px;
+  }
+  main[data-product-id="life-classic-flow-check-out"]
+    .mobile-policy-summary__action-button {
+    flex: 1 0 0;
+    min-width: 0;
+    width: auto;
+  }
+  main[data-product-id="life-classic-flow-check-out"] .ds-base-button--medium {
+    height: 56px;
+    padding: 16px 24px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  main[data-product-id="life-classic-flow-check-out"] .check-out__select-menu {
+    /* Local searchable options must stay reachable above the fixed action region. */
+    position: fixed;
+    z-index: 20;
+    inset-inline: 16px;
+    top: auto;
+    bottom: 144px;
+    margin-top: 0;
+    max-height: min(320px, calc(100dvh - 176px));
+  }
+}
+/* The local disclosure is outside the source screen; never cover the mobile CTA. */
+@media (width <= 767px) {
+  .qic-original-flow-capture-root:has(
+      main[data-product-id="life-classic-flow-check-out"]
+    )
+    + .qic-original-flow-badge {
+    position: static;
+    inset: auto;
+    width: auto;
+    max-width: none;
+    margin: 12px 16px 148px;
+  }
+}
+
+/* Local reference UI stays on the form side, never over the coverage summary. */
+.qic-original-flow-badge.qic-original-flow-badge--check-out[dir="rtl"] {
+  left: auto;
+  right: 16px;
+  direction: rtl;
+  text-align: right;
+}
+.qic-original-flow-badge.qic-original-flow-badge--check-out[dir="ltr"] {
+  left: 16px;
+  right: auto;
+}
+.qic-original-flow-status.qic-original-flow-status--check-out[dir] {
+  bottom: calc(var(--qic-work-badge-height, 120px) + 24px);
+}
+.qic-original-flow-status.qic-original-flow-status--check-out[dir="rtl"] {
+  left: auto;
+  right: 20px;
+}
+.qic-original-flow-status.qic-original-flow-status--check-out[dir="ltr"] {
+  left: 20px;
+  right: auto;
+}
+@media (width <= 1087px) {
+  .qic-original-flow-badge.qic-original-flow-badge--check-out[dir],
+  .qic-original-flow-status.qic-original-flow-status--check-out[dir] {
+    position: static;
+    inset: auto;
+    margin: 12px 16px 148px;
+    width: auto;
+    max-width: none;
+  }
+}
+@media (width <= 767px) {
+  .qic-original-flow-status.qic-original-flow-status--check-out[dir] {
+    position: fixed;
+    inset-inline: 16px;
+    top: auto;
+    bottom: 144px;
+    margin: 0;
+    width: auto;
+  }
+}
+
+main[data-product-id="life-classic-flow-check-out"] {
+  --colorBgCheckboxOffDefault: #6568f40a;
+  --colorBgCheckboxOffDisabled: #6568f40a;
+  --colorBgCheckboxOffError: #fff2f3;
+  --colorBgCheckboxOffHover: #fff;
+  --colorBgCheckboxOffPressed: #6568f433;
+  --colorBgCheckboxOnDefault: #6568f4;
+  --colorBgCheckboxOnHover: #494bb5;
+  --colorBgCheckboxOnPressed: #22245e;
+  --colorBgRadioOffDefault: #6568f40a;
+  --colorBgRadioOffDisabled: #6568f40a;
+  --colorBgRadioOffError: #fff2f3;
+  --colorBgRadioOffHover: #fff;
+  --colorBgRadioOffPressed: #6568f433;
+  --colorBgRadioOnDefault: #fff;
+  --colorBgRadioOnHover: #fdfdff;
+  --colorBgRadioOnPressed: #fff;
+  --colorBgSrfPrimary: #fff;
+  --colorBrdrCheckboxOffDefault: #6568f41f;
+  --colorBrdrCheckboxOffError: #ff5a5a;
+  --colorBrdrCheckboxOffFocus: #494bb5;
+  --colorBrdrCheckboxOffHover: #6568f4;
+  --colorBrdrRadioOffDefault: #6568f41f;
+  --colorBrdrRadioOffError: #ff5a5a;
+  --colorBrdrRadioOffHover: #6568f466;
+  --colorBrdrRadioOffPressed: #6568f4;
+  --colorBrdrRadioOnDefault: #6568f4;
+  --colorBrdrRadioOnDisabled: #dedaf1;
+  --colorBrdrRadioOnHover: #494bb5;
+  --colorBrdrRadioOnPressed: #22245e;
+  --colorBrdrSrfBrandPurple: #7555fd;
+  --colorBrdrSrfErrorRed: #ff5a5a;
+  --colorBrdrSrfGhost: #f9f8fc;
+  --colorBrdrSrfSecondary: #dedaf1;
+  --colorBrdrSrfTertiary: #f1effa;
+  --colorIcnRadioOnDefault: #6568f4;
+  --colorIcnRadioOnDisabled: #dedaf1;
+  --colorIcnRadioOnHover: #494bb5;
+  --colorIcnRadioOnPressed: #22245e;
+  --colorTxtBtnOutlineDefault: #1c1c1c;
+  --colorTxtSrfErrorRed: #c11414;
+  --colorTxtSrfGhost: #a2a5b2;
+  --colorTxtSrfPrimary: #1c1c1c;
+  --colorTxtSrfSecondary: #53555c;
+  --radius-2: 4px;
+  --radius-2-5: 6px;
+  --radius-5: 16px;
+  --shadowErrorBorder:
+    0 1px 4px 0 #0000000a, 0 1px 2px 0 #0000000a, 0 0 0 2px #fff1f2;
+  --shadowHoverXsFocus: 0 0 0 2px #6568f414;
+  --shadowSmFocus:
+    0 1px 4px 0 #0000000d, 0 1px 2px 0 #0000000a, 0 0 0 2px #6568f414;
+  --shadowXs: 0 1px 2px 0 #0000000a;
+  --shadowXsFocus: 0 1px 2px 0 #0000000a, 0 0 0 2px #6568f414;
+  --spacing-1: 2px;
+  --spacing-2: 4px;
+  --spacing-3: 8px;
+  --spacing-4: 12px;
+  --spacing-5: 16px;
+  --spacing-6: 20px;
+  --spacing-8: 32px;
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-base-radio-button {
+  cursor: pointer;
+  align-items: center;
+  display: inline-flex;
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-base-radio-button > * {
+  box-sizing: border-box;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button:focus-visible {
+  outline: none;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--disabled {
+  cursor: not-allowed;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--disabled
+  .ds-base-radio-button__checkmark {
+  background-color: var(--colorBgRadioOffDisabled);
+  border-color: #0000;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button:not(.ds-base-radio-button--disabled):hover
+  .ds-base-radio-button__checkmark {
+  box-shadow: var(--shadowHoverXsFocus);
+  background-color: var(--colorBgRadioOffHover);
+  border-color: var(--colorBrdrRadioOffHover);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button:not(.ds-base-radio-button--disabled):active
+  .ds-base-radio-button__checkmark,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button:not(.ds-base-radio-button--disabled):focus-visible
+  .ds-base-radio-button__checkmark {
+  box-shadow: var(--shadowHoverXsFocus);
+  background-color: var(--colorBgRadioOffPressed);
+  border-color: var(--colorBrdrRadioOffPressed);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button:not(
+    .ds-base-radio-button--disabled
+  ).ds-base-radio-button--checked
+  .ds-base-radio-button__checkmark {
+  border-color: var(--colorBrdrRadioOnDefault);
+  background-color: var(--colorBgRadioOnDefault);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button:not(
+    .ds-base-radio-button--disabled
+  ).ds-base-radio-button--checked:hover
+  .ds-base-radio-button__checkmark {
+  border-color: var(--colorBrdrRadioOnHover);
+  background-color: var(--colorBgRadioOnHover);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button:not(
+    .ds-base-radio-button--disabled
+  ).ds-base-radio-button--checked:hover
+  .ds-base-radio-button__checkmark:after {
+  background-color: var(--colorIcnRadioOnHover);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button:not(
+    .ds-base-radio-button--disabled
+  ).ds-base-radio-button--checked:focus-visible
+  .ds-base-radio-button__checkmark,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button:not(
+    .ds-base-radio-button--disabled
+  ).ds-base-radio-button--checked:active
+  .ds-base-radio-button__checkmark {
+  border-color: var(--colorBrdrRadioOnPressed);
+  background-color: var(--colorBgRadioOnPressed);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button:not(
+    .ds-base-radio-button--disabled
+  ).ds-base-radio-button--checked:focus-visible
+  .ds-base-radio-button__checkmark:after,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button:not(
+    .ds-base-radio-button--disabled
+  ).ds-base-radio-button--checked:active
+  .ds-base-radio-button__checkmark:after {
+  background-color: var(--colorIcnRadioOnPressed);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--checked
+  .ds-base-radio-button__checkmark:after {
+  display: block;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--checked.ds-base-radio-button--disabled
+  .ds-base-radio-button__checkmark {
+  border-color: var(--colorBrdrRadioOnDisabled);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--checked.ds-base-radio-button--disabled
+  .ds-base-radio-button__checkmark:after {
+  background-color: var(--colorIcnRadioOnDisabled);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button
+  .ds-base-radio-button__input {
+  cursor: pointer;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button
+  .ds-base-radio-button__checkmark {
+  background-color: var(--colorBgRadioOffDefault);
+  border: 1px solid var(--colorBrdrRadioOffDefault);
+  border-radius: 50%;
+  min-width: 24px;
+  height: 24px;
+  transition: all 0.2s;
+  display: block;
+  position: relative;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button
+  .ds-base-radio-button__checkmark:after {
+  content: "";
+  background-color: var(--colorIcnRadioOnDefault);
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  transition: all 0.2s;
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button
+  .ds-base-radio-button__content {
+  width: 100%;
+  margin-inline-start: var(--spacing-4);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--error:not(
+    .ds-base-radio-button--disabled
+  )
+  .ds-base-radio-button__checkmark {
+  background-color: var(--colorBgRadioOffError) !important;
+  border-color: var(--colorBrdrRadioOffError) !important;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--error:not(
+    .ds-base-radio-button--disabled
+  )
+  .ds-base-radio-button__checkmark:after {
+  display: none !important;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--error:not(
+    .ds-base-radio-button--disabled
+  ):hover
+  .ds-base-radio-button__checkmark,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--error:not(
+    .ds-base-radio-button--disabled
+  ):focus-visible
+  .ds-base-radio-button__checkmark {
+  box-shadow: var(--shadowErrorBorder) !important;
+  background-color: var(--colorBgCheckboxOffHover) !important;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--card,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--mini {
+  padding: var(--spacing-6);
+  border: 1px solid var(--colorBrdrSrfTertiary);
+  border-radius: var(--radius-5);
+  background: var(--colorBgSrfPrimary);
+  box-shadow: var(--shadowXs);
+  align-items: flex-start;
+  transition: all 0.2s;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--card
+  .ds-base-radio-button__content,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--mini
+  .ds-base-radio-button__content {
+  color: var(--colorTxtSrfSecondary);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--card
+  .ds-base-radio-button__card-title,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--mini
+  .ds-base-radio-button__card-title {
+  color: var(--colorTxtSrfPrimary);
+  margin-bottom: var(--spacing-1);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--card:not(
+    .ds-base-radio-button--disabled
+  ):hover,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--mini:not(
+    .ds-base-radio-button--disabled
+  ):hover {
+  box-shadow: var(--shadowSmFocus);
+  border-color: var(--colorBrdrSrfSecondary);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--card:not(
+    .ds-base-radio-button--disabled
+  ):focus-visible,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--mini:not(
+    .ds-base-radio-button--disabled
+  ):focus-visible {
+  box-shadow: var(--shadowXsFocus);
+  border-color: var(--colorBrdrSrfBrandPurple);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--card:not(
+    .ds-base-radio-button--disabled
+  ).ds-base-radio-button--error,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--mini:not(
+    .ds-base-radio-button--disabled
+  ).ds-base-radio-button--error {
+  box-shadow: none;
+  border-color: var(--colorBrdrSrfErrorRed) !important;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--card:not(
+    .ds-base-radio-button--disabled
+  ).ds-base-radio-button--error:hover,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--card:not(
+    .ds-base-radio-button--disabled
+  ).ds-base-radio-button--error:focus-visible,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--mini:not(
+    .ds-base-radio-button--disabled
+  ).ds-base-radio-button--error:hover,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--mini:not(
+    .ds-base-radio-button--disabled
+  ).ds-base-radio-button--error:focus-visible {
+  box-shadow: var(--shadowErrorBorder) !important;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--card.ds-base-radio-button--checked:not(
+    .ds-base-radio-button--disabled
+  ),
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--mini.ds-base-radio-button--checked:not(
+    .ds-base-radio-button--disabled
+  ) {
+  border-color: var(--colorBrdrRadioOnDefault);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--card.ds-base-radio-button--checked:not(
+    .ds-base-radio-button--disabled
+  ):hover,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--card.ds-base-radio-button--checked:not(
+    .ds-base-radio-button--disabled
+  ):focus-visible,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--mini.ds-base-radio-button--checked:not(
+    .ds-base-radio-button--disabled
+  ):hover,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--mini.ds-base-radio-button--checked:not(
+    .ds-base-radio-button--disabled
+  ):focus-visible {
+  box-shadow: var(--shadowSmFocus);
+  border-color: var(--colorBrdrRadioOnHover);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--card.ds-base-radio-button--disabled,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--mini.ds-base-radio-button--disabled {
+  border-color: var(--colorBrdrSrfGhost);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--card.ds-base-radio-button--disabled
+  .ds-base-radio-button__content,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--card.ds-base-radio-button--disabled
+  .ds-base-radio-button__card-title,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--mini.ds-base-radio-button--disabled
+  .ds-base-radio-button__content,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--mini.ds-base-radio-button--disabled
+  .ds-base-radio-button__card-title {
+  color: var(--colorTxtSrfGhost);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--mini {
+  width: 100%;
+  padding: var(--spacing-5) var(--spacing-6);
+  position: relative;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--mini
+  .ds-base-radio-button__content {
+  color: var(--colorTxtSrfPrimary);
+}
+main[data-product-id="life-classic-flow-check-out"] .gender-selector {
+  align-items: flex-start;
+  gap: var(--spacing-2);
+  flex-direction: column;
+  align-self: stretch;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"] .gender-selector__items {
+  align-self: stretch;
+  align-items: flex-start;
+  gap: 12px;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .gender-selector__item.gender-selector__item {
+  min-width: 128px;
+  max-width: 500px;
+  padding: var(--spacing-5) var(--spacing-6);
+  align-items: flex-start;
+  gap: var(--spacing-2);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .gender-selector__item.gender-selector__item
+  .ds-base-radio-button__content {
+  color: var(--colorTxtSrfPrimary);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+main[data-product-id="life-classic-flow-check-out"] .check-out__contacts {
+  flex-direction: column;
+  align-self: stretch;
+  align-items: flex-start;
+  gap: 16px;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .inputs-widget
+  .grid-span-2 {
+  grid-column: 1/-1;
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-base-calendar {
+  display: inline-block;
+  position: relative;
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-base-calendar * {
+  font-family: var(--font-family-main) !important;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-calendar-menu:not(.ds-base-calendar-menu-inline) {
+  padding: var(--spacing-7);
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-base-calendar-menu {
+  border-radius: var(--spacing-4);
+  box-shadow: none;
+  border: 1px solid var(--colorBrdrSrfSecondary);
+  background: var(--colorBgSrfPrimary);
+  max-width: var(--calendar-width, 448px);
+  width: calc(100vw - 32px);
+  padding: 0;
+  font-family: var(--font-family-main) !important;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-calendar-menu
+  .dp__menu_inner {
+  padding: 0;
+  gap: var(--spacing-7);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-calendar-menu
+  .dp__cell_inner {
+  border-radius: var(--radius-3);
+  width: 100%;
+  height: 36px;
+  color: var(--colorTxtSrfPrimary);
+  background: var(--colorBgSrfPrimary);
+  z-index: 1;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-calendar-menu
+  .ds-base-calendar-menu-day {
+  display: inherit;
+  align-items: inherit;
+  justify-content: inherit;
+  width: inherit;
+  height: inherit;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-calendar-menu
+  .dp__cell_offset {
+  color: var(--colorTxtSrfGhost);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-calendar-menu
+  .dp__cell_disabled {
+  color: var(--colorTxtSrfGhost) !important;
+  background: var(--colorBgSrfPrimary) !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-calendar-menu
+  .dp__range_end,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-calendar-menu
+  .dp__range_start,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-calendar-menu
+  .dp__active_date {
+  background: var(--colorBgSrfAccentBrand);
+  color: #fff;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-calendar-menu
+  .dp__calendar_header {
+  color: var(--colorTxtSrfSecondary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 14px;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-calendar-menu
+  .dp__calendar_header_item {
+  width: 100%;
+  height: auto;
+  padding: 0;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-calendar-menu
+  .dp__month_year_wrap {
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-3);
+  flex-direction: row;
+  width: 100%;
+  padding: 0;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-calendar-menu
+  .dp__month_year_select {
+  color: var(--colorTxtSrfPrimary);
+  text-align: center;
+  padding: var(--spacing-3) var(--spacing-5);
+  border-radius: var(--radius-3);
+  border: 1px solid var(--colorBrdrSrfPrimary);
+  background: var(--colorBgSrfPrimary);
+  width: fit-content;
+  height: fit-content;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-calendar-menu
+  .dp__calendar {
+  margin-top: var(--spacing-7);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-calendar-menu
+  .dp__calendar_row {
+  grid-template-columns: repeat(7, 1fr);
+  margin: 0;
+  display: grid;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-calendar-menu
+  .dp__inner_nav {
+  background: transparent !important;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-calendar-menu
+  .dp__inner_nav
+  svg
+  path {
+  fill: var(--colorIcnSrfPrimary);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-calendar-menu
+  .dp__calendar_header_separator,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-calendar-menu
+  .dp__arrow_top {
+  display: none !important;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-calendar-menu
+  .dp__action_extra {
+  text-align: center;
+  padding-top: var(--spacing-7);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-calendar-menu
+  .dp__action_extra
+  [data-local-calendar-footer] {
+  padding-bottom: 0;
+  text-align: center;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-calendar-menu
+  .dp__button.dp__overlay_action {
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-3);
+  border-radius: var(--radius-3);
+  border: 1px solid var(--colorBrdrSrfSecondary);
+  background: var(--colorBgSrfPrimary);
+  color: var(--colorTxtSrfPrimary);
+  padding: var(--spacing-4) var(--spacing-5);
+  height: fit-content;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-calendar-menu
+  .dp__overlay_row {
+  gap: var(--spacing-3);
+  flex-wrap: nowrap;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-calendar-menu
+  .dp__overlay_container {
+  gap: var(--spacing-3);
+  scrollbar-width: none;
+  flex-direction: column;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-calendar-menu
+  .dp__flex_row {
+  gap: var(--spacing-3);
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-calendar-menu
+  .dp__overlay_cell,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-calendar-menu
+  .dp__overlay_cell_active {
+  padding: var(--spacing-3);
+  border-radius: var(--radius-3);
+  border: 1px solid var(--colorBrdrSrfPrimary);
+  background: var(--colorBgSrfPrimary);
+  color: var(--colorTxtSrfPrimary);
+  text-align: center;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-calendar-menu
+  .dp__overlay_cell_active {
+  border-color: var(--colorBgSrfAccentBrand);
+  background: var(--colorBgSrfAccentBrand);
+  color: #fff;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  [dir="rtl"]
+  .ds-base-calendar-menu
+  .dp__inner_nav {
+  transform: rotate(180deg);
+}
+
+/* Native DOM controls retain the source's card, field, and focus visuals. */
+main[data-product-id="life-classic-flow-check-out"] .paragraph-default {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+}
+main[data-product-id="life-classic-flow-check-out"] .paragraph-default-bold {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+main[data-product-id="life-classic-flow-check-out"] .gender-selector__item {
+  flex: 1;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button:has(input:checked) {
+  border-color: var(--colorBrdrRadioOnDefault);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button:has(input:checked)
+  .ds-base-radio-button__checkmark {
+  border-color: var(--colorBrdrRadioOnDefault);
+  background: var(--colorBgRadioOnDefault);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button:has(input:checked)
+  .ds-base-radio-button__checkmark:after {
+  display: block;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button:focus-within {
+  box-shadow: var(--shadowXsFocus);
+  border-color: var(--colorBrdrSrfBrandPurple);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button:has([aria-invalid="true"]) {
+  border-color: var(--colorBrdrSrfErrorRed);
+}
+main[data-product-id="life-classic-flow-check-out"] .check-out__select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: start;
+  cursor: pointer;
+  gap: 8px;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .check-out__select-trigger
+  span {
+  min-width: 0;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .check-out__select-trigger
+  svg {
+  flex: 0 0 20px;
+  color: var(--colorTxtSrfSecondary);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .check-out__select-field:has([data-selected-value])
+  .ds-base-input__label {
+  top: -6px;
+  transform: translateY(-2px);
+  font-size: 12px;
+  line-height: 14px;
+  padding-top: 8px;
+}
+main[data-product-id="life-classic-flow-check-out"] .check-out__select-menu {
+  position: absolute;
+  z-index: 20;
+  inset-inline: 0;
+  top: 100%;
+  margin-top: 6px;
+  max-height: 240px;
+  overflow: auto;
+  padding: 6px;
+  border: 1px solid var(--colorBrdrSrfSecondary);
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 12px 28px #0000001f;
+}
+main[data-product-id="life-classic-flow-check-out"] .check-out__search {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--colorBgInputDefault);
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-dropdown-option {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  background: white;
+  color: var(--colorTxtSrfPrimary);
+  text-align: start;
+  cursor: pointer;
+  min-height: 48px;
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-dropdown-option:hover,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-dropdown-option[aria-selected="true"] {
+  background: var(--colorBgSrfSecondary);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .check-out__date-field
+  .ds-base-input__field {
+  padding-inline-end: 28px;
+}
+main[data-product-id="life-classic-flow-check-out"] .check-out__calendar-icon {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  color: var(--colorTxtSrfSecondary);
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-base-phone-input__flag {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-phone-input__country {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  background: transparent;
+  cursor: default;
+  position: relative;
+  height: 24px;
+  padding-inline-end: 16px;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-phone-input__country:after {
+  content: "";
+  position: absolute;
+  inset-inline-end: -1px;
+  top: calc(1px - 16px);
+  height: 54px;
+  border-inline-end: 1px solid var(--colorBrdrInputDefault);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-phone-input:has(.ds-base-input__wrapper--error)
+  .ds-base-phone-input__country:after {
+  border-color: var(--colorBrdrSrfErrorRed);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-phone-input__wrapper {
+  direction: ltr;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-phone-input
+  .ds-base-input__wrapper {
+  direction: ltr;
+  gap: 8px;
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-base-phone-input input {
+  direction: ltr;
+  text-align: left;
+  align-self: center;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .check-out__phone-placeholder {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--colorTxtInputValueDisabled);
+  white-space: normal;
+  direction: ltr;
+  display: flex;
+  height: 24px;
+  flex-wrap: nowrap;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .check-out__phone-placeholder
+  span {
+  white-space: pre;
+  display: inline-block;
+  flex: none;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .check-out__phone-placeholder
+  .ds-base-input__input-placeholder-letter--hidden {
+  visibility: hidden;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-progress-bar-named__segment--active
+  .ds-progress-bar-named__sub-progress--next {
+  width: 50%;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-progress-bar-named__segment--active
+  .ds-progress-bar-named__sub-progress--active {
+  width: 0;
+}
+.qic-original-flow-badge.qic-original-flow-badge--check-out[dir],
+.qic-original-flow-status.qic-original-flow-status--check-out[dir] {
+  position: static;
+  inset: auto;
+  width: auto;
+  max-width: none;
+  margin: 12px 32px;
+}
+@media (width<=767px) {
+  main[data-product-id="life-classic-flow-check-out"] .check-out__select-menu {
+    position: fixed;
+    inset-inline: 16px;
+    top: auto;
+    bottom: 144px;
+    max-height: min(320px, calc(100dvh - 176px));
+  }
+  .qic-original-flow-badge.qic-original-flow-badge--check-out[dir],
+  .qic-original-flow-status.qic-original-flow-status--check-out[dir] {
+    margin: 12px 16px 148px;
+  }
+}
+
+/* Public CheckOut and PolicySummary styles, scoped without Vue runtime. */
+main[data-product-id="life-classic-flow-check-out"] .mobile-policy-summary {
+  padding: 12px var(--spacing-5);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  background: #ffffff80;
+  border-radius: 24px 24px 0 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  display: flex;
+  box-shadow: 0 -4px 20px #00000017;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .mobile-policy-summary__dates-wrapper {
+  padding: var(--spacing-4) 0;
+  justify-content: space-between;
+  align-self: stretch;
+  align-items: flex-start;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .mobile-policy-summary__dates-text {
+  color: var(--colorTxtSrfSecondary);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .mobile-policy-summary__dates {
+  color: var(--colorTxtBtnOutlineDefault);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .mobile-policy-summary__actions {
+  justify-content: center;
+  align-self: stretch;
+  align-items: flex-start;
+  gap: 8px;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .mobile-policy-summary__price-wrapper {
+  flex-direction: column;
+  flex: 1 0 0;
+  justify-content: center;
+  align-items: flex-start;
+  height: 56px;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .mobile-policy-summary__action-button {
+  flex: 1 0 0;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .mobile-policy-summary__covered-button-wrapper {
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-2);
+  color: var(--colorTxtBtnLinkDefault);
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"] .accordion {
+  align-items: center;
+  gap: var(--spacing-5);
+  justify-content: space-between;
+  align-self: stretch;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .accordion__content-wrapper {
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--spacing-2);
+  flex-direction: column;
+  flex: 1 0 0;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"] .accordion--align-start {
+  flex-direction: row-reverse;
+}
+main[data-product-id="life-classic-flow-check-out"] .accordion--align-top {
+  align-items: flex-start;
+}
+main[data-product-id="life-classic-flow-check-out"] .accordion--align-bottom {
+  align-items: flex-end;
+}
+main[data-product-id="life-classic-flow-check-out"] .accordion__header {
+  text-align: start;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"] .accordion__title {
+  word-break: break-word;
+  color: var(--colorTxtSrfPrimary);
+}
+main[data-product-id="life-classic-flow-check-out"] .accordion__icon--mirrored {
+  transform: scaleY(-1);
+}
+main[data-product-id="life-classic-flow-check-out"] .accordion .icon {
+  cursor: pointer;
+  line-height: 0;
+  transition: transform 0.2s;
+}
+main[data-product-id="life-classic-flow-check-out"] .accordion .icon:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+main[data-product-id="life-classic-flow-check-out"] .accordion__content {
+  color: var(--colorTxtSrfSecondary);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .accordion-fade-enter-active {
+  transition: opacity 0.2s;
+}
+main[data-product-id="life-classic-flow-check-out"] .accordion-fade-enter-from,
+main[data-product-id="life-classic-flow-check-out"] .accordion-fade-leave-to {
+  opacity: 0;
+  max-height: 0;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .policy-summary__header-wrapper {
+  flex-direction: column;
+  align-self: stretch;
+  align-items: flex-start;
+  gap: 2px;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"] .policy-summary__title {
+  color: var(--colorTxtBtnOutlineDefault);
+}
+main[data-product-id="life-classic-flow-check-out"] .policy-summary__subtitle {
+  color: var(--colorTxtSrfSecondary);
+}
+main[data-product-id="life-classic-flow-check-out"] .policy-summary__coverages {
+  flex-direction: column;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .policy-summary__coverage-item {
+  padding-block: var(--spacing-5);
+  position: relative;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .policy-summary__coverage-item:not(:last-child):after {
+  content: "";
+  background-color: var(--colorBrdrSrfPrimary);
+  height: 1px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .policy-summary__general-info {
+  align-items: flex-start;
+  gap: var(--spacing-4);
+  flex-direction: column;
+  align-self: stretch;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .policy-summary__dates-wrapper {
+  justify-content: space-between;
+  align-self: stretch;
+  align-items: flex-start;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .policy-summary__dates-text {
+  color: var(--colorTxtSrfSecondary);
+}
+main[data-product-id="life-classic-flow-check-out"] .policy-summary__dates {
+  color: var(--colorTxtBtnOutlineDefault);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .policy-summary__total-price {
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--spacing-7);
+  color: var(--colorTxtSrfPrimary);
+  align-self: stretch;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .policy-summary__mobile-scrollable-summary.mobile-policy-summary {
+  background: unset;
+  box-shadow: unset;
+  -webkit-backdrop-filter: unset;
+  backdrop-filter: unset;
+  border-radius: 0;
+  padding: 0;
+}
+main[data-product-id="life-classic-flow-check-out"] .policy-limit__coverage {
+  gap: var(--spacing-7);
+  width: 100%;
+  max-width: 420px;
+  padding: var(--spacing-8);
+}
+@media (width<=1439px) {
+  main[data-product-id="life-classic-flow-check-out"] .policy-limit__coverage {
+    max-width: 352px;
+  }
+}
+@media (width<=1087px) {
+  main[data-product-id="life-classic-flow-check-out"] .policy-limit__coverage {
+    max-width: 100%;
+  }
+}
+@media (width<=767px) {
+  main[data-product-id="life-classic-flow-check-out"] .policy-limit__coverage {
+    padding: var(--spacing-7) var(--spacing-6);
+  }
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-base-link__content,
+main[data-product-id="life-classic-flow-check-out"] .ds-base-link {
+  color: var(--colorTxtSrfSecondary);
+  display: inline;
+}
+main[data-product-id="life-classic-flow-check-out"] .terms-popup__title {
+  margin-bottom: var(--spacing-5);
+}
+main[data-product-id="life-classic-flow-check-out"] .terms-popup__content {
+  color: var(--colorTxtSrfPrimary);
+}
+main[data-product-id="life-classic-flow-check-out"] .payment-block {
+  align-items: flex-start;
+  gap: var(--spacing-4);
+  flex-direction: column;
+  align-self: stretch;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"] .payment-block__header {
+  color: var(--colorTxtSrfPrimary);
+}
+main[data-product-id="life-classic-flow-check-out"] .payment-block__options {
+  border-radius: var(--radius-5);
+  background: var(--colorBgSrfSecondary);
+  flex-direction: column;
+  align-self: stretch;
+  align-items: flex-start;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"] .payment-block__option {
+  width: 100%;
+  padding: var(--spacing-5);
+  align-items: center;
+  gap: var(--spacing-3);
+  align-self: stretch;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .payment-block__option:not(:last-child) {
+  border-bottom: 1px solid var(--colorBrdrSrfPrimary);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .payment-block__option-radio {
+  width: 100%;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .payment-block__option-radio-inner {
+  justify-content: space-between;
+  align-items: center;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .payment-block__option-radio-inner-text--loading {
+  color: var(--colorTxtSrfGhost);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .payment-block__option-radio-inner-icons {
+  align-items: center;
+  gap: var(--spacing-3);
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .payment-block__button-wrapper {
+  align-items: flex-start;
+  gap: var(--spacing-3);
+  flex-direction: column;
+  align-self: stretch;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .payment-block__marketing-agreement {
+  padding: var(--spacing-3) 0;
+  align-items: center;
+  gap: var(--spacing-3);
+  align-self: stretch;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .payment-block__marketing-agreement-text,
+main[data-product-id="life-classic-flow-check-out"]
+  .payment-block__marketing-agreement-text
+  .ds-base-link__content,
+main[data-product-id="life-classic-flow-check-out"]
+  .payment-block__marketing-agreement-text
+  .ds-base-link {
+  color: var(--colorTxtSrfSecondary);
+  display: inline;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .payment-block__marketing-agreement-text--error,
+main[data-product-id="life-classic-flow-check-out"]
+  .payment-block__marketing-agreement-text--error
+  .ds-base-link__content,
+main[data-product-id="life-classic-flow-check-out"]
+  .payment-block__marketing-agreement-text--error
+  .ds-base-link {
+  color: var(--colorTxtSrfErrorRed);
+}
+main[data-product-id="life-classic-flow-check-out"] .payment-block__terms {
+  padding: var(--spacing-3) 0;
+  color: var(--colorTxtSrfSecondary);
+  text-align: center;
+  align-self: stretch;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .payment-block__security-informing {
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-2);
+  color: var(--colorTxtSrfPrimary);
+  align-self: stretch;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .payment-block__payment-button-loader {
+  justify-content: center;
+  align-self: stretch;
+  align-items: center;
+  padding-block: 20px;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .payment-block__sdk-buttons {
+  width: 100%;
+}
+main[data-product-id="life-classic-flow-check-out"] .user-details-section {
+  flex-direction: column;
+  align-self: stretch;
+  align-items: flex-start;
+  gap: 12px;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .user-details-section__title {
+  color: var(--colorTxtSrfPrimary);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .user-details-section__content {
+  align-items: flex-start;
+  gap: var(--spacing-3);
+  flex-direction: column;
+  align-self: stretch;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .user-details-section__item {
+  align-items: flex-end;
+  gap: var(--spacing-3);
+  align-self: stretch;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .user-details-section__item-label {
+  color: var(--colorTxtSrfSecondary);
+  min-width: 140px;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .user-details-section__item-value {
+  color: var(--colorTxtSrfPrimary);
+}
+main[data-product-id="life-classic-flow-check-out"] .personal-info-widget {
+  padding: var(--spacing-5) var(--spacing-8);
+  border-radius: var(--radius-6);
+  background: var(--colorBgSrfSecondary);
+  gap: var(--spacing-5);
+  flex-direction: column;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .personal-info-widget__header {
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--spacing-2);
+  flex-direction: column;
+  flex: 1 0 0;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .personal-info-widget__title {
+  color: var(--colorTxtSrfTertiary);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .personal-info-widget__content {
+  align-items: flex-start;
+  gap: var(--spacing-5);
+  flex-direction: column;
+  align-self: stretch;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .personal-info-widget
+  > .accordion__content-wrapper {
+  gap: var(--spacing-6);
+}
+@media (width<=767px) {
+  main[data-product-id="life-classic-flow-check-out"]
+    .personal-info-widget
+    .accordion__icon {
+    rotate: -90deg;
+  }
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-info__users-blocks {
+  gap: var(--spacing-4);
+  flex-direction: column;
+  align-self: stretch;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-info__users-blocks
+  .accordion__content-wrapper {
+  gap: var(--spacing-6);
+}
+main[data-product-id="life-classic-flow-check-out"] .checkout-info__alert {
+  top: 40px;
+  min-width: 361px;
+  max-width: 600px;
+  position: fixed;
+  inset-inline-end: 24px;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-info__alert--mobile {
+  inset-inline: 16px;
+  max-width: 100%;
+  top: 136px;
+}
+main[data-product-id="life-classic-flow-check-out"] .checkout-info__action-bar {
+  align-items: flex-start;
+  gap: var(--spacing-7);
+  flex-direction: column;
+  align-self: stretch;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-info__action-bar:before {
+  content: "";
+  background-color: var(--colorBrdrSrfTertiary);
+  width: 100%;
+  height: 1px;
+}
+main[data-product-id="life-classic-flow-check-out"] .toast-fade-enter-active,
+main[data-product-id="life-classic-flow-check-out"] .toast-fade-leave-active {
+  transition: all 0.4s;
+}
+main[data-product-id="life-classic-flow-check-out"] .toast-fade-enter-from,
+main[data-product-id="life-classic-flow-check-out"] .toast-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+@media (width<=1440px) {
+  main[data-product-id="life-classic-flow-check-out"] .policy-limit__coverage {
+    max-width: 380px;
+  }
+}
+@media (width<=1087px) {
+  main[data-product-id="life-classic-flow-check-out"] .policy-limit__coverage {
+    max-width: 100%;
+  }
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-base-checkbox {
+  box-sizing: border-box;
+  width: fit-content;
+  height: fit-content;
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-base-checkbox * {
+  box-sizing: border-box;
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-base-checkbox__input {
+  z-index: -1;
+  opacity: 0;
+  position: absolute;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-checkbox__input
+  + label {
+  align-items: center;
+  gap: var(--spacing-3);
+  cursor: pointer;
+  width: 100%;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-checkbox__input
+  + label
+  .ds-base-checkbox__checkmark {
+  -webkit-user-select: none;
+  user-select: none;
+  border-radius: var(--radius-2-5);
+  border: 1px solid var(--colorBrdrCheckboxOffDefault);
+  background: var(--colorBgCheckboxOffDefault);
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  width: 24px;
+  height: 24px;
+  transition: all 0.2s;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-checkbox__input:hover
+  + label
+  .ds-base-checkbox__checkmark,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-checkbox__input:focus-visible
+  + label
+  .ds-base-checkbox__checkmark,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-checkbox__input:active
+  + label
+  .ds-base-checkbox__checkmark {
+  box-shadow: var(--shadowHoverXsFocus);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-checkbox__input:hover
+  + label
+  .ds-base-checkbox__checkmark {
+  background: var(--colorBgCheckboxOffHover);
+  border-color: var(--colorBrdrCheckboxOffHover);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-checkbox__input:focus-visible
+  + label
+  .ds-base-checkbox__checkmark,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-checkbox__input:active
+  + label
+  .ds-base-checkbox__checkmark {
+  border-color: var(--colorBrdrCheckboxOffFocus);
+  background: var(--colorBgCheckboxOffPressed);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-checkbox__input:indeterminate
+  + label
+  .ds-base-checkbox__checkmark,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-checkbox__input:checked
+  + label
+  .ds-base-checkbox__checkmark {
+  background: var(--colorBgCheckboxOnDefault);
+  border-color: #0000;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-checkbox__input:indeterminate:hover
+  + label
+  .ds-base-checkbox__checkmark,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-checkbox__input:checked:hover
+  + label
+  .ds-base-checkbox__checkmark {
+  background: var(--colorBgCheckboxOnHover);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-checkbox__input:indeterminate:focus-visible
+  + label
+  .ds-base-checkbox__checkmark,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-checkbox__input:indeterminate:active
+  + label
+  .ds-base-checkbox__checkmark,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-checkbox__input:checked:focus-visible
+  + label
+  .ds-base-checkbox__checkmark,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-checkbox__input:checked:active
+  + label
+  .ds-base-checkbox__checkmark {
+  background: var(--colorBgCheckboxOnPressed);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-checkbox__input:disabled
+  + label
+  .ds-base-checkbox__checkmark {
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: not-allowed;
+  background: var(--colorBgCheckboxOffDisabled) !important;
+  box-shadow: none !important;
+  border-color: #0000 !important;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-checkbox__input:disabled
+  + label {
+  cursor: not-allowed;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-checkbox__input--large
+  + label
+  .ds-base-checkbox__checkmark {
+  width: 24px;
+  height: 24px;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-checkbox__input--small
+  + label
+  .ds-base-checkbox__checkmark {
+  border-radius: var(--radius-2);
+  width: 20px;
+  height: 20px;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-checkbox__input--error
+  + label
+  .ds-base-checkbox__checkmark {
+  border-color: var(--colorBrdrCheckboxOffError) !important;
+  background: var(--colorBgCheckboxOffError) !important;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-checkbox__input--error:hover
+  + label
+  .ds-base-checkbox__checkmark {
+  box-shadow: var(--shadowErrorBorder);
+  background: var(--colorBgCheckboxOffHover) !important;
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-base-radio-button {
+  cursor: pointer;
+  align-items: center;
+  display: inline-flex;
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-base-radio-button > * {
+  box-sizing: border-box;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button:focus-visible {
+  outline: none;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--small
+  .ds-base-radio-button__checkmark {
+  min-width: 16px;
+  height: 16px;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--small
+  .ds-base-radio-button__checkmark:after {
+  width: 8px;
+  height: 8px;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--disabled {
+  cursor: not-allowed;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--disabled
+  .ds-base-radio-button__checkmark {
+  background-color: var(--colorBgRadioOffDisabled);
+  border-color: #0000;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button:not(.ds-base-radio-button--disabled):hover
+  .ds-base-radio-button__checkmark {
+  box-shadow: var(--shadowHoverXsFocus);
+  background-color: var(--colorBgRadioOffHover);
+  border-color: var(--colorBrdrRadioOffHover);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button:not(.ds-base-radio-button--disabled):active
+  .ds-base-radio-button__checkmark,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button:not(.ds-base-radio-button--disabled):focus-visible
+  .ds-base-radio-button__checkmark {
+  box-shadow: var(--shadowHoverXsFocus);
+  background-color: var(--colorBgRadioOffPressed);
+  border-color: var(--colorBrdrRadioOffPressed);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button:not(
+    .ds-base-radio-button--disabled
+  ).ds-base-radio-button--checked
+  .ds-base-radio-button__checkmark {
+  border-color: var(--colorBrdrRadioOnDefault);
+  background-color: var(--colorBgRadioOnDefault);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button:not(
+    .ds-base-radio-button--disabled
+  ).ds-base-radio-button--checked:hover
+  .ds-base-radio-button__checkmark {
+  border-color: var(--colorBrdrRadioOnHover);
+  background-color: var(--colorBgRadioOnHover);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button:not(
+    .ds-base-radio-button--disabled
+  ).ds-base-radio-button--checked:hover
+  .ds-base-radio-button__checkmark:after {
+  background-color: var(--colorIcnRadioOnHover);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button:not(
+    .ds-base-radio-button--disabled
+  ).ds-base-radio-button--checked:focus-visible
+  .ds-base-radio-button__checkmark,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button:not(
+    .ds-base-radio-button--disabled
+  ).ds-base-radio-button--checked:active
+  .ds-base-radio-button__checkmark {
+  border-color: var(--colorBrdrRadioOnPressed);
+  background-color: var(--colorBgRadioOnPressed);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button:not(
+    .ds-base-radio-button--disabled
+  ).ds-base-radio-button--checked:focus-visible
+  .ds-base-radio-button__checkmark:after,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button:not(
+    .ds-base-radio-button--disabled
+  ).ds-base-radio-button--checked:active
+  .ds-base-radio-button__checkmark:after {
+  background-color: var(--colorIcnRadioOnPressed);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--checked
+  .ds-base-radio-button__checkmark:after {
+  display: block;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--checked.ds-base-radio-button--disabled
+  .ds-base-radio-button__checkmark {
+  border-color: var(--colorBrdrRadioOnDisabled);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--checked.ds-base-radio-button--disabled
+  .ds-base-radio-button__checkmark:after {
+  background-color: var(--colorIcnRadioOnDisabled);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button
+  .ds-base-radio-button__input {
+  cursor: pointer;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button
+  .ds-base-radio-button__checkmark {
+  background-color: var(--colorBgRadioOffDefault);
+  border: 1px solid var(--colorBrdrRadioOffDefault);
+  border-radius: 50%;
+  min-width: 24px;
+  height: 24px;
+  transition: all 0.2s;
+  display: block;
+  position: relative;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button
+  .ds-base-radio-button__checkmark:after {
+  content: "";
+  background-color: var(--colorIcnRadioOnDefault);
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  transition: all 0.2s;
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button
+  .ds-base-radio-button__content {
+  width: 100%;
+  margin-inline-start: var(--spacing-4);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--error:not(
+    .ds-base-radio-button--disabled
+  )
+  .ds-base-radio-button__checkmark {
+  background-color: var(--colorBgRadioOffError) !important;
+  border-color: var(--colorBrdrRadioOffError) !important;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--error:not(
+    .ds-base-radio-button--disabled
+  )
+  .ds-base-radio-button__checkmark:after {
+  display: none !important;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--error:not(
+    .ds-base-radio-button--disabled
+  ):hover
+  .ds-base-radio-button__checkmark,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--error:not(
+    .ds-base-radio-button--disabled
+  ):focus-visible
+  .ds-base-radio-button__checkmark {
+  box-shadow: var(--shadowErrorBorder) !important;
+  background-color: var(--colorBgCheckboxOffHover) !important;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--card,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--mini {
+  padding: var(--spacing-6);
+  border: 1px solid var(--colorBrdrSrfTertiary);
+  border-radius: var(--radius-5);
+  background: var(--colorBgSrfPrimary);
+  box-shadow: var(--shadowXs);
+  align-items: flex-start;
+  transition: all 0.2s;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--card
+  .ds-base-radio-button__content,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--mini
+  .ds-base-radio-button__content {
+  color: var(--colorTxtSrfSecondary);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--card
+  .ds-base-radio-button__card-title,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--mini
+  .ds-base-radio-button__card-title {
+  color: var(--colorTxtSrfPrimary);
+  margin-bottom: var(--spacing-1);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--card:not(
+    .ds-base-radio-button--disabled
+  ):hover,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--mini:not(
+    .ds-base-radio-button--disabled
+  ):hover {
+  box-shadow: var(--shadowSmFocus);
+  border-color: var(--colorBrdrSrfSecondary);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--card:not(
+    .ds-base-radio-button--disabled
+  ):focus-visible,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--mini:not(
+    .ds-base-radio-button--disabled
+  ):focus-visible {
+  box-shadow: var(--shadowXsFocus);
+  border-color: var(--colorBrdrSrfBrandPurple);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--card:not(
+    .ds-base-radio-button--disabled
+  ).ds-base-radio-button--error,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--mini:not(
+    .ds-base-radio-button--disabled
+  ).ds-base-radio-button--error {
+  box-shadow: none;
+  border-color: var(--colorBrdrSrfErrorRed) !important;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--card:not(
+    .ds-base-radio-button--disabled
+  ).ds-base-radio-button--error:hover,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--card:not(
+    .ds-base-radio-button--disabled
+  ).ds-base-radio-button--error:focus-visible,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--mini:not(
+    .ds-base-radio-button--disabled
+  ).ds-base-radio-button--error:hover,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--mini:not(
+    .ds-base-radio-button--disabled
+  ).ds-base-radio-button--error:focus-visible {
+  box-shadow: var(--shadowErrorBorder) !important;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--card.ds-base-radio-button--checked:not(
+    .ds-base-radio-button--disabled
+  ),
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--mini.ds-base-radio-button--checked:not(
+    .ds-base-radio-button--disabled
+  ) {
+  border-color: var(--colorBrdrRadioOnDefault);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--card.ds-base-radio-button--checked:not(
+    .ds-base-radio-button--disabled
+  ):hover,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--card.ds-base-radio-button--checked:not(
+    .ds-base-radio-button--disabled
+  ):focus-visible,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--mini.ds-base-radio-button--checked:not(
+    .ds-base-radio-button--disabled
+  ):hover,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--mini.ds-base-radio-button--checked:not(
+    .ds-base-radio-button--disabled
+  ):focus-visible {
+  box-shadow: var(--shadowSmFocus);
+  border-color: var(--colorBrdrRadioOnHover);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--card.ds-base-radio-button--disabled,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--mini.ds-base-radio-button--disabled {
+  border-color: var(--colorBrdrSrfGhost);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--card.ds-base-radio-button--disabled
+  .ds-base-radio-button__content,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--card.ds-base-radio-button--disabled
+  .ds-base-radio-button__card-title,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--mini.ds-base-radio-button--disabled
+  .ds-base-radio-button__content,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--mini.ds-base-radio-button--disabled
+  .ds-base-radio-button__card-title {
+  color: var(--colorTxtSrfGhost);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--mini {
+  width: 100%;
+  padding: var(--spacing-5) var(--spacing-6);
+  position: relative;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button.ds-base-radio-button--mini
+  .ds-base-radio-button__content {
+  color: var(--colorTxtSrfPrimary);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button
+  .ds-base-radio-button--loading {
+  pointer-events: none;
+  z-index: 2;
+  border-radius: inherit;
+  mix-blend-mode: overlay;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button
+  .ds-base-radio-button--loading:before {
+  content: "";
+  background: linear-gradient(90deg, #0000, #0c10ed 60%, #0000);
+  width: 40%;
+  animation: 1s ease-in-out infinite shimmer-loader;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .rtl
+  .ds-base-radio-button--loading:before {
+  animation-name: shimmer-loader-rtl;
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-modal {
+  top: 0;
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  position: fixed;
+  inset-inline-start: 0;
+  overflow: hidden;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal
+  .ds-modal__backdrop {
+  top: 0;
+  background-color: var(--colorBgSrfOverlay);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset-inline-start: 0;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal
+  .ds-modal__backdrop--nested {
+  background-color: #00000026;
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-modal .ds-modal__inner {
+  z-index: 1;
+  position: relative;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal
+  .ds-modal__close-btn {
+  inset-inline-end: 16px;
+  cursor: pointer;
+  background: 0 0;
+  border: none;
+  justify-content: center;
+  align-items: center;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  position: absolute;
+  top: 16px;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal
+  .ds-modal__close-btn
+  * {
+  transition: all 0.2s;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal
+  .ds-modal__close-btn:hover
+  svg
+  path,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal
+  .ds-modal__close-btn:active
+  svg
+  path {
+  fill: var(--colorIcnBtnAlphaModalHoverOnWhite);
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-modal .ds-modal__root {
+  width: 100vw;
+  max-width: 524px;
+  height: fit-content;
+  max-height: calc(100vh - var(--spacing-8) * 2);
+  background-color: var(--colorBgSrfPrimary);
+  border-radius: var(--radius-7);
+  padding: var(--spacing-8);
+  box-sizing: border-box;
+  z-index: 1;
+  flex-direction: column;
+  transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  display: flex;
+  overflow: hidden;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal
+  .ds-modal__grabber {
+  -webkit-user-select: none;
+  user-select: none;
+  width: 100%;
+  padding-bottom: var(--spacing-7);
+  cursor: grab;
+  flex-shrink: 0;
+  position: relative;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal
+  .ds-modal__grabber:before {
+  content: "";
+  background: var(--colorPearlGray400);
+  border-radius: var(--radius-7);
+  width: 40px;
+  height: 5px;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal
+  .ds-modal__grabber:active {
+  cursor: grabbing;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal.ds-modal--side:not(.ds-modal--mobile) {
+  justify-content: flex-end;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal.ds-modal--side:not(.ds-modal--mobile)
+  .ds-modal__inner {
+  flex-direction: row-reverse;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal.ds-modal--side:not(.ds-modal--mobile)
+  .ds-modal__root {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+  height: 100vh;
+  max-height: 100vh;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal.ds-modal--side:not(.ds-modal--mobile)
+  .ds-modal__backdrop {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal.ds-modal--side:not(.ds-modal--mobile)
+  .ds-modal__backdrop--nested {
+  background-color: #0000;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal
+  .ds-modal__header {
+  gap: var(--spacing-3);
+  flex-direction: column;
+  flex-shrink: 0;
+  margin-bottom: 16px;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal
+  .ds-modal__header-title {
+  gap: var(--spacing-3);
+  color: var(--colorTxtSrfPrimary);
+  align-items: center;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal
+  .ds-modal__inputs {
+  flex-shrink: 0;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal
+  .ds-modal__content {
+  flex-grow: 1;
+  min-height: 0;
+  padding-inline-end: 12px;
+  overflow: hidden auto;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal
+  .ds-modal__content:has(.ds-modal .ds-modal__content::-webkit-scrollbar) {
+  padding-bottom: 16px !important;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal
+  .ds-modal__content::-webkit-scrollbar {
+  background-color: #0000 !important;
+  width: 8px !important;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal
+  .ds-modal__content::-webkit-scrollbar-button {
+  background-color: #0000 !important;
+  height: 4px !important;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal
+  .ds-modal__content::-webkit-scrollbar-track {
+  opacity: 0 !important;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal
+  .ds-modal__content::-webkit-scrollbar-thumb {
+  background-color: var(--colorIcnSrfGhost) !important;
+  border: 2px solid var(--colorBgSrfSecondary) !important;
+  border-radius: 4px !important;
+  width: 4px !important;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal
+  .ds-modal__footer {
+  flex-shrink: 0;
+  padding-top: 24px;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal
+  .ds-modal__footer-close {
+  width: 100%;
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-modal.ds-modal--rtl {
+  --font-family-main: var(--font-family-rtl);
+  direction: rtl;
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-modal.ds-modal--mobile {
+  padding: 0;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal.ds-modal--mobile
+  .ds-modal__inner {
+  inset-inline-start: 0;
+  height: auto;
+  position: absolute;
+  bottom: 0;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal.ds-modal--mobile
+  .ds-modal__root {
+  padding: var(--spacing-7) var(--spacing-5);
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+  max-width: 100%;
+  max-height: calc(100dvh - 24px);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal.ds-modal--mobile
+  .ds-modal__close-btn {
+  inset-inline-end: 12px;
+  top: 12px;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal.ds-modal--mobile.ds-modal--with-grabber
+  .ds-modal__root {
+  padding: var(--spacing-4) var(--spacing-5) var(--spacing-5);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal-backdrop-enter-active,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal-backdrop-leave-active {
+  transition: opacity 0.3s;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal-backdrop-enter-from,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal-backdrop-leave-to {
+  opacity: 0;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal-scale-enter-active {
+  transition:
+    transform 0.3s cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 0.3s;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal-scale-leave-active {
+  transition:
+    transform 0.25s cubic-bezier(0.4, 0, 1, 1),
+    opacity 0.25s;
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-modal-scale-enter-from,
+main[data-product-id="life-classic-flow-check-out"] .ds-modal-scale-leave-to {
+  opacity: 0;
+  transform: scale(0.95);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal-slide-up-enter-active {
+  transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal-slide-up-leave-active {
+  transition: transform 0.25s cubic-bezier(0.4, 0, 1, 1);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal-slide-up-enter-from,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal-slide-up-leave-to {
+  transform: translateY(100%);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal-slide-side-enter-active {
+  transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal-slide-side-leave-active {
+  transition: transform 0.25s cubic-bezier(0.4, 0, 1, 1);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal-slide-side-enter-from,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal-slide-side-leave-to {
+  transform: translate(100%);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal--rtl
+  .ds-modal-slide-side-enter-from,
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal--rtl
+  .ds-modal-slide-side-leave-to {
+  transform: translate(-100%);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-modal.ds-modal--mobile
+  .ds-modal__root {
+  min-width: 390px;
+}
+
+/* Native adaptation: source states are driven by local inputs only. */
+main[data-product-id="life-classic-flow-check-out"] .general-layout__main-card {
+  max-width: 800px;
+}
+main[data-product-id="life-classic-flow-check-out"] .flow-sidebar {
+  flex: 0 0 420px;
+  width: 100%;
+  gap: 24px;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-info__users-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+main[data-product-id="life-classic-flow-check-out"] .personal-info-widget {
+  gap: 16px;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-info__person-panel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: checkout-accordion-fade 0.2s;
+}
+main[data-product-id="life-classic-flow-check-out"] .checkout-info__edit {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  background: transparent;
+  color: var(--colorTxtBtnGhostDefault);
+  border-radius: 12px;
+}
+main[data-product-id="life-classic-flow-check-out"] .checkout-info__edit:hover {
+  background: var(--colorBgBtnGhostHover);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .user-details-section__item-value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+main[data-product-id="life-classic-flow-check-out"] .ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+main[data-product-id="life-classic-flow-check-out"] .checkout-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+main[data-product-id="life-classic-flow-check-out"] .checkout-icon--lg {
+  width: 40px;
+  height: 24px;
+}
+main[data-product-id="life-classic-flow-check-out"] .checkout-icon--sm {
+  width: 16px;
+  height: 16px;
+}
+main[data-product-id="life-classic-flow-check-out"] .accordion__icon {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .accordion__icon[aria-expanded="true"] {
+  transform: scaleY(-1);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .payment-block__option-radio-inner {
+  width: 100%;
+  gap: 8px;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button:has(input:checked)
+  .ds-base-radio-button__checkmark {
+  border-color: var(--colorBrdrRadioOnDefault);
+  background: var(--colorBgRadioOnDefault);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button:has(input:checked)
+  .ds-base-radio-button__checkmark:after {
+  display: block;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-radio-button:focus-within {
+  outline: 2px solid var(--colorBrdrSrfBrandPurple);
+  outline-offset: 2px;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-checkbox:has(input:checked)
+  .ds-base-checkbox__checkmark {
+  background: var(--colorBgCheckboxOnDefault);
+  border-color: var(--colorBrdrCheckboxOnDefault);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-checkbox:has(input:checked)
+  .ds-base-checkbox__checkmark:after {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 6px;
+  border-left: 2px solid white;
+  border-bottom: 2px solid white;
+  transform: rotate(-45deg);
+  margin: 4px 3px;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-base-checkbox:has(input:disabled)
+  label {
+  cursor: not-allowed;
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-base-link {
+  background: transparent;
+  text-decoration: underline;
+  text-align: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  [data-local-checkout-debit-ready] {
+  align-self: stretch;
+  width: 100%;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .payment-block__action-button {
+  width: 100%;
+  min-height: 64px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .payment-block__action-button
+  .checkout-icon,
+main[data-product-id="life-classic-flow-check-out"]
+  [data-local-checkout-mobile-pay]
+  .checkout-icon {
+  filter: brightness(0) invert(1);
+}
+main[data-product-id="life-classic-flow-check-out"] .heading-4 {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+}
+main[data-product-id="life-classic-flow-check-out"] .terms-popup__content {
+  line-height: 24px;
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-modal__close-btn {
+  font-size: 28px;
+  line-height: 32px;
+  color: var(--colorTxtSrfSecondary);
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-modal__footer-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+main[data-product-id="life-classic-flow-check-out"] .ds-modal__root {
+  min-width: 0;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .ds-progress-bar-named__segment--active
+  .ds-progress-bar-named__sub-progress {
+  width: 100%;
+}
+.qic-original-flow-badge.qic-original-flow-badge--check-out[dir],
+.qic-original-flow-status.qic-original-flow-status--check-out[dir] {
+  position: static;
+  inset: auto;
+  width: auto;
+  max-width: none;
+  margin: 12px 32px;
+}
+@keyframes checkout-accordion-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (width<=1440px) {
+  main[data-product-id="life-classic-flow-check-out"] .flow-sidebar {
+    flex-basis: 380px;
+    max-width: 380px;
+  }
+}
+@media (width<=1087px) {
+  main[data-product-id="life-classic-flow-check-out"] .flow-sidebar {
+    flex-basis: auto;
+    max-width: 100%;
+  }
+}
+@media (width<=767px) {
+  main[data-product-id="life-classic-flow-check-out"] .check-out__summary {
+    display: flex;
+  }
+  main[data-product-id="life-classic-flow-check-out"] .personal-info-widget {
+    padding: 16px 32px;
+  }
+  main[data-product-id="life-classic-flow-check-out"] .flow-shell__container {
+    padding-bottom: 148px;
+  }
+  main[data-product-id="life-classic-flow-check-out"] .ds-modal {
+    padding: 0;
+  }
+  main[data-product-id="life-classic-flow-check-out"] .ds-modal__inner {
+    position: absolute;
+    bottom: 0;
+    inset-inline-start: 0;
+    width: 100%;
+  }
+  main[data-product-id="life-classic-flow-check-out"]
+    .ds-modal--side
+    .ds-modal__root {
+    height: auto;
+    min-width: 0;
+    max-width: 100%;
+    max-height: calc(100dvh - 24px);
+    padding: 24px 16px;
+    border-radius: 24px 24px 0 0;
+  }
+  main[data-product-id="life-classic-flow-check-out"] .ds-modal__close-btn {
+    top: 12px;
+    inset-inline-end: 12px;
+  }
+  .qic-original-flow-badge.qic-original-flow-badge--check-out[dir],
+  .qic-original-flow-status.qic-original-flow-status--check-out[dir] {
+    margin: 12px 16px 148px;
+  }
+}

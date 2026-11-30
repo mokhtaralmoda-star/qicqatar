@@ -1,0 +1,51 @@
+.chip {
+  cursor: pointer;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(82, 108, 130, 0.2);
+  border-radius: 12px;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  color: #1c1c1c;
+  transition: 0.1s;
+  outline: none !important;
+}
+.chip img {
+  margin-right: 8px;
+  height: 16px;
+}
+.chip:focus,
+.chip:hover {
+  color: #5927ff;
+  border: 1px solid #5927ff;
+  box-shadow: 0 0 0 3px rgba(89, 39, 255, 0.15);
+}
+.col-2.port-flag .chip {
+  padding: 0 20px;
+}
+.col-2-bg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-gap: 16px;
+}
+.col-2-bg .chip {
+  height: 64px;
+  justify-content: center;
+}
+@media (max-width: 550px) {
+  .col-2-bg {
+    grid-template-columns: 1fr;
+  }
+  .col-2-bg .chip {
+    height: 56px;
+  }
+}
+.rtl .chip img {
+  margin-right: 0;
+  margin-left: 8px;
+}

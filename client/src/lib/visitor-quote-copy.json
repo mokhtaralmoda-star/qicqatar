@@ -1,0 +1,484 @@
+{
+  "ar": {
+    "labels": {
+      "policy_date": "تواريخ التأمين:",
+      "qlm_quote_header": "عرض سعرك",
+      "qlm_phone": "الجوال",
+      "qlm_nationality": "الجنسية",
+      "qlm_country": "بلد الإقامة",
+      "qlm_passport": "رقم جواز السفر",
+      "qlm_passport_exp": "تاريخ انتهاء الجواز",
+      "qlm_relationship": "العلاقة",
+      "qic_user_dob": "تاريخ الميلاد",
+      "qic_user_gender": "الجنس",
+      "qic_user_contacts_email": "البريد الإلكتروني",
+      "qic_quote_learn_more": "المزيد",
+      "qic_quote_payment_select": "إختر طريقة الدفع",
+      "qic_quote_payment_bank_card": "بطاقة ائتمان أو خصم",
+      "qic_quote_payment_naps": "بطاقة خصم قطرية",
+      "qic_quote_checkout_total": "المجموع",
+      "qic_qar": "ر.ق‎",
+      "qlm_add_visitor": "إضافة زائر",
+      "qlm_delete": "حذف",
+      "qlm_personal_info_header_edit": "تعديل البيانات",
+      "qlm_select_nationality": "اختر الجنسية",
+      "qlm_select_country": "حدد بلد الإقامة",
+      "qlm_same_contacts": "إستخدم بيانات الزائر الأول",
+      "qlm_visa_number": "رقم التأشيرة",
+      "qlm_select_relationship": "حدد العلاقة",
+      "qlm_contacts": "بيانات التواصل",
+      "qlm_proceed": "متابعة",
+      "qlm_update": "حفظ",
+      "qlm_delete_pers": "حذف بيانات الزائر؟",
+      "qlm_cancel": "إلغاء",
+      "qlm_from": "من",
+      "qlm_till": "إلى",
+      "qic_close": "إغلاق",
+      "qic_user_name_first": "الإسم الشخصي",
+      "qic_user_name_family": "الإسم العائلي",
+      "qic_user_male": "ذكر",
+      "qic_user_female": "أنثى"
+    },
+    "quote": {
+      "persons_details": {
+        "edit": "تعديل",
+        "add_annotation": "يمكنك تغطية حتى 10 زائرين في وثيقة تأمين واحدة"
+      },
+      "mandatory_block": {
+        "header": "التأمين الصحي",
+        "annotation_1": "تغطية إلزامية تصل إلى 150,000 ر.ق",
+        "cover_1": {
+          "name": "المساعدة الطبية الطارئة",
+          "limit": "35,000"
+        },
+        "cover_2": {
+          "name": "تغطية كوفيد-19 والحجر الصحي في الفندق",
+          "limit": "50,000"
+        },
+        "cover_3": {
+          "name": "الإعادة إلى الوطن",
+          "limit": "10,000"
+        },
+        "price_annotation": "السعر للشخص الواحد",
+        "payout_limit": "حد التعويضات",
+        "included": "مشمول"
+      },
+      "inbound_block": {
+        "recommend_label": "الخيار الموصى به لرحلتك",
+        "header": "الممتلكات والرحلات",
+        "annotation": "تغطية اختيارية للحماية الشاملة",
+        "cover_1": {
+          "name": "فقدان الأمتعة وتلفها وتأخرها",
+          "limit": "10,000"
+        },
+        "cover_2": {
+          "name": "فقدان جواز السفر",
+          "limit": "1,500"
+        },
+        "cover_3": {
+          "name": "فقدان الأجهزة الإلكترونية والنقود",
+          "limit": "1,000"
+        },
+        "cover_4": {
+          "name": "إلغاء الرحلة، وتأجيلها، والعودة المبكرة",
+          "limit": "5,000"
+        },
+        "cover_5": {
+          "name": "البحث والإنقاذ",
+          "limit": "15,000"
+        },
+        "price_annotation": "التغطية تشمل فقط",
+        "payout_limit": "حد التعويضات",
+        "button": {
+          "off": "إضافة",
+          "on": "تمت الإضافة"
+        }
+      },
+      "personal_info": {
+        "header": "أدخل المعلومات الشخصية",
+        "additional": {
+          "header": "زائر إضافي"
+        },
+        "passport_details_block": {
+          "header": "معلومات جواز السفر"
+        },
+        "contacts": {
+          "heading": {
+            "text": "معلومات الاتصال"
+          }
+        },
+        "upload_passport": {
+          "heading": {
+            "text": "حمّل جواز السفر لتعبئة المعلومات تلقائياً"
+          }
+        }
+      }
+    },
+    "health_popup": {
+      "cover_1": {
+        "name": "المساعدة الطبية الطارئة",
+        "desc": "تغطية نفقات النقل بسيارة الإسعاف في حالات الطوارئ داخل قطر والإخلاء الطبي إلى بلد الإقامة إذا استدعت الحالة الصحية ذلك",
+        "limit": "الحد الأقصى 35,000 ر.ق"
+      },
+      "cover_2": {
+        "name": "كوفيد-19",
+        "desc": "تغطية نفقات العلاج بما في ذلك نفقات الإقامة في المستشفى، وما يصل إلى 10 أيام من الحجر الصحي، واختبار واحد للكشف عن العدوى، والأدوية",
+        "limit": "الحد الأقصى 50,000 ر.ق"
+      },
+      "cover_3": {
+        "name": "الإعادة إلى الوطن",
+        "desc": "تغطية الإخلاء في حالات الطوارئ إلى بلد الإقامة إذا استدعت الحالة الصحية ذلك",
+        "limit": "الحد الأقصى 10,000 ر.ق"
+      },
+      "cover_4": {
+        "name": "التفاقم المفاجئ للأمراض المزمنة",
+        "desc": "يغطي فقط التفاقم المفاجئ للأمراض المزمنة التي تتطلب رعاية طبية طارئة. يرجى العلم أنه لا يغطي أي حالات موجودة مسبقاً. هذه التغطية مشمولة ضمن الحد الإجمالي للتأمين"
+      },
+      "cover_5": {
+        "name": "الإعفاء من الانتظار",
+        "desc": "ستحصل على تغطية كاملة لحظة شراء التأمين"
+      },
+      "not_covered_1": {
+        "name": "الأمراض الموجودة مسبقاً",
+        "desc": "لا يغطي التأمين النفقات التي تتعلق مباشرة بأي مرض مسبق يعاني منه الشخص المؤمن قبل تاريخ شراء التأمين، باستثناء التفاقم المفاجئ للأمراض المزمنة."
+      },
+      "not_covered_2": {
+        "name": "تغطيات كوفيدـ19 الإضافية",
+        "desc_1": "مستلزمات الوقاية بما في ذلك الكمامات والقفازات والمطهرات.",
+        "desc_2": "اختبار بي.سي.آر أو كشف المستضدات السريع للأفراد الذين لا تظهر عليهم أعراض المرض، والمخالطين المقربين، والاختبارات لغرض السفر.",
+        "desc_3": "كشوفات العيادات الخارجية بخلاف تلك المحددة في جدول مزايا التأمين",
+        "desc_4": "نفقات الحجر الصحي للأشخاص المخالطين",
+        "desc_5": "الحجر الصحي الإلزامي عند الوصول بسبب حالة التطعيم أو سياسات بلد المغادرة"
+      }
+    },
+    "trip_popup": {
+      "belongings": {
+        "header": "المتعلقات",
+        "cover_1": {
+          "name": "فقدان الأمتعة أو تلفها",
+          "desc": "سرقة الأمتعة أو تلفها أثناء السفر نتيجة لجريمة أو حريق أو حادث",
+          "limit": "10,000 ر.ق"
+        },
+        "cover_2": {
+          "name": "تأخّر الأمتعة",
+          "desc": "أموال لتغطية الاحتياجات الأساسية أثناء انتظار وصول الأمتعة المتأخرة",
+          "limit": "1,000 ر.ق"
+        },
+        "cover_3": {
+          "name": "فقدان جواز السفر",
+          "desc": "تغطية تكاليف الاستبدال والنفقات المتعلقة بالسفر والفنادق في حال فقدان أو سرقة جواز السفر",
+          "limit": "1,500 ر.ق"
+        },
+        "cover_4": {
+          "name": "فقدان الأجهزة الإلكترونية والنقود",
+          "desc": "فقدان أو تلف الأجهزة الإلكترونية الشخصية، بالإضافة إلى فقدان أو سرقة النقود",
+          "limit": "1,000 ر.ق"
+        }
+      },
+      "trip": {
+        "header": "السفر",
+        "cover_1": {
+          "name": "إلغاء الرحلة",
+          "desc": "تغطية تكاليف الرحلة غير القابلة للاسترداد عند الإلغاء نتيجة المرض، الوفاة، فقدان الوظيفة، الحمل، وما إلى ذلك",
+          "limit": "1,500 ر.ق"
+        },
+        "cover_2": {
+          "name": "تأخير الرحلة",
+          "desc": "تغطية الإقامة والوجبات إذا تأخرت رحلتك لأكثر من ساعتين بسبب ظروف غير متوقعة",
+          "limit": "1,500 ر.ق"
+        },
+        "cover_3": {
+          "name": "تغطية العودة المبكرة",
+          "desc": "تغطية تكاليف العودة إلى الوطن مبكراً بسبب حالة طارئة (مثل مرض خطير، أو وفاة أحد الأقارب، أو تلف الممتلكات)",
+          "limit": "5,000 ر.ق"
+        }
+      },
+      "extra_health": {
+        "header": "تغطية صحية إضافية",
+        "cover_1": {
+          "name": "البحث والإنقاذ",
+          "desc": "تغطية نفقات البحث والإنقاذ بعد وقوع الحادث",
+          "limit": "15,000 ر.ق"
+        },
+        "cover_2": {
+          "name": "الأدوات الطبية المساعدة",
+          "desc": "العكازات، الكراسي المتحركة، وغيرها.",
+          "limit": "1,000 ر.ق لكل مطالبة"
+        },
+        "cover_3": {
+          "name": "تكاليف المكالمات",
+          "desc": "تغطية تكاليف المكالمات الخاصة بالمساعدة الطبية",
+          "limit": "100 ر.ق"
+        }
+      }
+    },
+    "covers_popup": {
+      "covers_title": "التغطيات المشمولة",
+      "not_covers_title": "ما الذي لا تتم تغطيته",
+      "title": "التأمين الصحي الإلزامي للزائرين",
+      "link": "نص الوثيقة",
+      "benefits_link": "قائمة المزايا",
+      "limits": {
+        "title": "حدود التأمين",
+        "desc": "الحد الأقصى 150,000 ر.ق",
+        "limit_1": {
+          "title": "المساعدة الطبية الطارئة",
+          "price": "الحد الأقصى 35,000 ر.ق"
+        },
+        "limit_2": {
+          "title_1": "كوفيد-19",
+          "title_2": "التغطية العامة",
+          "price_2": "الحد الأقصى 35,000 ر.ق",
+          "title_3": "ما يصل إلى 10 أيام من الحجر الصحي الفندقي في حال استحالة الحجر المنزلي",
+          "price_3": "300 ر.ق",
+          "price_desc": "الحد الأقصى كل يوم"
+        },
+        "limit_3": {
+          "title": "الإخلاء الطبي",
+          "price": "الحد الأقصى 10,000 ر.ق"
+        }
+      }
+    }
+  },
+  "en": {
+    "labels": {
+      "policy_date": "Policy dates:",
+      "qlm_quote_header": "Your quote",
+      "qlm_phone": "Phone",
+      "qlm_nationality": "Nationality",
+      "qlm_country": "Country of residence",
+      "qlm_passport": "Passport number",
+      "qlm_passport_exp": "Passport expiry date",
+      "qlm_relationship": "Relationship",
+      "qic_user_dob": "Date of birth",
+      "qic_user_gender": "Gender",
+      "qic_user_contacts_email": "Email",
+      "qic_quote_learn_more": "Learn more",
+      "qic_quote_payment_select": "Select payment method",
+      "qic_quote_payment_bank_card": "Credit or debit card",
+      "qic_quote_payment_naps": "Qatari debit card",
+      "qic_quote_checkout_total": "Total",
+      "qic_qar": "QAR",
+      "qlm_add_visitor": "Add visitor",
+      "qlm_delete": "Remove",
+      "qlm_personal_info_header_edit": "Update information",
+      "qlm_select_nationality": "Select nationality",
+      "qlm_select_country": "Select country of residence",
+      "qlm_same_contacts": "Use the first visitor’s contacts",
+      "qlm_visa_number": "Visa number",
+      "qlm_select_relationship": "Select relationship",
+      "qlm_contacts": "Contacts",
+      "qlm_proceed": "Proceed",
+      "qlm_update": "Save",
+      "qlm_delete_pers": "Remove visitor's information?",
+      "qlm_cancel": "Cancel",
+      "qlm_from": "from",
+      "qlm_till": "till",
+      "qic_close": "Close",
+      "qic_user_name_first": "First name",
+      "qic_user_name_family": "Family name",
+      "qic_user_male": "Male",
+      "qic_user_female": "Female"
+    },
+    "quote": {
+      "persons_details": {
+        "edit": "Edit",
+        "add_annotation": "You can cover up to 10 visitors in a single policy"
+      },
+      "mandatory_block": {
+        "header": "Health",
+        "annotation_1": "Mandatory coverage up to QAR 150,000",
+        "cover_1": {
+          "name": "Emergency medical assistance",
+          "limit": "35,000"
+        },
+        "cover_2": {
+          "name": "COVID-19 coverage and hotel quarantine",
+          "limit": "50,000"
+        },
+        "cover_3": {
+          "name": "Body repatriation",
+          "limit": "10,000"
+        },
+        "price_annotation": "Price per person",
+        "payout_limit": "Payout limit",
+        "included": "Included"
+      },
+      "inbound_block": {
+        "recommend_label": "Recommended for your trip",
+        "header": "Belongings and trip",
+        "annotation": "Optional coverage for full protection",
+        "cover_1": {
+          "name": "Baggage loss, damage, and delay",
+          "limit": "10,000"
+        },
+        "cover_2": {
+          "name": "Passport loss",
+          "limit": "1,500"
+        },
+        "cover_3": {
+          "name": "Electronics and cash loss",
+          "limit": "1,000"
+        },
+        "cover_4": {
+          "name": "Trip cancellation, delay, and early return",
+          "limit": "5,000"
+        },
+        "cover_5": {
+          "name": "Search and rescue",
+          "limit": "15,000"
+        },
+        "price_annotation": "Covers only",
+        "payout_limit": "Payout limit",
+        "button": {
+          "off": "Add",
+          "on": "Added"
+        }
+      },
+      "personal_info": {
+        "header": "Fill in personal details",
+        "additional": {
+          "header": "Additional visitor"
+        },
+        "passport_details_block": {
+          "header": "Passport details"
+        },
+        "contacts": {
+          "heading": {
+            "text": "Contact info"
+          }
+        },
+        "upload_passport": {
+          "heading": {
+            "text": "Upload passport to auto-fill details"
+          }
+        }
+      }
+    },
+    "health_popup": {
+      "cover_1": {
+        "name": "Emergency medical assistance",
+        "desc": "Covers emergency ambulance transport within Qatar and medical evacuation to a country where you live, if your health condition requires it",
+        "limit": "up to QAR 35,000"
+      },
+      "cover_2": {
+        "name": "COVID-19",
+        "desc": "Cost of your treatment, including hospitalization, up to 10 days of quarantine, 1 rapid antigen test, and medications",
+        "limit": "up to QAR 50,000"
+      },
+      "cover_3": {
+        "name": "Body repatriation",
+        "desc": "Covers emergency evacuation to your home country if your health condition requires it",
+        "limit": "up to QAR 10,000"
+      },
+      "cover_4": {
+        "name": "Sudden worsening of chronic disease",
+        "desc": "Covers only sudden worsening of chronic illnesses that require emergency medical care. Please note that it doesn’t cover any other pre-existing conditions. Included in the total limit"
+      },
+      "cover_5": {
+        "name": "No waiting period",
+        "desc": "You get full coverage the moment you buy insurance"
+      },
+      "not_covered_1": {
+        "name": "Pre-existing conditions",
+        "desc": "Your plan won’t cover costs that directly relate to any illness you had in your medical history before you bought an insurance policy. Except sudden worsening of chronic illnesses"
+      },
+      "not_covered_2": {
+        "name": "COVID-19 additional services",
+        "desc_1": "Prophylactics, including masks, gloves, sanitiser",
+        "desc_2": "PCR or rapid antigen tests for asymptomatic individuals, close contacts, or travel purposes",
+        "desc_3": "Outpatient diagnostics other than those defined in the Schedule of Benefits",
+        "desc_4": "Quarantine costs for close contacts",
+        "desc_5": "Compulsory Quarantine on arrival due to vaccination status or country of departure"
+      }
+    },
+    "trip_popup": {
+      "belongings": {
+        "header": "Belongings",
+        "cover_1": {
+          "name": "Baggage loss or damage",
+          "desc": "Theft or damage to baggage during travel, due to crime, fire, or accidents",
+          "limit": "QAR 10,000"
+        },
+        "cover_2": {
+          "name": "Delayed baggage",
+          "desc": "Funds for essential items needed while waiting for delayed baggage",
+          "limit": "QAR 1,000"
+        },
+        "cover_3": {
+          "name": "Passport loss",
+          "desc": "Replacement costs and related travel and hotel expenses if passport is lost or stolen",
+          "limit": "QAR 1,500"
+        },
+        "cover_4": {
+          "name": "Electronics and cash loss",
+          "desc": "Loss or damage to personal electronic devices, as well as the loss or theft of cash",
+          "limit": "QAR 1,000"
+        }
+      },
+      "trip": {
+        "header": "Trip",
+        "cover_1": {
+          "name": "Trip cancellation",
+          "desc": "Non-refundable trip costs if cancelled due to illness, death, job loss, pregnancy, etc.",
+          "limit": "QAR 1,500"
+        },
+        "cover_2": {
+          "name": "Trip delay",
+          "desc": "Meals and accommodation if your trip is delayed by more than 2 hours due to uncontrollable circumstances",
+          "limit": "QAR 1,500"
+        },
+        "cover_3": {
+          "name": "Early return cover",
+          "desc": "Extra costs to return home early due to emergency, such as serious illness, death of a relative, or property damage.",
+          "limit": "QAR 5,000"
+        }
+      },
+      "extra_health": {
+        "header": "Extra health cover",
+        "cover_1": {
+          "name": "Search and rescue",
+          "desc": "Costs due to search/rescue operation post-accident",
+          "limit": "QAR 15,000"
+        },
+        "cover_2": {
+          "name": "Medical aids",
+          "desc": "Crutches, wheelchairs, etc.",
+          "limit": "QAR 1,000 per claim"
+        },
+        "cover_3": {
+          "name": "Telephone expenses",
+          "desc": "Cost for medical assistance calls",
+          "limit": "QAR 100"
+        }
+      }
+    },
+    "covers_popup": {
+      "covers_title": "What is covered",
+      "not_covers_title": "What is not covered",
+      "title": "Mandatory Visitors' Health Insurance",
+      "link": "Policy wordings",
+      "benefits_link": "Table of benefits",
+      "limits": {
+        "title": "Limits information",
+        "desc": "Maximum QAR 150,000",
+        "limit_1": {
+          "title": "Emergency Medical Assistance",
+          "price": "up to QAR 35,000"
+        },
+        "limit_2": {
+          "title_1": "COVID-19",
+          "title_2": "General coverage",
+          "price_2": "up to QAR 35,000",
+          "title_3": "Up to 10 days of hotel quarantine if home quarantine is impossible",
+          "price_3": "QAR 300",
+          "price_desc": "per day max"
+        },
+        "limit_3": {
+          "title": "Emergency evacuation",
+          "price": "up to QAR 10,000"
+        }
+      }
+    }
+  }
+}

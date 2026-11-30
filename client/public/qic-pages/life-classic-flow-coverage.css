@@ -1,0 +1,937 @@
+/* qic-product-styles-scoped: restored public life-sales-flow Coverage modal; product=life-classic-flow-plans */
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage,
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  * {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  color: var(--colorTxtSrfPrimary);
+  direction: ltr;
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage[dir="rtl"] {
+  direction: rtl;
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage[hidden] {
+  display: none;
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage__backdrop {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--colorBgSrfOverlay, rgb(0 0 0 / 32%));
+  backdrop-filter: blur(20px);
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage.ds-modal--side
+  .qic-life-classic-coverage__backdrop {
+  backdrop-filter: none;
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: row;
+  width: min(524px, 100%);
+  height: 100%;
+  pointer-events: none;
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage[dir="rtl"]
+  .qic-life-classic-coverage__inner {
+  flex-direction: row-reverse;
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage__root {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  max-width: 524px;
+  height: 100vh;
+  max-height: 100vh;
+  padding: var(--spacing-8);
+  overflow: hidden;
+  background-color: var(--colorBgSrfPrimary);
+  border-radius: var(--radius-8);
+  pointer-events: auto;
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage.ds-modal--side
+  .qic-life-classic-coverage__root {
+  height: 100vh;
+  max-height: 100vh;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage__top-close {
+  position: absolute;
+  top: 16px;
+  inset-inline-end: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--colorTxtSrfPrimary);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage__top-close:hover,
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage__top-close:focus-visible {
+  color: var(--colorTxtSrfSecondary);
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage__header {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: var(--spacing-3);
+  margin-bottom: 16px;
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage__header
+  .plans__header {
+  z-index: 2;
+  padding-bottom: var(--spacing-5);
+  color: var(--colorTxtSrfPrimary);
+  background-color: var(--colorBgSrfPrimary);
+  text-align: start;
+  top: -2px;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  margin: 0;
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage__content {
+  flex-grow: 1;
+  min-height: 0;
+  padding-inline-end: 12px;
+  overflow: hidden auto;
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage__content::-webkit-scrollbar {
+  width: 8px;
+  background-color: transparent;
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage__content::-webkit-scrollbar-button {
+  height: 4px;
+  background-color: transparent;
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage__content::-webkit-scrollbar-track {
+  opacity: 0;
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage__content::-webkit-scrollbar-thumb {
+  width: 4px;
+  background-color: var(--colorTxtSrfGhost);
+  border: 2px solid var(--colorBgSrfSecondary);
+  border-radius: 4px;
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage__plans {
+  width: 100%;
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  [data-local-coverage-view="mobile"] {
+  display: none;
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  .plans-table {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.2fr 1fr 1fr;
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  .plans-table__cell {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4px;
+  padding-block: var(--spacing-5);
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  .plans-table__cell:nth-child(6n + 4),
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  .plans-table__cell:nth-child(6n + 5),
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  .plans-table__cell:nth-child(6n + 6) {
+  background-color: var(--colorBgSrfSecondary);
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  .plans-table__cell:first-child,
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  .plans-table__cell:nth-child(2),
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  .plans-table__cell:nth-child(3) {
+  position: sticky;
+  top: 0;
+  padding-inline: var(--spacing-5);
+  background-color: var(--colorBgSrfPrimary);
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  .plans-table__cell--title {
+  align-items: flex-start;
+  padding-inline: var(--spacing-5);
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  .plans-table__cell--justify-end {
+  justify-content: flex-end;
+  text-align: center;
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  .plans-table__title,
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  .plans-table__plan-name {
+  color: var(--colorTxtSrfPrimary);
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  .plans-table__description,
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  .plans-table__plan-price {
+  color: var(--colorTxtSrfTertiary);
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  .plans-table__age {
+  color: var(--colorTxtSrfPrimary);
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  .plans-table__cell--title:nth-last-child(3)
+  .plans-table__description {
+  color: var(--colorTxtSrfPrimary);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  .plans-table__plan-name,
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  .table__plan-name {
+  text-transform: capitalize;
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  .plans-table__plan-price {
+  max-width: 84%;
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  .plans-table__badge {
+  margin-inline: -16px;
+  margin-bottom: 12px;
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  .ds-base-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--colorTxtSrfSecondary);
+  background-color: var(--colorBgSrfTertiary);
+  border-radius: var(--radius-8);
+  padding: var(--spacing-1) var(--spacing-2-5);
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  .ds-base-badge__text {
+  font-size: 10.798px;
+  font-weight: 500;
+  line-height: 15.426px;
+  padding-inline: var(--spacing-1);
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage__status-icon {
+  color: var(--colorTxtSrfPrimary);
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  [data-covered="false"]
+  .qic-life-classic-coverage__status-icon {
+  color: var(--colorTxtSrfGhost);
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  .plans__close-button {
+  z-index: 2;
+  position: sticky;
+  bottom: 0;
+  background-color: var(--colorBgSrfPrimary);
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  .ds-base-button--wide,
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  .plans__close-button
+  button {
+  width: 100%;
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  .ds-base-button {
+  color: var(--colorTxtSrfPrimary);
+  cursor: pointer;
+  background-color: transparent;
+  border: 1px solid var(--colorBrdrBtnOutlineDefault);
+  padding: var(--spacing-6) var(--spacing-8);
+  border-radius: var(--radius-5);
+  height: 64px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  .ds-base-button:hover,
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  .ds-base-button:focus-visible {
+  background-color: var(--colorBgBtnSecondaryHover);
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  .ds-base-button__content,
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  .ds-base-button__content-inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  .ds-base-button__content {
+  width: 100%;
+}
+
+:is(
+    main[data-product-id="life-classic-flow-plans"],
+    main[data-product-id="life-classic-flow-limits"]
+  )
+  .qic-life-classic-coverage
+  .ds-base-button__content-inner {
+}
+
+@media (width <= 767px) {
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage__inner {
+    position: absolute;
+    inset-inline-start: 0;
+    bottom: 0;
+    height: auto;
+  }
+
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage__root,
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage.ds-modal--side
+    .qic-life-classic-coverage__root {
+    width: 100vw;
+    max-width: 100%;
+    max-height: calc(100dvh - 24px);
+    height: auto;
+    padding: var(--spacing-7) var(--spacing-5);
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage__top-close {
+    top: 12px;
+    inset-inline-end: 12px;
+  }
+
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage__header
+    .plans__header {
+    position: sticky;
+  }
+
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage
+    [data-local-coverage-view="desktop"] {
+    display: none;
+  }
+
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage
+    [data-local-coverage-view="mobile"] {
+    display: flex;
+  }
+
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage
+    .table {
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+    justify-content: flex-end;
+    flex-direction: column;
+    width: 100%;
+    margin-inline-end: -8px;
+    padding: 0;
+    overflow: visible;
+    border-radius: 0;
+  }
+
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage
+    .table__content {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    background-color: var(--colorBgSrfSecondary);
+  }
+
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage
+    .table__column {
+    width: 100%;
+  }
+
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage
+    .table__column:first-child {
+    min-width: 140px;
+  }
+
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage
+    .table__column:not(:first-child) {
+    min-width: 100px;
+  }
+
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage
+    .table__column:nth-child(2) {
+    z-index: 1;
+    box-shadow: var(--dimension-0, 0) var(--dimension-5, 20px)
+      var(--dimension-12, 48px) var(--dimension-0, 0)
+      var(--colorAlphaPurple20, rgb(101 104 244 / 20%));
+    border-radius: 32px 32px 0 0;
+  }
+
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage
+    .table__column:first-child
+    .table__cell {
+    align-items: flex-start;
+    padding-inline-end: 11px;
+  }
+
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage
+    .table__column
+    .table__cell {
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+    justify-content: center;
+    flex-direction: column;
+    gap: 4px;
+    height: 120px;
+    padding: var(--spacing-5);
+    color: var(--colorTxtSrfPrimary);
+  }
+
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage
+    .table__column
+    .table__cell:nth-child(2n) {
+    background-color: var(--colorBgSrfSecondary);
+  }
+
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage
+    .table__column
+    .table__cell:nth-child(odd):not(:first-child):not(:last-child) {
+    background-color: var(--colorBgSrfPrimary);
+  }
+
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage
+    .table__column
+    .table__cell:last-child {
+    background-color: var(--colorBgSrfPrimary);
+  }
+
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage
+    .table__cell--header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    justify-content: flex-end;
+    min-height: 123px;
+    padding: var(--spacing-5) var(--spacing-5) var(--spacing-3);
+    background-color: var(--colorBgSrfSecondary);
+  }
+
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage
+    .table__column:nth-child(2)
+    .table__cell--header {
+    background-color: var(--colorBgSrfSecondary);
+    border-radius: 0;
+  }
+
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage
+    .table__header-text {
+    display: flex;
+    align-self: stretch;
+    align-items: center;
+    flex-direction: column;
+    gap: var(--spacing-2-5);
+  }
+
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage
+    .table__cell-title {
+    color: var(--colorTxtSrfPrimary);
+  }
+
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage
+    .table__cell-description {
+    color: var(--colorTxtSrfTertiary);
+  }
+
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage
+    .table__plan-name {
+    color: var(--colorTxtSrfPrimary);
+  }
+
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage
+    .table__plan-price {
+    color: var(--colorTxtSrfTertiary);
+    text-align: center;
+  }
+
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage
+    .table__default-option {
+    color: var(--colorTxtSrfPrimary);
+  }
+
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage
+    .plans-table__badge {
+    margin-inline: -16px;
+    margin-bottom: 6px;
+  }
+
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage
+    .ds-base-badge__text {
+    font-size: 8.682px;
+    line-height: 12.403px;
+  }
+
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage
+    .plans__close-button {
+    margin-inline-end: -8px;
+  }
+
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage__inner {
+    width: 100%;
+  }
+
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage__header
+    .plans__header {
+    font-size: 28px;
+    line-height: 32px;
+  }
+
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage
+    .ds-base-button {
+    height: 56px;
+    padding: var(--spacing-5) var(--spacing-6);
+    border-radius: var(--radius-4);
+  }
+}
+
+@media (width <= 470px) {
+  :is(
+      main[data-product-id="life-classic-flow-plans"],
+      main[data-product-id="life-classic-flow-limits"]
+    )
+    .qic-life-classic-coverage
+    .table__plan-price {
+    max-width: 60px;
+  }
+}

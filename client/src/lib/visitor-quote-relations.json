@@ -1,0 +1,38 @@
+[
+  {
+    "code": "001",
+    "desc": "Wife"
+  },
+  {
+    "code": "002",
+    "desc": "Father"
+  },
+  {
+    "code": "003",
+    "desc": "Husband"
+  },
+  {
+    "code": "004",
+    "desc": "Mother"
+  },
+  {
+    "code": "005",
+    "desc": "Son"
+  },
+  {
+    "code": "006",
+    "desc": "Daughter"
+  },
+  {
+    "code": "007",
+    "desc": "Brother"
+  },
+  {
+    "code": "008",
+    "desc": "Sister"
+  },
+  {
+    "code": "010",
+    "desc": "Independent"
+  }
+]

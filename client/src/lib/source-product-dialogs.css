@@ -1,0 +1,140 @@
+main[data-product-id="business"] .qic-source-dialog-backdrop,
+main[data-product-id="gadget"] .qic-source-dialog-backdrop,
+main[data-product-id="bills"] .qic-source-dialog-backdrop {
+  align-items: center;
+  background: rgb(17 17 24 / 62%);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  overflow: auto;
+  padding: 24px;
+  position: fixed;
+  z-index: 1000;
+}
+
+main[data-product-id="business"] .qic-source-dialog-backdrop[hidden],
+main[data-product-id="gadget"] .qic-source-dialog-backdrop[hidden],
+main[data-product-id="bills"] .qic-source-dialog-backdrop[hidden] {
+  display: none;
+}
+
+main[data-product-id="business"] .qic-source-product-dialog,
+main[data-product-id="gadget"] .qic-source-product-dialog,
+main[data-product-id="bills"] .qic-source-product-dialog {
+  max-height: calc(100vh - 48px);
+  max-width: min(100%, 720px);
+  overflow: auto;
+  outline: none;
+  position: relative;
+}
+
+main[data-product-id="business"] .qic-source-product-dialog {
+  width: min(100%, 720px);
+}
+
+main[data-product-id="gadget"] .qic-source-product-dialog,
+main[data-product-id="bills"] .qic-source-product-dialog {
+  background: var(--color-white, #fff);
+  border-radius: 16px;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 28%);
+  padding: 40px 24px 24px;
+  width: min(100%, 560px);
+}
+
+main[data-product-id="business"] .qic-source-product-dialog .ds-modal__close-btn,
+main[data-product-id="gadget"] .qic-source-dialog-close,
+main[data-product-id="bills"] .qic-source-dialog-close {
+  cursor: pointer;
+}
+
+main[data-product-id="gadget"] .qic-source-dialog-close,
+main[data-product-id="bills"] .qic-source-dialog-close {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: #2d2d36;
+  display: flex;
+  font-size: 28px;
+  height: 32px;
+  justify-content: center;
+  line-height: 1;
+  padding: 0;
+  position: absolute;
+  right: 16px;
+  top: 12px;
+  width: 32px;
+  z-index: 1;
+}
+
+main[data-product-id="gadget"] .qic-source-product-dialog[dir="rtl"] .qic-source-dialog-close,
+main[data-product-id="bills"] .qic-source-product-dialog[dir="rtl"] .qic-source-dialog-close {
+  left: 16px;
+  right: auto;
+}
+
+main[data-product-id="gadget"] .qic-source-dialog-content,
+main[data-product-id="bills"] .qic-source-dialog-content {
+  min-width: 0;
+}
+
+main[data-product-id="gadget"] .qic-source-dialog-content > .form-wrapper,
+main[data-product-id="bills"] .qic-source-dialog-content > .form-car {
+  margin: 0;
+  max-width: none;
+}
+
+main[data-product-id="gadget"] .qic-source-dialog-content .ds-base-button,
+main[data-product-id="bills"] .qic-source-dialog-content .ds-base-button {
+  cursor: pointer;
+}
+
+main[data-product-id="gadget"] .qic-source-preview-note,
+main[data-product-id="bills"] .qic-source-preview-note,
+main[data-product-id="gadget"] .qic-source-preview-unsupported,
+main[data-product-id="bills"] .qic-source-preview-unsupported {
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  margin: 16px 0 0;
+  padding: 10px 12px;
+  text-align: center;
+}
+
+main[data-product-id="gadget"] .qic-source-preview-note,
+main[data-product-id="bills"] .qic-source-preview-note {
+  background: #f4f5f7;
+  color: #3d3f49;
+}
+
+main[data-product-id="gadget"] .qic-source-preview-unsupported,
+main[data-product-id="bills"] .qic-source-preview-unsupported {
+  background: #fff7e6;
+  color: #6b4c13;
+}
+
+main[data-product-id="gadget"] .qic-source-dialog-content .ds-errors-list[data-local-source-error],
+main[data-product-id="bills"] .qic-source-dialog-content .ds-errors-list[data-local-source-error] {
+  display: block;
+}
+
+main[data-product-id="business"] .qic-source-product-dialog input[data-local-field^="modal-"],
+main[data-product-id="gadget"] .qic-source-product-dialog input[data-local-field="phone"],
+main[data-product-id="bills"] .qic-source-product-dialog input[data-local-field="phone"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+@media (max-width: 640px) {
+  main[data-product-id="business"] .qic-source-dialog-backdrop,
+  main[data-product-id="gadget"] .qic-source-dialog-backdrop,
+  main[data-product-id="bills"] .qic-source-dialog-backdrop {
+    align-items: flex-start;
+    padding: 12px;
+  }
+
+  main[data-product-id="business"] .qic-source-product-dialog,
+  main[data-product-id="gadget"] .qic-source-product-dialog,
+  main[data-product-id="bills"] .qic-source-product-dialog {
+    max-height: calc(100vh - 24px);
+  }
+}

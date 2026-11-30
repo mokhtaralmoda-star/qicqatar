@@ -1,0 +1,103 @@
+{
+  "version": "v55",
+  "scope": "main[data-product-id=\"boat-flow-details\"]",
+  "formAttribute": "data-local-boat-field-form",
+  "fieldAttribute": "data-local-boat-field",
+  "proceedAttribute": "data-local-boat-proceed",
+  "errorScopeAttribute": "data-v-78b5afd8",
+  "sourceDependencies": [
+    "chunk 665 module 23665 UserEmail",
+    "shared 9458 UserContactsForm",
+    "shared 9458 PromoInputWithApply",
+    "shared 9458 Reminder",
+    "shared 9458 BaseButton",
+    "source-contact.css"
+  ],
+  "sourceDeltas": [
+    "data-local-boat-field=email and data-local-boat-field=promo are native integration hooks",
+    "data-local-boat-proceed marks the existing source Proceed button",
+    "data-private and data-hj-suppress are added to email and promo inputs",
+    "initial error and clear nodes are hidden for local rendering without changing source visuals",
+    "promo Apply reports unavailable local validation without asserting applied or invalid status"
+  ],
+  "fragments": {
+    "ar": {
+      "locale": "ar",
+      "dir": "rtl",
+      "header": {
+        "className": "boxForm_header",
+        "headingClassName": "boxForm_heading",
+        "text": "أدخل معلومات الاتصال بك"
+      },
+      "formClass": "boxForm_step8",
+      "sourceProps": {
+        "email": {
+          "type": "text",
+          "name": "email",
+          "inputStyle": "big",
+          "trim": true,
+          "maskSlots": 100,
+          "maskToken": "^[a-zA-Z0-9_\\-@.+]",
+          "required": true,
+          "emailValidator": true
+        },
+        "promocode": {
+          "initiallyExpanded": false,
+          "mask": "X repeated 12",
+          "maxLength": 12,
+          "validation": "provider-bound in source; not asserted locally"
+        },
+        "acceptance": {
+          "id": "acceptCheck",
+          "name": "acceptCheck",
+          "default": true,
+          "sourceIsUiStateOnly": true
+        }
+      },
+      "assetUrls": {
+        "promoIcon": "/qic-product-assets/ar-promocode.141ba57a.svg",
+        "checkboxChecked": "/qic-product-assets/ar-checkbox.9d839e56.svg"
+      },
+      "html": "<form class=\"boxForm_step8\" data-local-boat-field-form=\"contact\"><div class=\"inputList contact-form\"><div class=\"placeholder-container bigInp_centered\"><input class=\"mainInp bigMainInp\" type=\"text\" placeholder=\" \" name=\"email\" autocomplete=\"on\" data-local-boat-field=\"email\" data-private=\"true\" data-hj-suppress=\"\" value=\"\"><label for=\"email\">البريد الإلكتروني</label><div><button class=\"clearInput bigClearInp\" type=\"button\" tabindex=\"-1\" hidden></button></div><div class=\"error-input-message\" data-v-78b5afd8=\"\" hidden></div></div><div class=\"promocodeApplyInput contact-form__promocode\" data-local-boat-field=\"promo\"><div class=\"promocodeApplyInput__header\"><div class=\"promocodeApplyInput__title\"><i class=\"promocodeApplyInput__icon\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M3.29289 6.29289C3.68342 5.90237 4.31658 5.90237 4.70711 6.29289L10 11.5858L15.2929 6.29289C15.6834 5.90237 16.3166 5.90237 16.7071 6.29289C17.0976 6.68342 17.0976 7.31658 16.7071 7.70711L10.7071 13.7071C10.3166 14.0976 9.68342 14.0976 9.29289 13.7071L3.29289 7.70711C2.90237 7.31658 2.90237 6.68342 3.29289 6.29289Z\" fill=\"#526C82\" fill-opacity=\"0.8\"></path></svg></i><span>استخدم رمز ترويجي</span></div></div></div><div class=\"checkbox-container\"><input class=\"checkbox\" type=\"checkbox\" id=\"acceptCheck\" name=\"acceptCheck\" checked><label for=\"acceptCheck\">أوافق على تلقي المعلومات والتحديثات حول المنتجات والخدمات والعروض الترويجية والمكافآت الجديدة من خلال معلومات الاتصال المقدمة</label></div></div><button class=\"btn\" type=\"submit\" data-local-boat-proceed=\"true\">متابعة <svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M6 3l5 5-5 5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"></path></svg></button><div class=\"reminder\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M11.6489 1.06367C11.8753 0.978776 12.1247 0.978776 12.3511 1.06367L20.3511 4.06367C20.7414 4.21003 21 4.58316 21 5V12C21 15.4464 18.7183 18.2003 16.6585 20.0026C15.6076 20.9221 14.5615 21.6408 13.78 22.1292C13.3882 22.3741 13.0603 22.5627 12.8281 22.6913C12.7119 22.7556 12.6194 22.805 12.5547 22.839C12.5223 22.856 12.4968 22.8692 12.4788 22.8784L12.4573 22.8894L12.4508 22.8926L12.4486 22.8937C12.4483 22.8939 12.4472 22.8944 12 22C11.5528 22.8944 11.5525 22.8943 11.5522 22.8941L11.5492 22.8926L11.5427 22.8894L11.5212 22.8784C11.5032 22.8692 11.4777 22.856 11.4453 22.839C11.3806 22.805 11.2881 22.7556 11.1719 22.6913C10.9397 22.5627 10.6118 22.3741 10.22 22.1292C9.43854 21.6408 8.39238 20.9221 7.3415 20.0026C5.28175 18.2003 3 15.4464 3 12V5C3 4.58316 3.25857 4.21003 3.64888 4.06367L11.6489 1.06367ZM12 22L11.5522 22.8941C11.8337 23.0349 12.1657 23.0352 12.4472 22.8944L12 22ZM12 20.8628C12.1916 20.7541 12.4367 20.6103 12.72 20.4333C13.4385 19.9842 14.3924 19.3279 15.3415 18.4974C17.2817 16.7997 19 14.5536 19 12V5.693L12 3.068L5 5.693V12C5 14.5536 6.71825 16.7997 8.6585 18.4974C9.60762 19.3279 10.5615 19.9842 11.28 20.4333C11.5633 20.6103 11.8084 20.7541 12 20.8628Z\" fill=\"#526C82\" fill-opacity=\"0.8\"></path><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M16.769 8.36082C17.1221 8.78555 17.0639 9.41604 16.6392 9.76907L11.8267 13.7691C11.4562 14.077 10.9188 14.077 10.5483 13.7691L8.36079 11.9509C7.93607 11.5979 7.87793 10.9674 8.23096 10.5426C8.58398 10.1179 9.21447 10.0598 9.6392 10.4128L11.1875 11.6997L15.3608 8.23099C15.7855 7.87797 16.416 7.9361 16.769 8.36082Z\" fill=\"#526C82\" fill-opacity=\"0.8\"></path></svg><p>جميع البيانات التي نجمعها محمية وتستعمل فقط لتحسين تجربتك</p></div></form>"
+    },
+    "en": {
+      "locale": "en",
+      "dir": "ltr",
+      "header": {
+        "className": "boxForm_header",
+        "headingClassName": "boxForm_heading",
+        "text": "Enter Your Contacts"
+      },
+      "formClass": "boxForm_step8",
+      "sourceProps": {
+        "email": {
+          "type": "text",
+          "name": "email",
+          "inputStyle": "big",
+          "trim": true,
+          "maskSlots": 100,
+          "maskToken": "^[a-zA-Z0-9_\\-@.+]",
+          "required": true,
+          "emailValidator": true
+        },
+        "promocode": {
+          "initiallyExpanded": false,
+          "mask": "X repeated 12",
+          "maxLength": 12,
+          "validation": "provider-bound in source; not asserted locally"
+        },
+        "acceptance": {
+          "id": "acceptCheck",
+          "name": "acceptCheck",
+          "default": true,
+          "sourceIsUiStateOnly": true
+        }
+      },
+      "assetUrls": {
+        "promoIcon": "/qic-product-assets/en-promocode.141ba57a.svg",
+        "checkboxChecked": "/qic-product-assets/en-checkbox.9d839e56.svg"
+      },
+      "html": "<form class=\"boxForm_step8\" data-local-boat-field-form=\"contact\"><div class=\"inputList contact-form\"><div class=\"placeholder-container bigInp_centered\"><input class=\"mainInp bigMainInp\" type=\"text\" placeholder=\" \" name=\"email\" autocomplete=\"on\" data-local-boat-field=\"email\" data-private=\"true\" data-hj-suppress=\"\" value=\"\"><label for=\"email\">Email Address</label><div><button class=\"clearInput bigClearInp\" type=\"button\" tabindex=\"-1\" hidden></button></div><div class=\"error-input-message\" data-v-78b5afd8=\"\" hidden></div></div><div class=\"promocodeApplyInput contact-form__promocode\" data-local-boat-field=\"promo\"><div class=\"promocodeApplyInput__header\"><div class=\"promocodeApplyInput__title\"><i class=\"promocodeApplyInput__icon\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M3.29289 6.29289C3.68342 5.90237 4.31658 5.90237 4.70711 6.29289L10 11.5858L15.2929 6.29289C15.6834 5.90237 16.3166 5.90237 16.7071 6.29289C17.0976 6.68342 17.0976 7.31658 16.7071 7.70711L10.7071 13.7071C10.3166 14.0976 9.68342 14.0976 9.29289 13.7071L3.29289 7.70711C2.90237 7.31658 2.90237 6.68342 3.29289 6.29289Z\" fill=\"#526C82\" fill-opacity=\"0.8\"></path></svg></i><span>Add Promo Code</span></div></div></div><div class=\"checkbox-container\"><input class=\"checkbox\" type=\"checkbox\" id=\"acceptCheck\" name=\"acceptCheck\" checked><label for=\"acceptCheck\">I consent to receive information and updates about new products, services, promotions, benefits and rewards through the contact details provided</label></div></div><button class=\"btn\" type=\"submit\" data-local-boat-proceed=\"true\">Proceed <svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M6 3l5 5-5 5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"></path></svg></button><div class=\"reminder\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M11.6489 1.06367C11.8753 0.978776 12.1247 0.978776 12.3511 1.06367L20.3511 4.06367C20.7414 4.21003 21 4.58316 21 5V12C21 15.4464 18.7183 18.2003 16.6585 20.0026C15.6076 20.9221 14.5615 21.6408 13.78 22.1292C13.3882 22.3741 13.0603 22.5627 12.8281 22.6913C12.7119 22.7556 12.6194 22.805 12.5547 22.839C12.5223 22.856 12.4968 22.8692 12.4788 22.8784L12.4573 22.8894L12.4508 22.8926L12.4486 22.8937C12.4483 22.8939 12.4472 22.8944 12 22C11.5528 22.8944 11.5525 22.8943 11.5522 22.8941L11.5492 22.8926L11.5427 22.8894L11.5212 22.8784C11.5032 22.8692 11.4777 22.856 11.4453 22.839C11.3806 22.805 11.2881 22.7556 11.1719 22.6913C10.9397 22.5627 10.6118 22.3741 10.22 22.1292C9.43854 21.6408 8.39238 20.9221 7.3415 20.0026C5.28175 18.2003 3 15.4464 3 12V5C3 4.58316 3.25857 4.21003 3.64888 4.06367L11.6489 1.06367ZM12 22L11.5522 22.8941C11.8337 23.0349 12.1657 23.0352 12.4472 22.8944L12 22ZM12 20.8628C12.1916 20.7541 12.4367 20.6103 12.72 20.4333C13.4385 19.9842 14.3924 19.3279 15.3415 18.4974C17.2817 16.7997 19 14.5536 19 12V5.693L12 3.068L5 5.693V12C5 14.5536 6.71825 16.7997 8.6585 18.4974C9.60762 19.3279 10.5615 19.9842 11.28 20.4333C11.5633 20.6103 11.8084 20.7541 12 20.8628Z\" fill=\"#526C82\" fill-opacity=\"0.8\"></path><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M16.769 8.36082C17.1221 8.78555 17.0639 9.41604 16.6392 9.76907L11.8267 13.7691C11.4562 14.077 10.9188 14.077 10.5483 13.7691L8.36079 11.9509C7.93607 11.5979 7.87793 10.9674 8.23096 10.5426C8.58398 10.1179 9.21447 10.0598 9.6392 10.4128L11.1875 11.6997L15.3608 8.23099C15.7855 7.87797 16.416 7.9361 16.769 8.36082Z\" fill=\"#526C82\" fill-opacity=\"0.8\"></path></svg><p>All the data we collect is protected and is only used to improve your experience</p></div></form>"
+    }
+  }
+}

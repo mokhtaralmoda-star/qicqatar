@@ -1,0 +1,516 @@
+dialog.qic-car-plan {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  color: var(--colorTxtSrfPrimary, #1c1c1c);
+  font: inherit;
+}
+
+html:has(dialog.qic-car-plan[open]),
+body:has(dialog.qic-car-plan[open]) {
+  overflow: hidden;
+}
+
+/* The native DSModal frame is 524px with spacing-8 (32px) padding. */
+dialog.qic-car-plan::backdrop {
+  background: var(--colorBgSrfOverlay, #0009);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+dialog.qic-car-plan[data-visible="true"]::backdrop {
+  opacity: 1;
+}
+
+.qic-car-plan .qic-car-plan__panel {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  display: flex;
+  flex-direction: column;
+  width: min(524px, calc(100vw - 32px));
+  max-height: calc(100dvh - 24px);
+  box-sizing: border-box;
+  padding: 32px;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  outline: none;
+  border-radius: 24px;
+  background: var(--colorBgSrfPrimary, #fff);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.95);
+  transition:
+    transform 0.3s cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 0.3s;
+}
+
+.qic-car-plan[data-visible="true"] .qic-car-plan__panel {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+.qic-car-plan[data-closing="true"] .qic-car-plan__panel {
+  transition:
+    transform 0.25s cubic-bezier(0.4, 0, 1, 1),
+    opacity 0.25s;
+}
+
+.qic-car-plan .qic-car-plan__panel[data-dragging="true"] {
+  cursor: grabbing;
+  transition: none;
+}
+
+.qic-car-plan .qic-car-plan__close {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  inset-inline-end: 16px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--colorIcnBtnAlphaModalDefaultOnWhite, #777);
+  cursor: pointer;
+}
+
+.qic-car-plan .qic-car-plan__close:hover {
+  color: var(--colorIcnBtnAlphaModalHoverOnWhite, #53555c);
+}
+
+.qic-car-plan .car-plans__item-button:focus-visible,
+.qic-car-plan .car-plans__item-close:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--colorBgSrfBrandPurple, #6568f4);
+}
+
+.qic-car-plan .qic-car-plan__icon {
+  display: inline-block;
+  flex-shrink: 0;
+  background: currentColor;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+}
+
+.qic-car-plan .ds-modal__grabber {
+  display: none;
+}
+
+.qic-car-plan .ds-modal__header {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 0 16px;
+  text-align: start;
+}
+
+.qic-car-plan .ds-modal__header-title {
+  margin: 0;
+  color: var(--colorTxtSrfPrimary, #1c1c1c);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+}
+
+.qic-car-plan .ds-modal__header-subtitle {
+  color: #62627b;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.qic-car-plan .ds-modal__content {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-inline-end: 8px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--colorIcnSrfGhost, #cacad8) transparent;
+}
+
+.qic-car-plan .ds-modal__content::-webkit-scrollbar {
+  width: 8px;
+  background: transparent;
+}
+
+.qic-car-plan .ds-modal__content::-webkit-scrollbar-thumb {
+  border: 2px solid var(--colorBgSrfSecondary, #f5f5ff);
+  border-radius: 4px;
+  background: var(--colorIcnSrfGhost, #cacad8);
+}
+
+.qic-car-plan .car-plans__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.qic-car-plan .car-plans__item {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 16px;
+  overflow: hidden;
+  border: 1px solid #dedaf1;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.qic-car-plan .car-plans__item.focus {
+  border-color: #7555fd;
+}
+
+/* Keep the dialog's direction. Forcing LTR here moves RTL artwork onto text. */
+.qic-car-plan .car-plans__item-content {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  text-align: start;
+}
+
+.qic-car-plan .car-plans__item-label {
+  display: flex;
+}
+
+.qic-car-plan .qic-car-plan__badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 1px 11px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.qic-car-plan .qic-car-plan__badge--comprehensive {
+  background: #e7f5d0;
+  color: var(--colorTxtSrfSuccessGreen, #207318);
+}
+
+.qic-car-plan .qic-car-plan__badge--tpl {
+  background: #f1effa;
+  color: var(--colorTxtSrfSecondary, #53555c);
+}
+
+.qic-car-plan .car-plans__item-title {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 256px;
+  max-width: 64%;
+  white-space: break-spaces;
+}
+
+.qic-car-plan .car-plans__item-title h2 {
+  margin: 0;
+  color: var(--colorTxtSrfPrimary, #1c1c1c);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.qic-car-plan .car-plans__item-title p {
+  margin: 0;
+  color: var(--colorTxtSrfSecondary, #53555c);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.qic-car-plan .car-plans__item-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.qic-car-plan .qic-car-plan__benefit {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  box-sizing: border-box;
+  padding: 1px 7px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background: #f1effa;
+  color: var(--colorTxtSrfSecondary, #53555c);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.qic-car-plan .qic-car-plan__benefit-text {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  padding: 0 1px;
+}
+
+.qic-car-plan .qic-car-plan__benefit .qic-car-plan__icon {
+  color: #6568f4;
+}
+
+/* CarPlansPopup uses DSBaseButton small: 44px, not a 40px custom button. */
+.qic-car-plan .car-plans__item-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  width: 128px;
+  height: 44px;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #6568f4;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .qic-car-plan .car-plans__item-button:hover {
+    background: #494bb5;
+  }
+
+  .qic-car-plan .car-plans__item-button:focus {
+    background: #6568f4;
+  }
+}
+
+.qic-car-plan .car-plans__item-button:active {
+  background: #6568f4;
+}
+
+.qic-car-plan .car-plans__item picture img {
+  position: absolute;
+  top: 16px;
+  inset-inline-end: 0;
+  display: block;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+}
+
+.qic-car-plan .car-plans__item--comprehensive picture img {
+  height: 162px;
+}
+
+.qic-car-plan .car-plans__item--tpl picture img {
+  height: 146px;
+}
+
+.qic-car-plan[dir="rtl"] .car-plans__item picture img {
+  transform: scaleX(-1);
+}
+
+.qic-car-plan .car-plans__divider {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 19px;
+  margin: 16px 0;
+  color: #526c82;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 19px;
+  letter-spacing: -0.1px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.qic-car-plan .car-plans__divider > div:first-child,
+.qic-car-plan .car-plans__divider > div:last-child {
+  display: block;
+  width: 179px;
+  max-width: 50%;
+  height: 1px;
+  background: #dedeed;
+}
+
+.qic-car-plan .car-plans__buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* The source's vehicle-first button is medium / outline: 56px. */
+.qic-car-plan .car-plans__vehicle-button {
+  align-self: stretch;
+  width: 100%;
+  height: 56px;
+  gap: 8px;
+  padding: 16px 20px;
+  border: 1px solid var(--colorBrdrBtnOutlineDefault, #dedaf1);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--colorTxtBtnOutlineDefault, #1c1c1c);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+@media (hover: hover) {
+  .qic-car-plan .car-plans__vehicle-button:hover {
+    background: #494bb5;
+  }
+}
+
+.qic-car-plan .car-plans__item-close {
+  display: none;
+  align-self: stretch;
+  width: 100%;
+  height: 56px;
+  box-sizing: border-box;
+  padding: 16px 20px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #6568f4;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .qic-car-plan .qic-car-plan__panel {
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    padding: 12px 16px 24px 24px;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+    opacity: 1;
+    transform: translateY(100%);
+  }
+
+  .qic-car-plan[data-visible="true"] .qic-car-plan__panel {
+    transform: translateY(var(--qic-car-plan-drag-y, 0px));
+  }
+
+  .qic-car-plan .qic-car-plan__close {
+    display: none;
+    top: 12px;
+    inset-inline-end: 12px;
+  }
+
+  .qic-car-plan .ds-modal__grabber {
+    display: block;
+    flex-shrink: 0;
+    position: relative;
+    width: 100%;
+    padding-bottom: 24px;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .qic-car-plan .ds-modal__grabber::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 40px;
+    height: 5px;
+    border-radius: 24px;
+    background: var(--colorPearlGray400, #b2b2d1);
+    transform: translateX(-50%);
+  }
+
+  .qic-car-plan .ds-modal__grabber:active {
+    cursor: grabbing;
+  }
+
+  .qic-car-plan .ds-modal__header-title {
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .qic-car-plan .car-plans__item-close {
+    display: block;
+  }
+}
+
+@media (max-width: 480px) {
+  .qic-car-plan .car-plans__item--comprehensive picture img {
+    height: 115px;
+  }
+
+  .qic-car-plan .car-plans__item--tpl picture img {
+    height: 100px;
+  }
+
+  .qic-car-plan .car-plans__item-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 460px) {
+  .qic-car-plan .car-plans__item-title {
+    width: 202px;
+    white-space: normal;
+  }
+
+  .qic-car-plan .car-plans__item-label .qic-car-plan__badge {
+    padding: 1px 4px;
+    font-size: 12px;
+    line-height: 14px;
+  }
+}
+
+@media (max-width: 390px) {
+  .qic-car-plan .car-plans__item-title {
+    max-width: 70%;
+  }
+}
+
+@media (max-width: 380px) {
+  .qic-car-plan .car-plans__item--comprehensive picture img {
+    height: 104px;
+  }
+
+  .qic-car-plan .car-plans__item--tpl picture img {
+    height: 94px;
+  }
+}
+
+@media (max-width: 375px) {
+  .qic-car-plan .car-plans__item-title {
+    max-width: 68%;
+  }
+}

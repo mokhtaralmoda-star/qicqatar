@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "component": "PaymentTplQuote",
+  "module": 90612,
+  "chunk": "612",
+  "lazyCssHash": "0a51af76",
+  "termsHref": "/pdf/PleasureTP_Wordings.pdf",
+  "sourceOrder": [
+    "type",
+    "usage",
+    "passengerCapacity",
+    "year",
+    "marina",
+    "material",
+    "speed",
+    "length",
+    "regNumber",
+    "chassis",
+    "port",
+    "engine",
+    "engineCapacity",
+    "engineNumber"
+  ],
+  "ar": {
+    "dir": "rtl",
+    "lang": "ar",
+    "bodyHTML": "<div class=\"quote\" data-local-boat-quote=\"true\" dir=\"rtl\"><section class=\"quote__info quote__info_boat\" data-local-section=\"information\"><div class=\"quote__info-title\"><svg aria-hidden=\"true\"><use href=\"#boat\"></use></svg><span data-local-boat-title></span></div><ul class=\"quote__info-list quote__info-list_top\"><li data-local-product-name></li><li><span data-local-quote-number-label></span>: <span class=\"quote__copy-group\" data-local-action=\"local-copy-reference\" role=\"button\" tabindex=\"0\" aria-label=\"مرجع عرض السعر المحلي\"><span class=\"quote__info-copy\" data-local-quote-reference></span><svg class=\"quote__btn-copy\" aria-hidden=\"true\" width=\"16\" height=\"16\"></svg></span></li><li data-local-period-row><span data-local-period-label></span>: <span data-local-period></span></li></ul><p class=\"quote__reference-note\" data-local-reference-note></p></section><section class=\"quote__inclusive\" data-local-section=\"inclusive\"><div class=\"quote__header\"><div class=\"quote__header-top\"><div class=\"quote__title\" data-local-inclusive-title></div><div class=\"quote__price\" data-local-price></div></div></div><p class=\"quote__desc quote__price-note\" data-local-price-note></p><div class=\"quote__list\"><div class=\"quote__accordion\"><div class=\"accordion-item\" data-local-coverage-reference=\"true\"><div class=\"accordion-header\"><span class=\"icon\"></span><span class=\"accordion-title\" data-local-coverage-title></span></div><div class=\"accordion-content\"><div class=\"quote__inclusive-ng\"><div class=\"quote__inclusive-optional\" data-local-coverage-copy></div></div></div></div></div></div></section><section class=\"quote__list-insured\" data-local-section=\"boat-info\"><div class=\"quote__accordion\"><div class=\"accordion-item\"><div class=\"accordion-header\"><span class=\"icon\"></span><span class=\"accordion-title\" data-local-boat-info-title></span></div><div class=\"accordion-content\"><ul class=\"quote__policy-list\" data-local-boat-info-list></ul></div></div></div></section><section class=\"quote__list-insured\" data-local-section=\"policy-owner\"><div class=\"quote__accordion\"><div class=\"accordion-item\"><div class=\"accordion-header\"><span class=\"icon\"></span><span class=\"accordion-title\" data-local-owner-title></span></div><div class=\"accordion-content\"><ul class=\"quote__policy-list\" data-local-owner-list></ul></div></div></div></section><section class=\"quote-checkout\" data-local-section=\"checkout\"><div class=\"quote-checkout-list\"><div class=\"quote-checkout-row\"><span data-local-total-label></span><strong data-local-total-price></strong></div></div><p class=\"quote__desc quote__price-note\" data-local-price-note></p><div class=\"quote__btn-group\"><button type=\"button\" class=\"quote__btn\" data-local-action=\"local-buy-now\" data-local-buy-now></button><button type=\"button\" class=\"quote__btn\" data-local-action=\"local-apple-pay\" data-local-apple-pay></button></div><button type=\"button\" class=\"quote__terms\" data-local-action=\"local-payment-terms\" data-local-terms data-source-terms-href=\"/pdf/PleasureTP_Wordings.pdf\"></button></section></div>"
+  },
+  "en": {
+    "dir": "ltr",
+    "lang": "en",
+    "bodyHTML": "<div class=\"quote\" data-local-boat-quote=\"true\" dir=\"ltr\"><section class=\"quote__info quote__info_boat\" data-local-section=\"information\"><div class=\"quote__info-title\"><svg aria-hidden=\"true\"><use href=\"#boat\"></use></svg><span data-local-boat-title></span></div><ul class=\"quote__info-list quote__info-list_top\"><li data-local-product-name></li><li><span data-local-quote-number-label></span>: <span class=\"quote__copy-group\" data-local-action=\"local-copy-reference\" role=\"button\" tabindex=\"0\" aria-label=\"Local quote reference\"><span class=\"quote__info-copy\" data-local-quote-reference></span><svg class=\"quote__btn-copy\" aria-hidden=\"true\" width=\"16\" height=\"16\"></svg></span></li><li data-local-period-row><span data-local-period-label></span>: <span data-local-period></span></li></ul><p class=\"quote__reference-note\" data-local-reference-note></p></section><section class=\"quote__inclusive\" data-local-section=\"inclusive\"><div class=\"quote__header\"><div class=\"quote__header-top\"><div class=\"quote__title\" data-local-inclusive-title></div><div class=\"quote__price\" data-local-price></div></div></div><p class=\"quote__desc quote__price-note\" data-local-price-note></p><div class=\"quote__list\"><div class=\"quote__accordion\"><div class=\"accordion-item\" data-local-coverage-reference=\"true\"><div class=\"accordion-header\"><span class=\"icon\"></span><span class=\"accordion-title\" data-local-coverage-title></span></div><div class=\"accordion-content\"><div class=\"quote__inclusive-ng\"><div class=\"quote__inclusive-optional\" data-local-coverage-copy></div></div></div></div></div></div></section><section class=\"quote__list-insured\" data-local-section=\"boat-info\"><div class=\"quote__accordion\"><div class=\"accordion-item\"><div class=\"accordion-header\"><span class=\"icon\"></span><span class=\"accordion-title\" data-local-boat-info-title></span></div><div class=\"accordion-content\"><ul class=\"quote__policy-list\" data-local-boat-info-list></ul></div></div></div></section><section class=\"quote__list-insured\" data-local-section=\"policy-owner\"><div class=\"quote__accordion\"><div class=\"accordion-item\"><div class=\"accordion-header\"><span class=\"icon\"></span><span class=\"accordion-title\" data-local-owner-title></span></div><div class=\"accordion-content\"><ul class=\"quote__policy-list\" data-local-owner-list></ul></div></div></div></section><section class=\"quote-checkout\" data-local-section=\"checkout\"><div class=\"quote-checkout-list\"><div class=\"quote-checkout-row\"><span data-local-total-label></span><strong data-local-total-price></strong></div></div><p class=\"quote__desc quote__price-note\" data-local-price-note></p><div class=\"quote__btn-group\"><button type=\"button\" class=\"quote__btn\" data-local-action=\"local-buy-now\" data-local-buy-now></button><button type=\"button\" class=\"quote__btn\" data-local-action=\"local-apple-pay\" data-local-apple-pay></button></div><button type=\"button\" class=\"quote__terms\" data-local-action=\"local-payment-terms\" data-local-terms data-source-terms-href=\"/pdf/PleasureTP_Wordings.pdf\"></button></section></div>"
+  }
+}

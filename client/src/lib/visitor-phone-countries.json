@@ -1,0 +1,1454 @@
+[
+  {
+    "iso": "qa",
+    "name": "Qatar (‫قطر‬‎)",
+    "callingCode": "+974",
+    "flag": "/qic-product-assets/a77dffc9a4c7682e2a85.svg"
+  },
+  {
+    "iso": "af",
+    "name": "Afghanistan (‫افغانستان‬‎)",
+    "callingCode": "+93",
+    "flag": "/qic-product-assets/795b7c1120fdde793378.svg"
+  },
+  {
+    "iso": "al",
+    "name": "Albania (Shqipëri)",
+    "callingCode": "+355",
+    "flag": "/qic-product-assets/a436e92d434c99fec9e8.svg"
+  },
+  {
+    "iso": "dz",
+    "name": "Algeria (‫الجزائر‬‎)",
+    "callingCode": "+213",
+    "flag": "/qic-product-assets/0cb6605b4edfe9f5ac1b.svg"
+  },
+  {
+    "iso": "as",
+    "name": "American Samoa",
+    "callingCode": "+1684",
+    "flag": "/qic-product-assets/ae7107daa36194916496.svg"
+  },
+  {
+    "iso": "ad",
+    "name": "Andorra",
+    "callingCode": "+376",
+    "flag": "/qic-product-assets/ffa24af1aedc14c5423f.svg"
+  },
+  {
+    "iso": "ao",
+    "name": "Angola",
+    "callingCode": "+244",
+    "flag": "/qic-product-assets/f1377c9020eb16b857e9.svg"
+  },
+  {
+    "iso": "ai",
+    "name": "Anguilla",
+    "callingCode": "+1264",
+    "flag": "/qic-product-assets/4ea0e49850bb08a53be9.svg"
+  },
+  {
+    "iso": "ag",
+    "name": "Antigua and Barbuda",
+    "callingCode": "+1268",
+    "flag": "/qic-product-assets/9fb58546517846632c00.svg"
+  },
+  {
+    "iso": "ar",
+    "name": "Argentina",
+    "callingCode": "+54",
+    "flag": "/qic-product-assets/ac55511526d7516841e9.svg"
+  },
+  {
+    "iso": "am",
+    "name": "Armenia (Հայաստան)",
+    "callingCode": "+374",
+    "flag": "/qic-product-assets/b46313a550e02bd220bd.svg"
+  },
+  {
+    "iso": "aw",
+    "name": "Aruba",
+    "callingCode": "+297",
+    "flag": "/qic-product-assets/5d64a8624e0d5c25beb0.svg"
+  },
+  {
+    "iso": "au",
+    "name": "Australia",
+    "callingCode": "+61",
+    "flag": "/qic-product-assets/11c83ace2a145623bf14.svg"
+  },
+  {
+    "iso": "at",
+    "name": "Austria (Österreich)",
+    "callingCode": "+43",
+    "flag": "/qic-product-assets/91b8a7d79ca9bff99c41.svg"
+  },
+  {
+    "iso": "az",
+    "name": "Azerbaijan (Azərbaycan)",
+    "callingCode": "+994",
+    "flag": "/qic-product-assets/5cb552f6a3ab6cd606d9.svg"
+  },
+  {
+    "iso": "bs",
+    "name": "Bahamas",
+    "callingCode": "+1242",
+    "flag": "/qic-product-assets/201581883efb3f365765.svg"
+  },
+  {
+    "iso": "bh",
+    "name": "Bahrain (‫البحرين‬‎)",
+    "callingCode": "+973",
+    "flag": "/qic-product-assets/689defae51c5e30b971a.svg"
+  },
+  {
+    "iso": "bd",
+    "name": "Bangladesh (বাংলাদেশ)",
+    "callingCode": "+880",
+    "flag": "/qic-product-assets/19fafd290b0bc4c7d9b2.svg"
+  },
+  {
+    "iso": "bb",
+    "name": "Barbados",
+    "callingCode": "+1246",
+    "flag": "/qic-product-assets/a101d5a13ce4c2e7702d.svg"
+  },
+  {
+    "iso": "by",
+    "name": "Belarus (Беларусь)",
+    "callingCode": "+375",
+    "flag": "/qic-product-assets/52574e72abbd23bd1069.svg"
+  },
+  {
+    "iso": "be",
+    "name": "Belgium (België)",
+    "callingCode": "+32",
+    "flag": "/qic-product-assets/cce2f4858e4857f60c5d.svg"
+  },
+  {
+    "iso": "bz",
+    "name": "Belize",
+    "callingCode": "+501",
+    "flag": "/qic-product-assets/f8b97e8a5d985a12c244.svg"
+  },
+  {
+    "iso": "bj",
+    "name": "Benin (Bénin)",
+    "callingCode": "+229",
+    "flag": "/qic-product-assets/fa6d9448deca977264c0.svg"
+  },
+  {
+    "iso": "bm",
+    "name": "Bermuda",
+    "callingCode": "+1441",
+    "flag": "/qic-product-assets/70093294a46ff28fcb57.svg"
+  },
+  {
+    "iso": "bt",
+    "name": "Bhutan (འབྲུག)",
+    "callingCode": "+975",
+    "flag": "/qic-product-assets/00660983feea5501b457.svg"
+  },
+  {
+    "iso": "bo",
+    "name": "Bolivia",
+    "callingCode": "+591",
+    "flag": "/qic-product-assets/ea6de44229a05c6fae8c.svg"
+  },
+  {
+    "iso": "ba",
+    "name": "Bosnia and Herzegovina (Босна и Херцеговина)",
+    "callingCode": "+387",
+    "flag": "/qic-product-assets/b19596001b09e046efdf.svg"
+  },
+  {
+    "iso": "bw",
+    "name": "Botswana",
+    "callingCode": "+267",
+    "flag": "/qic-product-assets/5d7da7bc97c6f45a6e3b.svg"
+  },
+  {
+    "iso": "br",
+    "name": "Brazil (Brasil)",
+    "callingCode": "+55",
+    "flag": "/qic-product-assets/8f8cab973f14580ca51c.svg"
+  },
+  {
+    "iso": "io",
+    "name": "British Indian Ocean Territory",
+    "callingCode": "+246",
+    "flag": "/qic-product-assets/ec01072bf73553fe2fbb.svg"
+  },
+  {
+    "iso": "vg",
+    "name": "British Virgin Islands",
+    "callingCode": "+1284",
+    "flag": "/qic-product-assets/9b37adede5051f415b80.svg"
+  },
+  {
+    "iso": "bn",
+    "name": "Brunei",
+    "callingCode": "+673",
+    "flag": "/qic-product-assets/fcfe53328179e3c8930b.svg"
+  },
+  {
+    "iso": "bg",
+    "name": "Bulgaria (България)",
+    "callingCode": "+359",
+    "flag": "/qic-product-assets/222cbd81931f661f270f.svg"
+  },
+  {
+    "iso": "bf",
+    "name": "Burkina Faso",
+    "callingCode": "+226",
+    "flag": "/qic-product-assets/e5ba2a7e4b76ac94002d.svg"
+  },
+  {
+    "iso": "bi",
+    "name": "Burundi (Uburundi)",
+    "callingCode": "+257",
+    "flag": "/qic-product-assets/d1d91ad51ff4c85bd738.svg"
+  },
+  {
+    "iso": "kh",
+    "name": "Cambodia (កម្ពុជា)",
+    "callingCode": "+855",
+    "flag": "/qic-product-assets/39dc9d193715315fb4ef.svg"
+  },
+  {
+    "iso": "cm",
+    "name": "Cameroon (Cameroun)",
+    "callingCode": "+237",
+    "flag": "/qic-product-assets/c5c2c947118021437a8a.svg"
+  },
+  {
+    "iso": "ca",
+    "name": "Canada",
+    "callingCode": "+1",
+    "flag": "/qic-product-assets/4fc72585e583ae19bd9e.svg"
+  },
+  {
+    "iso": "cv",
+    "name": "Cape Verde (Kabu Verdi)",
+    "callingCode": "+238",
+    "flag": "/qic-product-assets/38cf33de079c2f264475.svg"
+  },
+  {
+    "iso": "bq",
+    "name": "Caribbean Netherlands",
+    "callingCode": "+599",
+    "flag": "/qic-product-assets/466e48cfe7017ea15da2.svg"
+  },
+  {
+    "iso": "ky",
+    "name": "Cayman Islands",
+    "callingCode": "+1345",
+    "flag": "/qic-product-assets/4b6d0700540de3c36ad8.svg"
+  },
+  {
+    "iso": "cf",
+    "name": "Central African Republic (République centrafricaine)",
+    "callingCode": "+236",
+    "flag": "/qic-product-assets/688932db56903f578539.svg"
+  },
+  {
+    "iso": "td",
+    "name": "Chad (Tchad)",
+    "callingCode": "+235",
+    "flag": "/qic-product-assets/4f84c3141f4b3fc4eebc.svg"
+  },
+  {
+    "iso": "cl",
+    "name": "Chile",
+    "callingCode": "+56",
+    "flag": "/qic-product-assets/f622a218865f2bc8c985.svg"
+  },
+  {
+    "iso": "cn",
+    "name": "China (中国)",
+    "callingCode": "+86",
+    "flag": "/qic-product-assets/813bf9c98e98ca033a60.svg"
+  },
+  {
+    "iso": "cx",
+    "name": "Christmas Island",
+    "callingCode": "+61",
+    "flag": "/qic-product-assets/a1cf369ce85af45cbdf3.svg"
+  },
+  {
+    "iso": "cc",
+    "name": "Cocos (Keeling) Islands",
+    "callingCode": "+61",
+    "flag": "/qic-product-assets/3ffaa2785ac3fed7def2.svg"
+  },
+  {
+    "iso": "co",
+    "name": "Colombia",
+    "callingCode": "+57",
+    "flag": "/qic-product-assets/5ab15332cb2c32b78ea7.svg"
+  },
+  {
+    "iso": "km",
+    "name": "Comoros (‫جزر القمر‬‎)",
+    "callingCode": "+269",
+    "flag": "/qic-product-assets/fd657c82530990860871.svg"
+  },
+  {
+    "iso": "cd",
+    "name": "Congo (DRC) (Jamhuri ya Kidemokrasia ya Kongo)",
+    "callingCode": "+243",
+    "flag": "/qic-product-assets/f3913aa78caf2655724d.svg"
+  },
+  {
+    "iso": "cg",
+    "name": "Congo (Republic) (Congo-Brazzaville)",
+    "callingCode": "+242",
+    "flag": "/qic-product-assets/fd9e6f075a747dd37b40.svg"
+  },
+  {
+    "iso": "ck",
+    "name": "Cook Islands",
+    "callingCode": "+682",
+    "flag": "/qic-product-assets/85799c29fbc09d5a3ae3.svg"
+  },
+  {
+    "iso": "cr",
+    "name": "Costa Rica",
+    "callingCode": "+506",
+    "flag": "/qic-product-assets/553ef8f619f1c403822e.svg"
+  },
+  {
+    "iso": "ci",
+    "name": "Côte d’Ivoire",
+    "callingCode": "+225",
+    "flag": "/qic-product-assets/219946c6afd724f6419e.svg"
+  },
+  {
+    "iso": "hr",
+    "name": "Croatia (Hrvatska)",
+    "callingCode": "+385",
+    "flag": "/qic-product-assets/bb7686af5a3bdd021c62.svg"
+  },
+  {
+    "iso": "cu",
+    "name": "Cuba",
+    "callingCode": "+53",
+    "flag": "/qic-product-assets/3086e73d785c36a42380.svg"
+  },
+  {
+    "iso": "cw",
+    "name": "Curaçao",
+    "callingCode": "+599",
+    "flag": "/qic-product-assets/f9f97eb831128468d518.svg"
+  },
+  {
+    "iso": "cy",
+    "name": "Cyprus (Κύπρος)",
+    "callingCode": "+357",
+    "flag": "/qic-product-assets/1884e3ad943f2a9bf954.svg"
+  },
+  {
+    "iso": "cz",
+    "name": "Czech Republic (Česká republika)",
+    "callingCode": "+420",
+    "flag": "/qic-product-assets/092ad009e8425a90b4eb.svg"
+  },
+  {
+    "iso": "dk",
+    "name": "Denmark (Danmark)",
+    "callingCode": "+45",
+    "flag": "/qic-product-assets/71ee3c281b1eef2364e5.svg"
+  },
+  {
+    "iso": "dj",
+    "name": "Djibouti",
+    "callingCode": "+253",
+    "flag": "/qic-product-assets/595e20195552824f7a6e.svg"
+  },
+  {
+    "iso": "dm",
+    "name": "Dominica",
+    "callingCode": "+1767",
+    "flag": "/qic-product-assets/27ccc43f6afe2e0baa56.svg"
+  },
+  {
+    "iso": "do",
+    "name": "Dominican Republic (República Dominicana)",
+    "callingCode": "+1",
+    "flag": "/qic-product-assets/042f173411e2125fd858.svg"
+  },
+  {
+    "iso": "ec",
+    "name": "Ecuador",
+    "callingCode": "+593",
+    "flag": "/qic-product-assets/29a7818f958159e42c64.svg"
+  },
+  {
+    "iso": "eg",
+    "name": "Egypt (‫مصر‬‎)",
+    "callingCode": "+20",
+    "flag": "/qic-product-assets/b799ede48cb6251a69c4.svg"
+  },
+  {
+    "iso": "sv",
+    "name": "El Salvador",
+    "callingCode": "+503",
+    "flag": "/qic-product-assets/e753a026296b397a7232.svg"
+  },
+  {
+    "iso": "gq",
+    "name": "Equatorial Guinea (Guinea Ecuatorial)",
+    "callingCode": "+240",
+    "flag": "/qic-product-assets/14a7709b07020956f9c2.svg"
+  },
+  {
+    "iso": "er",
+    "name": "Eritrea",
+    "callingCode": "+291",
+    "flag": "/qic-product-assets/ba2e5e35c8f4fca7b66a.svg"
+  },
+  {
+    "iso": "ee",
+    "name": "Estonia (Eesti)",
+    "callingCode": "+372",
+    "flag": "/qic-product-assets/5aa5a2bfeeb0ace593f4.svg"
+  },
+  {
+    "iso": "et",
+    "name": "Ethiopia",
+    "callingCode": "+251",
+    "flag": "/qic-product-assets/c5c13bb4f89b791fa37a.svg"
+  },
+  {
+    "iso": "fk",
+    "name": "Falkland Islands (Islas Malvinas)",
+    "callingCode": "+500",
+    "flag": "/qic-product-assets/c3a335603604642a804a.svg"
+  },
+  {
+    "iso": "fo",
+    "name": "Faroe Islands (Føroyar)",
+    "callingCode": "+298",
+    "flag": "/qic-product-assets/2ee408378949938915b1.svg"
+  },
+  {
+    "iso": "fj",
+    "name": "Fiji",
+    "callingCode": "+679",
+    "flag": "/qic-product-assets/43ae57812689424f4cde.svg"
+  },
+  {
+    "iso": "fi",
+    "name": "Finland (Suomi)",
+    "callingCode": "+358",
+    "flag": "/qic-product-assets/7f826581c39390cccc9e.svg"
+  },
+  {
+    "iso": "fr",
+    "name": "France",
+    "callingCode": "+33",
+    "flag": "/qic-product-assets/c41842bcb4cfd3a7da93.svg"
+  },
+  {
+    "iso": "gf",
+    "name": "French Guiana (Guyane française)",
+    "callingCode": "+594",
+    "flag": "/qic-product-assets/3f965422cb0f478beefc.svg"
+  },
+  {
+    "iso": "pf",
+    "name": "French Polynesia (Polynésie française)",
+    "callingCode": "+689",
+    "flag": "/qic-product-assets/2b378711ab02f3c5ddef.svg"
+  },
+  {
+    "iso": "ga",
+    "name": "Gabon",
+    "callingCode": "+241",
+    "flag": "/qic-product-assets/fad8ef792409e97d1b47.svg"
+  },
+  {
+    "iso": "gm",
+    "name": "Gambia",
+    "callingCode": "+220",
+    "flag": "/qic-product-assets/f161b423a4af659684f6.svg"
+  },
+  {
+    "iso": "ge",
+    "name": "Georgia (საქართველო)",
+    "callingCode": "+995",
+    "flag": "/qic-product-assets/739fff60f44b7399e219.svg"
+  },
+  {
+    "iso": "de",
+    "name": "Germany (Deutschland)",
+    "callingCode": "+49",
+    "flag": "/qic-product-assets/a4bbe37c431e591f9061.svg"
+  },
+  {
+    "iso": "gh",
+    "name": "Ghana (Gaana)",
+    "callingCode": "+233",
+    "flag": "/qic-product-assets/bfe9a4b0af49453eac07.svg"
+  },
+  {
+    "iso": "gi",
+    "name": "Gibraltar",
+    "callingCode": "+350",
+    "flag": "/qic-product-assets/91f8dea2c652f520dd6a.svg"
+  },
+  {
+    "iso": "gr",
+    "name": "Greece (Ελλάδα)",
+    "callingCode": "+30",
+    "flag": "/qic-product-assets/3f581211f66b6a8c9479.svg"
+  },
+  {
+    "iso": "gl",
+    "name": "Greenland (Kalaallit Nunaat)",
+    "callingCode": "+299",
+    "flag": "/qic-product-assets/12705ffa9e980e25ab73.svg"
+  },
+  {
+    "iso": "gd",
+    "name": "Grenada",
+    "callingCode": "+1473",
+    "flag": "/qic-product-assets/5ad76a3962f7c043a79f.svg"
+  },
+  {
+    "iso": "gp",
+    "name": "Guadeloupe",
+    "callingCode": "+590",
+    "flag": "/qic-product-assets/410f99ae252a7595044e.svg"
+  },
+  {
+    "iso": "gu",
+    "name": "Guam",
+    "callingCode": "+1671",
+    "flag": "/qic-product-assets/6c7afb584b12864d48e3.svg"
+  },
+  {
+    "iso": "gt",
+    "name": "Guatemala",
+    "callingCode": "+502",
+    "flag": "/qic-product-assets/419432c34db62095d73c.svg"
+  },
+  {
+    "iso": "gg",
+    "name": "Guernsey",
+    "callingCode": "+44",
+    "flag": "/qic-product-assets/d4c74ed6a97dbbac07e7.svg"
+  },
+  {
+    "iso": "gn",
+    "name": "Guinea (Guinée)",
+    "callingCode": "+224",
+    "flag": "/qic-product-assets/eb989a7416dce5197b2a.svg"
+  },
+  {
+    "iso": "gw",
+    "name": "Guinea-Bissau (Guiné Bissau)",
+    "callingCode": "+245",
+    "flag": "/qic-product-assets/d1e72a07473aa8f5ffc9.svg"
+  },
+  {
+    "iso": "gy",
+    "name": "Guyana",
+    "callingCode": "+592",
+    "flag": "/qic-product-assets/1ef97dabcfc04d8a0e85.svg"
+  },
+  {
+    "iso": "ht",
+    "name": "Haiti",
+    "callingCode": "+509",
+    "flag": "/qic-product-assets/df0b6c85ecc4f43e1f6d.svg"
+  },
+  {
+    "iso": "hn",
+    "name": "Honduras",
+    "callingCode": "+504",
+    "flag": "/qic-product-assets/2dd42ef3b02c0145649f.svg"
+  },
+  {
+    "iso": "hk",
+    "name": "Hong Kong (香港)",
+    "callingCode": "+852",
+    "flag": "/qic-product-assets/fbbc490cbffb13f15bdc.svg"
+  },
+  {
+    "iso": "hu",
+    "name": "Hungary (Magyarország)",
+    "callingCode": "+36",
+    "flag": "/qic-product-assets/05d03f686ccf112d1e11.svg"
+  },
+  {
+    "iso": "is",
+    "name": "Iceland (Ísland)",
+    "callingCode": "+354",
+    "flag": "/qic-product-assets/5a95497618ead5249811.svg"
+  },
+  {
+    "iso": "in",
+    "name": "India (भारत)",
+    "callingCode": "+91",
+    "flag": "/qic-product-assets/1747e604c4d906634474.svg"
+  },
+  {
+    "iso": "id",
+    "name": "Indonesia",
+    "callingCode": "+62",
+    "flag": "/qic-product-assets/9a08f3b0eebcbc058f58.svg"
+  },
+  {
+    "iso": "ir",
+    "name": "Iran (‫ایران‬‎)",
+    "callingCode": "+98",
+    "flag": "/qic-product-assets/8bce55d5a0c06c709ad5.svg"
+  },
+  {
+    "iso": "iq",
+    "name": "Iraq (‫العراق‬‎)",
+    "callingCode": "+964",
+    "flag": "/qic-product-assets/77c6cb8f35104b7f2311.svg"
+  },
+  {
+    "iso": "ie",
+    "name": "Ireland",
+    "callingCode": "+353",
+    "flag": "/qic-product-assets/9eb14c656447c5cd1960.svg"
+  },
+  {
+    "iso": "im",
+    "name": "Isle of Man",
+    "callingCode": "+44",
+    "flag": "/qic-product-assets/f598077f1afe4d25685a.svg"
+  },
+  {
+    "iso": "it",
+    "name": "Italy (Italia)",
+    "callingCode": "+39",
+    "flag": "/qic-product-assets/f84a3359ff6a5a06a05f.svg"
+  },
+  {
+    "iso": "jm",
+    "name": "Jamaica",
+    "callingCode": "+1876",
+    "flag": "/qic-product-assets/50762df0a253e2b2634c.svg"
+  },
+  {
+    "iso": "jp",
+    "name": "Japan (日本)",
+    "callingCode": "+81",
+    "flag": "/qic-product-assets/948b4bc272f66e841c8e.svg"
+  },
+  {
+    "iso": "je",
+    "name": "Jersey",
+    "callingCode": "+44",
+    "flag": "/qic-product-assets/2b00f850234a9c62c8c4.svg"
+  },
+  {
+    "iso": "jo",
+    "name": "Jordan (‫الأردن‬‎)",
+    "callingCode": "+962",
+    "flag": "/qic-product-assets/258ac7e3dc25e75416d4.svg"
+  },
+  {
+    "iso": "kz",
+    "name": "Kazakhstan (Казахстан)",
+    "callingCode": "+7",
+    "flag": "/qic-product-assets/da44c7bcb69901bb021f.svg"
+  },
+  {
+    "iso": "ke",
+    "name": "Kenya",
+    "callingCode": "+254",
+    "flag": "/qic-product-assets/d15e85417bd3be72caaa.svg"
+  },
+  {
+    "iso": "ki",
+    "name": "Kiribati",
+    "callingCode": "+686",
+    "flag": "/qic-product-assets/5c9305b42eee88d56373.svg"
+  },
+  {
+    "iso": "xk",
+    "name": "Kosovo",
+    "callingCode": "+383",
+    "flag": "/qic-product-assets/3e9f94f1bff500924b6a.svg"
+  },
+  {
+    "iso": "kw",
+    "name": "Kuwait (‫الكويت‬‎)",
+    "callingCode": "+965",
+    "flag": "/qic-product-assets/3702821e87a8093af282.svg"
+  },
+  {
+    "iso": "kg",
+    "name": "Kyrgyzstan (Кыргызстан)",
+    "callingCode": "+996",
+    "flag": "/qic-product-assets/aaacee46c82b48c11b7e.svg"
+  },
+  {
+    "iso": "la",
+    "name": "Laos (ລາວ)",
+    "callingCode": "+856",
+    "flag": "/qic-product-assets/0cba0d10d4d26d8b2fb7.svg"
+  },
+  {
+    "iso": "lv",
+    "name": "Latvia (Latvija)",
+    "callingCode": "+371",
+    "flag": "/qic-product-assets/623ed491fb950730415b.svg"
+  },
+  {
+    "iso": "lb",
+    "name": "Lebanon (‫لبنان‬‎)",
+    "callingCode": "+961",
+    "flag": "/qic-product-assets/cc56abd8d514f4f9060a.svg"
+  },
+  {
+    "iso": "ls",
+    "name": "Lesotho",
+    "callingCode": "+266",
+    "flag": "/qic-product-assets/d94e3c4adc03aecfb178.svg"
+  },
+  {
+    "iso": "lr",
+    "name": "Liberia",
+    "callingCode": "+231",
+    "flag": "/qic-product-assets/627bae586cb6e8856a5c.svg"
+  },
+  {
+    "iso": "ly",
+    "name": "Libya (‫ليبيا‬‎)",
+    "callingCode": "+218",
+    "flag": "/qic-product-assets/402b2a28d28cbe35894b.svg"
+  },
+  {
+    "iso": "li",
+    "name": "Liechtenstein",
+    "callingCode": "+423",
+    "flag": "/qic-product-assets/e8aed433fd1b41d8e6d4.svg"
+  },
+  {
+    "iso": "lt",
+    "name": "Lithuania (Lietuva)",
+    "callingCode": "+370",
+    "flag": "/qic-product-assets/149ca073cf614bb4bb19.svg"
+  },
+  {
+    "iso": "lu",
+    "name": "Luxembourg",
+    "callingCode": "+352",
+    "flag": "/qic-product-assets/d815ec87e600d925b115.svg"
+  },
+  {
+    "iso": "mo",
+    "name": "Macau (澳門)",
+    "callingCode": "+853",
+    "flag": "/qic-product-assets/034aa1899f304a41c068.svg"
+  },
+  {
+    "iso": "mk",
+    "name": "Macedonia (FYROM) (Македонија)",
+    "callingCode": "+389",
+    "flag": "/qic-product-assets/0685241c5c9561cc8f84.svg"
+  },
+  {
+    "iso": "mg",
+    "name": "Madagascar (Madagasikara)",
+    "callingCode": "+261",
+    "flag": "/qic-product-assets/5daf68fb3086a668751b.svg"
+  },
+  {
+    "iso": "mw",
+    "name": "Malawi",
+    "callingCode": "+265",
+    "flag": "/qic-product-assets/46abfdd8bdd7d16b2e44.svg"
+  },
+  {
+    "iso": "my",
+    "name": "Malaysia",
+    "callingCode": "+60",
+    "flag": "/qic-product-assets/a934180fca7c13320ab7.svg"
+  },
+  {
+    "iso": "mv",
+    "name": "Maldives",
+    "callingCode": "+960",
+    "flag": "/qic-product-assets/ab3afaf7616206b8ec90.svg"
+  },
+  {
+    "iso": "ml",
+    "name": "Mali",
+    "callingCode": "+223",
+    "flag": "/qic-product-assets/b120e53fb8b11e421a69.svg"
+  },
+  {
+    "iso": "mt",
+    "name": "Malta",
+    "callingCode": "+356",
+    "flag": "/qic-product-assets/5fb6ffc7f23f82d4bc7a.svg"
+  },
+  {
+    "iso": "mh",
+    "name": "Marshall Islands",
+    "callingCode": "+692",
+    "flag": "/qic-product-assets/3c7e7d2bb01af732460c.svg"
+  },
+  {
+    "iso": "mq",
+    "name": "Martinique",
+    "callingCode": "+596",
+    "flag": "/qic-product-assets/f17fa99abeee13e86539.svg"
+  },
+  {
+    "iso": "mr",
+    "name": "Mauritania (‫موريتانيا‬‎)",
+    "callingCode": "+222",
+    "flag": "/qic-product-assets/abe515b6c25d41d9a9c7.svg"
+  },
+  {
+    "iso": "mu",
+    "name": "Mauritius (Moris)",
+    "callingCode": "+230",
+    "flag": "/qic-product-assets/2ad32c585a2e1d6d0a2b.svg"
+  },
+  {
+    "iso": "yt",
+    "name": "Mayotte",
+    "callingCode": "+262",
+    "flag": "/qic-product-assets/f60ea4bda70b9f8d4d58.svg"
+  },
+  {
+    "iso": "mx",
+    "name": "Mexico (México)",
+    "callingCode": "+52",
+    "flag": "/qic-product-assets/faa5752306f20e03b054.svg"
+  },
+  {
+    "iso": "fm",
+    "name": "Micronesia",
+    "callingCode": "+691",
+    "flag": "/qic-product-assets/c843710fcbff2b118acc.svg"
+  },
+  {
+    "iso": "md",
+    "name": "Moldova (Republica Moldova)",
+    "callingCode": "+373",
+    "flag": "/qic-product-assets/73d616613e75cc562029.svg"
+  },
+  {
+    "iso": "mc",
+    "name": "Monaco",
+    "callingCode": "+377",
+    "flag": "/qic-product-assets/f5b07b16e9aac445a546.svg"
+  },
+  {
+    "iso": "mn",
+    "name": "Mongolia (Монгол)",
+    "callingCode": "+976",
+    "flag": "/qic-product-assets/a6d9d5b229de185f9c80.svg"
+  },
+  {
+    "iso": "me",
+    "name": "Montenegro (Crna Gora)",
+    "callingCode": "+382",
+    "flag": "/qic-product-assets/863c81248af9e5a98168.svg"
+  },
+  {
+    "iso": "ms",
+    "name": "Montserrat",
+    "callingCode": "+1664",
+    "flag": "/qic-product-assets/fd889f889cb454fd479d.svg"
+  },
+  {
+    "iso": "ma",
+    "name": "Morocco (‫المغرب‬‎)",
+    "callingCode": "+212",
+    "flag": "/qic-product-assets/4fd89ab238527388b161.svg"
+  },
+  {
+    "iso": "mz",
+    "name": "Mozambique (Moçambique)",
+    "callingCode": "+258",
+    "flag": "/qic-product-assets/04011853d27805377feb.svg"
+  },
+  {
+    "iso": "mm",
+    "name": "Myanmar (Burma) (မြန်မာ)",
+    "callingCode": "+95",
+    "flag": "/qic-product-assets/ed25dda5bb5e388b354e.svg"
+  },
+  {
+    "iso": "na",
+    "name": "Namibia (Namibië)",
+    "callingCode": "+264",
+    "flag": "/qic-product-assets/b53e27ef9d6f5d57542a.svg"
+  },
+  {
+    "iso": "nr",
+    "name": "Nauru",
+    "callingCode": "+674",
+    "flag": "/qic-product-assets/5905362e6f863488511e.svg"
+  },
+  {
+    "iso": "np",
+    "name": "Nepal (नेपाल)",
+    "callingCode": "+977",
+    "flag": "/qic-product-assets/77a13ef8e4a49b72b7fe.svg"
+  },
+  {
+    "iso": "nl",
+    "name": "Netherlands (Nederland)",
+    "callingCode": "+31",
+    "flag": "/qic-product-assets/63327f6d6d9c148d26c6.svg"
+  },
+  {
+    "iso": "nc",
+    "name": "New Caledonia (Nouvelle-Calédonie)",
+    "callingCode": "+687",
+    "flag": "/qic-product-assets/81cdc08af9dc25e56639.svg"
+  },
+  {
+    "iso": "nz",
+    "name": "New Zealand",
+    "callingCode": "+64",
+    "flag": "/qic-product-assets/fab4869c964be0a36b5c.svg"
+  },
+  {
+    "iso": "ni",
+    "name": "Nicaragua",
+    "callingCode": "+505",
+    "flag": "/qic-product-assets/bc588cf5dcba1a7af967.svg"
+  },
+  {
+    "iso": "ne",
+    "name": "Niger (Nijar)",
+    "callingCode": "+227",
+    "flag": "/qic-product-assets/0263d8159bfe5838c3d6.svg"
+  },
+  {
+    "iso": "ng",
+    "name": "Nigeria",
+    "callingCode": "+234",
+    "flag": "/qic-product-assets/d47dec565e171fc27dcf.svg"
+  },
+  {
+    "iso": "nu",
+    "name": "Niue",
+    "callingCode": "+683",
+    "flag": "/qic-product-assets/fd539fac0065b0bf0e06.svg"
+  },
+  {
+    "iso": "nf",
+    "name": "Norfolk Island",
+    "callingCode": "+672",
+    "flag": "/qic-product-assets/6cd772f8e4649219adb2.svg"
+  },
+  {
+    "iso": "kp",
+    "name": "North Korea (조선 민주주의 인민 공화국)",
+    "callingCode": "+850",
+    "flag": "/qic-product-assets/b54f429d108512523ae1.svg"
+  },
+  {
+    "iso": "mp",
+    "name": "Northern Mariana Islands",
+    "callingCode": "+1670",
+    "flag": "/qic-product-assets/cff78be361c387e28e23.svg"
+  },
+  {
+    "iso": "no",
+    "name": "Norway (Norge)",
+    "callingCode": "+47",
+    "flag": "/qic-product-assets/579fd60cf4974b8a905d.svg"
+  },
+  {
+    "iso": "om",
+    "name": "Oman (‫عُمان‬‎)",
+    "callingCode": "+968",
+    "flag": "/qic-product-assets/a983662a2cb16dc38d64.svg"
+  },
+  {
+    "iso": "pk",
+    "name": "Pakistan (‫پاکستان‬‎)",
+    "callingCode": "+92",
+    "flag": "/qic-product-assets/00d4489c79f7189605c1.svg"
+  },
+  {
+    "iso": "pw",
+    "name": "Palau",
+    "callingCode": "+680",
+    "flag": "/qic-product-assets/64d5770490f70b1701e9.svg"
+  },
+  {
+    "iso": "ps",
+    "name": "Palestine (‫فلسطين‬‎)",
+    "callingCode": "+970",
+    "flag": "/qic-product-assets/534a743eb4cf9958b7c8.svg"
+  },
+  {
+    "iso": "pa",
+    "name": "Panama (Panamá)",
+    "callingCode": "+507",
+    "flag": "/qic-product-assets/c0e75866651fe87f92b9.svg"
+  },
+  {
+    "iso": "pg",
+    "name": "Papua New Guinea",
+    "callingCode": "+675",
+    "flag": "/qic-product-assets/9e0af2f74755052e335d.svg"
+  },
+  {
+    "iso": "py",
+    "name": "Paraguay",
+    "callingCode": "+595",
+    "flag": "/qic-product-assets/96fd8fc35e86b0041ea6.svg"
+  },
+  {
+    "iso": "pe",
+    "name": "Peru (Perú)",
+    "callingCode": "+51",
+    "flag": "/qic-product-assets/2b25a59aa9fea96f9c18.svg"
+  },
+  {
+    "iso": "ph",
+    "name": "Philippines",
+    "callingCode": "+63",
+    "flag": "/qic-product-assets/96076f2e5800ef172b75.svg"
+  },
+  {
+    "iso": "pl",
+    "name": "Poland (Polska)",
+    "callingCode": "+48",
+    "flag": "/qic-product-assets/c6bd60083e34cfd4e477.svg"
+  },
+  {
+    "iso": "pt",
+    "name": "Portugal",
+    "callingCode": "+351",
+    "flag": "/qic-product-assets/4677d67c160ce0b49841.svg"
+  },
+  {
+    "iso": "pr",
+    "name": "Puerto Rico",
+    "callingCode": "+1",
+    "flag": "/qic-product-assets/e3e4230de03fd9a33aca.svg"
+  },
+  {
+    "iso": "re",
+    "name": "Réunion (La Réunion)",
+    "callingCode": "+262",
+    "flag": "/qic-product-assets/d1ebf9aabf7ac59d4bbd.svg"
+  },
+  {
+    "iso": "ro",
+    "name": "Romania (România)",
+    "callingCode": "+40",
+    "flag": "/qic-product-assets/3a5bb1e3fb20791d78c2.svg"
+  },
+  {
+    "iso": "ru",
+    "name": "Russia (Россия)",
+    "callingCode": "+7",
+    "flag": "/qic-product-assets/86c8786dfea67a437216.svg"
+  },
+  {
+    "iso": "rw",
+    "name": "Rwanda",
+    "callingCode": "+250",
+    "flag": "/qic-product-assets/e0f9622f7c9f18c28266.svg"
+  },
+  {
+    "iso": "bl",
+    "name": "Saint Barthélemy",
+    "callingCode": "+590",
+    "flag": "/qic-product-assets/7b2e1e3652172676990d.svg"
+  },
+  {
+    "iso": "sh",
+    "name": "Saint Helena",
+    "callingCode": "+290",
+    "flag": "/qic-product-assets/6f812a1bd03819275ab8.svg"
+  },
+  {
+    "iso": "kn",
+    "name": "Saint Kitts and Nevis",
+    "callingCode": "+1869",
+    "flag": "/qic-product-assets/ee36c71253a2425db27c.svg"
+  },
+  {
+    "iso": "lc",
+    "name": "Saint Lucia",
+    "callingCode": "+1758",
+    "flag": "/qic-product-assets/91b266aa25f65b55b6c0.svg"
+  },
+  {
+    "iso": "mf",
+    "name": "Saint Martin (Saint-Martin (partie française))",
+    "callingCode": "+590",
+    "flag": "/qic-product-assets/9a25846a6d0777e6a166.svg"
+  },
+  {
+    "iso": "pm",
+    "name": "Saint Pierre and Miquelon (Saint-Pierre-et-Miquelon)",
+    "callingCode": "+508",
+    "flag": "/qic-product-assets/d588506fceb2f0d2e168.svg"
+  },
+  {
+    "iso": "vc",
+    "name": "Saint Vincent and the Grenadines",
+    "callingCode": "+1784",
+    "flag": "/qic-product-assets/2185d140d58e0d126817.svg"
+  },
+  {
+    "iso": "ws",
+    "name": "Samoa",
+    "callingCode": "+685",
+    "flag": "/qic-product-assets/b34d6130de1a2e7aca99.svg"
+  },
+  {
+    "iso": "sm",
+    "name": "San Marino",
+    "callingCode": "+378",
+    "flag": "/qic-product-assets/1fbd087d30a5473e14c6.svg"
+  },
+  {
+    "iso": "st",
+    "name": "São Tomé and Príncipe (São Tomé e Príncipe)",
+    "callingCode": "+239",
+    "flag": "/qic-product-assets/911850e3c3c5ccabc676.svg"
+  },
+  {
+    "iso": "sa",
+    "name": "Saudi Arabia (‫المملكة العربية السعودية‬‎)",
+    "callingCode": "+966",
+    "flag": "/qic-product-assets/5a6b183fd376bd17176a.svg"
+  },
+  {
+    "iso": "sn",
+    "name": "Senegal (Sénégal)",
+    "callingCode": "+221",
+    "flag": "/qic-product-assets/3cbba9b2fb0920afa8bd.svg"
+  },
+  {
+    "iso": "rs",
+    "name": "Serbia (Србија)",
+    "callingCode": "+381",
+    "flag": "/qic-product-assets/82d464f3a062383a5d76.svg"
+  },
+  {
+    "iso": "sc",
+    "name": "Seychelles",
+    "callingCode": "+248",
+    "flag": "/qic-product-assets/9e834de411acba255a5e.svg"
+  },
+  {
+    "iso": "sl",
+    "name": "Sierra Leone",
+    "callingCode": "+232",
+    "flag": "/qic-product-assets/cd41757db986897cae39.svg"
+  },
+  {
+    "iso": "sg",
+    "name": "Singapore",
+    "callingCode": "+65",
+    "flag": "/qic-product-assets/67b9cacdf6c3d66d2b8d.svg"
+  },
+  {
+    "iso": "sx",
+    "name": "Sint Maarten",
+    "callingCode": "+1721",
+    "flag": "/qic-product-assets/83619c4eb882175bd564.svg"
+  },
+  {
+    "iso": "sk",
+    "name": "Slovakia (Slovensko)",
+    "callingCode": "+421",
+    "flag": "/qic-product-assets/49997487523fffe8966b.svg"
+  },
+  {
+    "iso": "si",
+    "name": "Slovenia (Slovenija)",
+    "callingCode": "+386",
+    "flag": "/qic-product-assets/63212f651d6126fe8650.svg"
+  },
+  {
+    "iso": "sb",
+    "name": "Solomon Islands",
+    "callingCode": "+677",
+    "flag": "/qic-product-assets/e887447ccb72c241f85f.svg"
+  },
+  {
+    "iso": "so",
+    "name": "Somalia (Soomaaliya)",
+    "callingCode": "+252",
+    "flag": "/qic-product-assets/98b745d79be0c3c905cb.svg"
+  },
+  {
+    "iso": "za",
+    "name": "South Africa",
+    "callingCode": "+27",
+    "flag": "/qic-product-assets/9934385aa658f47d9da1.svg"
+  },
+  {
+    "iso": "kr",
+    "name": "South Korea (대한민국)",
+    "callingCode": "+82",
+    "flag": "/qic-product-assets/bd7811d300c303b0a32b.svg"
+  },
+  {
+    "iso": "ss",
+    "name": "South Sudan (‫جنوب السودان‬‎)",
+    "callingCode": "+211",
+    "flag": "/qic-product-assets/5243914f16cfc62b45c9.svg"
+  },
+  {
+    "iso": "es",
+    "name": "Spain (España)",
+    "callingCode": "+34",
+    "flag": "/qic-product-assets/07242501181268f5cfb4.svg"
+  },
+  {
+    "iso": "lk",
+    "name": "Sri Lanka (ශ්‍රී ලංකාව)",
+    "callingCode": "+94",
+    "flag": "/qic-product-assets/78a8faacd498e3ed5d8f.svg"
+  },
+  {
+    "iso": "sd",
+    "name": "Sudan (‫السودان‬‎)",
+    "callingCode": "+249",
+    "flag": "/qic-product-assets/261ceabc395dfdd224a6.svg"
+  },
+  {
+    "iso": "sr",
+    "name": "Suriname",
+    "callingCode": "+597",
+    "flag": "/qic-product-assets/c6b62480eb5242f4f4ad.svg"
+  },
+  {
+    "iso": "sj",
+    "name": "Svalbard and Jan Mayen",
+    "callingCode": "+47",
+    "flag": "/qic-product-assets/c9403a405241f92ce4f8.svg"
+  },
+  {
+    "iso": "sz",
+    "name": "Swaziland",
+    "callingCode": "+268",
+    "flag": "/qic-product-assets/1356fc9ec01b79f1608e.svg"
+  },
+  {
+    "iso": "se",
+    "name": "Sweden (Sverige)",
+    "callingCode": "+46",
+    "flag": "/qic-product-assets/55dc5cab8d081ec2e38b.svg"
+  },
+  {
+    "iso": "ch",
+    "name": "Switzerland (Schweiz)",
+    "callingCode": "+41",
+    "flag": "/qic-product-assets/f0945611eeaa7836df37.svg"
+  },
+  {
+    "iso": "sy",
+    "name": "Syria (‫سوريا‬‎)",
+    "callingCode": "+963",
+    "flag": "/qic-product-assets/bb5a52012ac71cb82670.svg"
+  },
+  {
+    "iso": "tw",
+    "name": "Taiwan (台灣)",
+    "callingCode": "+886",
+    "flag": "/qic-product-assets/a71878e8ae1150f48735.svg"
+  },
+  {
+    "iso": "tj",
+    "name": "Tajikistan",
+    "callingCode": "+992",
+    "flag": "/qic-product-assets/931cd20612088528aa8c.svg"
+  },
+  {
+    "iso": "tz",
+    "name": "Tanzania",
+    "callingCode": "+255",
+    "flag": "/qic-product-assets/8cb0f494505c663924e1.svg"
+  },
+  {
+    "iso": "th",
+    "name": "Thailand (ไทย)",
+    "callingCode": "+66",
+    "flag": "/qic-product-assets/4db50caf9c567d9f483f.svg"
+  },
+  {
+    "iso": "tl",
+    "name": "Timor-Leste",
+    "callingCode": "+670",
+    "flag": "/qic-product-assets/e393d3fb1e356bad824d.svg"
+  },
+  {
+    "iso": "tg",
+    "name": "Togo",
+    "callingCode": "+228",
+    "flag": "/qic-product-assets/0b58e394f06f5b0aa1e5.svg"
+  },
+  {
+    "iso": "tk",
+    "name": "Tokelau",
+    "callingCode": "+690",
+    "flag": "/qic-product-assets/df4bbe0768135a86289c.svg"
+  },
+  {
+    "iso": "to",
+    "name": "Tonga",
+    "callingCode": "+676",
+    "flag": "/qic-product-assets/f6e47122daa4a4c65c3d.svg"
+  },
+  {
+    "iso": "tt",
+    "name": "Trinidad and Tobago",
+    "callingCode": "+1868",
+    "flag": "/qic-product-assets/1997d7937614ca56d375.svg"
+  },
+  {
+    "iso": "tn",
+    "name": "Tunisia (‫تونس‬‎)",
+    "callingCode": "+216",
+    "flag": "/qic-product-assets/90b6d53878443fe521ee.svg"
+  },
+  {
+    "iso": "tr",
+    "name": "Turkey (Türkiye)",
+    "callingCode": "+90",
+    "flag": "/qic-product-assets/bfe77ad6b88ed0390ade.svg"
+  },
+  {
+    "iso": "tm",
+    "name": "Turkmenistan",
+    "callingCode": "+993",
+    "flag": "/qic-product-assets/8a140b4321301072e16a.svg"
+  },
+  {
+    "iso": "tc",
+    "name": "Turks and Caicos Islands",
+    "callingCode": "+1649",
+    "flag": "/qic-product-assets/e2653743b5323c283367.svg"
+  },
+  {
+    "iso": "tv",
+    "name": "Tuvalu",
+    "callingCode": "+688",
+    "flag": "/qic-product-assets/45e8070f24685143e653.svg"
+  },
+  {
+    "iso": "vi",
+    "name": "U.S. Virgin Islands",
+    "callingCode": "+1340",
+    "flag": "/qic-product-assets/968d30e864925a7d8751.svg"
+  },
+  {
+    "iso": "ug",
+    "name": "Uganda",
+    "callingCode": "+256",
+    "flag": "/qic-product-assets/7ecbaac09d89b6aac946.svg"
+  },
+  {
+    "iso": "ua",
+    "name": "Ukraine (Україна)",
+    "callingCode": "+380",
+    "flag": "/qic-product-assets/c2deb53d9400a7f91cc8.svg"
+  },
+  {
+    "iso": "ae",
+    "name": "United Arab Emirates (‫الإمارات العربية المتحدة‬‎)",
+    "callingCode": "+971",
+    "flag": "/qic-product-assets/6ab98f42f5d5c6887045.svg"
+  },
+  {
+    "iso": "gb",
+    "name": "United Kingdom",
+    "callingCode": "+44",
+    "flag": "/qic-product-assets/19bd9115d4a473977104.svg"
+  },
+  {
+    "iso": "us",
+    "name": "United States",
+    "callingCode": "+1",
+    "flag": "/qic-product-assets/a3f0a1be81004dc967db.svg"
+  },
+  {
+    "iso": "uy",
+    "name": "Uruguay",
+    "callingCode": "+598",
+    "flag": "/qic-product-assets/a1fedc8403a152d9ba7a.svg"
+  },
+  {
+    "iso": "uz",
+    "name": "Uzbekistan (Oʻzbekiston)",
+    "callingCode": "+998",
+    "flag": "/qic-product-assets/6e5e590f4691aeb59f77.svg"
+  },
+  {
+    "iso": "vu",
+    "name": "Vanuatu",
+    "callingCode": "+678",
+    "flag": "/qic-product-assets/ec720f887d59d4c7cbc1.svg"
+  },
+  {
+    "iso": "va",
+    "name": "Vatican City (Città del Vaticano)",
+    "callingCode": "+39",
+    "flag": "/qic-product-assets/3e3a4a0e608a421683c3.svg"
+  },
+  {
+    "iso": "ve",
+    "name": "Venezuela",
+    "callingCode": "+58",
+    "flag": "/qic-product-assets/cfc4aa554081aa13b54c.svg"
+  },
+  {
+    "iso": "vn",
+    "name": "Vietnam (Việt Nam)",
+    "callingCode": "+84",
+    "flag": "/qic-product-assets/eb9405642d43ee529123.svg"
+  },
+  {
+    "iso": "wf",
+    "name": "Wallis and Futuna (Wallis-et-Futuna)",
+    "callingCode": "+681",
+    "flag": "/qic-product-assets/f3eb141a3cce79608eb0.svg"
+  },
+  {
+    "iso": "eh",
+    "name": "Western Sahara (‫الصحراء الغربية‬‎)",
+    "callingCode": "+212",
+    "flag": "/qic-product-assets/04dcf66ddbf25b2cc121.svg"
+  },
+  {
+    "iso": "ye",
+    "name": "Yemen (‫اليمن‬‎)",
+    "callingCode": "+967",
+    "flag": "/qic-product-assets/25d4610df10175dcd629.svg"
+  },
+  {
+    "iso": "zm",
+    "name": "Zambia",
+    "callingCode": "+260",
+    "flag": "/qic-product-assets/bb8166cd6953ce6ee328.svg"
+  },
+  {
+    "iso": "zw",
+    "name": "Zimbabwe",
+    "callingCode": "+263",
+    "flag": "/qic-product-assets/565af028b9bae2080eab.svg"
+  },
+  {
+    "iso": "ax",
+    "name": "Åland Islands",
+    "callingCode": "+358",
+    "flag": "/qic-product-assets/517fe203c3c16a64cbfb.svg"
+  }
+]

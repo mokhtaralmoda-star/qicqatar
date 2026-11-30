@@ -1,0 +1,7 @@
+/* qic-product-styles-scoped: public PersonalDetails recovery; locale=ar */
+@import url("/qic-pages/personal-details.css?v=personal-v16-files-r1");
+main[data-product-id="life-classic-flow-personal-details"]{font-family:var(--font-family-rtl)}
+main[data-product-id="life-classic-flow-personal-details"] .flow-header{direction:ltr}
+main[data-product-id="life-classic-flow-personal-details"] .flow-header__logo-container{direction:ltr}
+main[data-product-id="life-classic-flow-personal-details"] .personal-details__action-row{justify-content:flex-start}
+main[data-product-id="life-classic-flow-personal-details"] .personal-details__summary-total{direction:rtl}

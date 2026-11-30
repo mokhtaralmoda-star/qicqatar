@@ -1,0 +1,194 @@
+{
+  "version": "v55",
+  "scope": "main[data-local-boat-native]",
+  "choiceAttribute": "data-local-boat-choice",
+  "fragments": {
+    "port": {
+      "ar": {
+        "containerClass": "col-2 port-flag col-1-mobile",
+        "bodyInnerHTML": "<div class=\"col-2 port-flag col-1-mobile\"><div class=\"chip\"><img src=\"/qic-product-assets/3b237b34203f14583871.png\">قطر</div><div class=\"chip\"><img src=\"/qic-product-assets/5d60634bbc77794b73a0.png\">المملكة العربية السعودية</div><div class=\"chip\"><img src=\"/qic-product-assets/097241919bc8275b6f59.png\">الكويت</div><div class=\"chip\"><img src=\"/qic-product-assets/91277cae8b4a67a293f4.png\">سلطنة عمان</div><div class=\"chip\"><img src=\"/qic-product-assets/3f592bb83cc3624ab736.png\">البحرين</div><div class=\"chip\"><img src=\"/qic-product-assets/2ac5b0d272cd3329c3cb.png\">الإمارات العربية المتحدة</div></div>",
+        "choices": [
+          {
+            "index": "0",
+            "label": "قطر",
+            "imageHref": "/qic-product-assets/3b237b34203f14583871.png"
+          },
+          {
+            "index": "1",
+            "label": "المملكة العربية السعودية",
+            "imageHref": "/qic-product-assets/5d60634bbc77794b73a0.png"
+          },
+          {
+            "index": "2",
+            "label": "الكويت",
+            "imageHref": "/qic-product-assets/097241919bc8275b6f59.png"
+          },
+          {
+            "index": "3",
+            "label": "سلطنة عمان",
+            "imageHref": "/qic-product-assets/91277cae8b4a67a293f4.png"
+          },
+          {
+            "index": "4",
+            "label": "البحرين",
+            "imageHref": "/qic-product-assets/3f592bb83cc3624ab736.png"
+          },
+          {
+            "index": "5",
+            "label": "الإمارات العربية المتحدة",
+            "imageHref": "/qic-product-assets/2ac5b0d272cd3329c3cb.png"
+          }
+        ]
+      },
+      "en": {
+        "containerClass": "col-2 port-flag col-1-mobile",
+        "bodyInnerHTML": "<div class=\"col-2 port-flag col-1-mobile\"><div class=\"chip\"><img src=\"/qic-product-assets/3b237b34203f14583871.png\">Qatar</div><div class=\"chip\"><img src=\"/qic-product-assets/5d60634bbc77794b73a0.png\">Saudi Arabia</div><div class=\"chip\"><img src=\"/qic-product-assets/097241919bc8275b6f59.png\">Kuwait</div><div class=\"chip\"><img src=\"/qic-product-assets/91277cae8b4a67a293f4.png\">Oman</div><div class=\"chip\"><img src=\"/qic-product-assets/3f592bb83cc3624ab736.png\">Bahrain</div><div class=\"chip\"><img src=\"/qic-product-assets/2ac5b0d272cd3329c3cb.png\">U.A.E</div></div>",
+        "choices": [
+          {
+            "index": "0",
+            "label": "Qatar",
+            "imageHref": "/qic-product-assets/3b237b34203f14583871.png"
+          },
+          {
+            "index": "1",
+            "label": "Saudi Arabia",
+            "imageHref": "/qic-product-assets/5d60634bbc77794b73a0.png"
+          },
+          {
+            "index": "2",
+            "label": "Kuwait",
+            "imageHref": "/qic-product-assets/097241919bc8275b6f59.png"
+          },
+          {
+            "index": "3",
+            "label": "Oman",
+            "imageHref": "/qic-product-assets/91277cae8b4a67a293f4.png"
+          },
+          {
+            "index": "4",
+            "label": "Bahrain",
+            "imageHref": "/qic-product-assets/3f592bb83cc3624ab736.png"
+          },
+          {
+            "index": "5",
+            "label": "U.A.E",
+            "imageHref": "/qic-product-assets/2ac5b0d272cd3329c3cb.png"
+          }
+        ]
+      }
+    },
+    "engine": {
+      "ar": {
+        "containerClass": "col-2-bg",
+        "bodyInnerHTML": "<div class=\"col-2-bg\"><div class=\"chip\">داخلي</div><div class=\"chip\">خارجي</div></div>",
+        "choices": [
+          { "index": "0", "label": "داخلي" },
+          { "index": "1", "label": "خارجي" }
+        ]
+      },
+      "en": {
+        "containerClass": "col-2-bg",
+        "bodyInnerHTML": "<div class=\"col-2-bg\"><div class=\"chip\">Inboard</div><div class=\"chip\">Outboard</div></div>",
+        "choices": [
+          { "index": "0", "label": "Inboard" },
+          { "index": "1", "label": "Outboard" }
+        ]
+      }
+    },
+    "usage": {
+      "ar": {
+        "containerClass": "col-2-bg",
+        "bodyInnerHTML": "<div class=\"col-2-bg\"><div class=\"chip\">استخدام شخصي</div><div class=\"chip\">تجاري</div></div>",
+        "choices": [
+          { "index": "0", "label": "استخدام شخصي" },
+          { "index": "1", "label": "تجاري" }
+        ]
+      },
+      "en": {
+        "containerClass": "col-2-bg",
+        "bodyInnerHTML": "<div class=\"col-2-bg\"><div class=\"chip\">Personal Usage</div><div class=\"chip\">Commercial Usage</div></div>",
+        "choices": [
+          { "index": "0", "label": "Personal Usage" },
+          { "index": "1", "label": "Commercial Usage" }
+        ]
+      }
+    }
+  },
+  "metadata": {
+    "headers": {
+      "port": { "ar": "إختر ميناء التسجيل", "en": "Select Port Of Registry" },
+      "engine": { "ar": "إختر محرك القارب", "en": "Select Engine" },
+      "usage": { "ar": "إختر نوع المركب", "en": "Select Vessel Type" }
+    },
+    "activeCSSSelectors": {
+      "root": "main[data-local-boat-native]",
+      "port": "main[data-local-boat-native] .col-2.port-flag.col-1-mobile > .chip",
+      "engine": "main[data-local-boat-native] .col-2-bg > .chip",
+      "usage": "main[data-local-boat-native] .col-2-bg > .chip"
+    },
+    "immutableCSSBase": "client/public/qic-pages/boat-flow-native.0c2c2ba32736.css",
+    "extraCSS": "reference/v55-boat-details/native-choice-extra.css",
+    "CSSDependency": "The parent hash generator must scope native-choice-extra.css under main[data-local-boat-native]; no global source selector is installed by this bounded controller.",
+    "sourceEvidence": {
+      "registrationPortContract": "reference/v55-boat-details/registration-port/registration-port-contract.json",
+      "engineTypeContract": "reference/v55-boat-details/engine-type/engine-type-contract.json",
+      "vesselUsageSource": "reference/v55-boat-details/vessel-usage/ar-42.a7088e33.pretty.js",
+      "registrationPortComponent": "reference/v55-boat-details/registration-port/ar-registration-port.component.pretty.js",
+      "sourceHandling": "Saved source was parsed as text only; no source JavaScript was executed, imported, evaluated, or used against a live flow."
+    },
+    "assetProof": {
+      "sourceModule": "76207 in reference/v55-boat-details/registration-port/ar-408.d58a96a9.js",
+      "sourceKind": "Embedded static PNG data URLs declared by the source asset context",
+      "files": {
+        "qa.png": {
+          "module": 24637,
+          "publicFile": "3b237b34203f14583871.png",
+          "href": "/qic-product-assets/3b237b34203f14583871.png",
+          "bytes": 3481,
+          "sha256": "3b237b34203f14583871303e2ab38f1c314eab4453c7c0279b3b9ec142611584"
+        },
+        "sa.png": {
+          "module": 74775,
+          "publicFile": "5d60634bbc77794b73a0.png",
+          "href": "/qic-product-assets/5d60634bbc77794b73a0.png",
+          "bytes": 4970,
+          "sha256": "5d60634bbc77794b73a01f2af53f1d38be26a31006c4c032adbeef4776be9a32"
+        },
+        "kw.png": {
+          "module": 3097,
+          "publicFile": "097241919bc8275b6f59.png",
+          "href": "/qic-product-assets/097241919bc8275b6f59.png",
+          "bytes": 3507,
+          "sha256": "097241919bc8275b6f59851438ac0e999854f54b26f0f717632315b1cbf429e6"
+        },
+        "om.png": {
+          "module": 52703,
+          "publicFile": "91277cae8b4a67a293f4.png",
+          "href": "/qic-product-assets/91277cae8b4a67a293f4.png",
+          "bytes": 3186,
+          "sha256": "91277cae8b4a67a293f4cc9d12ca798b8fc097a9a8165b2d10a7b8f2c0609096"
+        },
+        "bh.png": {
+          "module": 14273,
+          "publicFile": "3f592bb83cc3624ab736.png",
+          "href": "/qic-product-assets/3f592bb83cc3624ab736.png",
+          "bytes": 3425,
+          "sha256": "3f592bb83cc3624ab736152046e64c9878003eba7f31f4bfe61d7edcc9624d4b"
+        },
+        "ae.png": {
+          "module": 68201,
+          "publicFile": "2ac5b0d272cd3329c3cb.png",
+          "href": "/qic-product-assets/2ac5b0d272cd3329c3cb.png",
+          "bytes": 3073,
+          "sha256": "2ac5b0d272cd3329c3cbf99689da39e3e8c996c89465d805f15211ad500f7fa2"
+        }
+      }
+    },
+    "sourceBoundaries": [
+      "Port source order is Qatar, Saudi Arabia, Kuwait, Oman, Bahrain, UAE; source country codes are deliberately not copied into the local DOM callback.",
+      "Engine source order is Inboard then Outboard.",
+      "Usage source order is Personal Usage then Commercial Usage; Private Usage and later plan-usage are not this screen.",
+      "The direct chip controls have only local display indices and accessibility additions; parent shell owns back/help/phone/locale and next-edge handling."
+    ]
+  }
+}

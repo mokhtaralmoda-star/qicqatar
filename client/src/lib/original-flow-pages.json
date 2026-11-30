@@ -1,0 +1,3245 @@
+{
+  "captures": [
+    {
+      "productId": "accidents",
+      "locale": "ar",
+      "route": "personal-accident-insurance/user-name",
+      "entryRoute": "personal-accident-insurance/flow",
+      "title": "⛑️ اشترِ تأمين الحوادث الشخصية في دقيقتين | احصل على عرض سعر من QIC",
+      "htmlKey": "accidents/ar-user-name.html",
+      "styleHref": "/qic-pages/accidents-flow-user-name-ar.css",
+      "sourceUrl": "https://qic.online/ar/personal-accident-insurance/user-name",
+      "blocker": "الأسماء مدخلات محلية؛ تُنسخ القيم المقبولة فقط مؤقتاً إلى ذاكرة التدفق لملخص الأعضاء، دون URL أو تخزين دائم أو إرسال. تُمسح عند الخروج أو تغيير اللغة أو التحديث.",
+      "nextRoute": "personal-accident-insurance/user-dob",
+      "entry": true,
+      "sourceFailures": []
+    },
+    {
+      "productId": "accidents",
+      "locale": "en",
+      "route": "personal-accident-insurance/user-name",
+      "entryRoute": "personal-accident-insurance/flow",
+      "title": "⛑️ Buy Personal Accident Benefit Insurance in 2 Mins | QIC",
+      "htmlKey": "accidents/en-user-name.html",
+      "styleHref": "/qic-pages/accidents-flow-user-name-en.css",
+      "sourceUrl": "https://qic.online/en/personal-accident-insurance/user-name",
+      "blocker": "Local name inputs; only accepted values are temporarily cloned into flow RAM for the members summary, never URLs, persistent storage or submission. They clear on exit, language change or refresh.",
+      "nextRoute": "personal-accident-insurance/user-dob",
+      "entry": true,
+      "sourceFailures": []
+    },
+    {
+      "productId": "accidents",
+      "locale": "ar",
+      "route": "personal-accident-insurance/user-dob",
+      "entryRoute": "personal-accident-insurance/flow",
+      "title": "حدد تاريخ ميلادك | QIC",
+      "htmlKey": "accidents/ar-user-dob.html",
+      "styleHref": "/qic-pages/accidents-flow-user-dob.css",
+      "sourceUrl": "https://qic.online/ar/personal-accident-insurance/user-dob",
+      "sourceUrls": [
+        "https://qic.online/ar/personal-accident-insurance/user-dob",
+        "https://static.qic.online/apps/pabfront/efc64e06/js/8274.679a0c38.js",
+        "https://static.qic.online/apps/pabfront/efc64e06/js/chunk-vendors-eb8469a1.8524f60a.js"
+      ],
+      "blocker": "الميلاد مدخل محلي؛ يُنسخ المقبول فقط مؤقتاً إلى ذاكرة التدفق لملخص الأعضاء، دون URL أو تخزين دائم أو إرسال. تبقى حدود الميلاد الشخصي الأصلية دون تغيير.",
+      "entry": false,
+      "provenance": "observed",
+      "previousRoute": "personal-accident-insurance/user-name",
+      "nextRoute": "personal-accident-insurance/user-gender",
+      "missingRuntime": [
+        "No personal name or DOB is carried in URLs, saved across pages, or sent to QIC.",
+        "Native PAB date defaults, full-day 18–65 bounds, ordered lists and inline VCalendar are local frontend behavior only.",
+        "Continuation opens the captured local gender page, followed by captured local nationality selection; subsequent quote/payment/issuance stages are not transferred or claimed."
+      ]
+    },
+    {
+      "productId": "accidents",
+      "locale": "en",
+      "route": "personal-accident-insurance/user-dob",
+      "entryRoute": "personal-accident-insurance/flow",
+      "title": "Select Your Birth Date | QIC",
+      "htmlKey": "accidents/en-user-dob.html",
+      "styleHref": "/qic-pages/accidents-flow-user-dob.css",
+      "sourceUrl": "https://qic.online/en/personal-accident-insurance/user-dob",
+      "sourceUrls": [
+        "https://qic.online/en/personal-accident-insurance/user-dob",
+        "https://static.qic.online/apps/pabfront/efc64e06/js/8274.679a0c38.js",
+        "https://static.qic.online/apps/pabfront/efc64e06/js/chunk-vendors-eb8469a1.8524f60a.js"
+      ],
+      "blocker": "Local DOB input; only the accepted date is temporarily cloned into flow RAM for the members summary, never URLs, persistent storage or submission. Existing primary-DOB bounds remain unchanged.",
+      "entry": false,
+      "provenance": "observed",
+      "previousRoute": "personal-accident-insurance/user-name",
+      "nextRoute": "personal-accident-insurance/user-gender",
+      "missingRuntime": [
+        "No personal name or DOB is carried in URLs, saved across pages, or sent to QIC.",
+        "Native PAB date defaults, full-day 18–65 bounds, ordered lists and inline VCalendar are local frontend behavior only.",
+        "Continuation opens the captured local gender page, followed by captured local nationality selection; subsequent quote/payment/issuance stages are not transferred or claimed."
+      ]
+    },
+    {
+      "productId": "accidents",
+      "locale": "ar",
+      "route": "personal-accident-insurance/user-gender",
+      "entryRoute": "personal-accident-insurance/flow",
+      "title": "إختر الجنس | QIC",
+      "htmlKey": "accidents/ar-user-gender.html",
+      "styleHref": "/qic-pages/accidents-flow-user-gender.css",
+      "sourceUrl": "https://qic.online/ar/personal-accident-insurance/user-gender",
+      "sourceUrls": [
+        "https://qic.online/ar/personal-accident-insurance/user-gender",
+        "https://static.qic.online/apps/pabfront/efc64e06/js/5504.01227661.js"
+      ],
+      "blocker": "اختيار ذكر أو أنثى يفتح الجنسية المحلية دون حفظ أو تمرير أو إرسال الاختيار.",
+      "entry": false,
+      "provenance": "observed",
+      "previousRoute": "personal-accident-insurance/user-dob",
+      "missingRuntime": [
+        "Native male code1/female code2 chip order and 62%/50% progress are captured public frontend behavior.",
+        "No gender, DOB or name is submitted, carried in URLs or stored; original setUserGender/loadNextPage runtime is not executed.",
+        "Continuation opens only the captured local nationality page; subsequent insurance-period, quote, payment and issuance stages are not transferred or claimed."
+      ],
+      "nextRoute": "personal-accident-insurance/user-nationality"
+    },
+    {
+      "productId": "accidents",
+      "locale": "en",
+      "route": "personal-accident-insurance/user-gender",
+      "entryRoute": "personal-accident-insurance/flow",
+      "title": "Select Your Gender | QIC",
+      "htmlKey": "accidents/en-user-gender.html",
+      "styleHref": "/qic-pages/accidents-flow-user-gender.css",
+      "sourceUrl": "https://qic.online/en/personal-accident-insurance/user-gender",
+      "sourceUrls": [
+        "https://qic.online/en/personal-accident-insurance/user-gender",
+        "https://static.qic.online/apps/pabfront/efc64e06/js/5504.01227661.js"
+      ],
+      "blocker": "Male or Female opens local nationality selection without saving, carrying or submitting the choice.",
+      "entry": false,
+      "provenance": "observed",
+      "previousRoute": "personal-accident-insurance/user-dob",
+      "missingRuntime": [
+        "Native male code1/female code2 chip order and 62%/50% progress are captured public frontend behavior.",
+        "No gender, DOB or name is submitted, carried in URLs or stored; original setUserGender/loadNextPage runtime is not executed.",
+        "Continuation opens only the captured local nationality page; subsequent insurance-period, quote, payment and issuance stages are not transferred or claimed."
+      ],
+      "nextRoute": "personal-accident-insurance/user-nationality"
+    },
+    {
+      "productId": "accidents",
+      "locale": "ar",
+      "route": "personal-accident-insurance/user-nationality",
+      "entryRoute": "personal-accident-insurance/flow",
+      "title": "إختر جنسيتك | QIC",
+      "htmlKey": "accidents/ar-user-nationality.html",
+      "styleHref": "/qic-pages/accidents-flow-user-nationality.css",
+      "sourceUrl": "https://qic.online/ar/personal-accident-insurance/user-nationality",
+      "sourceUrls": [
+        "https://qic.online/ar/personal-accident-insurance/user-nationality",
+        "https://static.qic.online/apps/pabfront/efc64e06/js/5582.50ca8add.js"
+      ],
+      "blocker": "متابعة الجنسية تفتح بيانات البطاقة المحلية دون تمرير أو حفظ أو إرسال الاختيار؛ لا تحقق هوية حي أو عرض أو دفع أو إصدار.",
+      "entry": false,
+      "provenance": "observed",
+      "previousRoute": "personal-accident-insurance/user-gender",
+      "nextRoute": "personal-accident-insurance/user-id",
+      "missingRuntime": [
+        "Source public nationality options/codes/flags and locale-specific order, 75%/62% progress, search and validation are local frontend behavior only.",
+        "No gender, nationality, name or birth date is carried in URLs, saved or submitted; source setNationalityCode/loadNextPage runtime is never executed.",
+        "Continuation opens the captured local QID page only; insurance-period, members, quote/payment/issuance stages remain untransferred."
+      ]
+    },
+    {
+      "productId": "accidents",
+      "locale": "en",
+      "route": "personal-accident-insurance/user-nationality",
+      "entryRoute": "personal-accident-insurance/flow",
+      "title": "Select Your Nationality | QIC",
+      "htmlKey": "accidents/en-user-nationality.html",
+      "styleHref": "/qic-pages/accidents-flow-user-nationality.css",
+      "sourceUrl": "https://qic.online/en/personal-accident-insurance/user-nationality",
+      "sourceUrls": [
+        "https://qic.online/en/personal-accident-insurance/user-nationality",
+        "https://static.qic.online/apps/pabfront/efc64e06/js/5582.50ca8add.js"
+      ],
+      "blocker": "Nationality Proceed opens local QID details without carrying, saving or submitting the choice; no live identity verification, quote, payment or issuance.",
+      "entry": false,
+      "provenance": "observed",
+      "previousRoute": "personal-accident-insurance/user-gender",
+      "nextRoute": "personal-accident-insurance/user-id",
+      "missingRuntime": [
+        "Source public nationality options/codes/flags and locale-specific order, 75%/62% progress, search and validation are local frontend behavior only.",
+        "No gender, nationality, name or birth date is carried in URLs, saved or submitted; source setNationalityCode/loadNextPage runtime is never executed.",
+        "Continuation opens the captured local QID page only; insurance-period, members, quote/payment/issuance stages remain untransferred."
+      ]
+    },
+    {
+      "productId": "accidents",
+      "locale": "ar",
+      "route": "personal-accident-insurance/user-id",
+      "entryRoute": "personal-accident-insurance/flow",
+      "title": "أدخل بيانات البطاقة القطرية الخاصة بك",
+      "htmlKey": "accidents/ar-user-id.html",
+      "styleHref": "/qic-pages/accidents-flow-user-id.css",
+      "sourceUrl": "https://qic.online/ar/personal-accident-insurance/user-id",
+      "sourceUrls": [
+        "https://qic.online/ar/personal-accident-insurance/user-id",
+        "https://static.qic.online/apps/pabfront/efc64e06/js/4446.3a567deb.js"
+      ],
+      "blocker": "تحقق صيغة محلي فقط؛ العائلة تفتح الأعضاء والفردي يفتح فترة التأمين المنقولة. لا خدمة هوية أو إرسال أو عروض/دفع/إصدار.",
+      "entry": false,
+      "provenance": "observed",
+      "previousRoute": "personal-accident-insurance/user-nationality",
+      "missingRuntime": [
+        "Native QID syntax/date/help controls remain local only. Accepted primary fields are cloned into same-language temporary RAM for the members summary, never URLs/history/storage/logging/transport.",
+        "No source getuserdatabycivilid, verification loader, setUserQid or service callback is executed. An explicitly selected individual branch opens the captured local start-date page; family/current-reference opens members.",
+        "Family members check/add/edit/inline-delete UI is local; contact-details, quote, payment and issuance remain untransferred."
+      ],
+      "nextRoute": "personal-accident-insurance/members"
+    },
+    {
+      "productId": "accidents",
+      "locale": "en",
+      "route": "personal-accident-insurance/user-id",
+      "entryRoute": "personal-accident-insurance/flow",
+      "title": "Enter your QID details",
+      "htmlKey": "accidents/en-user-id.html",
+      "styleHref": "/qic-pages/accidents-flow-user-id.css",
+      "sourceUrl": "https://qic.online/en/personal-accident-insurance/user-id",
+      "sourceUrls": [
+        "https://qic.online/en/personal-accident-insurance/user-id",
+        "https://static.qic.online/apps/pabfront/efc64e06/js/4446.3a567deb.js"
+      ],
+      "blocker": "Local syntax only; family opens members and individual opens captured Insurance Period. No identity service, submission, quote, payment or issuance.",
+      "entry": false,
+      "provenance": "observed",
+      "previousRoute": "personal-accident-insurance/user-nationality",
+      "missingRuntime": [
+        "Native QID syntax/date/help controls remain local only. Accepted primary fields are cloned into same-language temporary RAM for the members summary, never URLs/history/storage/logging/transport.",
+        "No source getuserdatabycivilid, verification loader, setUserQid or service callback is executed. An explicitly selected individual branch opens the captured local start-date page; family/current-reference opens members.",
+        "Family members check/add/edit/inline-delete UI is local; contact-details, quote, payment and issuance remain untransferred."
+      ],
+      "nextRoute": "personal-accident-insurance/members"
+    },
+    {
+      "productId": "car",
+      "locale": "ar",
+      "route": "car-insurance/flow/chassis-number",
+      "entryRoute": "car-insurance/flow",
+      "title": "بيانات سيارتك",
+      "htmlKey": "car/ar-chassis-number.html",
+      "styleHref": "/qic-pages/car-flow-chassis-number-ar.css",
+      "sourceUrl": "https://qic.online/ar/car-insurance/flow/chassis-number",
+      "blocker": "واجهة محلية بلا إرسال بيانات أو استعلام عميل.",
+      "entry": false
+    },
+    {
+      "productId": "car",
+      "locale": "ar",
+      "route": "car-insurance/flow/insured-info",
+      "entryRoute": "car-insurance/flow",
+      "title": "أدخل البيانات",
+      "htmlKey": "car/observed-ar-insured-personal.html",
+      "styleHref": "/qic-pages/car-observed-insured-company-ar.css",
+      "sourceUrl": "https://qic.online/ar/car-insurance/flow/insured-info",
+      "sourceUrls": [
+        "https://qic.online/ar/car-insurance/flow/insured-info",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-CZMg_Ye4.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PlateNumberInput-2axXN7u_.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/EmailInput-NvnZFBqy.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/QuestionButton-0Oy6GGeD.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/InsuredInfoPage-DfSGAOiO.css"
+      ],
+      "blocker": "فرع الفرد مرصود ومنقح؛ رقم البطاقة يُعبأ محلياً من الذاكرة فقط وكل القيم الأخرى فارغة ولا إرسال أو تحقق عميل.",
+      "entry": false,
+      "provenance": "observed",
+      "missingRuntime": [
+        "No user identifier, expiry date, email or VIN from the source is copied, transmitted or saved.",
+        "Local ordinary validation/navigation are not QIC insuredInfo submission, active-policy lookup, live quote retrieval, payment or issuance."
+      ],
+      "previousRoute": "car-insurance/flow/plate-number",
+      "nextRoute": "car-insurance/flow/policy-date",
+      "variantKey": "personal",
+      "variantLabel": "فرد — مرصود",
+      "variants": [
+        {
+          "key": "company",
+          "label": "شركة — مرصود",
+          "htmlKey": "car/observed-ar-insured-company.html",
+          "styleHref": "/qic-pages/car-observed-insured-company-ar.css",
+          "provenance": "observed",
+          "blocker": "فرع شركة مرصود منقح؛ كل القيم فارغة ولا إرسال أو تحقق عميل. فرع الفرد البديل قالب عام وليس مرصوداً.",
+          "sourceUrls": [
+            "https://qic.online/ar/car-insurance/flow/insured-info",
+            "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-CZMg_Ye4.css",
+            "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PlateNumberInput-2axXN7u_.css",
+            "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/EmailInput-NvnZFBqy.css",
+            "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/QuestionButton-0Oy6GGeD.css",
+            "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/InsuredInfoPage-DfSGAOiO.css"
+          ],
+          "missingRuntime": [
+            "No user/company identifier, name, email or VIN from the source is copied, transmitted or saved.",
+            "Individual customer lookup, identity expiry/gender/full-name branches remain unobserved; the existing public template is an explicit local display alternative only.",
+            "Local ordinary validation/navigation are not QIC insuredInfo submission, active-policy lookup, live quote retrieval, payment or issuance."
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "car",
+      "locale": "ar",
+      "route": "car-insurance/flow/more-details",
+      "entryRoute": "car-insurance/flow",
+      "title": "معلومات إضافية",
+      "htmlKey": "car/ar-more-details.html",
+      "styleHref": "/qic-pages/car-flow-more-details-ar.css",
+      "sourceUrl": "https://qic.online/ar/car-insurance/flow/more-details",
+      "blocker": "واجهة محلية بلا إرسال بيانات أو استعلام عميل.",
+      "entry": false
+    },
+    {
+      "productId": "car",
+      "locale": "ar",
+      "route": "car-insurance/flow/phone",
+      "entryRoute": "car-insurance/flow",
+      "title": "🚗 Car Insurance in 2 Mins / Get a QIC Quote",
+      "htmlKey": "car/ar-phone.html",
+      "styleHref": "/qic-pages/car-flow-phone-ar.css",
+      "sourceUrl": "https://qic.online/ar/car-insurance/flow/phone",
+      "blocker": "الشاشات التالية غير مكتملة دون مرجع إضافي؛ لا إرسال بيانات.",
+      "entry": true,
+      "sourceFailures": []
+    },
+    {
+      "productId": "car",
+      "locale": "ar",
+      "route": "car-insurance/flow/plans",
+      "entryRoute": "car-insurance/flow",
+      "title": "إختر نوع التأمين",
+      "htmlKey": "car/observed-ar-plans.html",
+      "styleHref": "/qic-pages/car-observed-plans-ar.css",
+      "sourceUrl": "https://qic.online/ar/car-insurance/flow/plans",
+      "sourceUrls": [
+        "https://qic.online/ar/car-insurance/flow/plans",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/TariffsPage-DYJzr5oW.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/TariffsPage-CCGHo4Jg.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-X2LgJmRT.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/BadgeFree-CZrGT2jc.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/Quote.utils-CBcMNpGF.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/numbers-YV84sXQR.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/price-DAQDXRG4.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/TooltipQC-7K5Tp-tt.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/CarLoader-CGab9czl.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PhoneInput.vue_vue_type_script_setup_true_lang-BCaE1WBx.js"
+      ],
+      "blocker": "خطط مرصودة مع حذف القيم الخاصة؛ لا تسعير حي أو إرسال بيانات.",
+      "entry": false,
+      "provenance": "observed",
+      "missingRuntime": [
+        "Observed offer structure is one source case, not a complete all-vehicle tariff model.",
+        "Premiums, installments amounts, rewards and vehicle value are intentionally omitted; on-demand provider pricing is not connected.",
+        "Selecting or recalculating a quote and continuing purchase are not performed by the local UI."
+      ],
+      "previousRoute": "car-insurance/flow/more-details",
+      "nextRoute": "car-insurance/flow/select-insurance-plan"
+    },
+    {
+      "productId": "car",
+      "locale": "ar",
+      "route": "car-insurance/flow/plate-number",
+      "entryRoute": "car-insurance/flow",
+      "title": "أدخل رقم اللوحة",
+      "htmlKey": "car/observed-ar-plate-number.html",
+      "styleHref": "/qic-pages/car-flow-plate-number-ar.css",
+      "sourceUrl": "https://qic.online/ar/car-insurance/flow/plate-number",
+      "blocker": "شاشة مرصودة منقحة بلا إرسال رقم لوحة أو بحث عميل؛ خيارات نوع اللوحة الأخرى ونتائج الخدمة غير منقولة.",
+      "entry": false,
+      "provenance": "observed",
+      "previousRoute": "car-insurance/flow/select-insurance-plan",
+      "nextRoute": "car-insurance/flow/insured-info",
+      "missingRuntime": [
+        "Observed branch exposes no plate-type select. Other branches depend on getPlateTypes(vehicleTypeId,vehicleUsageId) and current-year registration.",
+        "Validation operates locally only; plate lookup, identifier submission, quotes, customer, payment and issuance remain unconnected."
+      ]
+    },
+    {
+      "productId": "car",
+      "locale": "ar",
+      "route": "car-insurance/flow/policy-date",
+      "entryRoute": "car-insurance/flow",
+      "title": "حدد تاريخ بدء التأمين",
+      "htmlKey": "car/observed-ar-policy-date.html",
+      "styleHref": "/qic-pages/car-observed-policy-date-ar.css",
+      "sourceUrl": "https://qic.online/ar/car-insurance/flow/policy-date",
+      "sourceUrls": [
+        "https://qic.online/ar/car-insurance/flow/policy-date",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-CZMg_Ye4.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/EmailInput-NvnZFBqy.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/QuestionButton-0Oy6GGeD.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/InsuredInfoPage-DfSGAOiO.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PolicyDatePage-BtMaF2ic.css"
+      ],
+      "blocker": "تقويم مرصود منقح مع قوائم الأشهر والسنوات وقواعد محلية فقط؛ لا تاريخ المستخدم أو saveDate أو عرض/شراء.",
+      "entry": false,
+      "provenance": "observed",
+      "missingRuntime": [
+        "Captured selected/end dates were removed; only local today..today+30 new-policy branch is interactive.",
+        "Policy-date submission, existing-policy bounds, pricing, final offers and purchase are not reproduced."
+      ],
+      "previousRoute": "car-insurance/flow/insured-info",
+      "nextRoute": "car-insurance/flow/quote"
+    },
+    {
+      "productId": "car",
+      "locale": "ar",
+      "route": "car-insurance/flow/quote",
+      "entryRoute": "car-insurance/flow",
+      "title": "عرض سعرك",
+      "htmlKey": "car/observed-ar-quote-comp.html",
+      "styleHref": "/qic-pages/car-observed-quote-ar.css",
+      "sourceUrl": "https://qic.online/ar/car-insurance/flow/quote",
+      "sourceUrls": [
+        "https://qic.online/ar/car-insurance/flow/quote",
+        "https://qic.online/ar/car-insurance/flow/select-insurance-plan"
+      ],
+      "blocker": "صفحة العرض المرصودة من الأصل؛ القيم من مدخلاتك في الذاكرة فقط ولا يتم دفع أو إرسال.",
+      "entry": false,
+      "provenance": "observed",
+      "missingRuntime": [
+        "Quote retrieval, payment processing, policy issue and terms-document services are not performed; values come from the choices typed earlier in this visit (kept in memory only) and the local price formula.",
+        "Apple Pay / Google Pay / Buy now only show a local notice; nothing is paid, stored or sent."
+      ],
+      "previousRoute": "car-insurance/flow/policy-date",
+      "variantKey": "summary",
+      "variantLabel": "الملخص — شامل",
+      "variants": [
+        {
+          "key": "tpl",
+          "label": "الملخص — ضد الغير",
+          "htmlKey": "car/observed-ar-quote-tpl.html",
+          "styleHref": "/qic-pages/car-observed-quote-ar.css",
+          "provenance": "observed",
+          "blocker": "صفحة العرض المرصودة من الأصل؛ القيم من مدخلاتك في الذاكرة فقط ولا يتم دفع أو إرسال.",
+          "sourceUrls": [
+            "https://qic.online/ar/car-insurance/flow/quote",
+            "https://qic.online/ar/car-insurance/flow/select-insurance-plan"
+          ],
+          "missingRuntime": [
+            "Quote retrieval, payment processing, policy issue and terms-document services are not performed; values come from the choices typed earlier in this visit (kept in memory only) and the local price formula.",
+            "Apple Pay / Google Pay / Buy now only show a local notice; nothing is paid, stored or sent."
+          ]
+        },
+        {
+          "key": "tplplus",
+          "label": "الملخص — ضد الغير بلس",
+          "htmlKey": "car/observed-ar-quote-tplplus.html",
+          "styleHref": "/qic-pages/car-observed-quote-ar.css",
+          "provenance": "observed",
+          "blocker": "صفحة العرض المرصودة من الأصل؛ القيم من مدخلاتك في الذاكرة فقط ولا يتم دفع أو إرسال.",
+          "sourceUrls": [
+            "https://qic.online/ar/car-insurance/flow/quote",
+            "https://qic.online/ar/car-insurance/flow/select-insurance-plan"
+          ],
+          "missingRuntime": [
+            "Quote retrieval, payment processing, policy issue and terms-document services are not performed; values come from the choices typed earlier in this visit (kept in memory only) and the local price formula.",
+            "Apple Pay / Google Pay / Buy now only show a local notice; nothing is paid, stored or sent."
+          ]
+        },
+        {
+          "key": "load-error",
+          "label": "خطأ تحميل — مرصود",
+          "htmlKey": "car/observed-ar-quote-load-error.html",
+          "styleHref": "/qic-pages/car-quote-load-error-ar.css",
+          "provenance": "observed",
+          "blocker": "حالة خطأ المصدر المرصودة؛ لا إعادة تسعير أو سجلات خطأ أو تواصل من النسخة.",
+          "sourceUrls": ["https://qic.online/ar/car-insurance/flow/quote"],
+          "missingRuntime": [
+            "Actual source returned error before summary loading; details and quote retries were not opened or submitted.",
+            "English labels derive from public i18n, not a live English quote reload.",
+            "No pricing/payment/private application data is available in this branch."
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "car",
+      "locale": "ar",
+      "route": "car-insurance/flow/select-insurance-plan",
+      "entryRoute": "car-insurance/flow",
+      "title": "إختر نوع التأمين",
+      "htmlKey": "car/recovered-ar-select-insurance-plan.html",
+      "styleHref": "/qic-pages/recovered-car-ar-select-insurance-plan.css",
+      "sourceUrl": "https://qic.online/ar/car-insurance/flow/select-insurance-plan",
+      "sourceUrls": [
+        "https://qic.online/ar/car-insurance/flow/select-insurance-plan",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/SelectDeductiblePage-BadJT76G.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/SelectDeductiblePage-Cohfol00.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-X2LgJmRT.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/BadgeFree-CZrGT2jc.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/not-included-hCH2EFMy.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/numbers-YV84sXQR.js"
+      ],
+      "blocker": "قالب واجهة عام مستعاد؛ لا خدمة تأمين أو تسعير أو إرسال بيانات.",
+      "entry": false,
+      "provenance": "public-template",
+      "missingRuntime": [
+        "Comprehensive tariffs, deductible tabs, selected deductible amount, discounts, and included covers are runtime-only and omitted.",
+        "The original quote lookup, analytics, submit, and next-step service calls are not enabled.",
+        "The exact source flow progress/skip state is runtime-dependent; the copied shell progress is hidden rather than showing an incorrect percentage."
+      ],
+      "previousRoute": "car-insurance/flow/plans",
+      "nextRoute": "car-insurance/flow/plate-number"
+    },
+    {
+      "productId": "car",
+      "locale": "en",
+      "route": "car-insurance/flow/chassis-number",
+      "entryRoute": "car-insurance/flow",
+      "title": "Your car details",
+      "htmlKey": "car/en-chassis-number.html",
+      "styleHref": "/qic-pages/car-flow-chassis-number-en.css",
+      "sourceUrl": "https://qic.online/en/car-insurance/flow/chassis-number",
+      "blocker": "Local UI only; no form submission or customer lookup.",
+      "entry": false
+    },
+    {
+      "productId": "car",
+      "locale": "en",
+      "route": "car-insurance/flow/insured-info",
+      "entryRoute": "car-insurance/flow",
+      "title": "Fill in the information",
+      "htmlKey": "car/observed-en-insured-personal.html",
+      "styleHref": "/qic-pages/car-observed-insured-company-en.css",
+      "sourceUrl": "https://qic.online/en/car-insurance/flow/insured-info",
+      "sourceUrls": [
+        "https://qic.online/en/car-insurance/flow/insured-info",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-CZMg_Ye4.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/EmailInput-NvnZFBqy.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/QuestionButton-0Oy6GGeD.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/InsuredInfoPage-DfSGAOiO.css"
+      ],
+      "blocker": "Sanitized observed individual branch; the QID is prefilled from memory only, all other values blank, no submission/customer lookup.",
+      "entry": false,
+      "provenance": "observed",
+      "missingRuntime": [
+        "No user identifier, expiry date, email or VIN from the source is copied, transmitted or saved.",
+        "Local ordinary validation/navigation are not QIC insuredInfo submission, active-policy lookup, live quote retrieval, payment or issuance."
+      ],
+      "previousRoute": "car-insurance/flow/plate-number",
+      "nextRoute": "car-insurance/flow/policy-date",
+      "variantKey": "personal",
+      "variantLabel": "Individual — observed",
+      "variants": [
+        {
+          "key": "company",
+          "label": "Company — observed",
+          "htmlKey": "car/observed-en-insured-company.html",
+          "styleHref": "/qic-pages/car-observed-insured-company-en.css",
+          "provenance": "observed",
+          "blocker": "Sanitized observed company branch; blank values and no submission/customer lookup. The individual alternative is a public template, not observed.",
+          "sourceUrls": [
+            "https://qic.online/en/car-insurance/flow/insured-info",
+            "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-CZMg_Ye4.css",
+            "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/EmailInput-NvnZFBqy.css",
+            "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/QuestionButton-0Oy6GGeD.css",
+            "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/InsuredInfoPage-DfSGAOiO.css"
+          ],
+          "missingRuntime": [
+            "No user/company identifier, name, email or VIN from the source is copied, transmitted or saved.",
+            "Individual customer lookup, identity expiry/gender/full-name branches remain unobserved; the existing public template is an explicit local display alternative only.",
+            "Local ordinary validation/navigation are not QIC insuredInfo submission, active-policy lookup, live quote retrieval, payment or issuance."
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "car",
+      "locale": "en",
+      "route": "car-insurance/flow/more-details",
+      "entryRoute": "car-insurance/flow",
+      "title": "More details",
+      "htmlKey": "car/en-more-details.html",
+      "styleHref": "/qic-pages/car-flow-more-details-en.css",
+      "sourceUrl": "https://qic.online/en/car-insurance/flow/more-details",
+      "blocker": "Local UI only; no form submission or customer lookup.",
+      "entry": false
+    },
+    {
+      "productId": "car",
+      "locale": "en",
+      "route": "car-insurance/flow/phone",
+      "entryRoute": "car-insurance/flow",
+      "title": "🚗 Car Insurance in 2 Mins / Get a QIC Quote",
+      "htmlKey": "car/en-phone.html",
+      "styleHref": "/qic-pages/car-flow-phone-en.css",
+      "sourceUrl": "https://qic.online/en/car-insurance/flow/phone",
+      "blocker": "Following screens are incomplete without additional reference; no data is sent.",
+      "entry": true,
+      "sourceFailures": []
+    },
+    {
+      "productId": "car",
+      "locale": "en",
+      "route": "car-insurance/flow/plans",
+      "entryRoute": "car-insurance/flow",
+      "title": "Select plan",
+      "htmlKey": "car/observed-en-plans.html",
+      "styleHref": "/qic-pages/car-observed-plans-en.css",
+      "sourceUrl": "https://qic.online/en/car-insurance/flow/plans",
+      "sourceUrls": [
+        "https://qic.online/en/car-insurance/flow/plans",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/TariffsPage-DYJzr5oW.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/TariffsPage-CCGHo4Jg.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-X2LgJmRT.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/BadgeFree-CZrGT2jc.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/Quote.utils-CBcMNpGF.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/numbers-YV84sXQR.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/price-DAQDXRG4.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/TooltipQC-7K5Tp-tt.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/CarLoader-CGab9czl.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PhoneInput.vue_vue_type_script_setup_true_lang-BCaE1WBx.js"
+      ],
+      "blocker": "Observed plans with private values removed; no live pricing or data submission.",
+      "entry": false,
+      "provenance": "observed",
+      "missingRuntime": [
+        "Observed offer structure is one source case, not a complete all-vehicle tariff model.",
+        "Premiums, installments amounts, rewards and vehicle value are intentionally omitted; on-demand provider pricing is not connected.",
+        "Selecting or recalculating a quote and continuing purchase are not performed by the local UI."
+      ],
+      "previousRoute": "car-insurance/flow/more-details",
+      "nextRoute": "car-insurance/flow/select-insurance-plan"
+    },
+    {
+      "productId": "car",
+      "locale": "en",
+      "route": "car-insurance/flow/plate-number",
+      "entryRoute": "car-insurance/flow",
+      "title": "Enter plate number",
+      "htmlKey": "car/observed-en-plate-number.html",
+      "styleHref": "/qic-pages/car-flow-plate-number-en.css",
+      "sourceUrl": "https://qic.online/en/car-insurance/flow/plate-number",
+      "blocker": "Sanitized observed screen; no plate submission or customer lookup. Other plate-type branches and service results are not copied.",
+      "entry": false,
+      "provenance": "observed",
+      "previousRoute": "car-insurance/flow/select-insurance-plan",
+      "nextRoute": "car-insurance/flow/insured-info",
+      "missingRuntime": [
+        "Observed branch exposes no plate-type select. Other branches depend on getPlateTypes(vehicleTypeId,vehicleUsageId) and current-year registration.",
+        "Validation operates locally only; plate lookup, identifier submission, quotes, customer, payment and issuance remain unconnected."
+      ]
+    },
+    {
+      "productId": "car",
+      "locale": "en",
+      "route": "car-insurance/flow/policy-date",
+      "entryRoute": "car-insurance/flow",
+      "title": "Select policy start date",
+      "htmlKey": "car/observed-en-policy-date.html",
+      "styleHref": "/qic-pages/car-observed-policy-date-en.css",
+      "sourceUrl": "https://qic.online/en/car-insurance/flow/policy-date",
+      "sourceUrls": [
+        "https://qic.online/en/car-insurance/flow/policy-date",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-CZMg_Ye4.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PolicyDatePage-BtMaF2ic.css"
+      ],
+      "blocker": "Sanitized observed calendar with month/year lists and local rules only; no source-selected date, saveDate, quote or purchase.",
+      "entry": false,
+      "provenance": "observed",
+      "missingRuntime": [
+        "Captured selected/end dates were removed; only local today..today+30 new-policy branch is interactive.",
+        "Policy-date submission, existing-policy bounds, pricing, final offers and purchase are not reproduced."
+      ],
+      "previousRoute": "car-insurance/flow/insured-info",
+      "nextRoute": "car-insurance/flow/quote"
+    },
+    {
+      "productId": "car",
+      "locale": "en",
+      "route": "car-insurance/flow/quote",
+      "entryRoute": "car-insurance/flow",
+      "title": "Your quote",
+      "htmlKey": "car/observed-en-quote-comp.html",
+      "styleHref": "/qic-pages/car-observed-quote-en.css",
+      "sourceUrl": "https://qic.online/en/car-insurance/flow/quote",
+      "sourceUrls": [
+        "https://qic.online/en/car-insurance/flow/quote",
+        "https://qic.online/en/car-insurance/flow/select-insurance-plan"
+      ],
+      "blocker": "صفحة العرض المرصودة من الأصل؛ القيم من مدخلاتك في الذاكرة فقط ولا يتم دفع أو إرسال.",
+      "entry": false,
+      "provenance": "observed",
+      "missingRuntime": [
+        "Quote retrieval, payment processing, policy issue and terms-document services are not performed; values come from the choices typed earlier in this visit (kept in memory only) and the local price formula.",
+        "Apple Pay / Google Pay / Buy now only show a local notice; nothing is paid, stored or sent."
+      ],
+      "previousRoute": "car-insurance/flow/policy-date",
+      "variantKey": "summary",
+      "variantLabel": "الملخص — شامل",
+      "variants": [
+        {
+          "key": "tpl",
+          "label": "الملخص — ضد الغير",
+          "htmlKey": "car/observed-en-quote-tpl.html",
+          "styleHref": "/qic-pages/car-observed-quote-en.css",
+          "provenance": "observed",
+          "blocker": "صفحة العرض المرصودة من الأصل؛ القيم من مدخلاتك في الذاكرة فقط ولا يتم دفع أو إرسال.",
+          "sourceUrls": [
+            "https://qic.online/en/car-insurance/flow/quote",
+            "https://qic.online/en/car-insurance/flow/select-insurance-plan"
+          ],
+          "missingRuntime": [
+            "Quote retrieval, payment processing, policy issue and terms-document services are not performed; values come from the choices typed earlier in this visit (kept in memory only) and the local price formula.",
+            "Apple Pay / Google Pay / Buy now only show a local notice; nothing is paid, stored or sent."
+          ]
+        },
+        {
+          "key": "tplplus",
+          "label": "الملخص — ضد الغير بلس",
+          "htmlKey": "car/observed-en-quote-tplplus.html",
+          "styleHref": "/qic-pages/car-observed-quote-en.css",
+          "provenance": "observed",
+          "blocker": "صفحة العرض المرصودة من الأصل؛ القيم من مدخلاتك في الذاكرة فقط ولا يتم دفع أو إرسال.",
+          "sourceUrls": [
+            "https://qic.online/en/car-insurance/flow/quote",
+            "https://qic.online/en/car-insurance/flow/select-insurance-plan"
+          ],
+          "missingRuntime": [
+            "Quote retrieval, payment processing, policy issue and terms-document services are not performed; values come from the choices typed earlier in this visit (kept in memory only) and the local price formula.",
+            "Apple Pay / Google Pay / Buy now only show a local notice; nothing is paid, stored or sent."
+          ]
+        },
+        {
+          "key": "load-error",
+          "label": "Load error — source i18n-derived",
+          "htmlKey": "car/recovered-en-quote-load-error.html",
+          "styleHref": "/qic-pages/car-quote-load-error-en.css",
+          "provenance": "public-template",
+          "blocker": "Observed Arabic error structure with public English source copy; no quote retry, error logs or contact from this preview.",
+          "sourceUrls": ["https://qic.online/ar/car-insurance/flow/quote"],
+          "missingRuntime": [
+            "Actual source returned error before summary loading; details and quote retries were not opened or submitted.",
+            "English labels derive from public i18n, not a live English quote reload.",
+            "No pricing/payment/private application data is available in this branch."
+          ]
+        }
+      ]
+    },
+    {
+      "productId": "car",
+      "locale": "en",
+      "route": "car-insurance/flow/select-insurance-plan",
+      "entryRoute": "car-insurance/flow",
+      "title": "Select plan",
+      "htmlKey": "car/recovered-en-select-insurance-plan.html",
+      "styleHref": "/qic-pages/recovered-car-en-select-insurance-plan.css",
+      "sourceUrl": "https://qic.online/en/car-insurance/flow/select-insurance-plan",
+      "sourceUrls": [
+        "https://qic.online/en/car-insurance/flow/select-insurance-plan",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/SelectDeductiblePage-BadJT76G.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/SelectDeductiblePage-Cohfol00.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-X2LgJmRT.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/BadgeFree-CZrGT2jc.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/not-included-hCH2EFMy.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/numbers-YV84sXQR.js"
+      ],
+      "blocker": "Recovered public UI template; no insurance, pricing or data submission service.",
+      "entry": false,
+      "provenance": "public-template",
+      "missingRuntime": [
+        "Comprehensive tariffs, deductible tabs, selected deductible amount, discounts, and included covers are runtime-only and omitted.",
+        "The original quote lookup, analytics, submit, and next-step service calls are not enabled.",
+        "The exact source flow progress/skip state is runtime-dependent; the copied shell progress is hidden rather than showing an incorrect percentage."
+      ],
+      "previousRoute": "car-insurance/flow/plans",
+      "nextRoute": "car-insurance/flow/plate-number"
+    },
+    {
+      "productId": "golf",
+      "locale": "ar",
+      "route": "golf-insurance/flow",
+      "entryRoute": "golf-insurance/flow",
+      "title": "QIC Insured | Golf Insurance",
+      "htmlKey": "golf/ar-form.html",
+      "styleHref": "/qic-pages/golf-flow-form-ar.css",
+      "sourceUrl": "https://www.qic-insured.com/Online/GolfInsurance.do",
+      "blocker": "الشاشات التالية غير مكتملة دون مرجع إضافي؛ لا إرسال بيانات.",
+      "entry": true,
+      "sourceFailures": [
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_boat_b.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_boat_b.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_boat_w.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_boat_w.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_car_b.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_car_b.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_car_w.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_car_w.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_Motorcycle_b.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_Motorcycle_b.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_Motorcycle_w.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_Motorcycle_w.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_flight_b.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_flight_b.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_flight_w.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_flight_w.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_Home_b.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_Home_b.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_Home_w.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_Home_w.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_boat_b.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_boat_b.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_boat_w.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_boat_w.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/products/boat_icon_thumb.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/products/boat_icon_thumb.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/products/yatch_icon_thumb.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/products/yatch_icon_thumb.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/plus.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/plus.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/oman_Home_Insurance_banner.jpg",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/oman_Home_Insurance_banner.jpg"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/oman_Home_Insurance_banner.jpg",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/oman_Home_Insurance_banner.jpg"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/motor_banner_image.jpg",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/motor_banner_image.jpg"
+        }
+      ]
+    },
+    {
+      "productId": "golf",
+      "locale": "en",
+      "route": "golf-insurance/flow",
+      "entryRoute": "golf-insurance/flow",
+      "title": "QIC Insured | Golf Insurance",
+      "htmlKey": "golf/en-form.html",
+      "styleHref": "/qic-pages/golf-flow-form-en.css",
+      "sourceUrl": "https://www.qic-insured.com/Online/GolfInsurance.do",
+      "blocker": "Following screens are incomplete without additional reference; no data is sent.",
+      "entry": true,
+      "sourceFailures": [
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_boat_b.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_boat_b.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_boat_w.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_boat_w.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_car_b.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_car_b.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_car_w.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_car_w.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_Motorcycle_b.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_Motorcycle_b.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_Motorcycle_w.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_Motorcycle_w.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_flight_b.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_flight_b.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_flight_w.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_flight_w.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_Home_b.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_Home_b.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_Home_w.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_Home_w.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_boat_b.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_boat_b.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_boat_w.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_boat_w.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/products/boat_icon_thumb.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/products/boat_icon_thumb.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/products/yatch_icon_thumb.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/products/yatch_icon_thumb.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/plus.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/plus.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/oman_Home_Insurance_banner.jpg",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/oman_Home_Insurance_banner.jpg"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/oman_Home_Insurance_banner.jpg",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/oman_Home_Insurance_banner.jpg"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/motor_banner_image.jpg",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/motor_banner_image.jpg"
+        }
+      ]
+    },
+    {
+      "productId": "hotels",
+      "locale": "ar",
+      "route": "travel/hotels/qatar/doha",
+      "entryRoute": "travel/hotels/flow",
+      "title": "فنادق في الدوحة | قطر للتأمين",
+      "htmlKey": "hotels/ar-results.html",
+      "styleHref": "/qic-pages/hotels-flow-results-ar.css",
+      "sourceUrl": "https://qic.online/ar/travel/hotels/qatar/doha?checkin_date=2026-12-02&checkout_date=2026-12-04&qty_adults=2&qty_children=0",
+      "blocker": "هذه لقطة عامة مؤرخة بتاريخ 18 نوفمبر 2026 لإقامة 2–4 ديسمبر 2026؛ الأسعار والتوفر والحجز الحالي غير مربوطين، ولا تُرسل هذه النسخة بيانات.",
+      "entry": true,
+      "sourceFailures": []
+    },
+    {
+      "productId": "hotels",
+      "locale": "ar",
+      "route": "travel/hotels/qatar/doha/saraya-corniche-hotel-XNxTtFChG1TJ",
+      "entryRoute": "travel/hotels/flow",
+      "title": "فندق سرايا الكورنيش — فندق 5 نجوم في الدوحة | قطر للتأمين",
+      "htmlKey": "hotels/ar-saraya-details.html",
+      "styleHref": "/qic-pages/hotels-flow-saraya-details-ar.css",
+      "sourceUrl": "https://qic.online/ar/travel/hotels/qatar/doha/saraya-corniche-hotel-XNxTtFChG1TJ?checkin_date=2026-12-02&checkout_date=2026-12-04&qty_adults=2&qty_children=0",
+      "blocker": "هذه لقطة عامة مؤرخة بتاريخ 18 نوفمبر 2026 لإقامة 2–4 ديسمبر 2026؛ الأسعار والتوفر والحجز الحالي غير مربوطين، ولا تُرسل هذه النسخة بيانات.",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "hotels",
+      "locale": "ar",
+      "route": "travel/hotels/qatar/doha/the-avenue-hotel-XN7C5ZuzpO0l",
+      "entryRoute": "travel/hotels/flow",
+      "title": "فندق ذا أفينيو — فندق 5 نجوم في الدوحة | قطر للتأمين",
+      "htmlKey": "hotels/ar-hotel-details.html",
+      "styleHref": "/qic-pages/hotels-flow-hotel-details-ar.css",
+      "sourceUrl": "https://qic.online/ar/travel/hotels/qatar/doha/the-avenue-hotel-XN7C5ZuzpO0l?checkin_date=2026-11-20&checkout_date=2026-11-22&qty_adults=2&qty_children=0",
+      "blocker": "الشاشات التالية غير مكتملة دون مرجع إضافي؛ لا إرسال بيانات.",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "hotels",
+      "locale": "en",
+      "route": "travel/hotels/qatar/doha/the-avenue-hotel-XN7C5ZuzpO0l",
+      "entryRoute": "travel/hotels/flow",
+      "title": "hotels",
+      "htmlKey": "hotels/en-hotel-details.html",
+      "styleHref": "/qic-pages/hotels-flow-hotel-details-en.css",
+      "sourceUrl": "https://qic.online/en/travel/hotels/qatar/doha/the-avenue-hotel-XN7C5ZuzpO0l?checkin_date=2026-11-20&checkout_date=2026-11-22&qty_adults=2&qty_children=0",
+      "blocker": "Following screens are incomplete without additional reference; no data is sent.",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "life-health",
+      "locale": "ar",
+      "route": "life-classic",
+      "entryRoute": "life-health-protection/flow",
+      "title": "تأمين كلاسيك | خطة تأمين على الحياة وتوفير في قطر | قطر للتأمين",
+      "htmlKey": "life-health/ar-classic.html",
+      "styleHref": "/qic-pages/life-health-flow-classic-ar.css",
+      "sourceUrl": "https://qic.online/ar/life-classic",
+      "blocker": "ينتقل التحقق المحلي إلى شاشة خطط مرجعية فقط؛ لا إرسال بيانات أو تسعير حي.",
+      "nextRoute": "life-classic/flow/plans",
+      "entry": true,
+      "sourceFailures": []
+    },
+    {
+      "productId": "life-health",
+      "locale": "en",
+      "route": "life-classic",
+      "entryRoute": "life-health-protection/flow",
+      "title": "Life Classic | Life Insurance & Savings Plan in Qatar | QIC",
+      "htmlKey": "life-health/en-classic.html",
+      "styleHref": "/qic-pages/life-health-flow-classic-en.css",
+      "sourceUrl": "https://qic.online/en/life-classic",
+      "blocker": "Local validation opens a reference plans screen only; no data submission or live pricing.",
+      "nextRoute": "life-classic/flow/plans",
+      "entry": true,
+      "sourceFailures": []
+    },
+    {
+      "productId": "life-health",
+      "locale": "ar",
+      "route": "life-classic/flow/plans",
+      "entryRoute": "life-health-protection/flow",
+      "title": "اختر خطة التأمين | تأمين كلاسيك",
+      "htmlKey": "life-health/ar-classic-flow-plans.html",
+      "styleHref": "/qic-pages/life-classic-flow-plans-ar.css?v=1e2cbf8",
+      "sourceUrl": "https://qic.online/ar/life-classic/flow/plans",
+      "blocker": "أسعار لقطة مرجعية وليست عرض سعر حي؛ لا ربط للهاتف أو الميلاد أو طلب/دفع. المراحل التالية غير مكتملة.",
+      "provenance": "public-template",
+      "previousRoute": "life-classic",
+      "entry": false,
+      "missingRuntime": [
+        "Reference screenshot amounts 345/438 QAR are static presentation only, not a live or personalised quote.",
+        "No source lead/quote/OTP, customer state, policyholder/beneficiary submission, payment or issuance is performed.",
+        "The local landing fields are cleared; neither their values nor an age/pricing result is stored or carried to this route."
+      ],
+      "nextRoute": "life-classic/flow/limits"
+    },
+    {
+      "productId": "life-health",
+      "locale": "ar",
+      "route": "life-classic/flow/limits",
+      "entryRoute": "life-health-protection/flow",
+      "title": "عدّل حدود تغطية التأمين | تأمين كلاسيك",
+      "htmlKey": "life-health/ar-classic-flow-limits.html",
+      "styleHref": "/qic-pages/life-classic-flow-limits-ar.css?v=limits-v13-r3",
+      "sourceUrl": "https://qic.online/ar/life-classic/flow/limits",
+      "blocker": "أسعار وحدود لقطة بلس مرجعية فقط؛ لا تسعير حي أو قيم مستقلة موثقة لكلاسيك. متابعة تفتح قالب البيانات الشخصية المحلي دون إرسال؛ المستفيد والدفع غير منقولين.",
+      "provenance": "public-template",
+      "previousRoute": "life-classic/flow/plans",
+      "nextRoute": "life-classic/flow/personal-details",
+      "entry": false,
+      "missingRuntime": [
+        "The four limits and prices are static amounts from the supplied Plus screenshot, not a personalised quote or independently verified Classic prices.",
+        "Only public plan and limit choices remain in module memory; no personal field, lead, age, OTP, quote, application or payment is sent or stored.",
+        "No original service, beneficiary, policyholder, payment or issuance step is called."
+      ]
+    },
+    {
+      "productId": "life-health",
+      "locale": "en",
+      "route": "life-classic/flow/plans",
+      "entryRoute": "life-health-protection/flow",
+      "title": "Select your insurance plan | Life Classic",
+      "htmlKey": "life-health/en-classic-flow-plans.html",
+      "styleHref": "/qic-pages/life-classic-flow-plans-en.css?v=1e2cbf8",
+      "sourceUrl": "https://qic.online/en/life-classic/flow/plans",
+      "blocker": "Reference screenshot prices, not a live quote; no linked phone/DOB or application/payment. Later steps are incomplete.",
+      "provenance": "public-template",
+      "previousRoute": "life-classic",
+      "entry": false,
+      "missingRuntime": [
+        "Reference screenshot amounts 345/438 QAR are static presentation only, not a live or personalised quote.",
+        "No source lead/quote/OTP, customer state, policyholder/beneficiary submission, payment or issuance is performed.",
+        "The local landing fields are cleared; neither their values nor an age/pricing result is stored or carried to this route."
+      ],
+      "nextRoute": "life-classic/flow/limits"
+    },
+    {
+      "productId": "life-health",
+      "locale": "en",
+      "route": "life-classic/flow/limits",
+      "entryRoute": "life-health-protection/flow",
+      "title": "Adjust your coverage limits | Life Classic",
+      "htmlKey": "life-health/en-classic-flow-limits.html",
+      "styleHref": "/qic-pages/life-classic-flow-limits-en.css?v=limits-v13-r3",
+      "sourceUrl": "https://qic.online/en/life-classic/flow/limits",
+      "blocker": "Plus screenshot amounts are reference-only, not live or independent Classic pricing. Continue opens a local personal-details template without submission; beneficiary and payment are not transferred.",
+      "provenance": "public-template",
+      "previousRoute": "life-classic/flow/plans",
+      "nextRoute": "life-classic/flow/personal-details",
+      "entry": false,
+      "missingRuntime": [
+        "The four limits and prices are static amounts from the supplied Plus screenshot, not a personalised quote or independently verified Classic prices.",
+        "Only public plan and limit choices remain in module memory; no personal field, lead, age, OTP, quote, application or payment is sent or stored.",
+        "No original service, beneficiary, policyholder, payment or issuance step is called."
+      ]
+    },
+    {
+      "productId": "life-health",
+      "locale": "ar",
+      "route": "life-classic/flow/personal-details",
+      "entryRoute": "life-health-protection/flow",
+      "title": "أدخل بياناتك الشخصية | تأمين كلاسيك",
+      "htmlKey": "life-health/ar-personal-details.html",
+      "styleHref": "/qic-pages/life-classic-flow-personal-details-ar.css?v=personal-v16-files-r1",
+      "sourceUrl": "https://qic.online/ar/life-classic/flow/personal-details",
+      "blocker": "واجهة غير رسمية؛ اختيار الملفات محلي ومؤقت، ولا تُرسل أو تُحفظ على خادم. مبلغ655.00ر.ق مرجع الصورة وليس سعراً حياً؛ المستفيد والدفع غير منقولين.",
+      "provenance": "public-template",
+      "previousRoute": "life-classic/flow/limits",
+      "entry": false,
+      "missingRuntime": [
+        "The screen is recovered from public UI source and the supplied empty Arabic screenshot, not from a submitted application.",
+        "The 655.00 QAR total is an independent screenshot reference, not calculated from the selected limit or a live rate.",
+        "Files can be selected locally and temporarily: only name and size are displayed, no content is decoded or uploaded, and file references and ordinary fields are cleared on departure.",
+        "Marital status and nationality use an anonymous public catalog snapshot locally; cover descriptions for this independent summary are unavailable, not guessed.",
+        "No provider lead, policyholder submission, identity verification, beneficiary, payment or issuance is called."
+      ],
+      "nextRoute": "life-classic/flow/work-info"
+    },
+    {
+      "productId": "life-health",
+      "locale": "ar",
+      "route": "life-classic/flow/work-info",
+      "entryRoute": "life-health-protection/flow",
+      "title": "أخبرنا عن عملك | تأمين كلاسيك",
+      "htmlKey": "life-health/ar-work-info.html",
+      "styleHref": "/qic-pages/life-classic-flow-work-info-ar.css?v=work-v18-covers-r1",
+      "sourceUrl": "https://qic.online/ar/life-classic/flow/work-info",
+      "blocker": "واجهة غير رسمية؛ حقول العمل محلية ومؤقتة ولا ترسل أو تحفظ. مبلغ3,523.00ر.ق والتواريخ مرجع صورة مستقل، لا سعر حي؛ المستفيد والدفع غير منقولين.",
+      "provenance": "public-template",
+      "previousRoute": "life-classic/flow/personal-details",
+      "entry": false,
+      "sourceUrls": [
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/workInfo-Dz6y6pnq.js",
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/policySummary-BBfewLwP.js",
+        "https://qic.online/ar/life-classic"
+      ],
+      "missingRuntime": [
+        "Recovered public WorkInfo template with supplied Arabic layout reference; English strings are source-backed, not a verified English application state.",
+        "Occupation/source-of-fund menus use a local anonymous public reference catalog snapshot; all values and work fields are cleared on departure.",
+        "No personal fields or File references are carried from PersonalDetails; the independent 3,523.00 total and dates are screenshot-only, not computed from another stage.",
+        "Five cover descriptions use source-backed Plus reference copy: Arabic is supported by original More captures and public product copy; no quote-specific cover amounts or 3,523-QAR service payload is inferred. Continue opens local KycInfo and clears work fields, without submitting or transferring them. No provider lead, quote, identity verification, beneficiary/payment, or insurance issuance is called."
+      ],
+      "nextRoute": "life-classic/flow/kyc-info"
+    },
+    {
+      "productId": "life-health",
+      "locale": "ar",
+      "route": "life-classic/flow/kyc-info",
+      "entryRoute": "life-health-protection/flow",
+      "title": "املأ النموذج | تأمين كلاسيك",
+      "htmlKey": "life-health/ar-kyc-info.html",
+      "styleHref": "/qic-pages/life-classic-flow-kyc-info-ar.css?v=kyc-v19-r1",
+      "sourceUrl": "https://qic.online/ar/life-classic/flow/kyc-info",
+      "blocker": "واجهة غير رسمية؛ الإجابات محلية ومؤقتة دون إرسال أو حفظ، ولا تحقق KYC أو تصنيف طبي/مالي فعلي. مبلغ3,523.00ر.ق والتواريخ مرجع الصورة وليست سعراً حياً؛ الدفع وما بعده غير منقول.",
+      "provenance": "public-template",
+      "previousRoute": "life-classic/flow/work-info",
+      "entry": false,
+      "sourceUrls": [
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/kycInfo-DvU6JQug.js",
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/kycInfo-CpFI9roZ.css",
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/taxInfo-DoqUdksG.js",
+        "https://qic.online/api/v2/life/kycquestions?productCode=qatarLifeClassic&schemeCode=1763"
+      ],
+      "missingRuntime": [
+        "Source-backed public KycInfo template, exact Arabic/English catalog questions, and supplied empty Arabic screenshot; not a submitted application.",
+        "Yes/No answers, comments, declaration, and source tax-residence fields remain DOM-only and are cleared on departure or locale change. Country choices are an anonymous public reference snapshot, not personal lookup.",
+        "The independent Plus 3,523.00 total and dates remain screenshot references; cover descriptions are generic verified Plus copy, not a personalized 3,523-QAR service payload.",
+        "The second tax-residence title is an untranslated source key absent from the public dictionary; no new translation is invented. No medical/financial acceptance, original analytics, provider saveLead, KYC/identity submission or payment, or insurance issuance is called."
+      ],
+      "nextRoute": "life-classic/flow/beneficiary-info"
+    },
+    {
+      "productId": "life-health",
+      "locale": "en",
+      "route": "life-classic/flow/personal-details",
+      "entryRoute": "life-health-protection/flow",
+      "title": "Enter your personal details | Life Classic",
+      "htmlKey": "life-health/en-personal-details.html",
+      "styleHref": "/qic-pages/life-classic-flow-personal-details-en.css?v=personal-v16-files-r1",
+      "sourceUrl": "https://qic.online/en/life-classic/flow/personal-details",
+      "blocker": "Unofficial UI; file selection is local and temporary, with no submission or server storage. The 655.00 QAR total is a screenshot reference, not a live rate. Beneficiary and payment are not transferred.",
+      "provenance": "public-template",
+      "previousRoute": "life-classic/flow/limits",
+      "entry": false,
+      "missingRuntime": [
+        "The screen is recovered from public UI source and the supplied empty Arabic screenshot; English text is source-backed, not a verified English application state.",
+        "The 655.00 QAR total is an independent screenshot reference, not calculated from the selected limit or a live rate.",
+        "Files can be selected locally and temporarily: only name and size are displayed, no content is decoded or uploaded, and file references and ordinary fields are cleared on departure.",
+        "Marital status and nationality use an anonymous public catalog snapshot locally; cover descriptions for this independent summary are unavailable, not guessed.",
+        "No provider lead, policyholder submission, identity verification, beneficiary, payment or issuance is called."
+      ],
+      "nextRoute": "life-classic/flow/work-info"
+    },
+    {
+      "productId": "life-health",
+      "locale": "en",
+      "route": "life-classic/flow/work-info",
+      "entryRoute": "life-health-protection/flow",
+      "title": "Tell us about your work | Life Classic",
+      "htmlKey": "life-health/en-work-info.html",
+      "styleHref": "/qic-pages/life-classic-flow-work-info-en.css?v=work-v18-covers-r1",
+      "sourceUrl": "https://qic.online/en/life-classic/flow/work-info",
+      "blocker": "Unofficial UI; work fields are local and temporary, with no submission or storage. 3,523.00 QAR and dates are independent screenshot references, not live pricing. Beneficiary/payment are not transferred.",
+      "provenance": "public-template",
+      "previousRoute": "life-classic/flow/personal-details",
+      "entry": false,
+      "sourceUrls": [
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/workInfo-Dz6y6pnq.js",
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/policySummary-BBfewLwP.js",
+        "https://qic.online/en/life-classic"
+      ],
+      "missingRuntime": [
+        "Recovered public WorkInfo template with supplied Arabic layout reference; English strings are source-backed, not a verified English application state.",
+        "Occupation/source-of-fund menus use a local anonymous public reference catalog snapshot; all values and work fields are cleared on departure.",
+        "No personal fields or File references are carried from PersonalDetails; the independent 3,523.00 total and dates are screenshot-only, not computed from another stage.",
+        "Five cover descriptions use exact public QIC English Plus-reference translations, not a live English More or quotation response. No quote-specific cover amounts or 3,523-QAR service payload is inferred. Continue opens local KycInfo and clears work fields, without submitting or transferring them. No provider lead, quote, identity verification, beneficiary/payment, or insurance issuance is called."
+      ],
+      "nextRoute": "life-classic/flow/kyc-info"
+    },
+    {
+      "productId": "life-health",
+      "locale": "en",
+      "route": "life-classic/flow/kyc-info",
+      "entryRoute": "life-health-protection/flow",
+      "title": "Fill out the form | Life Classic",
+      "htmlKey": "life-health/en-kyc-info.html",
+      "styleHref": "/qic-pages/life-classic-flow-kyc-info-en.css?v=kyc-v19-r1",
+      "sourceUrl": "https://qic.online/en/life-classic/flow/kyc-info",
+      "blocker": "Unofficial UI; answers are local and temporary, with no submission or storage and no actual KYC or medical/financial classification. 3,523.00 QAR and dates are screenshot references, not live pricing. Payment and later service stages are not transferred.",
+      "provenance": "public-template",
+      "previousRoute": "life-classic/flow/work-info",
+      "entry": false,
+      "sourceUrls": [
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/kycInfo-DvU6JQug.js",
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/kycInfo-CpFI9roZ.css",
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/taxInfo-DoqUdksG.js",
+        "https://qic.online/api/v2/life/kycquestions?productCode=qatarLifeClassic&schemeCode=1763"
+      ],
+      "missingRuntime": [
+        "Source-backed public KycInfo template and exact English catalog translations, not a live English application state.",
+        "Yes/No answers, comments, declaration, and source tax-residence fields remain DOM-only and are cleared on departure or locale change. Country choices are an anonymous public reference snapshot, not personal lookup.",
+        "The independent Plus 3,523.00 total and dates remain screenshot references; cover descriptions are generic verified Plus copy, not a personalized 3,523-QAR service payload.",
+        "The second tax-residence title is an untranslated source key absent from the public dictionary; no new translation is invented. No medical/financial acceptance, original analytics, provider saveLead, KYC/identity submission or payment, or insurance issuance is called."
+      ],
+      "nextRoute": "life-classic/flow/beneficiary-info"
+    },
+    {
+      "productId": "school",
+      "locale": "ar",
+      "route": "school-fees/about",
+      "entryRoute": "product/school-fees/flow",
+      "title": "Calculate Your School Fees Insurance Quote | QIC",
+      "htmlKey": "school/ar-about.html",
+      "styleHref": "/qic-pages/school-flow-about-ar.css",
+      "sourceUrl": "https://school.qic.online/en/about",
+      "blocker": "الشاشات التالية غير مكتملة دون مرجع إضافي؛ لا إرسال بيانات.",
+      "entry": true,
+      "sourceFailures": []
+    },
+    {
+      "productId": "school",
+      "locale": "ar",
+      "route": "school-fees/personal-details",
+      "entryRoute": "product/school-fees/flow",
+      "title": "School Fees | QIC",
+      "htmlKey": "school/ar-personal-details.html",
+      "styleHref": "/qic-pages/school-flow-personal-details-ar.css",
+      "sourceUrl": "https://qic.online/en/school-fees/personal-details",
+      "blocker": "الشاشات التالية غير مكتملة دون مرجع إضافي؛ لا إرسال بيانات.",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "school",
+      "locale": "ar",
+      "route": "school-fees/quote",
+      "entryRoute": "product/school-fees/flow",
+      "title": "School Fees | QIC",
+      "htmlKey": "school/ar-quote.html",
+      "styleHref": "/qic-pages/school-flow-quote-ar.css",
+      "sourceUrl": "https://qic.online/en/school-fees/quote",
+      "blocker": "معاينة محلية فقط: لا دفع ولا إرسال؛ القيم تبقى في ذاكرة الصفحة.",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "school",
+      "locale": "en",
+      "route": "school-fees/about",
+      "entryRoute": "product/school-fees/flow",
+      "title": "Calculate Your School Fees Insurance Quote | QIC",
+      "htmlKey": "school/en-about.html",
+      "styleHref": "/qic-pages/school-flow-about-en.css",
+      "sourceUrl": "https://school.qic.online/en/about",
+      "blocker": "Following screens are incomplete without additional reference; no data is sent.",
+      "entry": true,
+      "sourceFailures": []
+    },
+    {
+      "productId": "school",
+      "locale": "en",
+      "route": "school-fees/personal-details",
+      "entryRoute": "product/school-fees/flow",
+      "title": "School Fees | QIC",
+      "htmlKey": "school/en-personal-details.html",
+      "styleHref": "/qic-pages/school-flow-personal-details-en.css",
+      "sourceUrl": "https://qic.online/en/school-fees/personal-details",
+      "blocker": "Following screens are incomplete without additional reference; no data is sent.",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "school",
+      "locale": "en",
+      "route": "school-fees/quote",
+      "entryRoute": "product/school-fees/flow",
+      "title": "School Fees | QIC",
+      "htmlKey": "school/en-quote.html",
+      "styleHref": "/qic-pages/school-flow-quote-en.css",
+      "sourceUrl": "https://qic.online/en/school-fees/quote",
+      "blocker": "Local preview only: no payment, no submission; values stay in page memory.",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "travel",
+      "locale": "ar",
+      "route": "travel-insurance/outbound/contacts",
+      "entryRoute": "travel-insurance/flow",
+      "title": "قطر للتأمين | اشترِ تأمين السفر في دقيقتين🧳",
+      "htmlKey": "travel/ar-contacts.html",
+      "styleHref": "/qic-pages/travel-flow-contacts-ar.css",
+      "sourceUrl": "https://qic.online/ar/travel-insurance/outbound/contacts",
+      "blocker": "الشاشات التالية غير مكتملة دون مرجع إضافي؛ لا إرسال بيانات.",
+      "entry": true,
+      "sourceFailures": [],
+      "nextRoute": "travel-insurance/outbound/select-plans"
+    },
+    {
+      "productId": "travel",
+      "locale": "ar",
+      "route": "travel-insurance/outbound/select-plans",
+      "entryRoute": "travel-insurance/flow",
+      "title": "قطر للتأمين | اشترِ تأمين السفر في دقيقتين🧳",
+      "htmlKey": "travel/ar-select-plans.html",
+      "styleHref": "/qic-pages/travel-flow-contacts-ar.css",
+      "sourceUrl": "https://qic.online/ar/travel-insurance/outbound/select-plans",
+      "blocker": "قيم المعاينة تبقى في ذاكرة الصفحة فقط؛ لا يُصدر عرض سعر أو وثيقة ولا تُرسل بيانات. الأسعار تقدير محلي.",
+      "previousRoute": "travel-insurance/outbound/contacts",
+      "nextRoute": "travel-insurance/outbound/personal-information",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "travel",
+      "locale": "ar",
+      "route": "travel-insurance/outbound/personal-information",
+      "entryRoute": "travel-insurance/flow",
+      "title": "قطر للتأمين | اشترِ تأمين السفر في دقيقتين🧳",
+      "htmlKey": "travel/ar-personal-information.html",
+      "styleHref": "/qic-pages/travel-flow-contacts-ar.css",
+      "sourceUrl": "https://qic.online/ar/travel-insurance/outbound/personal-information",
+      "blocker": "قيم المعاينة تبقى في ذاكرة الصفحة فقط؛ لا يُصدر عرض سعر أو وثيقة ولا تُرسل بيانات. الأسعار تقدير محلي.",
+      "previousRoute": "travel-insurance/outbound/select-plans",
+      "nextRoute": "travel-insurance/outbound/insured-travelers",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "travel",
+      "locale": "ar",
+      "route": "travel-insurance/outbound/insured-travelers",
+      "entryRoute": "travel-insurance/flow",
+      "title": "قطر للتأمين | اشترِ تأمين السفر في دقيقتين🧳",
+      "htmlKey": "travel/ar-insured-travelers.html",
+      "styleHref": "/qic-pages/travel-flow-contacts-ar.css",
+      "sourceUrl": "https://qic.online/ar/travel-insurance/outbound/insured-travelers",
+      "blocker": "قيم المعاينة تبقى في ذاكرة الصفحة فقط؛ لا يُصدر عرض سعر أو وثيقة ولا تُرسل بيانات. الأسعار تقدير محلي.",
+      "previousRoute": "travel-insurance/outbound/personal-information",
+      "nextRoute": "travel-insurance/outbound/quote",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "travel",
+      "locale": "ar",
+      "route": "travel-insurance/outbound/quote",
+      "entryRoute": "travel-insurance/flow",
+      "title": "قطر للتأمين | اشترِ تأمين السفر في دقيقتين🧳",
+      "htmlKey": "travel/ar-quote.html",
+      "styleHref": "/qic-pages/travel-flow-contacts-ar.css",
+      "sourceUrl": "https://qic.online/ar/travel-insurance/outbound/quote",
+      "blocker": "معاينة محلية لخطوة عرض السعر: بيانات التدفق تبقى في ذاكرة الصفحة فقط؛ لا يوجد دفع أو إصدار وثيقة حقيقي ولا تُرسل بيانات. الأسعار تقدير محلي.",
+      "previousRoute": "travel-insurance/outbound/insured-travelers",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "travel",
+      "locale": "en",
+      "route": "travel-insurance/outbound/contacts",
+      "entryRoute": "travel-insurance/flow",
+      "title": "🧳 Buy Travel Insurance Policy in 2 Mins | QIC",
+      "htmlKey": "travel/en-contacts.html",
+      "styleHref": "/qic-pages/travel-flow-contacts-en.css",
+      "sourceUrl": "https://qic.online/en/travel-insurance/outbound/contacts",
+      "blocker": "Following screens are incomplete without additional reference; no data is sent.",
+      "entry": true,
+      "sourceFailures": [],
+      "nextRoute": "travel-insurance/outbound/select-plans"
+    },
+    {
+      "productId": "travel",
+      "locale": "en",
+      "route": "travel-insurance/outbound/select-plans",
+      "entryRoute": "travel-insurance/flow",
+      "title": "🧳 Buy Travel Insurance Policy in 2 Mins | QIC",
+      "htmlKey": "travel/en-select-plans.html",
+      "styleHref": "/qic-pages/travel-flow-contacts-en.css",
+      "sourceUrl": "https://qic.online/en/travel-insurance/outbound/select-plans",
+      "blocker": "Preview values stay in page memory only; no quote or policy is issued and no data is sent. Prices are local estimates.",
+      "previousRoute": "travel-insurance/outbound/contacts",
+      "nextRoute": "travel-insurance/outbound/personal-information",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "travel",
+      "locale": "en",
+      "route": "travel-insurance/outbound/personal-information",
+      "entryRoute": "travel-insurance/flow",
+      "title": "🧳 Buy Travel Insurance Policy in 2 Mins | QIC",
+      "htmlKey": "travel/en-personal-information.html",
+      "styleHref": "/qic-pages/travel-flow-contacts-en.css",
+      "sourceUrl": "https://qic.online/en/travel-insurance/outbound/personal-information",
+      "blocker": "Preview values stay in page memory only; no quote or policy is issued and no data is sent. Prices are local estimates.",
+      "previousRoute": "travel-insurance/outbound/select-plans",
+      "nextRoute": "travel-insurance/outbound/insured-travelers",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "travel",
+      "locale": "en",
+      "route": "travel-insurance/outbound/insured-travelers",
+      "entryRoute": "travel-insurance/flow",
+      "title": "🧳 Buy Travel Insurance Policy in 2 Mins | QIC",
+      "htmlKey": "travel/en-insured-travelers.html",
+      "styleHref": "/qic-pages/travel-flow-contacts-en.css",
+      "sourceUrl": "https://qic.online/en/travel-insurance/outbound/insured-travelers",
+      "blocker": "Preview values stay in page memory only; no quote or policy is issued and no data is sent. Prices are local estimates.",
+      "previousRoute": "travel-insurance/outbound/personal-information",
+      "nextRoute": "travel-insurance/outbound/quote",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "travel",
+      "locale": "en",
+      "route": "travel-insurance/outbound/quote",
+      "entryRoute": "travel-insurance/flow",
+      "title": "🧳 Buy Travel Insurance Policy in 2 Mins | QIC",
+      "htmlKey": "travel/en-quote.html",
+      "styleHref": "/qic-pages/travel-flow-contacts-en.css",
+      "sourceUrl": "https://qic.online/en/travel-insurance/outbound/quote",
+      "blocker": "Local preview of the quote step: flow data stays in page memory only; there is no real payment or policy issuance and no data is sent. Prices are local estimates.",
+      "previousRoute": "travel-insurance/outbound/insured-travelers",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "life-health",
+      "locale": "ar",
+      "route": "life-classic/flow/beneficiary-info",
+      "entryRoute": "life-health-protection/flow",
+      "title": "من هو المستفيد؟ | تأمين كلاسيك",
+      "htmlKey": "life-health/ar-beneficiary-info.html",
+      "styleHref": "/qic-pages/life-classic-flow-beneficiary-info-ar.css?v=beneficiary-v20-r1",
+      "sourceUrl": "https://qic.online/ar/life-classic/flow/beneficiary-info",
+      "blocker": "واجهة غير رسمية؛ حقول المستفيد محلية ومؤقتة بلا إرسال أو حفظ أو تقديم طلب تأمين. مبلغ3,523.00ر.ق والتواريخ مرجع الصورة وليس تسعيراً حياً؛ لا دفع أو قبول فعلي.",
+      "provenance": "public-template",
+      "previousRoute": "life-classic/flow/kyc-info",
+      "entry": false,
+      "sourceUrls": [
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/beneficiaryInfo-Bmm04M3Q.js",
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/beneficiaryInfo-CctQdHct.css"
+      ],
+      "missingRuntime": [
+        "Public BeneficiaryInfo component, source styles, generic reference catalogs, and supplied empty Arabic screenshot; not a submitted beneficiary application.",
+        "Source relationship choices are not gender-filtered; Qatar ID is unconditional and phone country is locked to QA. No invented foreign passport or relationship branches.",
+        "The independent Plus 3,523.00 total and dates remain screenshot references; generic public cover copy is not a personalized quote payload.",
+        "Source date window is today minus 100 calendar years through today, default January 1991. Native public helper renders 194 nationalities from 197 raw rows, preserves repeated nonblank codes; no invented empty-code options.",
+        "Valid adult Continue (DOB <= today minus 18 calendar years) opens local Checkout; a non-adult requires the unimplemented Guardian screen and stops with a local boundary notice. No guardian condition is bypassed.",
+        "Current beneficiary values hand off once in volatile module memory with a 30-second abandoned-handoff TTL; no URL, storage, API, KYC answers, documents or earlier owner/work data are transferred. DOM values clear on departure.",
+        "Literal QID/email labels are now verified against the current public index dictionary; existing verified shared copies already match."
+      ],
+      "nextRoute": "life-classic/flow/check-out",
+      "nextRouteCondition": "beneficiary-adult"
+    },
+    {
+      "productId": "life-health",
+      "locale": "en",
+      "route": "life-classic/flow/beneficiary-info",
+      "entryRoute": "life-health-protection/flow",
+      "title": "Who will be the beneficiary? | Life Classic",
+      "htmlKey": "life-health/en-beneficiary-info.html",
+      "styleHref": "/qic-pages/life-classic-flow-beneficiary-info-en.css?v=beneficiary-v20-r1",
+      "sourceUrl": "https://qic.online/en/life-classic/flow/beneficiary-info",
+      "blocker": "Unofficial UI; beneficiary fields are local and temporary with no submission, storage, or insurance application. 3,523.00 QAR and dates are screenshot references, not live pricing; no payment or actual acceptance.",
+      "provenance": "public-template",
+      "previousRoute": "life-classic/flow/kyc-info",
+      "entry": false,
+      "sourceUrls": [
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/beneficiaryInfo-Bmm04M3Q.js",
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/beneficiaryInfo-CctQdHct.css"
+      ],
+      "missingRuntime": [
+        "Public BeneficiaryInfo component, source styles, generic reference catalogs, and supplied empty Arabic screenshot; not a submitted beneficiary application.",
+        "Source relationship choices are not gender-filtered; Qatar ID is unconditional and phone country is locked to QA. No invented foreign passport or relationship branches.",
+        "The independent Plus 3,523.00 total and dates remain screenshot references; generic public cover copy is not a personalized quote payload.",
+        "Source date window is today minus 100 calendar years through today, default January 1991. Native public helper renders 194 nationalities from 197 raw rows, preserves repeated nonblank codes; no invented empty-code options.",
+        "Valid adult Continue (DOB <= today minus 18 calendar years) opens local Checkout; a non-adult requires the unimplemented Guardian screen and stops with a local boundary notice. No guardian condition is bypassed.",
+        "Current beneficiary values hand off once in volatile module memory with a 30-second abandoned-handoff TTL; no URL, storage, API, KYC answers, documents or earlier owner/work data are transferred. DOM values clear on departure.",
+        "Literal QID/email labels are now verified against the current public index dictionary; existing verified shared copies already match."
+      ],
+      "nextRoute": "life-classic/flow/check-out",
+      "nextRouteCondition": "beneficiary-adult"
+    },
+    {
+      "productId": "life-health",
+      "locale": "ar",
+      "route": "life-classic/flow/check-out",
+      "entryRoute": "life-health-protection/flow",
+      "title": "تأكيد وإتمام الدفع | تأمين كلاسيك",
+      "htmlKey": "life-health/ar-check-out.html",
+      "styleHref": "/qic-pages/life-classic-flow-check-out-ar.css?v=checkout-v23-r1",
+      "sourceUrl": "https://qic.online/ar/life-classic/flow/check-out",
+      "blocker": "واجهة غير رسمية محلية بلا دفع أو إصدار تأمين؛ السعر والفترة مرجعان ثابتان. التعديل والحفظ مؤقتان داخل الصفحة فقط، دون استعادة بيانات سابقة أو اتصال بخدمة التأمين؛ وثيقة شروط التأمين غير متاحة.",
+      "provenance": "public-template",
+      "previousRoute": "life-classic/flow/beneficiary-info",
+      "entry": false,
+      "sourceUrls": [
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/checkOut-nWGSep_g.js",
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/checkOut-BxieDFZt.css",
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/policySummary-D0__vaE-.css",
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/index-BgGe1-Z2.js"
+      ],
+      "missingRuntime": [
+        "Public source title, ordered policyholder/beneficiary sections, source CSS and native local controls; no original runtime bundle or original flow was executed.",
+        "Policyholder is expanded only on desktop. Edit buttons and mobile card headers open source-ordered AR/EN policyholder/beneficiary forms with searchable static lists, locked DOB, validation and leave confirmation. Save updates only current-page volatile summary values; saveLead/getQuote remain excluded.",
+        "Current beneficiary preview is consumed once for the matching locale and cleared on departure/back/language. Earlier owner/work values remain empty; no personal values are recovered from attachments.",
+        "Five cover descriptions and 3,523.00 QAR/dates remain independent reference copy, not a live or personalized quote.",
+        "DC/NAPS and CC/Visa/Mastercard only. Initial method null/terms false; DC consent shows a local boundary button, CC consent shows only an empty SDK mount container and disables the checkbox as source. No card inputs, SDK, payment token, redirect, submission, quote, analytics or insurance issuance.",
+        "Source static payment_terms_popup.text is available in a local side dialog. Insurance wordings require the excluded original service and remain unavailable.",
+        "Adult beneficiary only; the original non-adult Guardian branch is not registered or bypassed. No payment result screen is fabricated."
+      ]
+    },
+    {
+      "productId": "life-health",
+      "locale": "en",
+      "route": "life-classic/flow/check-out",
+      "entryRoute": "life-health-protection/flow",
+      "title": "Confirm and pay | Life Classic",
+      "htmlKey": "life-health/en-check-out.html",
+      "styleHref": "/qic-pages/life-classic-flow-check-out-en.css?v=checkout-v23-r1",
+      "sourceUrl": "https://qic.online/en/life-classic/flow/check-out",
+      "blocker": "Unofficial local UI with no payment or insurance issuance; price and dates are static references. Editing and saving are temporary on this page only, without restoring earlier values or contacting an insurance service; insurance wordings are unavailable.",
+      "provenance": "public-template",
+      "previousRoute": "life-classic/flow/beneficiary-info",
+      "entry": false,
+      "sourceUrls": [
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/checkOut-nWGSep_g.js",
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/checkOut-BxieDFZt.css",
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/policySummary-D0__vaE-.css",
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/index-BgGe1-Z2.js"
+      ],
+      "missingRuntime": [
+        "Public source title, ordered policyholder/beneficiary sections, source CSS and native local controls; no original runtime bundle or original flow was executed.",
+        "Policyholder is expanded only on desktop. Edit buttons and mobile card headers open source-ordered AR/EN policyholder/beneficiary forms with searchable static lists, locked DOB, validation and leave confirmation. Save updates only current-page volatile summary values; saveLead/getQuote remain excluded.",
+        "Current beneficiary preview is consumed once for the matching locale and cleared on departure/back/language. Earlier owner/work values remain empty; no personal values are recovered from attachments.",
+        "Five cover descriptions and 3,523.00 QAR/dates remain independent reference copy, not a live or personalized quote.",
+        "DC/NAPS and CC/Visa/Mastercard only. Initial method null/terms false; DC consent shows a local boundary button, CC consent shows only an empty SDK mount container and disables the checkbox as source. No card inputs, SDK, payment token, redirect, submission, quote, analytics or insurance issuance.",
+        "Source static payment_terms_popup.text is available in a local side dialog. Insurance wordings require the excluded original service and remain unavailable.",
+        "Adult beneficiary only; the original non-adult Guardian branch is not registered or bypassed. No payment result screen is fabricated."
+      ]
+    },
+    {
+      "productId": "visitors",
+      "locale": "ar",
+      "route": "visitors/holder-info",
+      "entryRoute": "visitors/holder-info",
+      "title": "أدخل المعلومات الشخصية",
+      "htmlKey": "visitors/ar-holder-info.html",
+      "styleHref": "/qic-pages/visitors-holder-info.css?v=holder-v27-r1",
+      "sourceUrl": "https://qic.online/ar/visitors/holder-info",
+      "blocker": "نموذج محلي ثم عرض الزائرين محلي؛ لا إرسال بيانات أو تسعير حي أو شراء.",
+      "entry": false,
+      "provenance": "public-template",
+      "previousRoute": "visitors",
+      "sourceUrls": [
+        "https://static.qic.online/apps/visitors/60e8c233/assets/index-CwT7Dj8M.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/index-BTInlkNA.css",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/ui-vendor-4b7MoPlm.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/ui-vendor-CVmlnkLN.css"
+      ],
+      "missingRuntime": [
+        "Source manual OCR field order and pure native DS widget DOM; no insurance runtime bundle, OCR, upload, authentication, analytics or original API executed.",
+        "Personal input may cross only the authorized same-language holder/quote flow in whitelisted volatile memory; wiped on flow departure/language/reload. No storage, URL, backend or original API.",
+        "Privacy is source paragraph/link, not a checkbox. Valid Proceed navigates to the local quote template with the current user-entered visitor, not a fabricated quote response."
+      ]
+    },
+    {
+      "productId": "visitors",
+      "locale": "en",
+      "route": "visitors/holder-info",
+      "entryRoute": "visitors/holder-info",
+      "title": "Fill in personal details",
+      "htmlKey": "visitors/en-holder-info.html",
+      "styleHref": "/qic-pages/visitors-holder-info.css?v=holder-v27-r1",
+      "sourceUrl": "https://qic.online/en/visitors/holder-info",
+      "blocker": "Local form followed by local visitors quote UI; no data submission, live pricing or purchase.",
+      "entry": false,
+      "provenance": "public-template",
+      "previousRoute": "visitors",
+      "sourceUrls": [
+        "https://static.qic.online/apps/visitors/60e8c233/assets/index-CwT7Dj8M.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/index-BTInlkNA.css",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/ui-vendor-4b7MoPlm.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/ui-vendor-CVmlnkLN.css"
+      ],
+      "missingRuntime": [
+        "Source manual OCR field order and pure native DS widget DOM; no insurance runtime bundle, OCR, upload, authentication, analytics or original API executed.",
+        "Personal input may cross only the authorized same-language holder/quote flow in whitelisted volatile memory; wiped on flow departure/language/reload. No storage, URL, backend or original API.",
+        "Privacy is source paragraph/link, not a checkbox. Valid Proceed navigates to the local quote template with the current user-entered visitor, not a fabricated quote response."
+      ]
+    },
+    {
+      "productId": "visitors",
+      "locale": "ar",
+      "route": "visitors/quote",
+      "entryRoute": "visitors/quote",
+      "title": "عرض سعرك",
+      "htmlKey": "visitors/ar-quote.html",
+      "styleHref": "/qic-pages/visitors-quote.css?v=quote-v33-r1",
+      "sourceUrl": "https://qic.online/ar/visitors/quote",
+      "blocker": "حاسبة تقديرية محلية للصحي والإضافة؛ سعر QIC الفعلي والدفع غير مرتبطين.",
+      "entry": false,
+      "provenance": "public-template",
+      "previousRoute": "visitors/holder-info",
+      "sourceUrls": [
+        "https://static.qic.online/apps/visitors/60e8c233/assets/index-CwT7Dj8M.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/index-BTInlkNA.css",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/ui-vendor-4b7MoPlm.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/ui-vendor-CVmlnkLN.css",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/HealthCoverage-DUrGj7Vq.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/ProductCard-DQ0BWPLL.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/InboundAddon-Cbdiyj3T.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/HealthModal-C18FxhFG.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/InboundModal-BwQOhpeR.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/InfoCardModal-OxRudWFu.js"
+      ],
+      "missingRuntime": [
+        "Public QuoteSection/QuoteInsuredList and HealthCoverage/InboundAddon native templates, source CSS, public cover names/limits and native More modals; original executable application excluded.",
+        "Name and detail rows come only from current local holder inputs, not attachment identities. Policy dates come only from public trip selections. Direct entry has no fabricated visitor or period. Volatile module scope is limited to same-language holder/quote; no persistence or personal URL/query/network.",
+        "Health and Belongings and trip are the source branch represented by the user reference; QuoteInclusive is an alternative feature-flag branch, not a third invented offer. No unverified Ooredoo promotion.",
+        "Original singleQuotePrice, inboundPrice, totalPrice, quote number and available payment methods remain unconnected service fields. The disclosed local health estimate is QAR50 times explicitly selected months times visitors, without assumed fees, discounts or age/nationality adjustments; V365 means12months. The user-approved belongings/trip add-on assumption is QAR25 per month per visitor, not a verified market or QIC tariff; selecting it adds its group cost to health, deselecting restores health only. Fixed coverage limits are not premiums. Invalid/missing inputs remain em dashes. No provider quote, record save, analytics, checkout SDK, payment or insurance issuance."
+      ]
+    },
+    {
+      "productId": "visitors",
+      "locale": "en",
+      "route": "visitors/quote",
+      "entryRoute": "visitors/quote",
+      "title": "Your quote",
+      "htmlKey": "visitors/en-quote.html",
+      "styleHref": "/qic-pages/visitors-quote.css?v=quote-v33-r1",
+      "sourceUrl": "https://qic.online/en/visitors/quote",
+      "blocker": "Local health and add-on estimates; live QIC premium and payment are not connected.",
+      "entry": false,
+      "provenance": "public-template",
+      "previousRoute": "visitors/holder-info",
+      "sourceUrls": [
+        "https://static.qic.online/apps/visitors/60e8c233/assets/index-CwT7Dj8M.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/index-BTInlkNA.css",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/ui-vendor-4b7MoPlm.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/ui-vendor-CVmlnkLN.css",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/HealthCoverage-DUrGj7Vq.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/ProductCard-DQ0BWPLL.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/InboundAddon-Cbdiyj3T.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/HealthModal-C18FxhFG.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/InboundModal-BwQOhpeR.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/InfoCardModal-OxRudWFu.js"
+      ],
+      "missingRuntime": [
+        "Public QuoteSection/QuoteInsuredList and HealthCoverage/InboundAddon native templates, source CSS, public cover names/limits and native More modals; original executable application excluded.",
+        "Name and detail rows come only from current local holder inputs, not attachment identities. Policy dates come only from public trip selections. Direct entry has no fabricated visitor or period. Volatile module scope is limited to same-language holder/quote; no persistence or personal URL/query/network.",
+        "Health and Belongings and trip are the source branch represented by the user reference; QuoteInclusive is an alternative feature-flag branch, not a third invented offer. No unverified Ooredoo promotion.",
+        "Original singleQuotePrice, inboundPrice, totalPrice, quote number and available payment methods remain unconnected service fields. The disclosed local health estimate is QAR50 times explicitly selected months times visitors, without assumed fees, discounts or age/nationality adjustments; V365 means12months. The user-approved belongings/trip add-on assumption is QAR25 per month per visitor, not a verified market or QIC tariff; selecting it adds its group cost to health, deselecting restores health only. Fixed coverage limits are not premiums. Invalid/missing inputs remain em dashes. No provider quote, record save, analytics, checkout SDK, payment or insurance issuance."
+      ]
+    },
+    {
+      "productId": "accidents",
+      "locale": "ar",
+      "route": "personal-accident-insurance/members",
+      "entryRoute": "personal-accident-insurance/flow",
+      "title": "أضف أشخاص مؤمنين",
+      "htmlKey": "accidents/ar-members.html",
+      "styleHref": "/qic-pages/accidents-flow-members.css",
+      "sourceUrl": "https://qic.online/ar/personal-accident-insurance/members",
+      "sourceUrls": [
+        "https://qic.online/ar/personal-accident-insurance/members",
+        "https://static.qic.online/apps/pabfront/efc64e06/js/2475.33c82e09.js",
+        "https://static.qic.online/apps/pabfront/efc64e06/css/2475.d93959d2.css"
+      ],
+      "blocker": "ملخص محلي مؤقت؛ المتابعة تفتح فترة التأمين المحلية دون إرسال أو تحقق هوية.",
+      "entry": false,
+      "provenance": "observed",
+      "previousRoute": "personal-accident-insurance/user-id",
+      "missingRuntime": [
+        "Native public list/add/edit/inline-delete layout, 100%/87% progress, ten family relations, two genders, 256 public nationalities, required fields, native name filter and QID mask are local frontend only.",
+        "Family DOB today-65years..today inclusive, blank today anchor, ascending years and desktop-only calendar at all widths are source-backed local UI.",
+        "Primary summary reads accepted same-language local inputs only from temporary RAM; direct entry is empty. Children live only in controller RAM and clear on disposal. No source holder data or services are read or called.",
+        "No source holder/member services, identity lookup, contact-details, quote, payment or issuance. Members Skip/Proceed opens only the captured local start-date page."
+      ],
+      "nextRoute": "personal-accident-insurance/user-startdate"
+    },
+    {
+      "productId": "accidents",
+      "locale": "en",
+      "route": "personal-accident-insurance/members",
+      "entryRoute": "personal-accident-insurance/flow",
+      "title": "Add Insured People",
+      "htmlKey": "accidents/en-members.html",
+      "styleHref": "/qic-pages/accidents-flow-members.css",
+      "sourceUrl": "https://qic.online/en/personal-accident-insurance/members",
+      "sourceUrls": [
+        "https://qic.online/en/personal-accident-insurance/members",
+        "https://static.qic.online/apps/pabfront/efc64e06/js/2475.33c82e09.js",
+        "https://static.qic.online/apps/pabfront/efc64e06/css/2475.d93959d2.css"
+      ],
+      "blocker": "Temporary local summary; continuation opens local Insurance Period without submission or identity verification.",
+      "entry": false,
+      "provenance": "observed",
+      "previousRoute": "personal-accident-insurance/user-id",
+      "missingRuntime": [
+        "Native public list/add/edit/inline-delete layout, 100%/87% progress, ten family relations, two genders, 256 public nationalities, required fields, native name filter and QID mask are local frontend only.",
+        "Family DOB today-65years..today inclusive, blank today anchor, ascending years and desktop-only calendar at all widths are source-backed local UI.",
+        "Primary summary reads accepted same-language local inputs only from temporary RAM; direct entry is empty. Children live only in controller RAM and clear on disposal. No source holder data or services are read or called.",
+        "No source holder/member services, identity lookup, contact-details, quote, payment or issuance. Members Skip/Proceed opens only the captured local start-date page."
+      ],
+      "nextRoute": "personal-accident-insurance/user-startdate"
+    },
+    {
+      "productId": "accidents",
+      "locale": "ar",
+      "route": "personal-accident-insurance/user-startdate",
+      "entryRoute": "personal-accident-insurance/flow",
+      "title": "فترة التأمين",
+      "htmlKey": "accidents/ar-user-startdate.html",
+      "styleHref": "/qic-pages/accidents-flow-user-startdate.css",
+      "sourceUrl": "https://qic.online/ar/personal-accident-insurance/user-startdate",
+      "sourceUrls": [
+        "https://qic.online/ar/personal-accident-insurance/user-startdate",
+        "https://static.qic.online/apps/pabfront/efc64e06/js/8281.ec0d3aee.js"
+      ],
+      "blocker": "الفترة والتاريخ اختيارات محلية؛ المتابعة تفتح معلومات الاتصال المنقولة دون خدمة.",
+      "entry": false,
+      "provenance": "observed",
+      "previousRoute": "personal-accident-insurance/members",
+      "missingRuntime": [
+        "Native public UserInsuredPeriod layout, period1/2 default1, selected local today, today..today+4years inclusive, five ascending years and desktop-only calendar are local UI.",
+        "Individual previous is user-id; family/current-reference previous is members. No personal inputs are passed through URLs/history/storage/transport.",
+        "No setPolicyStartDate provider dispatch, quote, payment or issuance. Local start-date Proceed opens only the captured local user-contacts page."
+      ],
+      "nextRoute": "personal-accident-insurance/user-contacts"
+    },
+    {
+      "productId": "accidents",
+      "locale": "en",
+      "route": "personal-accident-insurance/user-startdate",
+      "entryRoute": "personal-accident-insurance/flow",
+      "title": "Insurance Period",
+      "htmlKey": "accidents/en-user-startdate.html",
+      "styleHref": "/qic-pages/accidents-flow-user-startdate.css",
+      "sourceUrl": "https://qic.online/en/personal-accident-insurance/user-startdate",
+      "sourceUrls": [
+        "https://qic.online/en/personal-accident-insurance/user-startdate",
+        "https://static.qic.online/apps/pabfront/efc64e06/js/8281.ec0d3aee.js"
+      ],
+      "blocker": "Period and date are local choices; Proceed opens captured local contact details with no provider service.",
+      "entry": false,
+      "provenance": "observed",
+      "previousRoute": "personal-accident-insurance/members",
+      "missingRuntime": [
+        "Native public UserInsuredPeriod layout, period1/2 default1, selected local today, today..today+4years inclusive, five ascending years and desktop-only calendar are local UI.",
+        "Individual previous is user-id; family/current-reference previous is members. No personal inputs are passed through URLs/history/storage/transport.",
+        "No setPolicyStartDate provider dispatch, quote, payment or issuance. Local start-date Proceed opens only the captured local user-contacts page."
+      ],
+      "nextRoute": "personal-accident-insurance/user-contacts"
+    },
+    {
+      "productId": "accidents",
+      "locale": "ar",
+      "route": "personal-accident-insurance/user-contacts",
+      "entryRoute": "personal-accident-insurance/flow",
+      "title": "أدخل معلومات الاتصال بك",
+      "htmlKey": "accidents/ar-user-contacts.html",
+      "styleHref": "/qic-pages/accidents-flow-user-contacts.css",
+      "sourceUrl": "https://qic.online/ar/personal-accident-insurance/user-contacts",
+      "sourceUrls": [
+        "https://qic.online/ar/personal-accident-insurance/user-contacts"
+      ],
+      "blocker": "بيانات الاتصال والرمز والموافقة محلية فقط؛ اختيار الخطة مرجع واجهة محلي، دون خدمات تحقق أو عرض سعر أو دفع.",
+      "entry": false,
+      "provenance": "observed",
+      "previousRoute": "personal-accident-insurance/user-startdate",
+      "missingRuntime": [
+        "Public native UserContacts phone/email/promo/consent UI; no identity, number, email or promo-code verification or subscription.",
+        "Personal contact values remain page-local and are cleared on leaving/changing language. No URL/history/storage/transport/logging payload.",
+        "No contact provider dispatch or promo service. Valid local continuation opens only the captured local payment-select-plan reference, without quote, payment or issuance."
+      ],
+      "nextRoute": "personal-accident-insurance/payment-select-plan"
+    },
+    {
+      "productId": "accidents",
+      "locale": "en",
+      "route": "personal-accident-insurance/user-contacts",
+      "entryRoute": "personal-accident-insurance/flow",
+      "title": "Enter Your Contacts",
+      "htmlKey": "accidents/en-user-contacts.html",
+      "styleHref": "/qic-pages/accidents-flow-user-contacts.css",
+      "sourceUrl": "https://qic.online/en/personal-accident-insurance/user-contacts",
+      "sourceUrls": [
+        "https://qic.online/en/personal-accident-insurance/user-contacts"
+      ],
+      "blocker": "Contact details, promo and consent are local only; plan selection is a local UI reference, without verification, quotes or payment.",
+      "entry": false,
+      "provenance": "observed",
+      "previousRoute": "personal-accident-insurance/user-startdate",
+      "missingRuntime": [
+        "Public native UserContacts phone/email/promo/consent UI; no identity, number, email or promo-code verification or subscription.",
+        "Personal contact values remain page-local and are cleared on leaving/changing language. No URL/history/storage/transport/logging payload.",
+        "No contact provider dispatch or promo service. Valid local continuation opens only the captured local payment-select-plan reference, without quote, payment or issuance."
+      ],
+      "nextRoute": "personal-accident-insurance/payment-select-plan"
+    },
+    {
+      "productId": "accidents",
+      "locale": "ar",
+      "route": "personal-accident-insurance/payment-select-plan",
+      "entryRoute": "personal-accident-insurance/flow",
+      "title": "اختر خطة التأمين",
+      "htmlKey": "accidents/ar-payment-select-plan.html",
+      "styleHref": "/qic-pages/accidents-flow-payment-select-plan.css",
+      "sourceUrl": "https://qic.online/ar/personal-accident-insurance/payment-select-plan",
+      "sourceUrls": [
+        "https://qic.online/ar/personal-accident-insurance/payment-select-plan",
+        "https://static.qic.online/apps/pabfront/efc64e06/js/8091.916929bd.js",
+        "https://static.qic.online/apps/pabfront/efc64e06/css/8091.8c82bdb2.css"
+      ],
+      "blocker": "التغطيات والأسعار200/400/700 مرجع عرض المصدر الذي فتحه المستخدم، وليست تعرفة ثابتة أو تسعيراً حياً. المتابعة تفتح عرض السعر المحلي دون بيانات شخصية أو رقم عرض QIC؛ الدفع والإصدار غير متصلين.",
+      "entry": false,
+      "provenance": "observed",
+      "previousRoute": "personal-accident-insurance/user-contacts",
+      "missingRuntime": [
+        "Complete source-rendered AR/EN plan reference retained, with eight groups and28benefits per plan. Local continuation passes only accepted non-personal plan/period/person count through RAM.",
+        "No QIC quote, insured records, payment, price service or issuance is called; source quote number and live total are never invented."
+      ],
+      "nextRoute": "personal-accident-insurance/quote"
+    },
+    {
+      "productId": "accidents",
+      "locale": "en",
+      "route": "personal-accident-insurance/payment-select-plan",
+      "entryRoute": "personal-accident-insurance/flow",
+      "title": "Select Plan",
+      "htmlKey": "accidents/en-payment-select-plan.html",
+      "styleHref": "/qic-pages/accidents-flow-payment-select-plan.css",
+      "sourceUrl": "https://qic.online/en/personal-accident-insurance/payment-select-plan",
+      "sourceUrls": [
+        "https://qic.online/en/personal-accident-insurance/payment-select-plan",
+        "https://static.qic.online/apps/pabfront/efc64e06/js/8091.916929bd.js",
+        "https://static.qic.online/apps/pabfront/efc64e06/css/8091.8c82bdb2.css"
+      ],
+      "blocker": "The covers and prices200/400/700 are a source quote reference, not fixed tariffs or live pricing. Continue opens the local quote without personal data or a QIC quote number; payment and issuance remain unconnected.",
+      "entry": false,
+      "provenance": "observed",
+      "previousRoute": "personal-accident-insurance/user-contacts",
+      "missingRuntime": [
+        "Complete source-rendered AR/EN plan reference retained, with eight groups and28benefits per plan. Local continuation passes only accepted non-personal plan/period/person count through RAM.",
+        "No QIC quote, insured records, payment, price service or issuance is called; source quote number and live total are never invented."
+      ],
+      "nextRoute": "personal-accident-insurance/quote"
+    },
+    {
+      "productId": "accidents",
+      "locale": "ar",
+      "route": "personal-accident-insurance/quote",
+      "entryRoute": "personal-accident-insurance/quote",
+      "title": "عرض السعر",
+      "htmlKey": "accidents/ar-quote.html",
+      "styleHref": "/qic-pages/accidents-flow-quote.css",
+      "sourceUrl": "https://qic.online/ar/personal-accident-insurance/quote",
+      "sourceUrls": [
+        "https://qic.online/ar/personal-accident-insurance/quote",
+        "https://static.qic.online/apps/pabfront/efc64e06/js/240.02e91be8.js",
+        "https://static.qic.online/apps/pabfront/efc64e06/css/240.0a51af76.css"
+      ],
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "personal-accident-insurance/payment-select-plan",
+      "blocker": "واجهة عرض السعر مستعادة من البنية العامة مع الاختيارات المحلية وبيانات المؤمن المقبولة في RAM فقط. سعر العرض والإجمالي يساويان الخطة المختارة200/400/700ر.ق دون ضرب بالأفراد أو السنوات. مرجع LOCAL للمعاينة وليس رقم QIC رسميًا؛ سطر الجواز محذوف بطلب المستخدم. طرق الدفع والمساعدة محلية بلا تسعير حي أو دفع أو إصدار أو إرسال.",
+      "missingRuntime": [
+        "Native quote component240/module85880 plus shared QuoteInformation/Inclusive/PolicyOwner/InsuredList/Checkout and source AR/EN payment/help terms.",
+        "No Source quote route was opened: it requests pabinsured/getformdata/getpabprice/getpaymentoptions and router analytics. Source quote numbers, user records and provider identifiers are never copied.",
+        "Captured source plan benefit data is adapted to the quote component raw0227render behavior, not the plan-page null-limit rewrite. The user explicitly adopted selected plan price as local total, with no count/year multiplication, discount or claim of QIC live pricing.",
+        "Local Buy Now/help submission stays at service boundaries without source transport, storage, payment link or issuance. Copy writes only the clearly LOCAL preview reference after a click; accepted policyholder fields stay in same-language volatile RAM and clear on flow/locale departure or reload. No passport field is collected or displayed."
+      ]
+    },
+    {
+      "productId": "accidents",
+      "locale": "en",
+      "route": "personal-accident-insurance/quote",
+      "entryRoute": "personal-accident-insurance/quote",
+      "title": "Your Quote",
+      "htmlKey": "accidents/en-quote.html",
+      "styleHref": "/qic-pages/accidents-flow-quote.css",
+      "sourceUrl": "https://qic.online/en/personal-accident-insurance/quote",
+      "sourceUrls": [
+        "https://qic.online/en/personal-accident-insurance/quote",
+        "https://static.qic.online/apps/pabfront/efc64e06/js/240.02e91be8.js",
+        "https://static.qic.online/apps/pabfront/efc64e06/css/240.0a51af76.css"
+      ],
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "personal-accident-insurance/payment-select-plan",
+      "blocker": "The public-template quote uses local selections and accepted policyholder details in RAM only. Quote and total equal the selected200/400/700QAR plan without people/year scaling. Its LOCAL reference is only a preview ID, not an official QIC quote number; the passport row was removed at the user’s request. Payment and help remain local UI previews without live pricing, payment, issuance or submission.",
+      "missingRuntime": [
+        "Native quote component240/module85880 plus shared QuoteInformation/Inclusive/PolicyOwner/InsuredList/Checkout and source AR/EN payment/help terms.",
+        "No Source quote route was opened: it requests pabinsured/getformdata/getpabprice/getpaymentoptions and router analytics. Source quote numbers, user records and provider identifiers are never copied.",
+        "Captured source plan benefit data is adapted to the quote component raw0227render behavior, not the plan-page null-limit rewrite. The user explicitly adopted selected plan price as local total, with no count/year multiplication, discount or claim of QIC live pricing.",
+        "Local Buy Now/help submission stays at service boundaries without source transport, storage, payment link or issuance. Copy writes only the clearly LOCAL preview reference after a click; accepted policyholder fields stay in same-language volatile RAM and clear on flow/locale departure or reload. No passport field is collected or displayed."
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "route": "boat-yacht-insurance/boat-marina",
+      "entryRoute": "boat-yacht-insurance",
+      "title": "إختر المارينا الخاصة بك",
+      "htmlKey": "boat/ar-boat-marina.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/boat-marina",
+      "sourceUrls": [
+        "https://qic.online/ar/boat-yacht-insurance/boat-marina",
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/318.a88dea0b.js",
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/641.b215df2c.js",
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/css/chunk-vendors.3816c325.css",
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/css/app.c172c707.css"
+      ],
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance",
+      "blocker": "The native marina shell is local only. All nine display choices open same-language boat-material without provider codes or phone transfer. Help does not send callback or chat requests.",
+      "missingRuntime": [
+        "BoatWizard6318/BoatMarina20641 plus native BaseFormLayout, BaseNewForm, Logo, ProgressBar, BaseChip and ContactUs/ContactUsPopup; static DOM/CSS/data only, never provider JS evaluation.",
+        "The live route mounts getMarinas and can submit stored boat_user phone, prefill authenticated user data and post router analytics; no Source browser/API/auth/storage/quote/OTP/payment was used or reproduced.",
+        "Marina selection opens the registered local material screen. Help phone/dropdown stay temporary in the current DOM, clear on departure, language change and reload, and never enter URLs/history/storage/backend."
+      ],
+      "nextRoute": "boat-yacht-insurance/boat-material"
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "route": "boat-yacht-insurance/boat-marina",
+      "entryRoute": "boat-yacht-insurance",
+      "title": "Select Your Marina",
+      "htmlKey": "boat/en-boat-marina.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/boat-marina",
+      "sourceUrls": [
+        "https://qic.online/en/boat-yacht-insurance/boat-marina",
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/318.a88dea0b.js",
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/641.b215df2c.js",
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/css/chunk-vendors.3816c325.css",
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/css/app.c172c707.css"
+      ],
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance",
+      "blocker": "The native marina shell is local only. All nine display choices open same-language boat-material without provider codes or phone transfer. Help does not send callback or chat requests.",
+      "missingRuntime": [
+        "BoatWizard6318/BoatMarina20641 plus native BaseFormLayout, BaseNewForm, Logo, ProgressBar, BaseChip and ContactUs/ContactUsPopup; static DOM/CSS/data only, never provider JS evaluation.",
+        "The live route mounts getMarinas and can submit stored boat_user phone, prefill authenticated user data and post router analytics; no Source browser/API/auth/storage/quote/OTP/payment was used or reproduced.",
+        "Marina selection opens the registered local material screen. Help phone/dropdown stay temporary in the current DOM, clear on departure, language change and reload, and never enter URLs/history/storage/backend."
+      ],
+      "nextRoute": "boat-yacht-insurance/boat-material"
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-material",
+      "htmlKey": "boat/ar-boat-material.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "إختر هيكل المركب",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/boat-material",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-marina",
+      "blocker": "All four material display choices open the same-language local native boat-type shell. Only the visible Fiber Glass AR subset has a screenshot reference; other material-specific lists fail closed, without provider codes, requests or phone transfer.",
+      "missingRuntime": [
+        "BoatMaterialHull1347/BaseNewForm/BaseChip static render, common native boat layout, step2/16 progress12%/18%, localized source CSS/assets only; no provider JS execution.",
+        "Native mounted getMaterials and onSend setMaterialHull/provider navigation are not invoked; public display labels only, no API codes or persistence.",
+        "Only a nonpersonal material display key stays in RAM between same-language material/type screens; it clears on leaving the pair, language change and reload. Help phone remains current DOM only. Provider material/type filtering is not reproduced."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/347.162420dd.js"
+      ],
+      "nextRoute": "boat-yacht-insurance/boat-type"
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-material",
+      "htmlKey": "boat/en-boat-material.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "Select Material of Hull",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/boat-material",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-marina",
+      "blocker": "All four material display choices open the same-language local native boat-type shell. Only the visible Fiber Glass AR subset has a screenshot reference; other material-specific lists fail closed, without provider codes, requests or phone transfer.",
+      "missingRuntime": [
+        "BoatMaterialHull1347/BaseNewForm/BaseChip static render, common native boat layout, step2/16 progress12%/18%, localized source CSS/assets only; no provider JS execution.",
+        "Native mounted getMaterials and onSend setMaterialHull/provider navigation are not invoked; public display labels only, no API codes or persistence.",
+        "Only a nonpersonal material display key stays in RAM between same-language material/type screens; it clears on leaving the pair, language change and reload. Help phone remains current DOM only. Provider material/type filtering is not reproduced."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/347.162420dd.js"
+      ],
+      "nextRoute": "boat-yacht-insurance/boat-type"
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-type",
+      "htmlKey": "boat/ar-boat-type.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "إختر نوع المركب",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/boat-type",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-material",
+      "blocker": "Native local BoatVesselType shell. Direct routes show the public default15 labels. Fiber Glass AR follows the visible11-label screenshot; EN is a public-label counterpart, not a verified service-filter response. Other material-specific lists fail closed. Every available vessel choice opens the same-language local native boat-speed screen; no provider effects.",
+      "missingRuntime": [
+        "BoatVesselType93988/BaseNewForm/BaseChip static render, native radio_group col-1-mobile, step3/16 progress18%/25%, same content-hashed source CSS/assets; no source JS execution.",
+        "getVesselTypes is API-backed and filtered by a provider material code, not a static client mapping. No lookup/submission/provider ID is used or invented. Known display labels only; unverified material lists remain unavailable.",
+        "Material display key only in same-language material/type/speed RAM; type choice and help phone/country in current DOM only. No URL/history/storage/backend/quote/OTP/payment. Type selection opens the native local speed screen."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/988.a845bcae.js"
+      ],
+      "nextRoute": "boat-yacht-insurance/boat-speed"
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-type",
+      "htmlKey": "boat/en-boat-type.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "Select Vessel Type",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/boat-type",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-material",
+      "blocker": "Native local BoatVesselType shell. Direct routes show the public default15 labels. Fiber Glass AR follows the visible11-label screenshot; EN is a public-label counterpart, not a verified service-filter response. Other material-specific lists fail closed. Every available vessel choice opens the same-language local native boat-speed screen; no provider effects.",
+      "missingRuntime": [
+        "BoatVesselType93988/BaseNewForm/BaseChip static render, native radio_group col-1-mobile, step3/16 progress18%/25%, same content-hashed source CSS/assets; no source JS execution.",
+        "getVesselTypes is API-backed and filtered by a provider material code, not a static client mapping. No lookup/submission/provider ID is used or invented. Known display labels only; unverified material lists remain unavailable.",
+        "Material display key only in same-language material/type/speed RAM; type choice and help phone/country in current DOM only. No URL/history/storage/backend/quote/OTP/payment. Type selection opens the native local speed screen."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/988.a845bcae.js"
+      ],
+      "nextRoute": "boat-yacht-insurance/boat-speed"
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-speed",
+      "htmlKey": "boat/ar-boat-speed.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "أدخل السرعة القصوى للمركب",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/boat-speed",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-type",
+      "blocker": "Native speed required/mask validation opens boat-name in the user-sent order; no inserted length or provider effects.",
+      "missingRuntime": [
+        "BoatVesselMaxSpeed743/BaseNewForm/BaseInput/BaseButton static render, source ### digit mask, big field, decimal keyboard hint, source required error, step4/16 progress25%/31%; no source JS execution.",
+        "Speed is narrow same-language-flow RAM for the local summary; help phone remains current DOM only; nonpersonal hull-display key remains same-language material/type/speed RAM only and clears on exit/language/reload. No provider IDs, URL/history/storage/backend/quote/OTP/payment."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/743.6a3c7fe2.js"
+      ],
+      "nextRoute": "boat-yacht-insurance/boat-name"
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-speed",
+      "htmlKey": "boat/en-boat-speed.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "Enter Max Speed",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/boat-speed",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-type",
+      "blocker": "Native speed required/mask validation opens boat-name in the user-sent order; no inserted length or provider effects.",
+      "missingRuntime": [
+        "BoatVesselMaxSpeed743/BaseNewForm/BaseInput/BaseButton static render, source ### digit mask, big field, decimal keyboard hint, source required error, step4/16 progress25%/31%; no source JS execution.",
+        "Speed is narrow same-language-flow RAM for the local summary; help phone remains current DOM only; nonpersonal hull-display key remains same-language material/type/speed RAM only and clears on exit/language/reload. No provider IDs, URL/history/storage/backend/quote/OTP/payment."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/743.6a3c7fe2.js"
+      ],
+      "nextRoute": "boat-yacht-insurance/boat-name"
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-name",
+      "htmlKey": "boat/ar-boat-name.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "أدخل اسم المركب",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/boat-name",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-speed",
+      "nextRoute": "boat-yacht-insurance/boat-registration",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/751.7464cfc4.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-registration",
+      "htmlKey": "boat/ar-boat-registration.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "أدخل رقم تسجيل المركب",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/boat-registration",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-name",
+      "nextRoute": "boat-yacht-insurance/boat-chassis",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/964.081b3888.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-chassis",
+      "htmlKey": "boat/ar-boat-chassis.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "أدخل رقم القاعدة",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/boat-chassis",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-registration",
+      "nextRoute": "boat-yacht-insurance/boat-port",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/160.7330002c.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-port",
+      "htmlKey": "boat/ar-boat-port.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "إختر ميناء التسجيل",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/boat-port",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-chassis",
+      "nextRoute": "boat-yacht-insurance/boat-engine",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/408.d58a96a9.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-engine",
+      "htmlKey": "boat/ar-boat-engine.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "إختر محرك القارب",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/boat-engine",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-port",
+      "nextRoute": "boat-yacht-insurance/boat-capacity",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/867.c8d13d4f.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-capacity",
+      "htmlKey": "boat/ar-boat-capacity.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "أدخل سعة المحرك",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/boat-capacity",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-engine",
+      "nextRoute": "boat-yacht-insurance/boat-number-engines",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/6.23c0e3c1.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-number-engines",
+      "htmlKey": "boat/ar-boat-number-engines.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "أدخل عدد المحركات",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/boat-number-engines",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-capacity",
+      "nextRoute": "boat-yacht-insurance/user-startdate",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/189.1c9a7bd7.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/user-startdate",
+      "htmlKey": "boat/ar-user-startdate.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "حدد تاريخ بدء التأمين",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/user-startdate",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-number-engines",
+      "nextRoute": "boat-yacht-insurance/user-name",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/162.0094b464.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/user-name",
+      "htmlKey": "boat/ar-user-name.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "أدخل اسمك الكامل",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/user-name",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/user-startdate",
+      "nextRoute": "boat-yacht-insurance/user-id",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/389.3a7ce881.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/user-id",
+      "htmlKey": "boat/ar-user-id.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "أدخل رقم بطاقتك القطرية",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/user-id",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/user-name",
+      "nextRoute": "boat-yacht-insurance/user-email",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/955.d9da197a.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/user-email",
+      "htmlKey": "boat/ar-user-email.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "أدخل معلومات الاتصال بك",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/user-email",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/user-id",
+      "nextRoute": "boat-yacht-insurance/plan-select",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/665.baa9913a.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/plan-select",
+      "htmlKey": "boat/ar-plan-select.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "المسؤولية تجاه الغير",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/plan-select",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/user-email",
+      "nextRoute": "boat-yacht-insurance/plan-tpl-commercialtype",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/312.1a90b0fc.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/plan-tpl-commercialtype",
+      "htmlKey": "boat/ar-plan-tpl-commercialtype.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "إختر نوع المركب",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/plan-tpl-commercialtype",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/plan-select",
+      "nextRoute": "boat-yacht-insurance/tpl-quote",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/42.a7088e33.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/tpl-quote",
+      "htmlKey": "boat/ar-tpl-quote.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "عرض السعر",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/tpl-quote",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/plan-tpl-commercialtype",
+      "blocker": "550 QAR is a visibly qualified local screenshot reference, not a calculated or issued QIC quote. Service covers, limits, discounts and extra premiums unavailable; payment/issuance remain local boundaries.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/612.d09fbc6b.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-name",
+      "htmlKey": "boat/en-boat-name.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "Enter Vessel Name",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/boat-name",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-speed",
+      "nextRoute": "boat-yacht-insurance/boat-registration",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/751.7464cfc4.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-registration",
+      "htmlKey": "boat/en-boat-registration.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "Enter Registration Number",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/boat-registration",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-name",
+      "nextRoute": "boat-yacht-insurance/boat-chassis",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/964.081b3888.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-chassis",
+      "htmlKey": "boat/en-boat-chassis.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "Enter Chassis Number",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/boat-chassis",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-registration",
+      "nextRoute": "boat-yacht-insurance/boat-port",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/160.7330002c.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-port",
+      "htmlKey": "boat/en-boat-port.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "Select Port Of Registry",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/boat-port",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-chassis",
+      "nextRoute": "boat-yacht-insurance/boat-engine",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/408.d58a96a9.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-engine",
+      "htmlKey": "boat/en-boat-engine.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "Select Engine",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/boat-engine",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-port",
+      "nextRoute": "boat-yacht-insurance/boat-capacity",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/867.c8d13d4f.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-capacity",
+      "htmlKey": "boat/en-boat-capacity.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "Enter Capacity of the Engine",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/boat-capacity",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-engine",
+      "nextRoute": "boat-yacht-insurance/boat-number-engines",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/6.23c0e3c1.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-number-engines",
+      "htmlKey": "boat/en-boat-number-engines.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "Enter Number Of Engines",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/boat-number-engines",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-capacity",
+      "nextRoute": "boat-yacht-insurance/user-startdate",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/189.1c9a7bd7.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/user-startdate",
+      "htmlKey": "boat/en-user-startdate.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "Select Policy Start Date",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/user-startdate",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-number-engines",
+      "nextRoute": "boat-yacht-insurance/user-name",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/162.0094b464.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/user-name",
+      "htmlKey": "boat/en-user-name.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "Enter Your Full Name",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/user-name",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/user-startdate",
+      "nextRoute": "boat-yacht-insurance/user-id",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/389.3a7ce881.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/user-id",
+      "htmlKey": "boat/en-user-id.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "Enter Your QID Number",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/user-id",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/user-name",
+      "nextRoute": "boat-yacht-insurance/user-email",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/955.d9da197a.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/user-email",
+      "htmlKey": "boat/en-user-email.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "Enter Your Contacts",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/user-email",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/user-id",
+      "nextRoute": "boat-yacht-insurance/plan-select",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/665.baa9913a.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/plan-select",
+      "htmlKey": "boat/en-plan-select.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "Compare Plans & Select",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/plan-select",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/user-email",
+      "nextRoute": "boat-yacht-insurance/plan-tpl-commercialtype",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/312.1a90b0fc.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/plan-tpl-commercialtype",
+      "htmlKey": "boat/en-plan-tpl-commercialtype.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "Select Vessel Type",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/plan-tpl-commercialtype",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/plan-select",
+      "nextRoute": "boat-yacht-insurance/tpl-quote",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/42.a7088e33.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/tpl-quote",
+      "htmlKey": "boat/en-tpl-quote.html",
+      "styleHref": "/qic-pages/boat-flow-native.cfbc7f7e99e3.css",
+      "title": "Your Quote",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/tpl-quote",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/plan-tpl-commercialtype",
+      "blocker": "550 QAR is a visibly qualified local screenshot reference, not a calculated or issued QIC quote. Service covers, limits, discounts and extra premiums unavailable; payment/issuance remain local boundaries.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/612.d09fbc6b.js"
+      ]
+    },
+    {
+      "productId": "home",
+      "locale": "ar",
+      "route": "home-insurance/about-property",
+      "entryRoute": "home-insurance/about-property",
+      "title": "🏠 اشترِ تأمين البيت في دقيقتين | احصل على عرض سعر من قطر للتأمين",
+      "htmlKey": "home/ar-about-property.html",
+      "styleHref": "/qic-pages/home-flow-property-ar.css",
+      "sourceUrl": "https://qic.online/ar/home-insurance/about-property",
+      "blocker": "معاينة محلية لخطوة العقار: الدور والعنوان وقيمة المحتويات وتاريخ البدء وقيمة المبنى تبقى في ذاكرة الصفحة فقط، دون تخزين أو URL أو إرسال. لا يُرسل طلب معاودة الاتصال ولا تُصدر وثيقة.",
+      "nextRoute": "home-insurance/owner-about-property",
+      "entry": true,
+      "sourceFailures": []
+    },
+    {
+      "productId": "home",
+      "locale": "ar",
+      "route": "home-insurance/owner-about-property",
+      "entryRoute": "home-insurance/about-property",
+      "title": "🏠 اشترِ تأمين البيت في دقيقتين | احصل على عرض سعر من قطر للتأمين",
+      "htmlKey": "home/ar-owner-about-property.html",
+      "styleHref": "/qic-pages/home-flow-property-ar.css",
+      "sourceUrl": "https://qic.online/ar/home-insurance/owner-about-property",
+      "blocker": "معاينة محلية لخطوة العقار: الدور والعنوان وقيمة المحتويات وتاريخ البدء وقيمة المبنى تبقى في ذاكرة الصفحة فقط، دون تخزين أو URL أو إرسال. لا يُرسل طلب معاودة الاتصال ولا تُصدر وثيقة.",
+      "previousRoute": "home-insurance/about-property",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "home",
+      "locale": "ar",
+      "route": "home-insurance/coverage",
+      "entryRoute": "home-insurance/about-property",
+      "title": "🏠 اشترِ تأمين البيت في دقيقتين | احصل على عرض سعر من قطر للتأمين",
+      "htmlKey": "home/ar-coverage.html",
+      "styleHref": "/qic-pages/home-flow-property-ar.css",
+      "sourceUrl": "https://qic.online/ar/home-insurance/coverage",
+      "blocker": "معاينة محلية لخطوة «تغطيتك»: الخطة والإضافات والعمال والأغراض تبقى في ذاكرة الصفحة فقط، دون تخزين أو URL أو إرسال. لا يُنشأ عرض سعر ولا تُصدر وثيقة.",
+      "previousRoute": "home-insurance/about-property",
+      "nextRoute": "home-insurance/quote",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "home",
+      "locale": "ar",
+      "route": "home-insurance/quote",
+      "entryRoute": "home-insurance/about-property",
+      "title": "🏠 اشترِ تأمين البيت في دقيقتين | احصل على عرض سعر من قطر للتأمين",
+      "htmlKey": "home/ar-quote.html",
+      "styleHref": "/qic-pages/home-flow-property-ar.css",
+      "sourceUrl": "https://qic.online/ar/home-insurance/quote",
+      "blocker": "معاينة محلية لخطوة عرض السعر: بيانات التدفق تبقى في RAM محلية فقط؛ لا يوجد دفع أو إصدار وثيقة حقيقي.",
+      "previousRoute": "home-insurance/coverage",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "home",
+      "locale": "en",
+      "route": "home-insurance/about-property",
+      "entryRoute": "home-insurance/about-property",
+      "title": "🏠 Buy Home Insurance in 2 Mins | Get a QIC Quote",
+      "htmlKey": "home/en-about-property.html",
+      "styleHref": "/qic-pages/home-flow-property-en.css",
+      "sourceUrl": "https://qic.online/en/home-insurance/about-property",
+      "blocker": "Local preview of the property step: role, address, contents value, start date and building value stay in page memory only — no storage, URL or network. No callback request is sent and no policy is issued.",
+      "nextRoute": "home-insurance/owner-about-property",
+      "entry": true,
+      "sourceFailures": []
+    },
+    {
+      "productId": "home",
+      "locale": "en",
+      "route": "home-insurance/owner-about-property",
+      "entryRoute": "home-insurance/about-property",
+      "title": "🏠 Buy Home Insurance in 2 Mins | Get a QIC Quote",
+      "htmlKey": "home/en-owner-about-property.html",
+      "styleHref": "/qic-pages/home-flow-property-en.css",
+      "sourceUrl": "https://qic.online/en/home-insurance/owner-about-property",
+      "blocker": "Local preview of the property step: role, address, contents value, start date and building value stay in page memory only — no storage, URL or network. No callback request is sent and no policy is issued.",
+      "previousRoute": "home-insurance/about-property",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "home",
+      "locale": "en",
+      "route": "home-insurance/coverage",
+      "entryRoute": "home-insurance/about-property",
+      "title": "🏠 Buy Home Insurance in 2 Mins | Get a QIC Quote",
+      "htmlKey": "home/en-coverage.html",
+      "styleHref": "/qic-pages/home-flow-property-en.css",
+      "sourceUrl": "https://qic.online/en/home-insurance/coverage",
+      "blocker": "Local preview of the “Your coverage” step: plan, add-ons, workers and items stay in page memory only — no storage, URL or network. No quote is created and no policy is issued.",
+      "previousRoute": "home-insurance/about-property",
+      "nextRoute": "home-insurance/quote",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "home",
+      "locale": "en",
+      "route": "home-insurance/quote",
+      "entryRoute": "home-insurance/about-property",
+      "title": "🏠 Buy Home Insurance in 2 Mins | Get a QIC Quote",
+      "htmlKey": "home/en-quote.html",
+      "styleHref": "/qic-pages/home-flow-property-en.css",
+      "sourceUrl": "https://qic.online/en/home-insurance/quote",
+      "blocker": "Local preview of the quote step: flow data remains in local RAM only; there is no real payment or policy issuance.",
+      "previousRoute": "home-insurance/coverage",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "business",
+      "locale": "ar",
+      "route": "bs-inquiry/details",
+      "entryRoute": "business-shield",
+      "title": "Company details | QIC",
+      "htmlKey": "business/ar-details.html",
+      "styleHref": "/qic-pages/business-flow-details-ar.css",
+      "sourceUrl": "https://b2b.qic.online/ar/bs-inquiry/details/",
+      "blocker": "معاينة محلية لصفحة «Company details» الأصلية، وهي بالإنجليزية فقط في الأصل حتى على المسار /ar. تبقى القيم في ذاكرة الصفحة فقط، دون URL أو تخزين أو إرسال.",
+      "previousRoute": "business-shield",
+      "nextRoute": "bs-inquiry/coverage/selection",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "business",
+      "locale": "en",
+      "route": "bs-inquiry/details",
+      "entryRoute": "business-shield",
+      "title": "Company details | QIC",
+      "htmlKey": "business/en-details.html",
+      "styleHref": "/qic-pages/business-flow-details-en.css",
+      "sourceUrl": "https://b2b.qic.online/en/bs-inquiry/details/",
+      "blocker": "Local preview of the source «Company details» step (English-only at the source). Values stay in page memory only — no URL, storage or network send.",
+      "previousRoute": "business-shield",
+      "nextRoute": "bs-inquiry/coverage/selection",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "business",
+      "locale": "ar",
+      "route": "bs-inquiry/coverage/selection",
+      "entryRoute": "business-shield",
+      "title": "Choose coverage | QIC",
+      "htmlKey": "business/ar-coverage-selection.html",
+      "styleHref": "/qic-pages/business-flow-details-ar.css",
+      "sourceUrl": "https://b2b.qic.online/en/bs-inquiry/coverage/selection/",
+      "blocker": "معاينة محلية لخطوة «Choose coverage» الأصلية، وهي بالإنجليزية فقط في الأصل حتى على المسار /ar. تبقى القيم في ذاكرة الصفحة فقط، دون URL أو تخزين أو إرسال.",
+      "previousRoute": "bs-inquiry/details",
+      "nextRoute": "bs-inquiry/coverage/addons",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "business",
+      "locale": "en",
+      "route": "bs-inquiry/coverage/selection",
+      "entryRoute": "business-shield",
+      "title": "Choose coverage | QIC",
+      "htmlKey": "business/en-coverage-selection.html",
+      "styleHref": "/qic-pages/business-flow-details-en.css",
+      "sourceUrl": "https://b2b.qic.online/en/bs-inquiry/coverage/selection/",
+      "blocker": "Local preview of the source «Choose coverage» step (English-only at the source). Values stay in page memory only — no URL, storage or network send.",
+      "previousRoute": "bs-inquiry/details",
+      "nextRoute": "bs-inquiry/coverage/addons",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "business",
+      "locale": "ar",
+      "route": "bs-inquiry/coverage/addons",
+      "entryRoute": "business-shield",
+      "title": "Choose add-ons | QIC",
+      "htmlKey": "business/ar-coverage-addons.html",
+      "styleHref": "/qic-pages/business-flow-details-ar.css",
+      "sourceUrl": "https://b2b.qic.online/en/bs-inquiry/coverage/addons/",
+      "blocker": "معاينة محلية لخطوة «Choose add-ons» الأصلية، وهي بالإنجليزية فقط في الأصل حتى على المسار /ar. تبقى القيم في ذاكرة الصفحة فقط، دون URL أو تخزين أو إرسال.",
+      "previousRoute": "bs-inquiry/coverage/selection",
+      "entry": false,
+      "sourceFailures": [],
+      "nextRoute": "bs-inquiry/coverage/property-all-risks"
+    },
+    {
+      "productId": "business",
+      "locale": "en",
+      "route": "bs-inquiry/coverage/addons",
+      "entryRoute": "business-shield",
+      "title": "Choose add-ons | QIC",
+      "htmlKey": "business/en-coverage-addons.html",
+      "styleHref": "/qic-pages/business-flow-details-en.css",
+      "sourceUrl": "https://b2b.qic.online/en/bs-inquiry/coverage/addons/",
+      "blocker": "Local preview of the source «Choose add-ons» step (English-only at the source). Values stay in page memory only — no URL, storage or network send.",
+      "previousRoute": "bs-inquiry/coverage/selection",
+      "entry": false,
+      "sourceFailures": [],
+      "nextRoute": "bs-inquiry/coverage/property-all-risks"
+    },
+    {
+      "productId": "business",
+      "locale": "ar",
+      "route": "bs-inquiry/coverage/property-all-risks",
+      "entryRoute": "business-shield",
+      "title": "Property all risks | QIC",
+      "htmlKey": "business/ar-cover-property-all-risks.html",
+      "styleHref": "/qic-pages/business-flow-details-ar.css",
+      "sourceUrl": "https://b2b.qic.online/en/bs-inquiry/coverage/property-all-risks/",
+      "blocker": "معاينة محلية لخطوة «Property all risks» الأصلية، وهي بالإنجليزية فقط في الأصل حتى على المسار /ar. تبقى القيم في ذاكرة الصفحة فقط، دون URL أو تخزين أو إرسال.",
+      "previousRoute": "bs-inquiry/coverage/addons",
+      "nextRoute": "bs-inquiry/coverage/cybersecurity",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "business",
+      "locale": "en",
+      "route": "bs-inquiry/coverage/property-all-risks",
+      "entryRoute": "business-shield",
+      "title": "Property all risks | QIC",
+      "htmlKey": "business/en-cover-property-all-risks.html",
+      "styleHref": "/qic-pages/business-flow-details-en.css",
+      "sourceUrl": "https://b2b.qic.online/en/bs-inquiry/coverage/property-all-risks/",
+      "blocker": "Local preview of the source «Property all risks» step (English-only at the source). Values stay in page memory only — no URL, storage or network send.",
+      "previousRoute": "bs-inquiry/coverage/addons",
+      "nextRoute": "bs-inquiry/coverage/cybersecurity",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "business",
+      "locale": "ar",
+      "route": "bs-inquiry/coverage/cybersecurity",
+      "entryRoute": "business-shield",
+      "title": "Cybersecurity | QIC",
+      "htmlKey": "business/ar-cover-cybersecurity.html",
+      "styleHref": "/qic-pages/business-flow-details-ar.css",
+      "sourceUrl": "https://b2b.qic.online/en/bs-inquiry/coverage/cybersecurity/",
+      "blocker": "معاينة محلية لخطوة «Cybersecurity» الأصلية، وهي بالإنجليزية فقط في الأصل حتى على المسار /ar. تبقى القيم في ذاكرة الصفحة فقط، دون URL أو تخزين أو إرسال.",
+      "previousRoute": "bs-inquiry/coverage/property-all-risks",
+      "nextRoute": "bs-inquiry/coverage/third-party-liability",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "business",
+      "locale": "en",
+      "route": "bs-inquiry/coverage/cybersecurity",
+      "entryRoute": "business-shield",
+      "title": "Cybersecurity | QIC",
+      "htmlKey": "business/en-cover-cybersecurity.html",
+      "styleHref": "/qic-pages/business-flow-details-en.css",
+      "sourceUrl": "https://b2b.qic.online/en/bs-inquiry/coverage/cybersecurity/",
+      "blocker": "Local preview of the source «Cybersecurity» step (English-only at the source). Values stay in page memory only — no URL, storage or network send.",
+      "previousRoute": "bs-inquiry/coverage/property-all-risks",
+      "nextRoute": "bs-inquiry/coverage/third-party-liability",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "business",
+      "locale": "ar",
+      "route": "bs-inquiry/coverage/third-party-liability",
+      "entryRoute": "business-shield",
+      "title": "Third-party liability | QIC",
+      "htmlKey": "business/ar-cover-third-party-liability.html",
+      "styleHref": "/qic-pages/business-flow-details-ar.css",
+      "sourceUrl": "https://b2b.qic.online/en/bs-inquiry/coverage/third-party-liability/",
+      "blocker": "معاينة محلية لخطوة «Third-party liability» الأصلية، وهي بالإنجليزية فقط في الأصل حتى على المسار /ar. تبقى القيم في ذاكرة الصفحة فقط، دون URL أو تخزين أو إرسال.",
+      "previousRoute": "bs-inquiry/coverage/cybersecurity",
+      "nextRoute": "bs-inquiry/coverage/business-interruption",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "business",
+      "locale": "en",
+      "route": "bs-inquiry/coverage/third-party-liability",
+      "entryRoute": "business-shield",
+      "title": "Third-party liability | QIC",
+      "htmlKey": "business/en-cover-third-party-liability.html",
+      "styleHref": "/qic-pages/business-flow-details-en.css",
+      "sourceUrl": "https://b2b.qic.online/en/bs-inquiry/coverage/third-party-liability/",
+      "blocker": "Local preview of the source «Third-party liability» step (English-only at the source). Values stay in page memory only — no URL, storage or network send.",
+      "previousRoute": "bs-inquiry/coverage/cybersecurity",
+      "nextRoute": "bs-inquiry/coverage/business-interruption",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "business",
+      "locale": "ar",
+      "route": "bs-inquiry/coverage/business-interruption",
+      "entryRoute": "business-shield",
+      "title": "Business interruption | QIC",
+      "htmlKey": "business/ar-cover-business-interruption.html",
+      "styleHref": "/qic-pages/business-flow-details-ar.css",
+      "sourceUrl": "https://b2b.qic.online/en/bs-inquiry/coverage/business-interruption/",
+      "blocker": "معاينة محلية لخطوة «Business interruption» الأصلية، وهي بالإنجليزية فقط في الأصل حتى على المسار /ar. تبقى القيم في ذاكرة الصفحة فقط، دون URL أو تخزين أو إرسال.",
+      "previousRoute": "bs-inquiry/coverage/third-party-liability",
+      "nextRoute": "bs-inquiry/coverage/money-insurance",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "business",
+      "locale": "en",
+      "route": "bs-inquiry/coverage/business-interruption",
+      "entryRoute": "business-shield",
+      "title": "Business interruption | QIC",
+      "htmlKey": "business/en-cover-business-interruption.html",
+      "styleHref": "/qic-pages/business-flow-details-en.css",
+      "sourceUrl": "https://b2b.qic.online/en/bs-inquiry/coverage/business-interruption/",
+      "blocker": "Local preview of the source «Business interruption» step (English-only at the source). Values stay in page memory only — no URL, storage or network send.",
+      "previousRoute": "bs-inquiry/coverage/third-party-liability",
+      "nextRoute": "bs-inquiry/coverage/money-insurance",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "business",
+      "locale": "ar",
+      "route": "bs-inquiry/coverage/money-insurance",
+      "entryRoute": "business-shield",
+      "title": "Money insurance | QIC",
+      "htmlKey": "business/ar-cover-money-insurance.html",
+      "styleHref": "/qic-pages/business-flow-details-ar.css",
+      "sourceUrl": "https://b2b.qic.online/en/bs-inquiry/coverage/money-insurance/",
+      "blocker": "معاينة محلية لخطوة «Money insurance» الأصلية، وهي بالإنجليزية فقط في الأصل حتى على المسار /ar. تبقى القيم في ذاكرة الصفحة فقط، دون URL أو تخزين أو إرسال.",
+      "previousRoute": "bs-inquiry/coverage/business-interruption",
+      "nextRoute": "bs-inquiry/coverage/fidelity-guarantee",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "business",
+      "locale": "en",
+      "route": "bs-inquiry/coverage/money-insurance",
+      "entryRoute": "business-shield",
+      "title": "Money insurance | QIC",
+      "htmlKey": "business/en-cover-money-insurance.html",
+      "styleHref": "/qic-pages/business-flow-details-en.css",
+      "sourceUrl": "https://b2b.qic.online/en/bs-inquiry/coverage/money-insurance/",
+      "blocker": "Local preview of the source «Money insurance» step (English-only at the source). Values stay in page memory only — no URL, storage or network send.",
+      "previousRoute": "bs-inquiry/coverage/business-interruption",
+      "nextRoute": "bs-inquiry/coverage/fidelity-guarantee",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "business",
+      "locale": "ar",
+      "route": "bs-inquiry/coverage/fidelity-guarantee",
+      "entryRoute": "business-shield",
+      "title": "Fidelity guarantee | QIC",
+      "htmlKey": "business/ar-cover-fidelity-guarantee.html",
+      "styleHref": "/qic-pages/business-flow-details-ar.css",
+      "sourceUrl": "https://b2b.qic.online/en/bs-inquiry/coverage/fidelity-guarantee/",
+      "blocker": "معاينة محلية لخطوة «Fidelity guarantee» الأصلية، وهي بالإنجليزية فقط في الأصل حتى على المسار /ar. تبقى القيم في ذاكرة الصفحة فقط، دون URL أو تخزين أو إرسال.",
+      "previousRoute": "bs-inquiry/coverage/money-insurance",
+      "nextRoute": "bs-inquiry/coverage/group-personal-accident",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "business",
+      "locale": "en",
+      "route": "bs-inquiry/coverage/fidelity-guarantee",
+      "entryRoute": "business-shield",
+      "title": "Fidelity guarantee | QIC",
+      "htmlKey": "business/en-cover-fidelity-guarantee.html",
+      "styleHref": "/qic-pages/business-flow-details-en.css",
+      "sourceUrl": "https://b2b.qic.online/en/bs-inquiry/coverage/fidelity-guarantee/",
+      "blocker": "Local preview of the source «Fidelity guarantee» step (English-only at the source). Values stay in page memory only — no URL, storage or network send.",
+      "previousRoute": "bs-inquiry/coverage/money-insurance",
+      "nextRoute": "bs-inquiry/coverage/group-personal-accident",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "business",
+      "locale": "ar",
+      "route": "bs-inquiry/coverage/group-personal-accident",
+      "entryRoute": "business-shield",
+      "title": "Group personal accident | QIC",
+      "htmlKey": "business/ar-cover-group-personal-accident.html",
+      "styleHref": "/qic-pages/business-flow-details-ar.css",
+      "sourceUrl": "https://b2b.qic.online/en/bs-inquiry/coverage/group-personal-accident/",
+      "blocker": "معاينة محلية لخطوة «Group personal accident» الأصلية، وهي بالإنجليزية فقط في الأصل حتى على المسار /ar. تبقى القيم في ذاكرة الصفحة فقط، دون URL أو تخزين أو إرسال.",
+      "previousRoute": "bs-inquiry/coverage/fidelity-guarantee",
+      "nextRoute": "bs-inquiry/coverage/workmen-compensation",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "business",
+      "locale": "en",
+      "route": "bs-inquiry/coverage/group-personal-accident",
+      "entryRoute": "business-shield",
+      "title": "Group personal accident | QIC",
+      "htmlKey": "business/en-cover-group-personal-accident.html",
+      "styleHref": "/qic-pages/business-flow-details-en.css",
+      "sourceUrl": "https://b2b.qic.online/en/bs-inquiry/coverage/group-personal-accident/",
+      "blocker": "Local preview of the source «Group personal accident» step (English-only at the source). Values stay in page memory only — no URL, storage or network send.",
+      "previousRoute": "bs-inquiry/coverage/fidelity-guarantee",
+      "nextRoute": "bs-inquiry/coverage/workmen-compensation",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "business",
+      "locale": "ar",
+      "route": "bs-inquiry/coverage/workmen-compensation",
+      "entryRoute": "business-shield",
+      "title": "Workmen compensation | QIC",
+      "htmlKey": "business/ar-cover-workmen-compensation.html",
+      "styleHref": "/qic-pages/business-flow-details-ar.css",
+      "sourceUrl": "https://b2b.qic.online/en/bs-inquiry/coverage/workmen-compensation/",
+      "blocker": "معاينة محلية لخطوة «Workmen compensation» الأصلية، وهي بالإنجليزية فقط في الأصل حتى على المسار /ar. تبقى القيم في ذاكرة الصفحة فقط، دون URL أو تخزين أو إرسال.",
+      "previousRoute": "bs-inquiry/coverage/group-personal-accident",
+      "nextRoute": "bs-inquiry/coverage/other",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "business",
+      "locale": "en",
+      "route": "bs-inquiry/coverage/workmen-compensation",
+      "entryRoute": "business-shield",
+      "title": "Workmen compensation | QIC",
+      "htmlKey": "business/en-cover-workmen-compensation.html",
+      "styleHref": "/qic-pages/business-flow-details-en.css",
+      "sourceUrl": "https://b2b.qic.online/en/bs-inquiry/coverage/workmen-compensation/",
+      "blocker": "Local preview of the source «Workmen compensation» step (English-only at the source). Values stay in page memory only — no URL, storage or network send.",
+      "previousRoute": "bs-inquiry/coverage/group-personal-accident",
+      "nextRoute": "bs-inquiry/coverage/other",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "business",
+      "locale": "ar",
+      "route": "bs-inquiry/coverage/other",
+      "entryRoute": "business-shield",
+      "title": "Other coverage | QIC",
+      "htmlKey": "business/ar-cover-other.html",
+      "styleHref": "/qic-pages/business-flow-details-ar.css",
+      "sourceUrl": "https://b2b.qic.online/en/bs-inquiry/coverage/other/",
+      "blocker": "معاينة محلية لخطوة «Other coverage» الأصلية، وهي بالإنجليزية فقط في الأصل حتى على المسار /ar. تبقى القيم في ذاكرة الصفحة فقط، دون URL أو تخزين أو إرسال.",
+      "previousRoute": "bs-inquiry/coverage/workmen-compensation",
+      "nextRoute": "bs-inquiry/coverage/result",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "business",
+      "locale": "en",
+      "route": "bs-inquiry/coverage/other",
+      "entryRoute": "business-shield",
+      "title": "Other coverage | QIC",
+      "htmlKey": "business/en-cover-other.html",
+      "styleHref": "/qic-pages/business-flow-details-en.css",
+      "sourceUrl": "https://b2b.qic.online/en/bs-inquiry/coverage/other/",
+      "blocker": "Local preview of the source «Other coverage» step (English-only at the source). Values stay in page memory only — no URL, storage or network send.",
+      "previousRoute": "bs-inquiry/coverage/workmen-compensation",
+      "nextRoute": "bs-inquiry/coverage/result",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "business",
+      "locale": "ar",
+      "route": "bs-inquiry/coverage/result",
+      "entryRoute": "business-shield",
+      "title": "We got your info! | QIC",
+      "htmlKey": "business/ar-result.html",
+      "styleHref": "/qic-pages/business-flow-details-ar.css",
+      "sourceUrl": "https://b2b.qic.online/en/bs-inquiry/coverage/result/",
+      "blocker": "معاينة محلية لخطوة «We got your info!» الأصلية، وهي بالإنجليزية فقط في الأصل حتى على المسار /ar. تبقى القيم في ذاكرة الصفحة فقط، دون URL أو تخزين أو إرسال.",
+      "previousRoute": "bs-inquiry/coverage/other",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "business",
+      "locale": "en",
+      "route": "bs-inquiry/coverage/result",
+      "entryRoute": "business-shield",
+      "title": "We got your info! | QIC",
+      "htmlKey": "business/en-result.html",
+      "styleHref": "/qic-pages/business-flow-details-en.css",
+      "sourceUrl": "https://b2b.qic.online/en/bs-inquiry/coverage/result/",
+      "blocker": "Local preview of the source «We got your info!» step (English-only at the source). Values stay in page memory only — no URL, storage or network send.",
+      "previousRoute": "bs-inquiry/coverage/other",
+      "entry": false,
+      "sourceFailures": []
+    }
+  ]
+}

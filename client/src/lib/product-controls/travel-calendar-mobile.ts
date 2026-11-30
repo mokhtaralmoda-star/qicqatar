@@ -1,0 +1,155 @@
+import type { TravelLocale } from "./travel";
+
+export type MobileTravelDateField = {
+  field: "departure" | "return";
+  label: string;
+  value: string;
+  active: boolean;
+};
+
+export function isTravelCalendarMobile(document: Document): boolean {
+  return (document.defaultView?.innerWidth ?? 1280) <= 768;
+}
+
+/** Native DSModal shell; these readonly date mirrors never become public query fields. */
+export function makeTravelCalendarMobile(
+  document: Document,
+  menu: HTMLElement,
+  locale: TravelLocale,
+  fields: MobileTravelDateField[],
+  hint: HTMLElement
+): HTMLElement {
+  const make = (tag: string, className: string, scope = "7664716b") => {
+    const element = document.createElement(tag);
+    element.className = className;
+    element.setAttribute(`data-v-${scope}`, "");
+    return element;
+  };
+  const modal = make(
+    "div",
+    `ds-modal ds-modal--center ds-modal--mobile ds-modal--${locale === "ar" ? "rtl rtl" : "ltr"} ds-modal--with-grabber ds-input-date__modal travel-form__input-date-modal`
+  );
+  modal.setAttribute("data-test", "InputDateQC");
+  modal.dataset.localTravelCalendar = menu.dataset.localTravelCalendar;
+  modal.dataset.localTravelCalendarCount = "1";
+  modal.dataset.localTravelCalendarMobile = "true";
+  modal.setAttribute("role", "dialog");
+  modal.setAttribute("aria-modal", "true");
+  modal.setAttribute(
+    "aria-label",
+    locale === "ar" ? "تواريخ السفر" : "Travel dates"
+  );
+  modal.dir = locale === "ar" ? "rtl" : "ltr";
+  menu.removeAttribute("data-local-travel-calendar");
+  menu.removeAttribute("role");
+  menu.removeAttribute("aria-label");
+  const backdrop = make("div", "ds-modal__backdrop");
+  backdrop.setAttribute("data-local-travel-calendar-close", "");
+  const inner = make("div", "ds-modal__inner");
+  const root = make("div", "ds-modal__root");
+  root.appendChild(make("div", "ds-modal__grabber"));
+  const header = make("div", "ds-modal__header");
+  const title = make("div", "ds-modal__header-title heading-5");
+  title.textContent = locale === "ar" ? "تواريخ السفر" : "Travel dates";
+  const inputs = make("div", "ds-modal__inputs");
+  const range = document.createElement("div");
+  range.className = "ds-input-date__trigger-range";
+  range.style.gap = "var(--spacing-4)";
+  range.style.flexDirection = "row";
+  range.style.direction = locale === "ar" ? "rtl" : "ltr";
+  fields.forEach(field => {
+    const base = make(
+      "div",
+      "ds-input-date__modal-input ds-base-input",
+      "aef2441b"
+    );
+    base.dataset.test = "InputQC-root";
+    base.style.setProperty("--v01ef2f38", "auto");
+    const wrapper = make(
+      "div",
+      `ds-base-input__wrapper ds-base-input__wrapper--loading-overlay${field.active ? " ds-base-input__wrapper--focus" : ""}${field.value ? " ds-base-input__wrapper--filled" : ""}`,
+      "aef2441b"
+    );
+    const inner = make("div", "ds-base-input__inner", "aef2441b");
+    const label = make("label", "ds-base-input__label text-medium", "aef2441b");
+    label.dataset.test = "InputQC-label";
+    label.textContent = field.label;
+    const value = make(
+      "div",
+      "ds-base-input__inner-value ds-base-input__inner",
+      "aef2441b"
+    );
+    const scroll = make(
+      "div",
+      "ds-base-input__inner-value ds-base-input__inner ds-base-input__inner-scroll",
+      "aef2441b"
+    );
+    const input = make(
+      "input",
+      `ds-base-input__field ds-base-input__field--default text-medium ds-base-input__field--is-ltr${field.active ? " ds-base-input__field--focus" : ""}${field.value ? " ds-base-input__field--filled" : field.active ? " ds-base-input__field--placeholder" : ""}`,
+      "aef2441b"
+    ) as HTMLInputElement;
+    input.type = "text";
+    input.inputMode = "numeric";
+    input.autocomplete = "off";
+    input.readOnly = true;
+    input.placeholder = " ";
+    input.value = field.value;
+    input.dataset.test = "InputQC";
+    input.dataset.localTravelCalendarField = field.field;
+    scroll.appendChild(input);
+    value.appendChild(scroll);
+    inner.append(label, value);
+    wrapper.appendChild(inner);
+    base.appendChild(wrapper);
+    range.appendChild(base);
+  });
+  inputs.appendChild(range);
+  header.append(title, inputs);
+  const content = make("div", "ds-modal__content");
+  const calendar = make(
+    "div",
+    `ds-base-calendar${locale === "ar" ? " ds-base-calendar--rtl" : ""}`,
+    "f0d0aab0"
+  );
+  calendar.dataset.test = "InputDateQC-calendar";
+  calendar.dir = locale === "ar" ? "rtl" : "ltr";
+  calendar.style.setProperty("--calendar-width", "740px");
+  const dpMain = make(
+    "div",
+    "dp__main dp__theme_light dp__flex_display",
+    "f0d0aab0"
+  );
+  dpMain.setAttribute("data-datepicker-instance", "");
+  dpMain.dataset.dpMobile = "true";
+  dpMain.dataset.test = "InputDateQC-calendar-datepicker";
+  const outer = document.createElement("div");
+  outer.className = "dp__outer_menu_wrap";
+  outer.appendChild(menu);
+  // Native datepicker structure preserves the inline calendar's baseline.
+  const portal = document.createElement("div");
+  portal.appendChild(outer);
+  dpMain.append(document.createElement("div"), portal);
+  calendar.appendChild(dpMain);
+  content.appendChild(calendar);
+  const footer = make("div", "ds-modal__footer");
+  hint.className = "flow-travel-dates-widget__multitrip-calendar-footer";
+  hint.setAttribute("data-v-1d5c8edd", "");
+  const save = make(
+    "button",
+    "ds-base-button ds-base-button--large ds-base-button--primary text-medium ds-modal__footer-close"
+  ) as HTMLButtonElement;
+  save.type = "button";
+  save.setAttribute("data-v-94fa2a1c", "");
+  save.setAttribute("data-local-travel-calendar-close", "");
+  const saveContent = make("div", "ds-base-button__content", "94fa2a1c");
+  const saveText = make("span", "ds-base-button__content-inner", "94fa2a1c");
+  saveText.textContent = locale === "ar" ? "حفظ" : "Save";
+  saveContent.appendChild(saveText);
+  save.appendChild(saveContent);
+  footer.append(hint, save);
+  root.append(header, content, footer);
+  inner.appendChild(root);
+  modal.append(backdrop, inner);
+  return modal;
+}

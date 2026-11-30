@@ -7,6 +7,13 @@
   NODE_VERSION = "20"
   NPM_FLAGS = "--legacy-peer-deps"
 
+# Public, read-only vehicle lookup used by the imported QIC frontend.
+[[redirects]]
+  from = "/api/vehicle-catalog/*"
+  to = "https://qic.online/api/v3/:splat"
+  status = 200
+  force = true
+
 # SPA fallback
 [[redirects]]
   from = "/*"

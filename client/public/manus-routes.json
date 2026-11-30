@@ -1,0 +1,860 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "title": "قطر للتأمين — الرئيسية"
+    },
+    {
+      "path": "/ar",
+      "title": "الرئيسية"
+    },
+    {
+      "path": "/ar/car-insurance",
+      "title": "تأمين السيارة"
+    },
+    {
+      "path": "/ar/car-insurance/flow",
+      "title": "تأمين السيارة — الشاشة المرصودة"
+    },
+    {
+      "path": "/ar/visitors",
+      "title": "تأمين الزائرين"
+    },
+    {
+      "path": "/ar/travel-insurance",
+      "title": "تأمين السفر"
+    },
+    {
+      "path": "/ar/travel-insurance/flow",
+      "title": "تأمين السفر — الشاشة المرصودة"
+    },
+    {
+      "path": "/ar/travel/hotels",
+      "title": "الفنادق"
+    },
+    {
+      "path": "/ar/travel/hotels/flow",
+      "title": "الفنادق — الشاشة المرصودة"
+    },
+    {
+      "path": "/ar/life-health-protection",
+      "title": "التأمين على الحياة والصحة"
+    },
+    {
+      "path": "/ar/life-health-protection/flow",
+      "title": "التأمين على الحياة والصحة — الشاشة المرصودة"
+    },
+    {
+      "path": "/ar/medical-insurance",
+      "title": "تأمين صحي لك ولعائلتك"
+    },
+    {
+      "path": "/ar/critical-illness-insurance",
+      "title": "صحتك هي أولويتنا"
+    },
+    {
+      "path": "/ar/income-protection-insurance",
+      "title": "تأمين الدخل"
+    },
+    {
+      "path": "/ar/woman-insurance",
+      "title": "التأمين الصحي للمرأة"
+    },
+    {
+      "path": "/ar/home-insurance",
+      "title": "تأمين محتويات المنزل"
+    },
+    {
+      "path": "/ar/personal-accident-insurance",
+      "title": "تأمين الحوادث الشخصية"
+    },
+    {
+      "path": "/ar/personal-accident-insurance/flow",
+      "title": "تأمين الحوادث الشخصية — الشاشة المرصودة"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance",
+      "title": "تأمين القوارب واليخوت"
+    },
+    {
+      "path": "/ar/golf-insurance",
+      "title": "تأمين الغولف"
+    },
+    {
+      "path": "/ar/golf-insurance/flow",
+      "title": "تأمين الغولف — الشاشة المرصودة"
+    },
+    {
+      "path": "/ar/business-shield",
+      "title": "تأمين الأعمال التجارية"
+    },
+    {
+      "path": "/ar/product/school-fees",
+      "title": "حماية الرسوم الدراسية"
+    },
+    {
+      "path": "/ar/product/school-fees/flow",
+      "title": "حماية الرسوم الدراسية — الشاشة المرصودة"
+    },
+    {
+      "path": "/ar/retirement-insurance",
+      "title": "تأمين التقاعد"
+    },
+    {
+      "path": "/ar/education-insurance",
+      "title": "تأمين التعليم"
+    },
+    {
+      "path": "/ar/product/bill-protect",
+      "title": "حماية الفواتير"
+    },
+    {
+      "path": "/ar/product/gadget-insurance",
+      "title": "تأمين الأجهزة"
+    },
+    {
+      "path": "/ar/personal-accident-insurance/user-name",
+      "title": "⛑️ اشترِ تأمين الحوادث الشخصية في دقيقتين | احصل على عرض سعر من QIC"
+    },
+    {
+      "path": "/ar/personal-accident-insurance/user-dob",
+      "title": "حدد تاريخ ميلادك | QIC"
+    },
+    {
+      "path": "/ar/personal-accident-insurance/user-gender",
+      "title": "إختر الجنس | QIC"
+    },
+    {
+      "path": "/ar/personal-accident-insurance/user-nationality",
+      "title": "إختر جنسيتك | QIC"
+    },
+    {
+      "path": "/ar/personal-accident-insurance/user-id",
+      "title": "أدخل بيانات البطاقة القطرية الخاصة بك"
+    },
+    {
+      "path": "/ar/car-insurance/flow/chassis-number",
+      "title": "بيانات سيارتك"
+    },
+    {
+      "path": "/ar/car-insurance/flow/insured-info",
+      "title": "أدخل البيانات"
+    },
+    {
+      "path": "/ar/car-insurance/flow/more-details",
+      "title": "معلومات إضافية"
+    },
+    {
+      "path": "/ar/car-insurance/flow/phone",
+      "title": "🚗 Car Insurance in 2 Mins / Get a QIC Quote"
+    },
+    {
+      "path": "/ar/car-insurance/flow/plans",
+      "title": "إختر نوع التأمين"
+    },
+    {
+      "path": "/ar/car-insurance/flow/plate-number",
+      "title": "أدخل رقم اللوحة"
+    },
+    {
+      "path": "/ar/car-insurance/flow/policy-date",
+      "title": "حدد تاريخ بدء التأمين"
+    },
+    {
+      "path": "/ar/car-insurance/flow/quote",
+      "title": "عرض سعرك"
+    },
+    {
+      "path": "/ar/car-insurance/flow/select-insurance-plan",
+      "title": "إختر نوع التأمين"
+    },
+    {
+      "path": "/ar/travel/hotels/qatar/doha",
+      "title": "فنادق في الدوحة | قطر للتأمين"
+    },
+    {
+      "path": "/ar/travel/hotels/qatar/doha/saraya-corniche-hotel-XNxTtFChG1TJ",
+      "title": "فندق سرايا الكورنيش — فندق 5 نجوم في الدوحة | قطر للتأمين"
+    },
+    {
+      "path": "/ar/travel/hotels/qatar/doha/the-avenue-hotel-XN7C5ZuzpO0l",
+      "title": "فندق ذا أفينيو — فندق 5 نجوم في الدوحة | قطر للتأمين"
+    },
+    {
+      "path": "/ar/life-classic",
+      "title": "تأمين كلاسيك | خطة تأمين على الحياة وتوفير في قطر | قطر للتأمين"
+    },
+    {
+      "path": "/ar/life-classic/flow/plans",
+      "title": "اختر خطة التأمين | تأمين كلاسيك"
+    },
+    {
+      "path": "/ar/life-classic/flow/limits",
+      "title": "عدّل حدود تغطية التأمين | تأمين كلاسيك"
+    },
+    {
+      "path": "/ar/life-classic/flow/personal-details",
+      "title": "أدخل بياناتك الشخصية | تأمين كلاسيك"
+    },
+    {
+      "path": "/ar/life-classic/flow/work-info",
+      "title": "أخبرنا عن عملك | تأمين كلاسيك"
+    },
+    {
+      "path": "/ar/life-classic/flow/kyc-info",
+      "title": "املأ النموذج | تأمين كلاسيك"
+    },
+    {
+      "path": "/ar/school-fees/about",
+      "title": "Calculate Your School Fees Insurance Quote | QIC"
+    },
+    {
+      "path": "/ar/school-fees/personal-details",
+      "title": "School Fees | QIC"
+    },
+    {
+      "path": "/ar/school-fees/quote",
+      "title": "School Fees | QIC"
+    },
+    {
+      "path": "/ar/travel-insurance/outbound/contacts",
+      "title": "قطر للتأمين | اشترِ تأمين السفر في دقيقتين🧳"
+    },
+    {
+      "path": "/ar/travel-insurance/outbound/select-plans",
+      "title": "قطر للتأمين | اشترِ تأمين السفر في دقيقتين🧳"
+    },
+    {
+      "path": "/ar/travel-insurance/outbound/personal-information",
+      "title": "قطر للتأمين | اشترِ تأمين السفر في دقيقتين🧳"
+    },
+    {
+      "path": "/ar/travel-insurance/outbound/insured-travelers",
+      "title": "قطر للتأمين | اشترِ تأمين السفر في دقيقتين🧳"
+    },
+    {
+      "path": "/ar/travel-insurance/outbound/quote",
+      "title": "قطر للتأمين | اشترِ تأمين السفر في دقيقتين🧳"
+    },
+    {
+      "path": "/ar/life-classic/flow/beneficiary-info",
+      "title": "من هو المستفيد؟ | تأمين كلاسيك"
+    },
+    {
+      "path": "/ar/life-classic/flow/check-out",
+      "title": "تأكيد وإتمام الدفع | تأمين كلاسيك"
+    },
+    {
+      "path": "/ar/insurance-renewal",
+      "title": "تجديد التأمين — خدمة غير مرتبطة"
+    },
+    {
+      "path": "/ar/claims",
+      "title": "المطالبات — خدمة غير مرتبطة"
+    },
+    {
+      "path": "/ar/insurance-claim/travel",
+      "title": "مطالبات السفر — خدمة غير مرتبطة"
+    },
+    {
+      "path": "/ar/account/login",
+      "title": "توضيح تسجيل الدخول"
+    },
+    {
+      "path": "/ar/contacts",
+      "title": "تواصل معنا"
+    },
+    {
+      "path": "/en",
+      "title": "Homepage"
+    },
+    {
+      "path": "/en/car-insurance",
+      "title": "Car insurance"
+    },
+    {
+      "path": "/en/car-insurance/flow",
+      "title": "Car insurance — Observed screen"
+    },
+    {
+      "path": "/en/visitors",
+      "title": "Visitors insurance"
+    },
+    {
+      "path": "/en/travel-insurance",
+      "title": "Travel insurance"
+    },
+    {
+      "path": "/en/travel-insurance/flow",
+      "title": "Travel insurance — Observed screen"
+    },
+    {
+      "path": "/en/travel/hotels",
+      "title": "Hotels"
+    },
+    {
+      "path": "/en/life-health-protection",
+      "title": "Life & health insurance"
+    },
+    {
+      "path": "/en/life-health-protection/flow",
+      "title": "Life & health insurance — Observed screen"
+    },
+    {
+      "path": "/en/medical-insurance",
+      "title": "Medical coverage for you and your family"
+    },
+    {
+      "path": "/en/critical-illness-insurance",
+      "title": "Your health comes first"
+    },
+    {
+      "path": "/en/income-protection-insurance",
+      "title": "Income insurance"
+    },
+    {
+      "path": "/en/woman-insurance",
+      "title": "Women’s health insurance"
+    },
+    {
+      "path": "/en/home-insurance",
+      "title": "Home contents insurance"
+    },
+    {
+      "path": "/en/personal-accident-insurance",
+      "title": "Personal accident insurance"
+    },
+    {
+      "path": "/en/personal-accident-insurance/flow",
+      "title": "Personal accident insurance — Observed screen"
+    },
+    {
+      "path": "/en/boat-yacht-insurance",
+      "title": "Boat & yacht insurance"
+    },
+    {
+      "path": "/en/golf-insurance",
+      "title": "Golf insurance"
+    },
+    {
+      "path": "/en/golf-insurance/flow",
+      "title": "Golf insurance — Observed screen"
+    },
+    {
+      "path": "/en/business-shield",
+      "title": "Business shield"
+    },
+    {
+      "path": "/en/product/school-fees",
+      "title": "School fees protection"
+    },
+    {
+      "path": "/en/product/school-fees/flow",
+      "title": "School fees protection — Observed screen"
+    },
+    {
+      "path": "/en/retirement-insurance",
+      "title": "Retirement insurance"
+    },
+    {
+      "path": "/en/education-insurance",
+      "title": "Education insurance"
+    },
+    {
+      "path": "/en/product/bill-protect",
+      "title": "Bill protect"
+    },
+    {
+      "path": "/en/product/gadget-insurance",
+      "title": "Gadget insurance"
+    },
+    {
+      "path": "/en/personal-accident-insurance/user-name",
+      "title": "⛑️ Buy Personal Accident Benefit Insurance in 2 Mins | QIC"
+    },
+    {
+      "path": "/en/personal-accident-insurance/user-dob",
+      "title": "Select Your Birth Date | QIC"
+    },
+    {
+      "path": "/en/personal-accident-insurance/user-gender",
+      "title": "Select Your Gender | QIC"
+    },
+    {
+      "path": "/en/personal-accident-insurance/user-nationality",
+      "title": "Select Your Nationality | QIC"
+    },
+    {
+      "path": "/en/personal-accident-insurance/user-id",
+      "title": "Enter your QID details"
+    },
+    {
+      "path": "/en/car-insurance/flow/chassis-number",
+      "title": "Your car details"
+    },
+    {
+      "path": "/en/car-insurance/flow/insured-info",
+      "title": "Fill in the information"
+    },
+    {
+      "path": "/en/car-insurance/flow/more-details",
+      "title": "More details"
+    },
+    {
+      "path": "/en/car-insurance/flow/phone",
+      "title": "🚗 Car Insurance in 2 Mins / Get a QIC Quote"
+    },
+    {
+      "path": "/en/car-insurance/flow/plans",
+      "title": "Select plan"
+    },
+    {
+      "path": "/en/car-insurance/flow/plate-number",
+      "title": "Enter plate number"
+    },
+    {
+      "path": "/en/car-insurance/flow/policy-date",
+      "title": "Select policy start date"
+    },
+    {
+      "path": "/en/car-insurance/flow/quote",
+      "title": "Your quote"
+    },
+    {
+      "path": "/en/car-insurance/flow/select-insurance-plan",
+      "title": "Select plan"
+    },
+    {
+      "path": "/en/travel/hotels/qatar/doha/the-avenue-hotel-XN7C5ZuzpO0l",
+      "title": "hotels"
+    },
+    {
+      "path": "/en/life-classic",
+      "title": "Life Classic | Life Insurance & Savings Plan in Qatar | QIC"
+    },
+    {
+      "path": "/en/life-classic/flow/plans",
+      "title": "Select your insurance plan | Life Classic"
+    },
+    {
+      "path": "/en/life-classic/flow/limits",
+      "title": "Adjust your coverage limits | Life Classic"
+    },
+    {
+      "path": "/en/life-classic/flow/personal-details",
+      "title": "Enter your personal details | Life Classic"
+    },
+    {
+      "path": "/en/life-classic/flow/work-info",
+      "title": "Tell us about your work | Life Classic"
+    },
+    {
+      "path": "/en/life-classic/flow/kyc-info",
+      "title": "Fill out the form | Life Classic"
+    },
+    {
+      "path": "/en/school-fees/about",
+      "title": "Calculate Your School Fees Insurance Quote | QIC"
+    },
+    {
+      "path": "/en/school-fees/personal-details",
+      "title": "School Fees | QIC"
+    },
+    {
+      "path": "/en/school-fees/quote",
+      "title": "School Fees | QIC"
+    },
+    {
+      "path": "/en/travel-insurance/outbound/contacts",
+      "title": "🧳 Buy Travel Insurance Policy in 2 Mins | QIC"
+    },
+    {
+      "path": "/en/travel-insurance/outbound/select-plans",
+      "title": "🧳 Buy Travel Insurance Policy in 2 Mins | QIC"
+    },
+    {
+      "path": "/en/travel-insurance/outbound/personal-information",
+      "title": "🧳 Buy Travel Insurance Policy in 2 Mins | QIC"
+    },
+    {
+      "path": "/en/travel-insurance/outbound/insured-travelers",
+      "title": "🧳 Buy Travel Insurance Policy in 2 Mins | QIC"
+    },
+    {
+      "path": "/en/travel-insurance/outbound/quote",
+      "title": "🧳 Buy Travel Insurance Policy in 2 Mins | QIC"
+    },
+    {
+      "path": "/en/life-classic/flow/beneficiary-info",
+      "title": "Who will be the beneficiary? | Life Classic"
+    },
+    {
+      "path": "/en/life-classic/flow/check-out",
+      "title": "Confirm and pay | Life Classic"
+    },
+    {
+      "path": "/en/insurance-renewal",
+      "title": "Renew policy — service not connected"
+    },
+    {
+      "path": "/en/claims",
+      "title": "Claims — service not connected"
+    },
+    {
+      "path": "/en/insurance-claim/travel",
+      "title": "Travel claims — service not connected"
+    },
+    {
+      "path": "/en/account/login",
+      "title": "Sign-in information"
+    },
+    {
+      "path": "/en/contacts",
+      "title": "Contact us"
+    },
+    {
+      "path": "/ar/claims/:type",
+      "title": "المطالبة — خدمة غير مرتبطة"
+    },
+    {
+      "path": "/en/claims/:type",
+      "title": "Claim — service not connected"
+    },
+    {
+      "path": "/ar/visitors/holder-info",
+      "title": "أدخل المعلومات الشخصية — الزائرين"
+    },
+    {
+      "path": "/en/visitors/holder-info",
+      "title": "Personal details — Visitors"
+    },
+    {
+      "path": "/ar/visitors/quote",
+      "title": "عرض سعرك — الزائرين"
+    },
+    {
+      "path": "/en/visitors/quote",
+      "title": "Your quote — Visitors"
+    },
+    {
+      "path": "/ar/personal-accident-insurance/members",
+      "title": "أضف أشخاص مؤمنين"
+    },
+    {
+      "path": "/en/personal-accident-insurance/members",
+      "title": "Add Insured People"
+    },
+    {
+      "path": "/ar/personal-accident-insurance/user-startdate",
+      "title": "فترة التأمين"
+    },
+    {
+      "path": "/en/personal-accident-insurance/user-startdate",
+      "title": "Insurance Period"
+    },
+    {
+      "path": "/ar/personal-accident-insurance/user-contacts",
+      "title": "أدخل معلومات الاتصال بك"
+    },
+    {
+      "path": "/en/personal-accident-insurance/user-contacts",
+      "title": "Enter Your Contacts"
+    },
+    {
+      "path": "/ar/personal-accident-insurance/payment-select-plan",
+      "title": "اختر خطة التأمين"
+    },
+    {
+      "path": "/en/personal-accident-insurance/payment-select-plan",
+      "title": "Select Plan"
+    },
+    {
+      "path": "/ar/personal-accident-insurance/quote",
+      "title": "عرض السعر"
+    },
+    {
+      "path": "/en/personal-accident-insurance/quote",
+      "title": "Your Quote"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/boat-marina",
+      "title": "إختر المارينا الخاصة بك"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/boat-marina",
+      "title": "Select Your Marina"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/boat-material",
+      "title": "إختر هيكل المركب"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/boat-material",
+      "title": "Select Material of Hull"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/boat-type",
+      "title": "إختر نوع المركب"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/boat-type",
+      "title": "Select Vessel Type"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/boat-speed",
+      "title": "أدخل السرعة القصوى للمركب"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/boat-speed",
+      "title": "Enter Max Speed"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/boat-name",
+      "title": "أدخل اسم المركب"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/boat-registration",
+      "title": "أدخل رقم تسجيل المركب"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/boat-chassis",
+      "title": "أدخل رقم القاعدة"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/boat-port",
+      "title": "إختر ميناء التسجيل"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/boat-engine",
+      "title": "إختر محرك القارب"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/boat-capacity",
+      "title": "أدخل سعة المحرك"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/boat-number-engines",
+      "title": "أدخل عدد المحركات"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/user-startdate",
+      "title": "حدد تاريخ بدء التأمين"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/user-name",
+      "title": "أدخل اسمك الكامل"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/user-id",
+      "title": "أدخل رقم بطاقتك القطرية"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/user-email",
+      "title": "أدخل معلومات الاتصال بك"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/plan-select",
+      "title": "المسؤولية تجاه الغير"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/plan-tpl-commercialtype",
+      "title": "إختر نوع المركب"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/tpl-quote",
+      "title": "عرض السعر"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/boat-name",
+      "title": "Enter Vessel Name"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/boat-registration",
+      "title": "Enter Registration Number"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/boat-chassis",
+      "title": "Enter Chassis Number"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/boat-port",
+      "title": "Select Port Of Registry"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/boat-engine",
+      "title": "Select Engine"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/boat-capacity",
+      "title": "Enter Capacity of the Engine"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/boat-number-engines",
+      "title": "Enter Number Of Engines"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/user-startdate",
+      "title": "Select Policy Start Date"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/user-name",
+      "title": "Enter Your Full Name"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/user-id",
+      "title": "Enter Your QID Number"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/user-email",
+      "title": "Enter Your Contacts"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/plan-select",
+      "title": "Compare Plans & Select"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/plan-tpl-commercialtype",
+      "title": "Select Vessel Type"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/tpl-quote",
+      "title": "Your Quote"
+    },
+    {
+      "path": "/ar/home-insurance/about-property",
+      "title": "🏠 اشترِ تأمين البيت في دقيقتين | احصل على عرض سعر من قطر للتأمين"
+    },
+    {
+      "path": "/ar/home-insurance/owner-about-property",
+      "title": "🏠 اشترِ تأمين البيت في دقيقتين | احصل على عرض سعر من قطر للتأمين"
+    },
+    {
+      "path": "/ar/home-insurance/coverage",
+      "title": "🏠 اشترِ تأمين البيت في دقيقتين | احصل على عرض سعر من قطر للتأمين"
+    },
+    {
+      "path": "/ar/home-insurance/quote",
+      "title": "🏠 اشترِ تأمين البيت في دقيقتين | احصل على عرض سعر من قطر للتأمين"
+    },
+    {
+      "path": "/en/home-insurance/about-property",
+      "title": "🏠 Buy Home Insurance in 2 Mins | Get a QIC Quote"
+    },
+    {
+      "path": "/en/home-insurance/owner-about-property",
+      "title": "🏠 Buy Home Insurance in 2 Mins | Get a QIC Quote"
+    },
+    {
+      "path": "/en/home-insurance/coverage",
+      "title": "🏠 Buy Home Insurance in 2 Mins | Get a QIC Quote"
+    },
+    {
+      "path": "/en/home-insurance/quote",
+      "title": "🏠 Buy Home Insurance in 2 Mins | Get a QIC Quote"
+    },
+    {
+      "path": "/ar/bs-inquiry/details",
+      "title": "Company details | QIC"
+    },
+    {
+      "path": "/en/bs-inquiry/details",
+      "title": "Company details | QIC"
+    },
+    {
+      "path": "/ar/bs-inquiry/coverage/selection",
+      "title": "Choose coverage | QIC"
+    },
+    {
+      "path": "/en/bs-inquiry/coverage/selection",
+      "title": "Choose coverage | QIC"
+    },
+    {
+      "path": "/ar/bs-inquiry/coverage/addons",
+      "title": "Choose add-ons | QIC"
+    },
+    {
+      "path": "/en/bs-inquiry/coverage/addons",
+      "title": "Choose add-ons | QIC"
+    },
+    {
+      "path": "/ar/bs-inquiry/coverage/property-all-risks",
+      "title": "Property all risks | QIC"
+    },
+    {
+      "path": "/en/bs-inquiry/coverage/property-all-risks",
+      "title": "Property all risks | QIC"
+    },
+    {
+      "path": "/ar/bs-inquiry/coverage/cybersecurity",
+      "title": "Cybersecurity | QIC"
+    },
+    {
+      "path": "/en/bs-inquiry/coverage/cybersecurity",
+      "title": "Cybersecurity | QIC"
+    },
+    {
+      "path": "/ar/bs-inquiry/coverage/third-party-liability",
+      "title": "Third-party liability | QIC"
+    },
+    {
+      "path": "/en/bs-inquiry/coverage/third-party-liability",
+      "title": "Third-party liability | QIC"
+    },
+    {
+      "path": "/ar/bs-inquiry/coverage/business-interruption",
+      "title": "Business interruption | QIC"
+    },
+    {
+      "path": "/en/bs-inquiry/coverage/business-interruption",
+      "title": "Business interruption | QIC"
+    },
+    {
+      "path": "/ar/bs-inquiry/coverage/money-insurance",
+      "title": "Money insurance | QIC"
+    },
+    {
+      "path": "/en/bs-inquiry/coverage/money-insurance",
+      "title": "Money insurance | QIC"
+    },
+    {
+      "path": "/ar/bs-inquiry/coverage/fidelity-guarantee",
+      "title": "Fidelity guarantee | QIC"
+    },
+    {
+      "path": "/en/bs-inquiry/coverage/fidelity-guarantee",
+      "title": "Fidelity guarantee | QIC"
+    },
+    {
+      "path": "/ar/bs-inquiry/coverage/group-personal-accident",
+      "title": "Group personal accident | QIC"
+    },
+    {
+      "path": "/en/bs-inquiry/coverage/group-personal-accident",
+      "title": "Group personal accident | QIC"
+    },
+    {
+      "path": "/ar/bs-inquiry/coverage/workmen-compensation",
+      "title": "Workmen compensation | QIC"
+    },
+    {
+      "path": "/en/bs-inquiry/coverage/workmen-compensation",
+      "title": "Workmen compensation | QIC"
+    },
+    {
+      "path": "/ar/bs-inquiry/coverage/other",
+      "title": "Other coverage | QIC"
+    },
+    {
+      "path": "/en/bs-inquiry/coverage/other",
+      "title": "Other coverage | QIC"
+    },
+    {
+      "path": "/ar/bs-inquiry/coverage/result",
+      "title": "We got your info! | QIC"
+    },
+    {
+      "path": "/en/bs-inquiry/coverage/result",
+      "title": "We got your info! | QIC"
+    }
+  ]
+}

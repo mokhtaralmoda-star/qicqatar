@@ -1,0 +1,127 @@
+@font-face {
+    font-family: "Gotham-Thin";
+    src: url('../fonts/Gotham-Thin.ttf') format("truetype");
+}
+@font-face {
+    font-family: "Gotham-XLight";
+    src: url('../fonts/Gotham-XLight.ttf') format("truetype");
+}
+@font-face {
+    font-family: "Gotham-Light";
+    src: url('../fonts/Gotham-Light.ttf') format("truetype");
+}
+@font-face {
+    font-family: "Gotham-Medium";
+    src: url('../fonts/Gotham-Medium.ttf') format("truetype");
+}
+@font-face {
+    font-family: "Gotham-Bold";
+    src: url('../fonts/Gotham-Bold.ttf') format("truetype");
+}
+@font-face {
+    font-family: "Gotham-Ultra";
+    src: url('../fonts/Gotham-Ultra.ttf') format("truetype");
+}
+@font-face {
+    font-family: "Gotham-Condensed-Light-Regular";
+    src: url('../fonts/Gotham Condensed Light Regular.ttf') format("truetype");
+}
+@font-face {
+    font-family: "Gotham-Condensed-Medium";
+    src: url('../fonts/Gotham Condensed Medium.ttf') format("truetype");
+}
+@font-face {
+    font-family: "Gotham-Condensed-Bold";
+    src: url('../fonts/Gotham Condensed Bold.ttf') format("truetype");
+}
+@font-face {
+    font-family: "Roboto Thin";
+    src: url('../fonts/roboto-thin-webfont.eot');
+    src: url('../fonts/roboto-thin-webfont.eot?#iefix') format('embedded-opentype'),
+        url('../fonts/roboto-thin-webfont.woff2') format('woff2'),
+        url('../fonts/roboto-thin-webfont.woff') format('woff'),
+        url('../fonts/roboto-thin-webfont.ttf') format('truetype'),
+        url('../fonts/roboto-thin-webfont.svg#robotothin') format('svg');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: "Roboto Light";
+    src: url('../fonts/roboto-light-webfont.eot');
+    src: url('../fonts/roboto-light-webfont.eot?#iefix') format('embedded-opentype'),
+        url('../fonts/roboto-light-webfont.woff2') format('woff2'),
+        url('../fonts/roboto-light-webfont.woff') format('woff'),
+        url('../fonts/roboto-light-webfont.ttf') format('truetype'),
+        url('../fonts/roboto-light-webfont.svg#robotolight') format('svg');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: "Robot Medium";
+    src: url('../fonts/Roboto-Medium.ttf') format("truetype");
+}
+@font-face {
+    font-family: "Roboto Regular";
+    src: url('../fonts/roboto-regular-webfont.eot');
+    src: url('../fonts/roboto-regular-webfont.eot?#iefix') format('embedded-opentype'),
+        url('../fonts/roboto-regular-webfont.woff2') format('woff2'),
+        url('../fonts/roboto-regular-webfont.woff') format('woff'),
+        url('../fonts/roboto-regular-webfont.ttf') format('truetype'),
+        url('../fonts/roboto-regular-webfont.svg#robotoregular') format('svg');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: "Roboto Bold";
+    src: url('../fonts/roboto-bold-webfont.eot');
+    src: url('../fonts/roboto-bold-webfont.eot?#iefix') format('embedded-opentype'),
+        url('../fonts/roboto-bold-webfont.woff2') format('woff2'),
+        url('../fonts/roboto-bold-webfont.woff') format('woff'),
+        url('../fonts/roboto-bold-webfont.ttf') format('truetype'),
+        url('../fonts/roboto-bold-webfont.svg#robotobold') format('svg');
+    font-weight: normal;
+    font-style: normal;
+}
+
+  @font-face {
+    font-family: 'pp_neue_montrealbold';
+    src: url('../fonts/ppneuemontreal-bold-webfont.woff2') format('woff2'),
+         url('../fonts/ppneuemontreal-bold-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'pp_neue_montrealbook';
+    src: url('../fonts/ppneuemontreal-book-webfont.woff2') format('woff2'),
+         url('../fonts/ppneuemontreal-book-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'pp_neue_montrealitalic';
+    src: url('../fonts/ppneuemontreal-italic-webfont.woff2') format('woff2'),
+         url('../fonts/ppneuemontreal-italic-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'pp_neue_montrealmedium';
+    src: url('../fonts/ppneuemontreal-medium-webfont.woff2') format('woff2'),
+         url('../fonts/ppneuemontreal-medium-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'pp_neue_montrealSBdIt';
+    src: url('../fonts/ppneuemontreal-semibolditalic-webfont.woff2') format('woff2'),
+         url('../fonts/ppneuemontreal-semibolditalic-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'pp_neue_montrealthin';
+    src: url('../fonts/ppneuemontreal-thin-webfont.woff2') format('woff2'),
+         url('../fonts/ppneuemontreal-thin-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}

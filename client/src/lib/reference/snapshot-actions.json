@@ -1,0 +1,492 @@
+{
+  "en": {
+    "groups": [
+      {
+        "label": "Insurance",
+        "links": [
+          {
+            "label": "Car",
+            "href": "https://qic.online/en/car-insurance"
+          },
+          {
+            "label": "Travel outbound",
+            "href": "https://qic.online/en/travel-insurance"
+          },
+          {
+            "label": "Travel inbound",
+            "href": "https://qic.online/en/product/inbound-travel-insurance"
+          },
+          {
+            "label": "Boat & yacht",
+            "href": "https://qic.online/en/boat-yacht-insurance"
+          },
+          {
+            "label": "Home contents",
+            "href": "https://qic.online/en/home-insurance"
+          },
+          {
+            "label": "Personal accidents",
+            "href": "https://qic.online/en/personal-accident-insurance"
+          },
+          {
+            "label": "Business shield",
+            "href": "https://qic.online/en/business-shield"
+          },
+          {
+            "label": "Golf",
+            "href": "https://qic.online/en/golf-insurance"
+          },
+          {
+            "label": "Business insurance",
+            "href": "https://qic.online/en/business-insurance"
+          },
+          {
+            "label": "Visitors",
+            "href": "https://qic.online/en/visitors"
+          },
+          {
+            "label": "School fees protection",
+            "href": "https://qic.online/en/product/school-fees"
+          },
+          {
+            "label": "Car insurance for visitors",
+            "href": "https://qic.online/en/car-visitors"
+          },
+          {
+            "label": "Education",
+            "href": "https://qic.online/en/education-insurance"
+          },
+          {
+            "label": "Retirement",
+            "href": "https://qic.online/en/retirement-insurance"
+          },
+          {
+            "label": "Gadget insurance",
+            "href": "https://qic.online/en/product/gadget-insurance"
+          },
+          {
+            "label": "Bill protect",
+            "href": "https://qic.online/en/product/bill-protect"
+          }
+        ]
+      },
+      {
+        "label": "Claims",
+        "links": [
+          {
+            "label": "Motor claims",
+            "href": "https://qic.online/en/claims/motor"
+          },
+          {
+            "label": "Travel claims",
+            "href": "https://qic.online/en/insurance-claim/travel"
+          },
+          {
+            "label": "Home claims",
+            "href": "https://qic.online/en/claims/home-claim"
+          },
+          {
+            "label": "Boat & yacht claims",
+            "href": "https://qic.online/en/claims/boat-claim"
+          },
+          {
+            "label": "Personal accident claims",
+            "href": "https://qic.online/en/claims/pab-claim"
+          },
+          {
+            "label": "Track a claim",
+            "href": "https://qic.online/en/claims/track"
+          },
+          {
+            "label": "Salvage auction",
+            "href": "https://www.auction.qic-insured.com/Auction/Home"
+          }
+        ]
+      },
+      {
+        "label": "Support",
+        "links": [
+          {
+            "label": "Installment payment",
+            "href": "https://qic.online/en/installment"
+          },
+          {
+            "label": "Insurance renewal",
+            "href": "https://qic.online/en/insurance-renewal"
+          },
+          {
+            "label": "Feedback",
+            "href": "https://qic.online/en/feedback"
+          },
+          {
+            "label": "Complaints",
+            "href": "https://qic.online/en/complaint"
+          },
+          {
+            "label": "Sitemap",
+            "href": "https://qic.online/en/sitemap"
+          }
+        ]
+      },
+      {
+        "label": "Company",
+        "links": [
+          {
+            "label": "About QIC",
+            "href": "https://qic.online/en/about"
+          },
+          {
+            "label": "Contact us",
+            "href": "https://qic.online/en/contacts"
+          },
+          {
+            "label": "Blog",
+            "href": "https://qic.online/en/blog"
+          },
+          {
+            "label": "Data privacy notice",
+            "href": "https://qic.online/pdf/QIC_Data_Privacy_Notice.pdf"
+          },
+          {
+            "label": "Policy wordings",
+            "href": "https://qic.online/en/wordings"
+          },
+          {
+            "label": "Fraud awareness",
+            "href": "https://qic-group.com/insurance/fraud-awareness/"
+          },
+          {
+            "label": "QIC Market",
+            "href": "https://qic.online/en/market"
+          },
+          {
+            "label": "Coins",
+            "href": "https://qic.online/en/coins"
+          },
+          {
+            "label": "Events",
+            "href": "https://qic.online/en/travel/experiences"
+          }
+        ]
+      },
+      {
+        "label": "Login",
+        "links": [
+          {
+            "label": "Customers",
+            "href": "https://qic.online/en/account/login"
+          },
+          {
+            "label": "Employees",
+            "href": "https://www.qic-insured.com/QIC/Anoud/PortalLogin.do?usertype=Employee&request_locale=en"
+          },
+          {
+            "label": "Brokers & agents",
+            "href": "https://www.qic-insured.com/QIC/Anoud/PortalLogin.do?usertype=Agent&request_locale=en"
+          },
+          {
+            "label": "Workshops",
+            "href": "https://www.qic-insured.com/QIC/Anoud/PortalLogin.do?usertype=Garage&request_locale=en"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "label": "Motor claims",
+        "href": "https://qic.online/en/claims/motor"
+      },
+      {
+        "label": "Travel claims",
+        "href": "https://qic.online/en/insurance-claim/travel"
+      },
+      {
+        "label": "Home claims",
+        "href": "https://qic.online/en/claims/home-claim"
+      },
+      {
+        "label": "Boat & yacht claims",
+        "href": "https://qic.online/en/claims/boat-claim"
+      },
+      {
+        "label": "Personal accident claims",
+        "href": "https://qic.online/en/claims/pab-claim"
+      },
+      {
+        "label": "Track a claim",
+        "href": "https://qic.online/en/claims/track"
+      },
+      {
+        "label": "Salvage auction",
+        "href": "https://www.auction.qic-insured.com/Auction/Home"
+      }
+    ],
+    "support": [
+      {
+        "label": "Installment payment",
+        "href": "https://qic.online/en/installment"
+      },
+      {
+        "label": "Insurance renewal",
+        "href": "https://qic.online/en/insurance-renewal"
+      },
+      {
+        "label": "Feedback",
+        "href": "https://qic.online/en/feedback"
+      },
+      {
+        "label": "Complaints",
+        "href": "https://qic.online/en/complaint"
+      },
+      {
+        "label": "Sitemap",
+        "href": "https://qic.online/en/sitemap"
+      }
+    ]
+  },
+  "ar": {
+    "groups": [
+      {
+        "label": "التأمين",
+        "links": [
+          {
+            "label": "السيارة",
+            "href": "https://qic.online/ar/car-insurance"
+          },
+          {
+            "label": "السفر للخارج",
+            "href": "https://qic.online/ar/travel-insurance"
+          },
+          {
+            "label": "السفر إلى قطر",
+            "href": "https://qic.online/ar/product/inbound-travel-insurance"
+          },
+          {
+            "label": "القوارب واليخوت",
+            "href": "https://qic.online/ar/boat-yacht-insurance"
+          },
+          {
+            "label": "محتويات المنزل",
+            "href": "https://qic.online/ar/home-insurance"
+          },
+          {
+            "label": "الحوادث الشخصية",
+            "href": "https://qic.online/ar/personal-accident-insurance"
+          },
+          {
+            "label": "تأمين الأعمال",
+            "href": "https://qic.online/ar/business-shield"
+          },
+          {
+            "label": "الغولف",
+            "href": "https://qic.online/ar/golf-insurance"
+          },
+          {
+            "label": "تأمين الأعمال التجارية",
+            "href": "https://qic.online/ar/business-insurance"
+          },
+          {
+            "label": "تأمين الزائرين",
+            "href": "https://qic.online/ar/visitors"
+          },
+          {
+            "label": "تأمين الرسوم الدراسية",
+            "href": "https://qic.online/ar/product/school-fees"
+          },
+          {
+            "label": "تأمين السيارة للزائرين",
+            "href": "https://qic.online/ar/car-visitors"
+          },
+          {
+            "label": "التعليم",
+            "href": "https://qic.online/ar/education-insurance"
+          },
+          {
+            "label": "التقاعد",
+            "href": "https://qic.online/ar/retirement-insurance"
+          },
+          {
+            "label": "تأمين الأجهزة المحمولة",
+            "href": "https://qic.online/ar/product/gadget-insurance"
+          },
+          {
+            "label": "التأمين على الفواتير",
+            "href": "https://qic.online/ar/product/bill-protect"
+          }
+        ]
+      },
+      {
+        "label": "المطالبات",
+        "links": [
+          {
+            "label": "مطالبات حوادث السيارات",
+            "href": "https://qic.online/ar/claims/motor"
+          },
+          {
+            "label": "مطالبات حوادث السفر",
+            "href": "https://qic.online/ar/insurance-claim/travel"
+          },
+          {
+            "label": "مطالبات حوادث المنزل",
+            "href": "https://qic.online/ar/claims/home-claim"
+          },
+          {
+            "label": "مطالبات حوادث القوارب",
+            "href": "https://qic.online/ar/claims/boat-claim"
+          },
+          {
+            "label": "مطالبات الحوادث الشخصية",
+            "href": "https://qic.online/ar/claims/pab-claim"
+          },
+          {
+            "label": "تتبع مطالبة",
+            "href": "https://qic.online/ar/claims/track"
+          },
+          {
+            "label": "مزاد السيارات المتضررة",
+            "href": "https://www.auction.qic-insured.com/Auction/Home"
+          }
+        ]
+      },
+      {
+        "label": "الدعم الفني",
+        "links": [
+          {
+            "label": "الدفع بالتقسيط",
+            "href": "https://qic.online/ar/installment"
+          },
+          {
+            "label": "تجديد التأمين",
+            "href": "https://qic.online/ar/insurance-renewal"
+          },
+          {
+            "label": "آراؤكم",
+            "href": "https://qic.online/ar/feedback"
+          },
+          {
+            "label": "الشكاوى",
+            "href": "https://qic.online/ar/complaint"
+          },
+          {
+            "label": "خريطة الموقع",
+            "href": "https://qic.online/ar/sitemap"
+          }
+        ]
+      },
+      {
+        "label": "الشركة",
+        "links": [
+          {
+            "label": "عن شركة قطر للتأمين",
+            "href": "https://qic.online/ar/about"
+          },
+          {
+            "label": "اتصل بنا",
+            "href": "https://qic.online/ar/contacts"
+          },
+          {
+            "label": "المدونة",
+            "href": "https://qic.online/ar/blog"
+          },
+          {
+            "label": "إشعار خصوصية البيانات",
+            "href": "https://qic.online/pdf/QIC_Data_Privacy_Notice.pdf"
+          },
+          {
+            "label": "نص الوثيقة",
+            "href": "https://qic.online/ar/wordings"
+          },
+          {
+            "label": "التوعية بالاحتيال",
+            "href": "https://qic-group.com/insurance/fraud-awareness/"
+          },
+          {
+            "label": "سوق قطر للتأمين",
+            "href": "https://qic.online/ar/market"
+          },
+          {
+            "label": "الكوينز",
+            "href": "https://qic.online/ar/coins"
+          },
+          {
+            "label": "الفعاليات",
+            "href": "https://qic.online/ar/travel/experiences"
+          }
+        ]
+      },
+      {
+        "label": "تسجيل الدخول",
+        "links": [
+          {
+            "label": "العملاء",
+            "href": "https://qic.online/ar/account/login"
+          },
+          {
+            "label": "الموظفون",
+            "href": "https://www.qic-insured.com/QIC/Anoud/PortalLogin.do?usertype=Employee&request_locale=ar"
+          },
+          {
+            "label": "الوكلاء",
+            "href": "https://www.qic-insured.com/QIC/Anoud/PortalLogin.do?usertype=Agent&request_locale=ar"
+          },
+          {
+            "label": "ورش الإصلاح",
+            "href": "https://www.qic-insured.com/QIC/Anoud/PortalLogin.do?usertype=Garage&request_locale=ar"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "label": "مطالبات حوادث السيارات",
+        "href": "https://qic.online/ar/claims/motor"
+      },
+      {
+        "label": "مطالبات حوادث السفر",
+        "href": "https://qic.online/ar/insurance-claim/travel"
+      },
+      {
+        "label": "مطالبات حوادث المنزل",
+        "href": "https://qic.online/ar/claims/home-claim"
+      },
+      {
+        "label": "مطالبات حوادث القوارب",
+        "href": "https://qic.online/ar/claims/boat-claim"
+      },
+      {
+        "label": "مطالبات الحوادث الشخصية",
+        "href": "https://qic.online/ar/claims/pab-claim"
+      },
+      {
+        "label": "تتبع مطالبة",
+        "href": "https://qic.online/ar/claims/track"
+      },
+      {
+        "label": "مزاد السيارات المتضررة",
+        "href": "https://www.auction.qic-insured.com/Auction/Home"
+      }
+    ],
+    "support": [
+      {
+        "label": "الدفع بالتقسيط",
+        "href": "https://qic.online/ar/installment"
+      },
+      {
+        "label": "تجديد التأمين",
+        "href": "https://qic.online/ar/insurance-renewal"
+      },
+      {
+        "label": "آراؤكم",
+        "href": "https://qic.online/ar/feedback"
+      },
+      {
+        "label": "الشكاوى",
+        "href": "https://qic.online/ar/complaint"
+      },
+      {
+        "label": "خريطة الموقع",
+        "href": "https://qic.online/ar/sitemap"
+      }
+    ]
+  }
+}

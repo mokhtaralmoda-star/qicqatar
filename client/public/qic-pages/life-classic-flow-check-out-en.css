@@ -1,0 +1,6 @@
+@import url("/qic-pages/check-out.css?v=checkout-v21-r1");
+@import url("/qic-pages/check-out-edit.css?v=checkout-edit-v22-r1");
+
+/* v98: the policy summary bottom sheet and the preview badge are not part of the desktop source checkout. */
+.qic-original-flow-badge--check-out{display:none!important}
+@media (min-width:768px){.qic-life-classic-flow--check-out .check-out__mobile-summary{display:none!important}}

@@ -1,0 +1,207 @@
+{
+  "version": "v55",
+  "scope": "main[data-product-id=\"boat-flow-details\"]",
+  "fieldAttribute": "data-local-boat-field",
+  "formAttribute": "data-local-boat-field-form",
+  "errorScopeAttribute": "data-v-78b5afd8",
+  "sourceDeltas": [
+    "data-local-boat-field and data-local-boat-field-form are native integration hooks",
+    "data-private/data-hj-suppress and autocomplete=off are added only to name/full-name/QID inputs",
+    "error and clear nodes start hidden for local rendering without changing source visuals",
+    "QID guide src values are LOCAL public-asset markers for the parent to replace"
+  ],
+  "fragments": {
+    "name": {
+      "ar": {
+        "header": "أدخل اسم المركب",
+        "label": "الاسم",
+        "formClass": "boxForm_step5",
+        "sourceProps": {
+          "inputStyle": "big",
+          "inputMode": "text",
+          "validation": "required"
+        },
+        "html": "<form class=\"boxForm_step5\" data-local-boat-field-form=\"name\"><div class=\"groupInput\"><div class=\"placeholder-container bigInp_centered\" data-test=\"boat-name-input\"><input class=\"mainInp bigMainInp\" type=\"text\" placeholder=\" \" inputmode=\"text\" autocomplete=\"off\" data-local-boat-field=\"name\" data-private=\"true\" data-hj-suppress=\"\" value=\"\"><label>الاسم</label><div><button class=\"clearInput bigClearInp\" type=\"button\" tabindex=\"-1\" hidden></button></div><div class=\"error-input-message\" data-v-78b5afd8=\"\" hidden></div></div></div><button class=\"btn\" type=\"submit\">متابعة <svg width=\"24\" height=\"25\" viewBox=\"0 0 24 25\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M12.7071 4.79289C12.3166 4.40237 11.6834 4.40237 11.2929 4.79289C10.9024 5.18342 10.9024 5.81658 11.2929 6.20711L16.5858 11.5H5C4.44772 11.5 4 11.9477 4 12.5C4 13.0523 4.44772 13.5 5 13.5H16.5858L11.2929 18.7929C10.9024 19.1834 10.9024 19.8166 11.2929 20.2071C11.6834 20.5976 12.3166 20.5976 12.7071 20.2071L19.7071 13.2071C20.0976 12.8166 20.0976 12.1834 19.7071 11.7929L12.7071 4.79289Z\" fill=\"#F1F4F6\"></path></svg></button></form>"
+      },
+      "en": {
+        "header": "Enter Vessel Name",
+        "label": "Name",
+        "formClass": "boxForm_step5",
+        "sourceProps": {
+          "inputStyle": "big",
+          "inputMode": "text",
+          "validation": "required"
+        },
+        "html": "<form class=\"boxForm_step5\" data-local-boat-field-form=\"name\"><div class=\"groupInput\"><div class=\"placeholder-container bigInp_centered\" data-test=\"boat-name-input\"><input class=\"mainInp bigMainInp\" type=\"text\" placeholder=\" \" inputmode=\"text\" autocomplete=\"off\" data-local-boat-field=\"name\" data-private=\"true\" data-hj-suppress=\"\" value=\"\"><label>Name</label><div><button class=\"clearInput bigClearInp\" type=\"button\" tabindex=\"-1\" hidden></button></div><div class=\"error-input-message\" data-v-78b5afd8=\"\" hidden></div></div></div><button class=\"btn\" type=\"submit\">Proceed <svg width=\"24\" height=\"25\" viewBox=\"0 0 24 25\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M12.7071 4.79289C12.3166 4.40237 11.6834 4.40237 11.2929 4.79289C10.9024 5.18342 10.9024 5.81658 11.2929 6.20711L16.5858 11.5H5C4.44772 11.5 4 11.9477 4 12.5C4 13.0523 4.44772 13.5 5 13.5H16.5858L11.2929 18.7929C10.9024 19.1834 10.9024 19.8166 11.2929 20.2071C11.6834 20.5976 12.3166 20.5976 12.7071 20.2071L19.7071 13.2071C20.0976 12.8166 20.0976 12.1834 19.7071 11.7929L12.7071 4.79289Z\" fill=\"#F1F4F6\"></path></svg></button></form>"
+      }
+    },
+    "registration": {
+      "ar": {
+        "header": "أدخل رقم تسجيل المركب",
+        "label": "رقم التسجيل",
+        "formClass": "boxForm_step5",
+        "sourceProps": {
+          "inputStyle": "big",
+          "inputMode": "numeric",
+          "mask": "#####",
+          "validation": "required|minLength:3|maxLength:5"
+        },
+        "html": "<form class=\"boxForm_step5\" data-local-boat-field-form=\"registration\"><div class=\"groupInput contact-form\"><div class=\"placeholder-container bigInp_centered\" data-test=\"boat-registration-input\"><input class=\"mainInp bigMainInp\" type=\"text\" placeholder=\" \" inputmode=\"numeric\" autocomplete=\"on\" data-local-boat-field=\"registration\" value=\"\"><label>رقم التسجيل</label><div><button class=\"clearInput bigClearInp\" type=\"button\" tabindex=\"-1\" hidden></button></div><div class=\"error-input-message\" data-v-78b5afd8=\"\" hidden></div></div></div><button class=\"btn\" type=\"submit\">متابعة <svg width=\"24\" height=\"25\" viewBox=\"0 0 24 25\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M12.7071 4.79289C12.3166 4.40237 11.6834 4.40237 11.2929 4.79289C10.9024 5.18342 10.9024 5.81658 11.2929 6.20711L16.5858 11.5H5C4.44772 11.5 4 11.9477 4 12.5C4 13.0523 4.44772 13.5 5 13.5H16.5858L11.2929 18.7929C10.9024 19.1834 10.9024 19.8166 11.2929 20.2071C11.6834 20.5976 12.3166 20.5976 12.7071 20.2071L19.7071 13.2071C20.0976 12.8166 20.0976 12.1834 19.7071 11.7929L12.7071 4.79289Z\" fill=\"#F1F4F6\"></path></svg></button></form>"
+      },
+      "en": {
+        "header": "Enter Registration Number",
+        "label": "Registration Number",
+        "formClass": "boxForm_step5",
+        "sourceProps": {
+          "inputStyle": "big",
+          "inputMode": "numeric",
+          "mask": "#####",
+          "validation": "required|minLength:3|maxLength:5"
+        },
+        "html": "<form class=\"boxForm_step5\" data-local-boat-field-form=\"registration\"><div class=\"groupInput contact-form\"><div class=\"placeholder-container bigInp_centered\" data-test=\"boat-registration-input\"><input class=\"mainInp bigMainInp\" type=\"text\" placeholder=\" \" inputmode=\"numeric\" autocomplete=\"on\" data-local-boat-field=\"registration\" value=\"\"><label>Registration Number</label><div><button class=\"clearInput bigClearInp\" type=\"button\" tabindex=\"-1\" hidden></button></div><div class=\"error-input-message\" data-v-78b5afd8=\"\" hidden></div></div></div><button class=\"btn\" type=\"submit\">Proceed <svg width=\"24\" height=\"25\" viewBox=\"0 0 24 25\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M12.7071 4.79289C12.3166 4.40237 11.6834 4.40237 11.2929 4.79289C10.9024 5.18342 10.9024 5.81658 11.2929 6.20711L16.5858 11.5H5C4.44772 11.5 4 11.9477 4 12.5C4 13.0523 4.44772 13.5 5 13.5H16.5858L11.2929 18.7929C10.9024 19.1834 10.9024 19.8166 11.2929 20.2071C11.6834 20.5976 12.3166 20.5976 12.7071 20.2071L19.7071 13.2071C20.0976 12.8166 20.0976 12.1834 19.7071 11.7929L12.7071 4.79289Z\" fill=\"#F1F4F6\"></path></svg></button></form>"
+      }
+    },
+    "chassis": {
+      "ar": {
+        "header": "أدخل رقم القاعدة",
+        "label": "رقم قاعدة المركب",
+        "formClass": "boxForm_step5",
+        "sourceProps": {
+          "inputStyle": "big",
+          "inputMode": "text",
+          "mask": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+          "inputUpper": "true",
+          "validation": "required"
+        },
+        "html": "<form class=\"boxForm_step5\" data-local-boat-field-form=\"chassis\"><div class=\"groupInput contact-form\"><div class=\"placeholder-container bigInp_centered\" data-test=\"boat-chassis-input\"><input class=\"mainInp bigMainInp uppercase\" type=\"text\" placeholder=\" \" inputmode=\"text\" autocomplete=\"on\" data-local-boat-field=\"chassis\" value=\"\"><label>رقم قاعدة المركب</label><div><button class=\"clearInput bigClearInp\" type=\"button\" tabindex=\"-1\" hidden></button></div><div class=\"error-input-message\" data-v-78b5afd8=\"\" hidden></div></div></div><button class=\"btn\" type=\"submit\">متابعة <svg width=\"24\" height=\"25\" viewBox=\"0 0 24 25\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M12.7071 4.79289C12.3166 4.40237 11.6834 4.40237 11.2929 4.79289C10.9024 5.18342 10.9024 5.81658 11.2929 6.20711L16.5858 11.5H5C4.44772 11.5 4 11.9477 4 12.5C4 13.0523 4.44772 13.5 5 13.5H16.5858L11.2929 18.7929C10.9024 19.1834 10.9024 19.8166 11.2929 20.2071C11.6834 20.5976 12.3166 20.5976 12.7071 20.2071L19.7071 13.2071C20.0976 12.8166 20.0976 12.1834 19.7071 11.7929L12.7071 4.79289Z\" fill=\"#F1F4F6\"></path></svg></button></form>"
+      },
+      "en": {
+        "header": "Enter Chassis Number",
+        "label": "Vessel Chassis Number",
+        "formClass": "boxForm_step5",
+        "sourceProps": {
+          "inputStyle": "big",
+          "inputMode": "text",
+          "mask": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+          "inputUpper": "true",
+          "validation": "required"
+        },
+        "html": "<form class=\"boxForm_step5\" data-local-boat-field-form=\"chassis\"><div class=\"groupInput contact-form\"><div class=\"placeholder-container bigInp_centered\" data-test=\"boat-chassis-input\"><input class=\"mainInp bigMainInp uppercase\" type=\"text\" placeholder=\" \" inputmode=\"text\" autocomplete=\"on\" data-local-boat-field=\"chassis\" value=\"\"><label>Vessel Chassis Number</label><div><button class=\"clearInput bigClearInp\" type=\"button\" tabindex=\"-1\" hidden></button></div><div class=\"error-input-message\" data-v-78b5afd8=\"\" hidden></div></div></div><button class=\"btn\" type=\"submit\">Proceed <svg width=\"24\" height=\"25\" viewBox=\"0 0 24 25\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M12.7071 4.79289C12.3166 4.40237 11.6834 4.40237 11.2929 4.79289C10.9024 5.18342 10.9024 5.81658 11.2929 6.20711L16.5858 11.5H5C4.44772 11.5 4 11.9477 4 12.5C4 13.0523 4.44772 13.5 5 13.5H16.5858L11.2929 18.7929C10.9024 19.1834 10.9024 19.8166 11.2929 20.2071C11.6834 20.5976 12.3166 20.5976 12.7071 20.2071L19.7071 13.2071C20.0976 12.8166 20.0976 12.1834 19.7071 11.7929L12.7071 4.79289Z\" fill=\"#F1F4F6\"></path></svg></button></form>"
+      }
+    },
+    "capacity": {
+      "ar": {
+        "header": "أدخل سعة المحرك",
+        "label": "السعة ، حصان",
+        "formClass": "boxForm_step5",
+        "sourceProps": {
+          "inputStyle": "big",
+          "inputMode": "decimal",
+          "thousandSeparator": true,
+          "validation": "required"
+        },
+        "html": "<form class=\"boxForm_step5\" data-local-boat-field-form=\"capacity\"><div class=\"groupInput contact-form\"><div class=\"placeholder-container bigInp_centered\" data-test=\"boat-capacity-input\"><input class=\"mainInp bigMainInp\" type=\"text\" placeholder=\" \" inputmode=\"decimal\" autocomplete=\"on\" data-local-boat-field=\"capacity\" value=\"\"><label>السعة ، حصان</label><div><button class=\"clearInput bigClearInp\" type=\"button\" tabindex=\"-1\" hidden></button></div><div class=\"error-input-message\" data-v-78b5afd8=\"\" hidden></div></div></div><button class=\"btn\" type=\"submit\">متابعة <svg width=\"24\" height=\"25\" viewBox=\"0 0 24 25\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M12.7071 4.79289C12.3166 4.40237 11.6834 4.40237 11.2929 4.79289C10.9024 5.18342 10.9024 5.81658 11.2929 6.20711L16.5858 11.5H5C4.44772 11.5 4 11.9477 4 12.5C4 13.0523 4.44772 13.5 5 13.5H16.5858L11.2929 18.7929C10.9024 19.1834 10.9024 19.8166 11.2929 20.2071C11.6834 20.5976 12.3166 20.5976 12.7071 20.2071L19.7071 13.2071C20.0976 12.8166 20.0976 12.1834 19.7071 11.7929L12.7071 4.79289Z\" fill=\"#F1F4F6\"></path></svg></button></form>"
+      },
+      "en": {
+        "header": "Enter Capacity of the Engine",
+        "label": "Capacity, HP",
+        "formClass": "boxForm_step5",
+        "sourceProps": {
+          "inputStyle": "big",
+          "inputMode": "decimal",
+          "thousandSeparator": true,
+          "validation": "required"
+        },
+        "html": "<form class=\"boxForm_step5\" data-local-boat-field-form=\"capacity\"><div class=\"groupInput contact-form\"><div class=\"placeholder-container bigInp_centered\" data-test=\"boat-capacity-input\"><input class=\"mainInp bigMainInp\" type=\"text\" placeholder=\" \" inputmode=\"decimal\" autocomplete=\"on\" data-local-boat-field=\"capacity\" value=\"\"><label>Capacity, HP</label><div><button class=\"clearInput bigClearInp\" type=\"button\" tabindex=\"-1\" hidden></button></div><div class=\"error-input-message\" data-v-78b5afd8=\"\" hidden></div></div></div><button class=\"btn\" type=\"submit\">Proceed <svg width=\"24\" height=\"25\" viewBox=\"0 0 24 25\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M12.7071 4.79289C12.3166 4.40237 11.6834 4.40237 11.2929 4.79289C10.9024 5.18342 10.9024 5.81658 11.2929 6.20711L16.5858 11.5H5C4.44772 11.5 4 11.9477 4 12.5C4 13.0523 4.44772 13.5 5 13.5H16.5858L11.2929 18.7929C10.9024 19.1834 10.9024 19.8166 11.2929 20.2071C11.6834 20.5976 12.3166 20.5976 12.7071 20.2071L19.7071 13.2071C20.0976 12.8166 20.0976 12.1834 19.7071 11.7929L12.7071 4.79289Z\" fill=\"#F1F4F6\"></path></svg></button></form>"
+      }
+    },
+    "engines": {
+      "ar": {
+        "header": "أدخل عدد المحركات",
+        "label": "أدخل عدد المحركات",
+        "formClass": "boxForm_step5",
+        "sourceProps": {
+          "inputStyle": "big",
+          "inputMode": "decimal",
+          "mask": "######",
+          "name": "engines",
+          "maxlength": 10,
+          "validation": "required"
+        },
+        "html": "<form class=\"boxForm_step5\" data-local-boat-field-form=\"engines\"><div class=\"groupInput contact-form\"><div class=\"placeholder-container bigInp_centered contact-form\" data-test=\"boat-number-engines-input\"><input class=\"mainInp bigMainInp\" type=\"text\" placeholder=\"0\" inputmode=\"decimal\" name=\"engines\" maxlength=\"10\" data-local-boat-field=\"engines\" value=\"\"><label for=\"engines\">أدخل عدد المحركات</label><div class=\"num-input\"><div class=\"plus\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M8.66699 3.33335C8.66699 2.96516 8.36852 2.66669 8.00033 2.66669C7.63214 2.66669 7.33366 2.96516 7.33366 3.33335V7.33335H3.33366C2.96547 7.33335 2.66699 7.63183 2.66699 8.00002C2.66699 8.36821 2.96547 8.66669 3.33366 8.66669H7.33366V12.6667C7.33366 13.0349 7.63214 13.3334 8.00033 13.3334C8.36852 13.3334 8.66699 13.0349 8.66699 12.6667V8.66669H12.667C13.0352 8.66669 13.3337 8.36821 13.3337 8.00002C13.3337 7.63183 13.0352 7.33335 12.667 7.33335H8.66699V3.33335Z\" fill=\"#526C82\" fill-opacity=\"0.8\"></path></svg></div><div class=\"minus\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M2.66699 7.99998C2.66699 7.63179 2.96547 7.33331 3.33366 7.33331H12.667C13.0352 7.33331 13.3337 7.63179 13.3337 7.99998C13.3337 8.36817 13.0352 8.66665 12.667 8.66665H3.33366C2.96547 8.66665 2.66699 8.36817 2.66699 7.99998Z\" fill=\"#526C82\" fill-opacity=\"0.8\"></path></svg></div></div><div class=\"error-input-message\" data-v-78b5afd8=\"\" hidden></div></div></div><button class=\"btn\" type=\"submit\">متابعة <svg width=\"24\" height=\"25\" viewBox=\"0 0 24 25\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M12.7071 4.79289C12.3166 4.40237 11.6834 4.40237 11.2929 4.79289C10.9024 5.18342 10.9024 5.81658 11.2929 6.20711L16.5858 11.5H5C4.44772 11.5 4 11.9477 4 12.5C4 13.0523 4.44772 13.5 5 13.5H16.5858L11.2929 18.7929C10.9024 19.1834 10.9024 19.8166 11.2929 20.2071C11.6834 20.5976 12.3166 20.5976 12.7071 20.2071L19.7071 13.2071C20.0976 12.8166 20.0976 12.1834 19.7071 11.7929L12.7071 4.79289Z\" fill=\"#F1F4F6\"></path></svg></button></form>"
+      },
+      "en": {
+        "header": "Enter Number Of Engines",
+        "label": "Enter Number Of Engines",
+        "formClass": "boxForm_step5",
+        "sourceProps": {
+          "inputStyle": "big",
+          "inputMode": "decimal",
+          "mask": "######",
+          "name": "engines",
+          "maxlength": 10,
+          "validation": "required"
+        },
+        "html": "<form class=\"boxForm_step5\" data-local-boat-field-form=\"engines\"><div class=\"groupInput contact-form\"><div class=\"placeholder-container bigInp_centered contact-form\" data-test=\"boat-number-engines-input\"><input class=\"mainInp bigMainInp\" type=\"text\" placeholder=\"0\" inputmode=\"decimal\" name=\"engines\" maxlength=\"10\" data-local-boat-field=\"engines\" value=\"\"><label for=\"engines\">Enter Number Of Engines</label><div class=\"num-input\"><div class=\"plus\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M8.66699 3.33335C8.66699 2.96516 8.36852 2.66669 8.00033 2.66669C7.63214 2.66669 7.33366 2.96516 7.33366 3.33335V7.33335H3.33366C2.96547 7.33335 2.66699 7.63183 2.66699 8.00002C2.66699 8.36821 2.96547 8.66669 3.33366 8.66669H7.33366V12.6667C7.33366 13.0349 7.63214 13.3334 8.00033 13.3334C8.36852 13.3334 8.66699 13.0349 8.66699 12.6667V8.66669H12.667C13.0352 8.66669 13.3337 8.36821 13.3337 8.00002C13.3337 7.63183 13.0352 7.33335 12.667 7.33335H8.66699V3.33335Z\" fill=\"#526C82\" fill-opacity=\"0.8\"></path></svg></div><div class=\"minus\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M2.66699 7.99998C2.66699 7.63179 2.96547 7.33331 3.33366 7.33331H12.667C13.0352 7.33331 13.3337 7.63179 13.3337 7.99998C13.3337 8.36817 13.0352 8.66665 12.667 8.66665H3.33366C2.96547 8.66665 2.66699 8.36817 2.66699 7.99998Z\" fill=\"#526C82\" fill-opacity=\"0.8\"></path></svg></div></div><div class=\"error-input-message\" data-v-78b5afd8=\"\" hidden></div></div></div><button class=\"btn\" type=\"submit\">Proceed <svg width=\"24\" height=\"25\" viewBox=\"0 0 24 25\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M12.7071 4.79289C12.3166 4.40237 11.6834 4.40237 11.2929 4.79289C10.9024 5.18342 10.9024 5.81658 11.2929 6.20711L16.5858 11.5H5C4.44772 11.5 4 11.9477 4 12.5C4 13.0523 4.44772 13.5 5 13.5H16.5858L11.2929 18.7929C10.9024 19.1834 10.9024 19.8166 11.2929 20.2071C11.6834 20.5976 12.3166 20.5976 12.7071 20.2071L19.7071 13.2071C20.0976 12.8166 20.0976 12.1834 19.7071 11.7929L12.7071 4.79289Z\" fill=\"#F1F4F6\"></path></svg></button></form>"
+      }
+    },
+    "full-name": {
+      "ar": {
+        "header": "أدخل اسمك الكامل",
+        "label": {
+          "firstName": "الإسم الشخصي",
+          "lastName": "الإسم العائلي"
+        },
+        "formClass": "boxForm_step3",
+        "sourceProps": {
+          "inputStyle": "big",
+          "inputMode": "text",
+          "validation": "required|validFormat"
+        },
+        "html": "<form class=\"boxForm_step3\" data-test=\"user-name-form\" data-local-boat-field-form=\"full-name\"><div class=\"inputList\"><div class=\"placeholder-container bigInp_centered\"><input class=\"mainInp bigMainInp\" type=\"text\" placeholder=\" \" inputmode=\"text\" autocomplete=\"off\" data-local-boat-field=\"firstName\" data-private=\"true\" data-hj-suppress=\"\" value=\"\"><label>الإسم الشخصي</label><div><button class=\"clearInput bigClearInp\" type=\"button\" tabindex=\"-1\" hidden></button></div><div class=\"error-input-message\" data-v-78b5afd8=\"\" hidden></div></div><div class=\"placeholder-container bigInp_centered\"><input class=\"mainInp bigMainInp\" type=\"text\" placeholder=\" \" inputmode=\"text\" autocomplete=\"off\" data-local-boat-field=\"lastName\" data-private=\"true\" data-hj-suppress=\"\" value=\"\"><label>الإسم العائلي</label><div><button class=\"clearInput bigClearInp\" type=\"button\" tabindex=\"-1\" hidden></button></div><div class=\"error-input-message\" data-v-78b5afd8=\"\" hidden></div></div></div><button class=\"btn\" type=\"submit\">متابعة <svg width=\"24\" height=\"25\" viewBox=\"0 0 24 25\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M12.7071 4.79289C12.3166 4.40237 11.6834 4.40237 11.2929 4.79289C10.9024 5.18342 10.9024 5.81658 11.2929 6.20711L16.5858 11.5H5C4.44772 11.5 4 11.9477 4 12.5C4 13.0523 4.44772 13.5 5 13.5H16.5858L11.2929 18.7929C10.9024 19.1834 10.9024 19.8166 11.2929 20.2071C11.6834 20.5976 12.3166 20.5976 12.7071 20.2071L19.7071 13.2071C20.0976 12.8166 20.0976 12.1834 19.7071 11.7929L12.7071 4.79289Z\" fill=\"#F1F4F6\"></path></svg></button><div class=\"reminder\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M11.6489 1.06367C11.8753 0.978776 12.1247 0.978776 12.3511 1.06367L20.3511 4.06367C20.7414 4.21003 21 4.58316 21 5V12C21 15.4464 18.7183 18.2003 16.6585 20.0026C15.6076 20.9221 14.5615 21.6408 13.78 22.1292C13.3882 22.3741 13.0604 22.5627 12.8281 22.6913C12.7119 22.7556 12.6194 22.805 12.5547 22.839C12.5223 22.856 12.4968 22.8692 12.4788 22.8784L12.4573 22.8894L12.4508 22.8926L12.4486 22.8937C12.4483 22.8939 12.4472 22.8944 12 22C11.5528 22.8944 11.5525 22.8943 11.5522 22.8941L11.5492 22.8926L11.5427 22.8894L11.5212 22.8784C11.5032 22.8692 11.4777 22.856 11.4453 22.839C11.3806 22.805 11.2881 22.7556 11.1719 22.6913C10.9397 22.5627 10.6118 22.3741 10.22 22.1292C9.43854 21.6408 8.39238 20.9221 7.3415 20.0026C5.28175 18.2003 3 15.4464 3 12V5C3 4.58316 3.25857 4.21003 3.64888 4.06367L11.6489 1.06367ZM12 22L11.5522 22.8941C11.8337 23.0349 12.1657 23.0352 12.4472 22.8944L12 22ZM12 20.8628C12.1916 20.7541 12.4367 20.6103 12.72 20.4333C13.4385 19.9842 14.3924 19.3279 15.3415 18.4974C17.2817 16.7997 19 14.5536 19 12V5.693L12 3.068L5 5.693V12C5 14.5536 6.71825 16.7997 8.6585 18.4974C9.60762 19.3279 10.5615 19.9842 11.28 20.4333C11.5633 20.6103 11.8084 20.7541 12 20.8628Z\" fill=\"#526C82\" fill-opacity=\"0.8\"></path><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M16.769 8.36082C17.1221 8.78555 17.0639 9.41604 16.6392 9.76907L11.8267 13.7691C11.4562 14.077 10.9188 14.077 10.5483 13.7691L8.36079 11.9509C7.93607 11.5979 7.87793 10.9674 8.23096 10.5426C8.58398 10.1179 9.21447 10.0598 9.6392 10.4128L11.1875 11.6997L15.3608 8.23099C15.7855 7.87797 16.416 7.9361 16.769 8.36082Z\" fill=\"#526C82\" fill-opacity=\"0.8\"></path></svg><p>جميع البيانات التي نجمعها محمية وتستعمل فقط لتحسين تجربتك</p></div></form>"
+      },
+      "en": {
+        "header": "Enter Your Full Name",
+        "label": {
+          "firstName": "First Name",
+          "lastName": "Family Name"
+        },
+        "formClass": "boxForm_step3",
+        "sourceProps": {
+          "inputStyle": "big",
+          "inputMode": "text",
+          "validation": "required|validFormat"
+        },
+        "html": "<form class=\"boxForm_step3\" data-test=\"user-name-form\" data-local-boat-field-form=\"full-name\"><div class=\"inputList\"><div class=\"placeholder-container bigInp_centered\"><input class=\"mainInp bigMainInp\" type=\"text\" placeholder=\" \" inputmode=\"text\" autocomplete=\"off\" data-local-boat-field=\"firstName\" data-private=\"true\" data-hj-suppress=\"\" value=\"\"><label>First Name</label><div><button class=\"clearInput bigClearInp\" type=\"button\" tabindex=\"-1\" hidden></button></div><div class=\"error-input-message\" data-v-78b5afd8=\"\" hidden></div></div><div class=\"placeholder-container bigInp_centered\"><input class=\"mainInp bigMainInp\" type=\"text\" placeholder=\" \" inputmode=\"text\" autocomplete=\"off\" data-local-boat-field=\"lastName\" data-private=\"true\" data-hj-suppress=\"\" value=\"\"><label>Family Name</label><div><button class=\"clearInput bigClearInp\" type=\"button\" tabindex=\"-1\" hidden></button></div><div class=\"error-input-message\" data-v-78b5afd8=\"\" hidden></div></div></div><button class=\"btn\" type=\"submit\">Proceed <svg width=\"24\" height=\"25\" viewBox=\"0 0 24 25\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M12.7071 4.79289C12.3166 4.40237 11.6834 4.40237 11.2929 4.79289C10.9024 5.18342 10.9024 5.81658 11.2929 6.20711L16.5858 11.5H5C4.44772 11.5 4 11.9477 4 12.5C4 13.0523 4.44772 13.5 5 13.5H16.5858L11.2929 18.7929C10.9024 19.1834 10.9024 19.8166 11.2929 20.2071C11.6834 20.5976 12.3166 20.5976 12.7071 20.2071L19.7071 13.2071C20.0976 12.8166 20.0976 12.1834 19.7071 11.7929L12.7071 4.79289Z\" fill=\"#F1F4F6\"></path></svg></button><div class=\"reminder\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M11.6489 1.06367C11.8753 0.978776 12.1247 0.978776 12.3511 1.06367L20.3511 4.06367C20.7414 4.21003 21 4.58316 21 5V12C21 15.4464 18.7183 18.2003 16.6585 20.0026C15.6076 20.9221 14.5615 21.6408 13.78 22.1292C13.3882 22.3741 13.0604 22.5627 12.8281 22.6913C12.7119 22.7556 12.6194 22.805 12.5547 22.839C12.5223 22.856 12.4968 22.8692 12.4788 22.8784L12.4573 22.8894L12.4508 22.8926L12.4486 22.8937C12.4483 22.8939 12.4472 22.8944 12 22C11.5528 22.8944 11.5525 22.8943 11.5522 22.8941L11.5492 22.8926L11.5427 22.8894L11.5212 22.8784C11.5032 22.8692 11.4777 22.856 11.4453 22.839C11.3806 22.805 11.2881 22.7556 11.1719 22.6913C10.9397 22.5627 10.6118 22.3741 10.22 22.1292C9.43854 21.6408 8.39238 20.9221 7.3415 20.0026C5.28175 18.2003 3 15.4464 3 12V5C3 4.58316 3.25857 4.21003 3.64888 4.06367L11.6489 1.06367ZM12 22L11.5522 22.8941C11.8337 23.0349 12.1657 23.0352 12.4472 22.8944L12 22ZM12 20.8628C12.1916 20.7541 12.4367 20.6103 12.72 20.4333C13.4385 19.9842 14.3924 19.3279 15.3415 18.4974C17.2817 16.7997 19 14.5536 19 12V5.693L12 3.068L5 5.693V12C5 14.5536 6.71825 16.7997 8.6585 18.4974C9.60762 19.3279 10.5615 19.9842 11.28 20.4333C11.5633 20.6103 11.8084 20.7541 12 20.8628Z\" fill=\"#526C82\" fill-opacity=\"0.8\"></path><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M16.769 8.36082C17.1221 8.78555 17.0639 9.41604 16.6392 9.76907L11.8267 13.7691C11.4562 14.077 10.9188 14.077 10.5483 13.7691L8.36079 11.9509C7.93607 11.5979 7.87793 10.9674 8.23096 10.5426C8.58398 10.1179 9.21447 10.0598 9.6392 10.4128L11.1875 11.6997L15.3608 8.23099C15.7855 7.87797 16.416 7.9361 16.769 8.36082Z\" fill=\"#526C82\" fill-opacity=\"0.8\"></path></svg><p>All the data we collect is protected and is only used to improve your experience</p></div></form>"
+      }
+    },
+    "qid": {
+      "ar": {
+        "header": "أدخل رقم بطاقتك القطرية",
+        "label": "رقم البطاقة القطرية",
+        "formClass": "boxForm_step4",
+        "sourceProps": {
+          "inputStyle": "big",
+          "inputMode": "numeric",
+          "mask": "###########",
+          "validation": "required|validFormat:minLead2or3|minLength:11|maxLength:11"
+        },
+        "guideAsset": "LOCAL:/qic-product-assets/QID.ar.1d606f75.png",
+        "html": "<form class=\"boxForm_step4\" data-test=\"user-id-form\" data-local-boat-field-form=\"qid\"><div class=\"groupInput contact-form\"><div class=\"placeholder-container bigInp_centered contact-form\"><input class=\"mainInp bigMainInp\" type=\"text\" placeholder=\" \" inputmode=\"numeric\" autocomplete=\"off\" data-local-boat-field=\"qid\" data-private=\"true\" data-hj-suppress=\"\" value=\"\"><label>رقم البطاقة القطرية</label><div><button class=\"clearInput bigClearInp\" type=\"button\" tabindex=\"-1\" hidden></button></div><div class=\"error-input-message\" data-v-78b5afd8=\"\" hidden></div></div></div><button class=\"btn\" type=\"submit\">متابعة <svg width=\"24\" height=\"25\" viewBox=\"0 0 24 25\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M12.7071 4.79289C12.3166 4.40237 11.6834 4.40237 11.2929 4.79289C10.9024 5.18342 10.9024 5.81658 11.2929 6.20711L16.5858 11.5H5C4.44772 11.5 4 11.9477 4 12.5C4 13.0523 4.44772 13.5 5 13.5H16.5858L11.2929 18.7929C10.9024 19.1834 10.9024 19.8166 11.2929 20.2071C11.6834 20.5976 12.3166 20.5976 12.7071 20.2071L19.7071 13.2071C20.0976 12.8166 20.0976 12.1834 19.7071 11.7929L12.7071 4.79289Z\" fill=\"#F1F4F6\"></path></svg></button><div class=\"reminder\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M11.6489 1.06367C11.8753 0.978776 12.1247 0.978776 12.3511 1.06367L20.3511 4.06367C20.7414 4.21003 21 4.58316 21 5V12C21 15.4464 18.7183 18.2003 16.6585 20.0026C15.6076 20.9221 14.5615 21.6408 13.78 22.1292C13.3882 22.3741 13.0604 22.5627 12.8281 22.6913C12.7119 22.7556 12.6194 22.805 12.5547 22.839C12.5223 22.856 12.4968 22.8692 12.4788 22.8784L12.4573 22.8894L12.4508 22.8926L12.4486 22.8937C12.4483 22.8939 12.4472 22.8944 12 22C11.5528 22.8944 11.5525 22.8943 11.5522 22.8941L11.5492 22.8926L11.5427 22.8894L11.5212 22.8784C11.5032 22.8692 11.4777 22.856 11.4453 22.839C11.3806 22.805 11.2881 22.7556 11.1719 22.6913C10.9397 22.5627 10.6118 22.3741 10.22 22.1292C9.43854 21.6408 8.39238 20.9221 7.3415 20.0026C5.28175 18.2003 3 15.4464 3 12V5C3 4.58316 3.25857 4.21003 3.64888 4.06367L11.6489 1.06367ZM12 22L11.5522 22.8941C11.8337 23.0349 12.1657 23.0352 12.4472 22.8944L12 22ZM12 20.8628C12.1916 20.7541 12.4367 20.6103 12.72 20.4333C13.4385 19.9842 14.3924 19.3279 15.3415 18.4974C17.2817 16.7997 19 14.5536 19 12V5.693L12 3.068L5 5.693V12C5 14.5536 6.71825 16.7997 8.6585 18.4974C9.60762 19.3279 10.5615 19.9842 11.28 20.4333C11.5633 20.6103 11.8084 20.7541 12 20.8628Z\" fill=\"#526C82\" fill-opacity=\"0.8\"></path><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M16.769 8.36082C17.1221 8.78555 17.0639 9.41604 16.6392 9.76907L11.8267 13.7691C11.4562 14.077 10.9188 14.077 10.5483 13.7691L8.36079 11.9509C7.93607 11.5979 7.87793 10.9674 8.23096 10.5426C8.58398 10.1179 9.21447 10.0598 9.6392 10.4128L11.1875 11.6997L15.3608 8.23099C15.7855 7.87797 16.416 7.9361 16.769 8.36082Z\" fill=\"#526C82\" fill-opacity=\"0.8\"></path></svg><p>جميع البيانات التي نجمعها محمية وتستعمل فقط لتحسين تجربتك</p></div><div class=\"info-vt info-vt-qid\"><div class=\"top-info-vt-qid\"><img class=\"img-ar\" src=\"/qic-product-assets/LOCAL-QID.ar.1d606f75.png\" alt=\"\"><img class=\"img-en\" src=\"/qic-product-assets/LOCAL-QID.en.1d606f75.png\" alt=\"\"></div><p>يمكن العثور على رقم البطاقة القطرية على الجانب الأمامي من بطاقة الإقامة الخاصة بك (البطاقة القطرية)</p></div></form>"
+      },
+      "en": {
+        "header": "Enter Your QID Number",
+        "label": "QID Number",
+        "formClass": "boxForm_step4",
+        "sourceProps": {
+          "inputStyle": "big",
+          "inputMode": "numeric",
+          "mask": "###########",
+          "validation": "required|validFormat:minLead2or3|minLength:11|maxLength:11"
+        },
+        "guideAsset": "LOCAL:/qic-product-assets/QID.en.1d606f75.png",
+        "html": "<form class=\"boxForm_step4\" data-test=\"user-id-form\" data-local-boat-field-form=\"qid\"><div class=\"groupInput contact-form\"><div class=\"placeholder-container bigInp_centered contact-form\"><input class=\"mainInp bigMainInp\" type=\"text\" placeholder=\" \" inputmode=\"numeric\" autocomplete=\"off\" data-local-boat-field=\"qid\" data-private=\"true\" data-hj-suppress=\"\" value=\"\"><label>QID Number</label><div><button class=\"clearInput bigClearInp\" type=\"button\" tabindex=\"-1\" hidden></button></div><div class=\"error-input-message\" data-v-78b5afd8=\"\" hidden></div></div></div><button class=\"btn\" type=\"submit\">Proceed <svg width=\"24\" height=\"25\" viewBox=\"0 0 24 25\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M12.7071 4.79289C12.3166 4.40237 11.6834 4.40237 11.2929 4.79289C10.9024 5.18342 10.9024 5.81658 11.2929 6.20711L16.5858 11.5H5C4.44772 11.5 4 11.9477 4 12.5C4 13.0523 4.44772 13.5 5 13.5H16.5858L11.2929 18.7929C10.9024 19.1834 10.9024 19.8166 11.2929 20.2071C11.6834 20.5976 12.3166 20.5976 12.7071 20.2071L19.7071 13.2071C20.0976 12.8166 20.0976 12.1834 19.7071 11.7929L12.7071 4.79289Z\" fill=\"#F1F4F6\"></path></svg></button><div class=\"reminder\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M11.6489 1.06367C11.8753 0.978776 12.1247 0.978776 12.3511 1.06367L20.3511 4.06367C20.7414 4.21003 21 4.58316 21 5V12C21 15.4464 18.7183 18.2003 16.6585 20.0026C15.6076 20.9221 14.5615 21.6408 13.78 22.1292C13.3882 22.3741 13.0604 22.5627 12.8281 22.6913C12.7119 22.7556 12.6194 22.805 12.5547 22.839C12.5223 22.856 12.4968 22.8692 12.4788 22.8784L12.4573 22.8894L12.4508 22.8926L12.4486 22.8937C12.4483 22.8939 12.4472 22.8944 12 22C11.5528 22.8944 11.5525 22.8943 11.5522 22.8941L11.5492 22.8926L11.5427 22.8894L11.5212 22.8784C11.5032 22.8692 11.4777 22.856 11.4453 22.839C11.3806 22.805 11.2881 22.7556 11.1719 22.6913C10.9397 22.5627 10.6118 22.3741 10.22 22.1292C9.43854 21.6408 8.39238 20.9221 7.3415 20.0026C5.28175 18.2003 3 15.4464 3 12V5C3 4.58316 3.25857 4.21003 3.64888 4.06367L11.6489 1.06367ZM12 22L11.5522 22.8941C11.8337 23.0349 12.1657 23.0352 12.4472 22.8944L12 22ZM12 20.8628C12.1916 20.7541 12.4367 20.6103 12.72 20.4333C13.4385 19.9842 14.3924 19.3279 15.3415 18.4974C17.2817 16.7997 19 14.5536 19 12V5.693L12 3.068L5 5.693V12C5 14.5536 6.71825 16.7997 8.6585 18.4974C9.60762 19.3279 10.5615 19.9842 11.28 20.4333C11.5633 20.6103 11.8084 20.7541 12 20.8628Z\" fill=\"#526C82\" fill-opacity=\"0.8\"></path><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M16.769 8.36082C17.1221 8.78555 17.0639 9.41604 16.6392 9.76907L11.8267 13.7691C11.4562 14.077 10.9188 14.077 10.5483 13.7691L8.36079 11.9509C7.93607 11.5979 7.87793 10.9674 8.23096 10.5426C8.58398 10.1179 9.21447 10.0598 9.6392 10.4128L11.1875 11.6997L15.3608 8.23099C15.7855 7.87797 16.416 7.9361 16.769 8.36082Z\" fill=\"#526C82\" fill-opacity=\"0.8\"></path></svg><p>All the data we collect is protected and is only used to improve your experience</p></div><div class=\"info-vt info-vt-qid\"><div class=\"top-info-vt-qid\"><img class=\"img-en\" src=\"/qic-product-assets/LOCAL-QID.en.1d606f75.png\" alt=\"\"><img class=\"img-ar\" src=\"/qic-product-assets/LOCAL-QID.ar.1d606f75.png\" alt=\"\"></div><p>QID Number is printed on the front of your Residency Permit</p></div></form>"
+      }
+    }
+  }
+}

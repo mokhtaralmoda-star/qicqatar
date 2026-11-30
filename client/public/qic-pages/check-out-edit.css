@@ -1,0 +1,456 @@
+/* Public policyHolderPopup/beneficiaryPopup/baseEditablePopupWidget/leavePopup CSS, scoped to local checkout. */
+main[data-product-id="life-classic-flow-check-out"]
+  .policy-holder-popup__content {
+  gap: var(--spacing-5);
+  flex-direction: column;
+  align-self: stretch;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .policy-holder-popup__block-header {
+  color: var(--colorTxtSrfPrimary);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit
+  .modal__title {
+  margin-bottom: var(--spacing-5);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit
+  .modal__footer {
+  gap: var(--spacing-5);
+  flex-direction: column;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit
+  .leave-popup__header {
+  padding-inline-end: var(--spacing-8);
+  align-items: flex-start;
+  gap: var(--spacing-3);
+  margin-bottom: var(--spacing-8);
+  flex-direction: column;
+  flex: 1 0 0;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit
+  .leave-popup__subtitle {
+  color: var(--colorTxtSrfSecondary);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit
+  .leave-popup__content {
+  margin-top: var(--spacing-5);
+  gap: var(--spacing-4);
+  flex-direction: column;
+  display: flex;
+}
+/* Native ownership and layout adapters; no original scripts or service states. */
+main[data-product-id="life-classic-flow-check-out"] .checkout-edit [hidden] {
+  display: none !important;
+}
+main[data-product-id="life-classic-flow-check-out"] .checkout-edit {
+  z-index: 10000;
+}
+main[data-product-id="life-classic-flow-check-out"] .checkout-edit__save {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  line-height: 24px;
+}
+main[data-product-id="life-classic-flow-check-out"] .checkout-edit__local-note {
+  color: var(--colorTxtSrfSecondary);
+  line-height: 16px;
+  margin: 0;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit
+  .ds-modal__content {
+  overscroll-behavior: contain;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit
+  .ds-base-input__inner-value {
+  position: relative;
+  min-width: 0;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit__gender
+  .gender-selector__items {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-start;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit__gender
+  .gender-selector__item {
+  width: 130px;
+  min-width: 0;
+  height: 56px;
+  flex: 0 1 130px;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit__select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 22px;
+  text-align: start;
+  background: transparent;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit__select-trigger:focus-visible {
+  outline: none;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit__select-field:has([data-selected-value])
+  .ds-base-input__label,
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit__select-field:focus-within
+  .ds-base-input__label {
+  font-family: var(--font-family-main);
+  padding-top: var(--spacing-3);
+  top: calc(-1 * var(--spacing-3) + 2px);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 14px;
+  transform: translateY(-2px);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit__select-trigger
+  [data-local-checkout-edit-label] {
+  min-width: 0;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit__select-trigger:not([data-selected-value])
+  [data-local-checkout-edit-label] {
+  opacity: 0;
+  color: var(--colorTxtInputValueDisabled);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit__select-field:focus-within
+  .checkout-edit__select-trigger:not([data-selected-value])
+  [data-local-checkout-edit-label] {
+  opacity: 1;
+}
+main[data-product-id="life-classic-flow-check-out"] .checkout-edit__chevron {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+main[data-product-id="life-classic-flow-check-out"][dir="rtl"]
+  .checkout-edit__select-trigger {
+  direction: rtl;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit__date
+  .ds-base-input__field {
+  padding-inline-end: 32px;
+}
+main[data-product-id="life-classic-flow-check-out"] .checkout-edit__calendar,
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit__calendar-button {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 0;
+  flex-shrink: 0;
+  color: var(--colorTxtSrfSecondary);
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit__calendar-button {
+  width: 24px;
+  height: 24px;
+  background: transparent;
+  cursor: pointer;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit__locked
+  .ds-base-input__wrapper,
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit__locked
+  .ds-base-input__wrapper:hover {
+  border-color: transparent;
+  box-shadow: none;
+  background: var(--colorBgInputDisabled, #f8f8ff);
+  cursor: default;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit__locked
+  input {
+  color: var(--colorTxtInputValueDisabled);
+  opacity: 1;
+}
+main[data-product-id="life-classic-flow-check-out"] .checkout-edit__birthday {
+  position: relative;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit__birthday
+  > .ds-base-input {
+  flex: 1;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit__birthday-tooltip {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline-end: 0;
+  z-index: 10;
+  width: min(360px, 100%);
+  padding: 12px 16px;
+  background: var(--colorBgSrfPrimary);
+  border-radius: 12px;
+  box-shadow: 0 4px 24px #0000001a;
+  text-align: center;
+  gap: 4px;
+  flex-direction: column;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit__birthday:hover
+  .checkout-edit__birthday-tooltip,
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit__birthday:focus
+  .checkout-edit__birthday-tooltip {
+  display: flex;
+}
+main[data-product-id="life-classic-flow-check-out"] .checkout-edit__menu {
+  position: fixed;
+  z-index: 10001;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid var(--colorBrdrInputDefault);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px #0000001a;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+main[data-product-id="life-classic-flow-check-out"] .checkout-edit__search {
+  border: 1px solid var(--colorBrdrInputDefault);
+  border-radius: 8px;
+  min-height: 40px;
+  width: 100%;
+  padding: 8px 12px;
+  color: var(--colorTxtSrfPrimary);
+  background: var(--colorBgInputDefault);
+  flex-shrink: 0;
+}
+main[data-product-id="life-classic-flow-check-out"] .checkout-edit__options {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  max-height: 240px;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit__options
+  .ds-dropdown-option {
+  width: 100%;
+  min-height: 40px;
+  display: block;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  text-align: start;
+  color: var(--colorTxtSrfPrimary);
+  background: transparent;
+  cursor: pointer;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit__options
+  .ds-dropdown-option:hover,
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit__options
+  .ds-dropdown-option:focus-visible,
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit__options
+  .ds-dropdown-option[aria-selected="true"] {
+  background: var(--colorBgSrfSecondary, #f5f5ff);
+}
+main[data-product-id="life-classic-flow-check-out"] .checkout-edit__phone {
+  direction: ltr;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit__phone
+  .ds-base-input__inner-value {
+  direction: ltr;
+}
+main[data-product-id="life-classic-flow-check-out"] .checkout-edit__leave {
+  z-index: 10002;
+  align-items: center;
+  justify-content: center;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit__leave
+  .ds-modal__inner {
+  flex-direction: row;
+  position: relative;
+  width: auto;
+  bottom: auto;
+  inset: auto;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit__leave
+  .ds-modal__root {
+  height: fit-content;
+  max-height: calc(100dvh - 64px);
+  border-radius: 32px;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit__leave-button {
+  min-height: 56px;
+  border-radius: 16px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit
+  .ds-base-button--outline {
+  border: 1px solid var(--colorBrdrInputFocus);
+  color: var(--colorTxtBtnGhostDefault);
+  background: #fff;
+}
+@media (width <= 767px) {
+  main[data-product-id="life-classic-flow-check-out"]
+    .checkout-edit:not(.checkout-edit__leave)
+    > .ds-modal__inner
+    > .ds-modal__root {
+    padding: 28px 20px;
+    min-width: 0;
+    height: calc(100dvh - 24px);
+    max-height: calc(100dvh - 24px);
+    border-radius: 32px 32px 0 0;
+  }
+  main[data-product-id="life-classic-flow-check-out"]
+    .checkout-edit
+    .modal__title {
+    font-size: 20px;
+    line-height: 24px;
+  }
+  main[data-product-id="life-classic-flow-check-out"]
+    .checkout-edit__gender
+    .gender-selector__item {
+    flex-basis: 130px;
+  }
+  main[data-product-id="life-classic-flow-check-out"] .checkout-edit__leave {
+    align-items: flex-end;
+    padding: 0;
+  }
+  main[data-product-id="life-classic-flow-check-out"]
+    .checkout-edit__leave
+    .ds-modal__inner {
+    width: 100%;
+  }
+  main[data-product-id="life-classic-flow-check-out"]
+    .checkout-edit__leave
+    .ds-modal__root {
+    max-height: calc(100dvh - 24px);
+    border-radius: 32px 32px 0 0;
+  }
+}
+
+main[data-product-id="life-classic-flow-check-out"] .checkout-edit__menu-sheet {
+  display: contents;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit__menu-header {
+  display: none;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit.ds-modal--side:not(.ds-modal--mobile)
+  .checkout-edit__leave
+  .ds-modal__root {
+  height: fit-content;
+  max-height: calc(100dvh - 64px);
+  border-radius: 32px;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit.ds-modal--side:not(.ds-modal--mobile)
+  .checkout-edit__leave
+  .ds-modal__inner {
+  flex-direction: row;
+}
+main[data-product-id="life-classic-flow-check-out"]
+  .checkout-edit__leave
+  > .ds-modal__backdrop {
+  background-color: #00000026;
+}
+@media (width <= 767px) {
+  main[data-product-id="life-classic-flow-check-out"]
+    .checkout-edit
+    > .ds-modal__inner {
+    position: absolute;
+    bottom: 0;
+    inset-inline-start: 0;
+    width: 100%;
+  }
+  main[data-product-id="life-classic-flow-check-out"] .checkout-edit__menu {
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100dvh;
+    max-height: none !important;
+    background: var(--colorBgSrfOverlay);
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    gap: 0;
+    justify-content: flex-end;
+  }
+  main[data-product-id="life-classic-flow-check-out"]
+    .checkout-edit__menu-sheet {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 28px 20px;
+    min-height: 0;
+    max-height: calc(100dvh - 24px);
+    background: var(--colorBgSrfPrimary);
+    border-radius: 32px 32px 0 0;
+    overflow: hidden;
+  }
+  main[data-product-id="life-classic-flow-check-out"]
+    .checkout-edit__menu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  main[data-product-id="life-classic-flow-check-out"]
+    .checkout-edit__menu-header
+    button {
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  main[data-product-id="life-classic-flow-check-out"]
+    .checkout-edit__menu-header
+    h4 {
+    font-size: 20px;
+    line-height: 24px;
+  }
+  main[data-product-id="life-classic-flow-check-out"] .checkout-edit__options {
+    max-height: none;
+    flex: 1 1 auto;
+  }
+  main[data-product-id="life-classic-flow-check-out"]
+    .checkout-edit.ds-modal--side:not(.ds-modal--mobile)
+    .checkout-edit__leave
+    .ds-modal__root {
+    max-height: calc(100dvh - 24px);
+    border-radius: 32px 32px 0 0;
+  }
+}

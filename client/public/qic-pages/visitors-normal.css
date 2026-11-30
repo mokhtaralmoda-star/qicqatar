@@ -1,0 +1,85 @@
+/* Local DOM bridge for the source OfferVisitors + VisitorsForm branch. */
+main[data-product-id="visitors"] [hidden] {
+  display: none !important;
+}
+main[data-product-id="visitors"] [data-local-visitor-normal-form] {
+  min-width: 0;
+}
+main[data-product-id="visitors"]
+  [data-local-visitor-normal-form]
+  .ds-base-input__wrapper {
+  min-width: 0;
+}
+main[data-product-id="visitors"]
+  [data-local-visitor-normal-form]
+  .ds-base-input__field {
+  width: 100%;
+  min-width: 0;
+}
+main[data-product-id="visitors"]
+  [data-local-visitor-normal-form]
+  .ds-base-input__content-after {
+  flex-shrink: 0;
+}
+main[data-product-id="visitors"] .ds-base-dropdown[data-local-dropdown] {
+  position: fixed;
+  z-index: 100000;
+  height: auto;
+  overscroll-behavior: contain;
+}
+main[data-product-id="visitors"]
+  .ds-base-dropdown[data-local-dropdown]
+  .ds-base-dropdown__option {
+  padding: 0;
+  width: 100%;
+  text-align: start;
+  background: transparent;
+  flex-shrink: 0;
+  border: 0;
+  font: inherit;
+  color: inherit;
+}
+main[data-product-id="visitors"]
+  .ds-base-dropdown[data-local-dropdown]
+  .ds-dropdown-option__inner {
+  text-align: start;
+}
+main[data-product-id="visitors"]
+  [data-local-dropdown-open="true"]
+  .ds-base-select__arrow {
+  transform: rotate(180deg);
+}
+main[data-product-id="visitors"] [data-local-visitor-normal-error-for] {
+  color: var(--colorTxtInputError, #de344f);
+  font-size: 14px;
+  line-height: 20px;
+  margin-top: 4px;
+}
+/* Datepicker portals live inside main rather than the original Vue form teleport. */
+main[data-product-id="visitors"] .ds-base-calendar .dp__menu {
+  padding: 16px;
+  font-family: var(--font-family-main);
+}
+main[data-product-id="visitors"] .ds-base-calendar .dp__main * {
+  font-family: var(--font-family-main);
+}
+main[data-product-id="visitors"] .ds-base-calendar .dp__active_date {
+  background: var(--colorBasePurple700);
+}
+main[data-product-id="visitors"] .ds-base-calendar .dp__date_hover:hover,
+main[data-product-id="visitors"] .ds-base-calendar .dp__month_year_select:hover,
+main[data-product-id="visitors"] .ds-base-calendar .dp__overlay_cell:hover {
+  border: 1px solid var(--colorBrdrInputFocus);
+  box-shadow: none;
+  color: var(--colorTxtSrfAction);
+  background: var(--colorBgSrfPrimary);
+}
+/* The source DP uses role-button divs; accessible local buttons need the UA reset. */
+main[data-product-id="visitors"] .ds-base-calendar .dp--arrow-btn-nav,
+main[data-product-id="visitors"] .ds-base-calendar .dp__month_year_select {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+}

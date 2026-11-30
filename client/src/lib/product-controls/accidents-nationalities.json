@@ -1,0 +1,2566 @@
+{
+  "ar": [
+    {
+      "code": "082",
+      "label": "الهند",
+      "flag": "in"
+    },
+    {
+      "code": "153",
+      "label": "السعودية",
+      "flag": "sa"
+    },
+    {
+      "code": "135",
+      "label": "عمان",
+      "flag": "om"
+    },
+    {
+      "code": "096",
+      "label": "الكويت",
+      "flag": "kw"
+    },
+    {
+      "code": "182",
+      "label": "تركيا",
+      "flag": "tr"
+    },
+    {
+      "code": "136",
+      "label": "باكستان",
+      "flag": "pk"
+    },
+    {
+      "code": "014",
+      "label": "البحرين",
+      "flag": "bh"
+    },
+    {
+      "code": "027",
+      "label": "بريطانيا",
+      "flag": "uk"
+    },
+    {
+      "code": "100",
+      "label": "لبنان",
+      "flag": "lb"
+    },
+    {
+      "code": "004",
+      "label": "الولايات المتحدة الأمريكية",
+      "flag": "us"
+    },
+    {
+      "code": "088",
+      "label": "إيطاليا",
+      "flag": "it"
+    },
+    {
+      "code": "064",
+      "label": "فرنسا",
+      "flag": "fr"
+    },
+    {
+      "code": "166",
+      "label": "إسبانيا",
+      "flag": "es"
+    },
+    {
+      "code": "068",
+      "label": "ألمانيا",
+      "flag": "de"
+    },
+    {
+      "code": "040",
+      "label": "الصين",
+      "flag": "cn"
+    },
+    {
+      "code": "010",
+      "label": "أستراليا",
+      "flag": "au"
+    },
+    {
+      "code": "211",
+      "label": "Aland Islands",
+      "flag": "211"
+    },
+    {
+      "code": "200",
+      "label": "Anguilla",
+      "flag": "200"
+    },
+    {
+      "code": "212",
+      "label": "Antarctica",
+      "flag": "212"
+    },
+    {
+      "code": "213",
+      "label": "Aruba",
+      "flag": "213"
+    },
+    {
+      "code": "202",
+      "label": "Bermuda",
+      "flag": "202"
+    },
+    {
+      "code": "214",
+      "label": "Bonaire, Sint Eustatius and Saba",
+      "flag": "214"
+    },
+    {
+      "code": "203",
+      "label": "Botswana",
+      "flag": "203"
+    },
+    {
+      "code": "215",
+      "label": "Bouvet Island",
+      "flag": "215"
+    },
+    {
+      "code": "208",
+      "label": "British",
+      "flag": "208"
+    },
+    {
+      "code": "216",
+      "label": "British Indian Ocean Territory",
+      "flag": "216"
+    },
+    {
+      "code": "201",
+      "label": "British Virgin Islands",
+      "flag": "201"
+    },
+    {
+      "code": "210",
+      "label": "COTE D'IVOIRE",
+      "flag": "210"
+    },
+    {
+      "code": "217",
+      "label": "Cayman Islands",
+      "flag": "217"
+    },
+    {
+      "code": "218",
+      "label": "Christmas Island",
+      "flag": "218"
+    },
+    {
+      "code": "219",
+      "label": "Cocos (Keeling) Islands",
+      "flag": "219"
+    },
+    {
+      "code": "220",
+      "label": "Congo (Democratic Republic of the)",
+      "flag": "220"
+    },
+    {
+      "code": "221",
+      "label": "Cook Islands",
+      "flag": "221"
+    },
+    {
+      "code": "222",
+      "label": "Curacao",
+      "flag": "222"
+    },
+    {
+      "code": "223",
+      "label": "Dominican Republic",
+      "flag": "223"
+    },
+    {
+      "code": "224",
+      "label": "Falkland Islands (Malvinas)",
+      "flag": "224"
+    },
+    {
+      "code": "225",
+      "label": "Faroe Islands",
+      "flag": "225"
+    },
+    {
+      "code": "226",
+      "label": "French Guiana",
+      "flag": "226"
+    },
+    {
+      "code": "227",
+      "label": "French Polynesia",
+      "flag": "227"
+    },
+    {
+      "code": "228",
+      "label": "French Southern Territories",
+      "flag": "228"
+    },
+    {
+      "code": "229",
+      "label": "Gibraltar",
+      "flag": "229"
+    },
+    {
+      "code": "204",
+      "label": "Greece",
+      "flag": "204"
+    },
+    {
+      "code": "230",
+      "label": "Guadeloupe",
+      "flag": "230"
+    },
+    {
+      "code": "231",
+      "label": "Guam",
+      "flag": "231"
+    },
+    {
+      "code": "232",
+      "label": "Guernsey",
+      "flag": "232"
+    },
+    {
+      "code": "233",
+      "label": "Guinea-Bissau",
+      "flag": "233"
+    },
+    {
+      "code": "234",
+      "label": "Heard Island and McDonald Islands",
+      "flag": "234"
+    },
+    {
+      "code": "235",
+      "label": "Holy See",
+      "flag": "235"
+    },
+    {
+      "code": "236",
+      "label": "Hong Kong",
+      "flag": "236"
+    },
+    {
+      "code": "237",
+      "label": "Isle of Man",
+      "flag": "237"
+    },
+    {
+      "code": "209",
+      "label": "Ivory Coast",
+      "flag": "209"
+    },
+    {
+      "code": "238",
+      "label": "Jersey",
+      "flag": "238"
+    },
+    {
+      "code": "199",
+      "label": "Lesotho",
+      "flag": "199"
+    },
+    {
+      "code": "239",
+      "label": "Macao",
+      "flag": "239"
+    },
+    {
+      "code": "240",
+      "label": "Martinique",
+      "flag": "240"
+    },
+    {
+      "code": "241",
+      "label": "Mayotte",
+      "flag": "241"
+    },
+    {
+      "code": "242",
+      "label": "Montenegro",
+      "flag": "242"
+    },
+    {
+      "code": "243",
+      "label": "Montserrat",
+      "flag": "243"
+    },
+    {
+      "code": "197",
+      "label": "Myanmar",
+      "flag": "197"
+    },
+    {
+      "code": "267",
+      "label": "Netherlands Antilles",
+      "flag": "267"
+    },
+    {
+      "code": "244",
+      "label": "New Caledonia",
+      "flag": "244"
+    },
+    {
+      "code": "245",
+      "label": "Niue",
+      "flag": "245"
+    },
+    {
+      "code": "246",
+      "label": "Norfolk Island",
+      "flag": "246"
+    },
+    {
+      "code": "247",
+      "label": "Northern Mariana Islands",
+      "flag": "247"
+    },
+    {
+      "code": "248",
+      "label": "Pitcairn",
+      "flag": "248"
+    },
+    {
+      "code": "249",
+      "label": "Puerto Rico",
+      "flag": "249"
+    },
+    {
+      "code": "250",
+      "label": "Reunion",
+      "flag": "250"
+    },
+    {
+      "code": "269",
+      "label": "Saint Barthelemy",
+      "flag": "269"
+    },
+    {
+      "code": "251",
+      "label": "Saint Helena, Ascension and Tristan da Cunha",
+      "flag": "251"
+    },
+    {
+      "code": "252",
+      "label": "Saint Lucia",
+      "flag": "252"
+    },
+    {
+      "code": "253",
+      "label": "Saint Martin (French part)",
+      "flag": "253"
+    },
+    {
+      "code": "254",
+      "label": "Saint Pierre and Miquelon",
+      "flag": "254"
+    },
+    {
+      "code": "255",
+      "label": "Saint Vincent and the Grenadines",
+      "flag": "255"
+    },
+    {
+      "code": "256",
+      "label": "Sint Maarten (Dutch part)",
+      "flag": "256"
+    },
+    {
+      "code": "257",
+      "label": "South Georgia and the South Sandwich Islands",
+      "flag": "257"
+    },
+    {
+      "code": "207",
+      "label": "South Sudan",
+      "flag": "207"
+    },
+    {
+      "code": "258",
+      "label": "Svalbard and Jan Mayen",
+      "flag": "258"
+    },
+    {
+      "code": "259",
+      "label": "Tokelau",
+      "flag": "259"
+    },
+    {
+      "code": "198",
+      "label": "Turkmenistan ",
+      "flag": "198"
+    },
+    {
+      "code": "260",
+      "label": "Turks and Caicos Islands",
+      "flag": "260"
+    },
+    {
+      "code": "261",
+      "label": "United States Minor Outlying Islands",
+      "flag": "261"
+    },
+    {
+      "code": "206",
+      "label": "United States of America",
+      "flag": "206"
+    },
+    {
+      "code": "262",
+      "label": "Vanuatu",
+      "flag": "262"
+    },
+    {
+      "code": "268",
+      "label": "Vatican City",
+      "flag": "268"
+    },
+    {
+      "code": "263",
+      "label": "Virgin Islands (U.S.)",
+      "flag": "263"
+    },
+    {
+      "code": "264",
+      "label": "Wallis and Futuna",
+      "flag": "264"
+    },
+    {
+      "code": "265",
+      "label": "Western Sahara",
+      "flag": "265"
+    },
+    {
+      "code": "081",
+      "label": "آيسلندا",
+      "flag": "is"
+    },
+    {
+      "code": "012",
+      "label": "أذربيجان",
+      "flag": "az"
+    },
+    {
+      "code": "009",
+      "label": "أرمينيا",
+      "flag": "am"
+    },
+    {
+      "code": "037",
+      "label": "أفريقيا الوسطى",
+      "flag": "cf"
+    },
+    {
+      "code": "001",
+      "label": "أفغانستان",
+      "flag": "af"
+    },
+    {
+      "code": "002",
+      "label": "ألبانيا",
+      "flag": "al"
+    },
+    {
+      "code": "007",
+      "label": "أنتيغوا وبربودا",
+      "flag": "ag"
+    },
+    {
+      "code": "005",
+      "label": "أندورا",
+      "flag": "ad"
+    },
+    {
+      "code": "083",
+      "label": "أندونيسيا",
+      "flag": "id"
+    },
+    {
+      "code": "006",
+      "label": "أنغولا",
+      "flag": "ao"
+    },
+    {
+      "code": "186",
+      "label": "أوروغواي",
+      "flag": "uy"
+    },
+    {
+      "code": "187",
+      "label": "أوزبكستان",
+      "flag": "uz"
+    },
+    {
+      "code": "184",
+      "label": "أوغندا",
+      "flag": "ug"
+    },
+    {
+      "code": "185",
+      "label": "أوكرانيا",
+      "flag": "ua"
+    },
+    {
+      "code": "060",
+      "label": "إثيوبيا",
+      "flag": "et"
+    },
+    {
+      "code": "058",
+      "label": "إريتريا",
+      "flag": "er"
+    },
+    {
+      "code": "059",
+      "label": "إستونيا",
+      "flag": "ee"
+    },
+    {
+      "code": "084",
+      "label": "إيران",
+      "flag": "ir"
+    },
+    {
+      "code": "133",
+      "label": "إيرلندا الشمالية",
+      "flag": "uk"
+    },
+    {
+      "code": "154",
+      "label": "اسكتلندا",
+      "flag": "sq"
+    },
+    {
+      "code": "008",
+      "label": "الأرجنتين",
+      "flag": "ar"
+    },
+    {
+      "code": "092",
+      "label": "الأردن",
+      "flag": "jo"
+    },
+    {
+      "code": "054",
+      "label": "الإكوادور",
+      "flag": "ec"
+    },
+    {
+      "code": "056",
+      "label": "الإمارات",
+      "flag": "ae"
+    },
+    {
+      "code": "266",
+      "label": "الامم المتحدة",
+      "flag": "266"
+    },
+    {
+      "code": "026",
+      "label": "البرازيل",
+      "flag": "br"
+    },
+    {
+      "code": "143",
+      "label": "البرتغال",
+      "flag": "pt"
+    },
+    {
+      "code": "022",
+      "label": "البنين",
+      "flag": "bj"
+    },
+    {
+      "code": "025",
+      "label": "البوسنة",
+      "flag": "ba"
+    },
+    {
+      "code": "048",
+      "label": "التشيك",
+      "flag": "cz"
+    },
+    {
+      "code": "003",
+      "label": "الجزائر",
+      "flag": "dz"
+    },
+    {
+      "code": "049",
+      "label": "الدانمارك",
+      "flag": "dk"
+    },
+    {
+      "code": "051",
+      "label": "الدومينيكان",
+      "flag": "do"
+    },
+    {
+      "code": "036",
+      "label": "الرأس الأخضر",
+      "flag": "cv"
+    },
+    {
+      "code": "149",
+      "label": "السلفادور",
+      "flag": "sv"
+    },
+    {
+      "code": "155",
+      "label": "السنغال",
+      "flag": "sn"
+    },
+    {
+      "code": "168",
+      "label": "السودان",
+      "flag": "sd"
+    },
+    {
+      "code": "171",
+      "label": "السويد",
+      "flag": "se"
+    },
+    {
+      "code": "157",
+      "label": "السيشيل",
+      "flag": "sc"
+    },
+    {
+      "code": "163",
+      "label": "الصومال",
+      "flag": "so"
+    },
+    {
+      "code": "085",
+      "label": "العراق",
+      "flag": "iq"
+    },
+    {
+      "code": "062",
+      "label": "الفلبين",
+      "flag": "ph"
+    },
+    {
+      "code": "034",
+      "label": "الكاميرون",
+      "flag": "034"
+    },
+    {
+      "code": "043",
+      "label": "الكونغو",
+      "flag": "cg"
+    },
+    {
+      "code": "110",
+      "label": "المالديف",
+      "flag": "mv"
+    },
+    {
+      "code": "079",
+      "label": "المجر",
+      "flag": "hu"
+    },
+    {
+      "code": "121",
+      "label": "المغرب",
+      "flag": "ma"
+    },
+    {
+      "code": "116",
+      "label": "المكسيك",
+      "flag": "mx"
+    },
+    {
+      "code": "108",
+      "label": "الملاوي",
+      "flag": "mw"
+    },
+    {
+      "code": "124",
+      "label": "الموزمبيق",
+      "flag": "mz"
+    },
+    {
+      "code": "134",
+      "label": "النرويج",
+      "flag": "no"
+    },
+    {
+      "code": "011",
+      "label": "النمسا",
+      "flag": "at"
+    },
+    {
+      "code": "131",
+      "label": "النيجر",
+      "flag": "ng"
+    },
+    {
+      "code": "078",
+      "label": "الهندوراس",
+      "flag": "hn"
+    },
+    {
+      "code": "077",
+      "label": "الهيرسيك",
+      "flag": "ba"
+    },
+    {
+      "code": "091",
+      "label": "اليابان",
+      "flag": "jp"
+    },
+    {
+      "code": "191",
+      "label": "اليمن",
+      "flag": "ye"
+    },
+    {
+      "code": "070",
+      "label": "اليونان",
+      "flag": "gr"
+    },
+    {
+      "code": "086",
+      "label": "ايرلندا",
+      "flag": "ie"
+    },
+    {
+      "code": "139",
+      "label": "بابوا غينيا الجديدة",
+      "flag": "pg"
+    },
+    {
+      "code": "140",
+      "label": "باراغواي",
+      "flag": "py"
+    },
+    {
+      "code": "137",
+      "label": "بالاو",
+      "flag": "pw"
+    },
+    {
+      "code": "016",
+      "label": "بربادوس",
+      "flag": "bb"
+    },
+    {
+      "code": "028",
+      "label": "بروناي",
+      "flag": "bn"
+    },
+    {
+      "code": "020",
+      "label": "بلجيكا",
+      "flag": "be"
+    },
+    {
+      "code": "029",
+      "label": "بلغاريا",
+      "flag": "bg"
+    },
+    {
+      "code": "015",
+      "label": "بنجلاديش",
+      "flag": "bd"
+    },
+    {
+      "code": "138",
+      "label": "بنما",
+      "flag": "pa"
+    },
+    {
+      "code": "023",
+      "label": "بوتان",
+      "flag": "bt"
+    },
+    {
+      "code": "030",
+      "label": "بوركينا فاسو",
+      "flag": "bf"
+    },
+    {
+      "code": "032",
+      "label": "بوروندي",
+      "flag": "bi"
+    },
+    {
+      "code": "142",
+      "label": "بولندا",
+      "flag": "pl"
+    },
+    {
+      "code": "024",
+      "label": "بوليفيا",
+      "flag": "bo"
+    },
+    {
+      "code": "141",
+      "label": "بيرو",
+      "flag": "pe"
+    },
+    {
+      "code": "019",
+      "label": "بيلاروسيا",
+      "flag": "by"
+    },
+    {
+      "code": "021",
+      "label": "بيليز",
+      "flag": "bz"
+    },
+    {
+      "code": "177",
+      "label": "تايلاند",
+      "flag": "th"
+    },
+    {
+      "code": "174",
+      "label": "تايوان",
+      "flag": "tw"
+    },
+    {
+      "code": "180",
+      "label": "ترينيداديان أو توباجونيان",
+      "flag": "tt"
+    },
+    {
+      "code": "038",
+      "label": "تشاد",
+      "flag": "td"
+    },
+    {
+      "code": "039",
+      "label": "تشيلي",
+      "flag": "cl"
+    },
+    {
+      "code": "176",
+      "label": "تنزانيا",
+      "flag": "tz"
+    },
+    {
+      "code": "178",
+      "label": "توغو",
+      "flag": "tg"
+    },
+    {
+      "code": "183",
+      "label": "توفالو",
+      "flag": "tv"
+    },
+    {
+      "code": "179",
+      "label": "تونجا",
+      "flag": "to"
+    },
+    {
+      "code": "181",
+      "label": "تونس",
+      "flag": "tn"
+    },
+    {
+      "code": "090",
+      "label": "جامايكا",
+      "flag": "jm"
+    },
+    {
+      "code": "013",
+      "label": "جزر البهاما",
+      "flag": "bs"
+    },
+    {
+      "code": "042",
+      "label": "جزر القمر",
+      "flag": "km"
+    },
+    {
+      "code": "162",
+      "label": "جزر سليمان",
+      "flag": "sb"
+    },
+    {
+      "code": "113",
+      "label": "جزر مارشال",
+      "flag": "mh"
+    },
+    {
+      "code": "164",
+      "label": "جنوب أفريقيا",
+      "flag": "za"
+    },
+    {
+      "code": "067",
+      "label": "جورجيا",
+      "flag": "ge"
+    },
+    {
+      "code": "075",
+      "label": "جويانة",
+      "flag": "gy"
+    },
+    {
+      "code": "050",
+      "label": "جيبوتي",
+      "flag": "dj"
+    },
+    {
+      "code": "147",
+      "label": "رواندا",
+      "flag": "rw"
+    },
+    {
+      "code": "146",
+      "label": "روسيا",
+      "flag": "ru"
+    },
+    {
+      "code": "145",
+      "label": "رومانيا",
+      "flag": "ro"
+    },
+    {
+      "code": "192",
+      "label": "زامبيا",
+      "flag": "zm"
+    },
+    {
+      "code": "193",
+      "label": "زمبابوي",
+      "flag": "zb"
+    },
+    {
+      "code": "150",
+      "label": "ساموا",
+      "flag": "ws"
+    },
+    {
+      "code": "151",
+      "label": "سان مارين",
+      "flag": "sm"
+    },
+    {
+      "code": "196",
+      "label": "سانت كيتس ونيفيس",
+      "flag": "kn"
+    },
+    {
+      "code": "148",
+      "label": "سانت لوسيا",
+      "flag": "lc"
+    },
+    {
+      "code": "167",
+      "label": "سريلانكا",
+      "flag": "lk"
+    },
+    {
+      "code": "160",
+      "label": "سلوفاكيا",
+      "flag": "sk"
+    },
+    {
+      "code": "161",
+      "label": "سلوفينيا",
+      "flag": "si"
+    },
+    {
+      "code": "159",
+      "label": "سنغافورة",
+      "flag": "sg"
+    },
+    {
+      "code": "170",
+      "label": "سوازيلاند",
+      "flag": "za"
+    },
+    {
+      "code": "173",
+      "label": "سورية",
+      "flag": "sy"
+    },
+    {
+      "code": "169",
+      "label": "سورينام",
+      "flag": "sr"
+    },
+    {
+      "code": "172",
+      "label": "سويسرا",
+      "flag": "ch"
+    },
+    {
+      "code": "158",
+      "label": "سيراليون",
+      "flag": "sl"
+    },
+    {
+      "code": "156",
+      "label": "صربيا",
+      "flag": "rs"
+    },
+    {
+      "code": "175",
+      "label": "طاجيكستان",
+      "flag": "tj"
+    },
+    {
+      "code": "066",
+      "label": "غامبيا",
+      "flag": "gm"
+    },
+    {
+      "code": "069",
+      "label": "غانا",
+      "flag": "gh"
+    },
+    {
+      "code": "071",
+      "label": "غرينادا",
+      "flag": "gd"
+    },
+    {
+      "code": "072",
+      "label": "غواتيمالا",
+      "flag": "gt"
+    },
+    {
+      "code": "074",
+      "label": "غينيا",
+      "flag": "gn"
+    },
+    {
+      "code": "057",
+      "label": "غينيا الاستوائية",
+      "flag": "gq"
+    },
+    {
+      "code": "194",
+      "label": "فلسطين",
+      "flag": "ps"
+    },
+    {
+      "code": "188",
+      "label": "فنزويلا",
+      "flag": "ve"
+    },
+    {
+      "code": "063",
+      "label": "فنلندا",
+      "flag": "fi"
+    },
+    {
+      "code": "189",
+      "label": "فيتنام",
+      "flag": "vn"
+    },
+    {
+      "code": "061",
+      "label": "فيجي",
+      "flag": "fj"
+    },
+    {
+      "code": "047",
+      "label": "قبرص",
+      "flag": "cp"
+    },
+    {
+      "code": "144",
+      "label": "قطر",
+      "flag": "qa"
+    },
+    {
+      "code": "097",
+      "label": "قيرغيزستان",
+      "flag": "kg"
+    },
+    {
+      "code": "093",
+      "label": "كازاخستان",
+      "flag": "kz"
+    },
+    {
+      "code": "045",
+      "label": "كرواتيا",
+      "flag": "hr"
+    },
+    {
+      "code": "033",
+      "label": "كمبوديا",
+      "flag": "cb"
+    },
+    {
+      "code": "035",
+      "label": "كندا",
+      "flag": "ca"
+    },
+    {
+      "code": "046",
+      "label": "كوبا",
+      "flag": "cu"
+    },
+    {
+      "code": "165",
+      "label": "كوريا الجنوبية",
+      "flag": "kr"
+    },
+    {
+      "code": "132",
+      "label": "كوريا الشمالية",
+      "flag": "kp"
+    },
+    {
+      "code": "044",
+      "label": "كوستاريكا",
+      "flag": "cr"
+    },
+    {
+      "code": "195",
+      "label": "كوسوفو",
+      "flag": "195"
+    },
+    {
+      "code": "041",
+      "label": "كولومبيا",
+      "flag": "co"
+    },
+    {
+      "code": "080",
+      "label": "كيريباتي",
+      "flag": "ki"
+    },
+    {
+      "code": "094",
+      "label": "كينيا",
+      "flag": "ke"
+    },
+    {
+      "code": "099",
+      "label": "لاتفيا",
+      "flag": "lv"
+    },
+    {
+      "code": "098",
+      "label": "لاوس",
+      "flag": "la"
+    },
+    {
+      "code": "105",
+      "label": "لوكسمبورغ",
+      "flag": "lu"
+    },
+    {
+      "code": "102",
+      "label": "ليبيا",
+      "flag": "ly"
+    },
+    {
+      "code": "101",
+      "label": "ليبيريا",
+      "flag": "lr"
+    },
+    {
+      "code": "104",
+      "label": "ليتوانيا",
+      "flag": "lt"
+    },
+    {
+      "code": "103",
+      "label": "ليختنشتاين",
+      "flag": "li"
+    },
+    {
+      "code": "112",
+      "label": "مالطا",
+      "flag": "dj"
+    },
+    {
+      "code": "111",
+      "label": "مالي",
+      "flag": "ml"
+    },
+    {
+      "code": "109",
+      "label": "ماليزيا",
+      "flag": "my"
+    },
+    {
+      "code": "107",
+      "label": "مدغشقر",
+      "flag": "mg"
+    },
+    {
+      "code": "055",
+      "label": "مصر",
+      "flag": "eg"
+    },
+    {
+      "code": "106",
+      "label": "مقدونيا",
+      "flag": "mk"
+    },
+    {
+      "code": "120",
+      "label": "منغوليا",
+      "flag": "mn"
+    },
+    {
+      "code": "114",
+      "label": "موريتانيا",
+      "flag": "114"
+    },
+    {
+      "code": "115",
+      "label": "موريشيوس",
+      "flag": "mu"
+    },
+    {
+      "code": "118",
+      "label": "مولدوفا",
+      "flag": "md"
+    },
+    {
+      "code": "119",
+      "label": "موناكو",
+      "flag": "mc"
+    },
+    {
+      "code": "117",
+      "label": "ميكرونيسيا",
+      "flag": "fm"
+    },
+    {
+      "code": "125",
+      "label": "ناميبيا",
+      "flag": "na"
+    },
+    {
+      "code": "126",
+      "label": "ناورو",
+      "flag": "nr"
+    },
+    {
+      "code": "127",
+      "label": "نيبال",
+      "flag": "np"
+    },
+    {
+      "code": "130",
+      "label": "نيجيريا",
+      "flag": "ne"
+    },
+    {
+      "code": "129",
+      "label": "نيكاراغوا",
+      "flag": "ni"
+    },
+    {
+      "code": "128",
+      "label": "نيوزيلندا",
+      "flag": "nz"
+    },
+    {
+      "code": "076",
+      "label": "هايتي",
+      "flag": "ht"
+    },
+    {
+      "code": "052",
+      "label": "هولندا",
+      "flag": "nl"
+    },
+    {
+      "code": "190",
+      "label": "ويلز",
+      "flag": "uk"
+    }
+  ],
+  "en": [
+    {
+      "code": "082",
+      "label": "India",
+      "flag": "in"
+    },
+    {
+      "code": "153",
+      "label": "Saudi Arabia",
+      "flag": "sa"
+    },
+    {
+      "code": "135",
+      "label": "Oman",
+      "flag": "om"
+    },
+    {
+      "code": "096",
+      "label": "Kuwait",
+      "flag": "kw"
+    },
+    {
+      "code": "182",
+      "label": "Turkey",
+      "flag": "tr"
+    },
+    {
+      "code": "136",
+      "label": "Pakistan",
+      "flag": "pk"
+    },
+    {
+      "code": "014",
+      "label": "Bahrain",
+      "flag": "bh"
+    },
+    {
+      "code": "027",
+      "label": "United Kingdom",
+      "flag": "uk"
+    },
+    {
+      "code": "100",
+      "label": "Lebanon",
+      "flag": "lb"
+    },
+    {
+      "code": "004",
+      "label": "American Samoa",
+      "flag": "us"
+    },
+    {
+      "code": "088",
+      "label": "Italy",
+      "flag": "it"
+    },
+    {
+      "code": "064",
+      "label": "France",
+      "flag": "fr"
+    },
+    {
+      "code": "166",
+      "label": "Spain",
+      "flag": "es"
+    },
+    {
+      "code": "068",
+      "label": "Germany",
+      "flag": "de"
+    },
+    {
+      "code": "040",
+      "label": "China",
+      "flag": "cn"
+    },
+    {
+      "code": "010",
+      "label": "Australia",
+      "flag": "au"
+    },
+    {
+      "code": "001",
+      "label": "Afghanistan",
+      "flag": "af"
+    },
+    {
+      "code": "211",
+      "label": "Aland Islands",
+      "flag": "211"
+    },
+    {
+      "code": "002",
+      "label": "Albania",
+      "flag": "al"
+    },
+    {
+      "code": "003",
+      "label": "Algeria",
+      "flag": "dz"
+    },
+    {
+      "code": "005",
+      "label": "Andorra",
+      "flag": "ad"
+    },
+    {
+      "code": "006",
+      "label": "Angola ",
+      "flag": "ao"
+    },
+    {
+      "code": "200",
+      "label": "Anguilla",
+      "flag": "200"
+    },
+    {
+      "code": "212",
+      "label": "Antarctica",
+      "flag": "212"
+    },
+    {
+      "code": "007",
+      "label": "Antigua and Barbuda",
+      "flag": "ag"
+    },
+    {
+      "code": "008",
+      "label": "Argentina",
+      "flag": "ar"
+    },
+    {
+      "code": "009",
+      "label": "Armenia",
+      "flag": "am"
+    },
+    {
+      "code": "213",
+      "label": "Aruba",
+      "flag": "213"
+    },
+    {
+      "code": "011",
+      "label": "Austria",
+      "flag": "at"
+    },
+    {
+      "code": "012",
+      "label": "Azerbaijan",
+      "flag": "az"
+    },
+    {
+      "code": "013",
+      "label": "Bahamas",
+      "flag": "bs"
+    },
+    {
+      "code": "015",
+      "label": "Bangladesh",
+      "flag": "bd"
+    },
+    {
+      "code": "016",
+      "label": "Barbados",
+      "flag": "bb"
+    },
+    {
+      "code": "019",
+      "label": "Belarus",
+      "flag": "by"
+    },
+    {
+      "code": "020",
+      "label": "Belgium",
+      "flag": "be"
+    },
+    {
+      "code": "021",
+      "label": "Belize",
+      "flag": "bz"
+    },
+    {
+      "code": "022",
+      "label": "Benin",
+      "flag": "bj"
+    },
+    {
+      "code": "202",
+      "label": "Bermuda",
+      "flag": "202"
+    },
+    {
+      "code": "023",
+      "label": "Bhutan",
+      "flag": "bt"
+    },
+    {
+      "code": "024",
+      "label": "Bolivia",
+      "flag": "bo"
+    },
+    {
+      "code": "214",
+      "label": "Bonaire, Sint Eustatius and Saba",
+      "flag": "214"
+    },
+    {
+      "code": "025",
+      "label": "Bosnia and Herzegovina",
+      "flag": "ba"
+    },
+    {
+      "code": "203",
+      "label": "Botswana",
+      "flag": "203"
+    },
+    {
+      "code": "215",
+      "label": "Bouvet Island",
+      "flag": "215"
+    },
+    {
+      "code": "026",
+      "label": "Brazil",
+      "flag": "br"
+    },
+    {
+      "code": "208",
+      "label": "British",
+      "flag": "208"
+    },
+    {
+      "code": "216",
+      "label": "British Indian Ocean Territory",
+      "flag": "216"
+    },
+    {
+      "code": "201",
+      "label": "British Virgin Islands",
+      "flag": "201"
+    },
+    {
+      "code": "028",
+      "label": "Brunei",
+      "flag": "bn"
+    },
+    {
+      "code": "029",
+      "label": "Bulgaria",
+      "flag": "bg"
+    },
+    {
+      "code": "030",
+      "label": "Burkina Faso",
+      "flag": "bf"
+    },
+    {
+      "code": "032",
+      "label": "Burundi",
+      "flag": "bi"
+    },
+    {
+      "code": "210",
+      "label": "COTE D'IVOIRE",
+      "flag": "210"
+    },
+    {
+      "code": "033",
+      "label": "Cambodia",
+      "flag": "cb"
+    },
+    {
+      "code": "034",
+      "label": "Cameroon",
+      "flag": "034"
+    },
+    {
+      "code": "035",
+      "label": "Canada",
+      "flag": "ca"
+    },
+    {
+      "code": "036",
+      "label": "Cape Verde",
+      "flag": "cv"
+    },
+    {
+      "code": "217",
+      "label": "Cayman Islands",
+      "flag": "217"
+    },
+    {
+      "code": "037",
+      "label": "Central African Republic",
+      "flag": "cf"
+    },
+    {
+      "code": "038",
+      "label": "Chad",
+      "flag": "td"
+    },
+    {
+      "code": "039",
+      "label": "Chile",
+      "flag": "cl"
+    },
+    {
+      "code": "218",
+      "label": "Christmas Island",
+      "flag": "218"
+    },
+    {
+      "code": "219",
+      "label": "Cocos (Keeling) Islands",
+      "flag": "219"
+    },
+    {
+      "code": "041",
+      "label": "Colombia",
+      "flag": "co"
+    },
+    {
+      "code": "042",
+      "label": "Comoros",
+      "flag": "km"
+    },
+    {
+      "code": "220",
+      "label": "Congo (Democratic Republic of the)",
+      "flag": "220"
+    },
+    {
+      "code": "043",
+      "label": "Congo, Dem. Rep. (Kinshasa)",
+      "flag": "cg"
+    },
+    {
+      "code": "221",
+      "label": "Cook Islands",
+      "flag": "221"
+    },
+    {
+      "code": "044",
+      "label": "Costa Rica",
+      "flag": "cr"
+    },
+    {
+      "code": "045",
+      "label": "Croatia",
+      "flag": "hr"
+    },
+    {
+      "code": "046",
+      "label": "Cuba",
+      "flag": "cu"
+    },
+    {
+      "code": "222",
+      "label": "Curacao",
+      "flag": "222"
+    },
+    {
+      "code": "047",
+      "label": "Cyprus",
+      "flag": "cp"
+    },
+    {
+      "code": "048",
+      "label": "Czech Republic",
+      "flag": "cz"
+    },
+    {
+      "code": "049",
+      "label": "Denmark (Danmark)",
+      "flag": "dk"
+    },
+    {
+      "code": "050",
+      "label": "Djibouti",
+      "flag": "dj"
+    },
+    {
+      "code": "051",
+      "label": "Dominica",
+      "flag": "do"
+    },
+    {
+      "code": "223",
+      "label": "Dominican Republic",
+      "flag": "223"
+    },
+    {
+      "code": "055",
+      "label": "Egypt",
+      "flag": "eg"
+    },
+    {
+      "code": "149",
+      "label": "El Salvador",
+      "flag": "sv"
+    },
+    {
+      "code": "057",
+      "label": "Equatorial Guinea ",
+      "flag": "gq"
+    },
+    {
+      "code": "058",
+      "label": "Eritrea",
+      "flag": "er"
+    },
+    {
+      "code": "059",
+      "label": "Estonia",
+      "flag": "ee"
+    },
+    {
+      "code": "170",
+      "label": "Eswatini",
+      "flag": "za"
+    },
+    {
+      "code": "060",
+      "label": "Ethiopia",
+      "flag": "et"
+    },
+    {
+      "code": "054",
+      "label": "Eucador",
+      "flag": "ec"
+    },
+    {
+      "code": "224",
+      "label": "Falkland Islands (Malvinas)",
+      "flag": "224"
+    },
+    {
+      "code": "225",
+      "label": "Faroe Islands",
+      "flag": "225"
+    },
+    {
+      "code": "061",
+      "label": "Fiji",
+      "flag": "fj"
+    },
+    {
+      "code": "063",
+      "label": "Finland",
+      "flag": "fi"
+    },
+    {
+      "code": "226",
+      "label": "French Guiana",
+      "flag": "226"
+    },
+    {
+      "code": "227",
+      "label": "French Polynesia",
+      "flag": "227"
+    },
+    {
+      "code": "228",
+      "label": "French Southern Territories",
+      "flag": "228"
+    },
+    {
+      "code": "077",
+      "label": "Gabon",
+      "flag": "ba"
+    },
+    {
+      "code": "066",
+      "label": "Gambia, The",
+      "flag": "gm"
+    },
+    {
+      "code": "067",
+      "label": "Georgia",
+      "flag": "ge"
+    },
+    {
+      "code": "069",
+      "label": "Ghana",
+      "flag": "gh"
+    },
+    {
+      "code": "229",
+      "label": "Gibraltar",
+      "flag": "229"
+    },
+    {
+      "code": "204",
+      "label": "Greece",
+      "flag": "204"
+    },
+    {
+      "code": "070",
+      "label": "Greenland ",
+      "flag": "gr"
+    },
+    {
+      "code": "071",
+      "label": "Grenada",
+      "flag": "gd"
+    },
+    {
+      "code": "230",
+      "label": "Guadeloupe",
+      "flag": "230"
+    },
+    {
+      "code": "231",
+      "label": "Guam",
+      "flag": "231"
+    },
+    {
+      "code": "072",
+      "label": "Guatemala",
+      "flag": "gt"
+    },
+    {
+      "code": "232",
+      "label": "Guernsey",
+      "flag": "232"
+    },
+    {
+      "code": "074",
+      "label": "Guinea",
+      "flag": "gn"
+    },
+    {
+      "code": "233",
+      "label": "Guinea-Bissau",
+      "flag": "233"
+    },
+    {
+      "code": "075",
+      "label": "Guyana",
+      "flag": "gy"
+    },
+    {
+      "code": "076",
+      "label": "Haiti",
+      "flag": "ht"
+    },
+    {
+      "code": "234",
+      "label": "Heard Island and McDonald Islands",
+      "flag": "234"
+    },
+    {
+      "code": "235",
+      "label": "Holy See",
+      "flag": "235"
+    },
+    {
+      "code": "078",
+      "label": "Honduras",
+      "flag": "hn"
+    },
+    {
+      "code": "236",
+      "label": "Hong Kong",
+      "flag": "236"
+    },
+    {
+      "code": "079",
+      "label": "Hungary",
+      "flag": "hu"
+    },
+    {
+      "code": "081",
+      "label": "Iceland",
+      "flag": "is"
+    },
+    {
+      "code": "083",
+      "label": "Indonesia",
+      "flag": "id"
+    },
+    {
+      "code": "084",
+      "label": "Iran",
+      "flag": "ir"
+    },
+    {
+      "code": "085",
+      "label": "Iraq",
+      "flag": "iq"
+    },
+    {
+      "code": "086",
+      "label": "Ireland",
+      "flag": "ie"
+    },
+    {
+      "code": "237",
+      "label": "Isle of Man",
+      "flag": "237"
+    },
+    {
+      "code": "209",
+      "label": "Ivory Coast",
+      "flag": "209"
+    },
+    {
+      "code": "090",
+      "label": "Jamaica",
+      "flag": "jm"
+    },
+    {
+      "code": "091",
+      "label": "Japan",
+      "flag": "jp"
+    },
+    {
+      "code": "238",
+      "label": "Jersey",
+      "flag": "238"
+    },
+    {
+      "code": "092",
+      "label": "Jordan",
+      "flag": "jo"
+    },
+    {
+      "code": "093",
+      "label": "Kazakhstan",
+      "flag": "kz"
+    },
+    {
+      "code": "094",
+      "label": "Kenya",
+      "flag": "ke"
+    },
+    {
+      "code": "080",
+      "label": "Kiribati",
+      "flag": "ki"
+    },
+    {
+      "code": "097",
+      "label": "Kyrgyzstan",
+      "flag": "kg"
+    },
+    {
+      "code": "098",
+      "label": "Laos",
+      "flag": "la"
+    },
+    {
+      "code": "099",
+      "label": "Latvia",
+      "flag": "lv"
+    },
+    {
+      "code": "199",
+      "label": "Lesotho",
+      "flag": "199"
+    },
+    {
+      "code": "101",
+      "label": "Liberia",
+      "flag": "lr"
+    },
+    {
+      "code": "102",
+      "label": "Libya",
+      "flag": "ly"
+    },
+    {
+      "code": "103",
+      "label": "Liechtenstein",
+      "flag": "li"
+    },
+    {
+      "code": "104",
+      "label": "Lithuania",
+      "flag": "lt"
+    },
+    {
+      "code": "105",
+      "label": "Luxembourg",
+      "flag": "lu"
+    },
+    {
+      "code": "239",
+      "label": "Macao",
+      "flag": "239"
+    },
+    {
+      "code": "106",
+      "label": "Macedonia, Rep. of",
+      "flag": "mk"
+    },
+    {
+      "code": "107",
+      "label": "Madagascar",
+      "flag": "mg"
+    },
+    {
+      "code": "108",
+      "label": "Malawi",
+      "flag": "mw"
+    },
+    {
+      "code": "109",
+      "label": "Malaysia",
+      "flag": "my"
+    },
+    {
+      "code": "110",
+      "label": "Maldives",
+      "flag": "mv"
+    },
+    {
+      "code": "111",
+      "label": "Mali",
+      "flag": "ml"
+    },
+    {
+      "code": "112",
+      "label": "Malta",
+      "flag": "dj"
+    },
+    {
+      "code": "113",
+      "label": "Marshall Islands",
+      "flag": "mh"
+    },
+    {
+      "code": "240",
+      "label": "Martinique",
+      "flag": "240"
+    },
+    {
+      "code": "114",
+      "label": "Mauritania",
+      "flag": "114"
+    },
+    {
+      "code": "115",
+      "label": "Mauritius",
+      "flag": "mu"
+    },
+    {
+      "code": "241",
+      "label": "Mayotte",
+      "flag": "241"
+    },
+    {
+      "code": "116",
+      "label": "Mexico",
+      "flag": "mx"
+    },
+    {
+      "code": "117",
+      "label": "Micronesia (Federated States of)",
+      "flag": "fm"
+    },
+    {
+      "code": "118",
+      "label": "Moldova",
+      "flag": "md"
+    },
+    {
+      "code": "119",
+      "label": "Monaco",
+      "flag": "mc"
+    },
+    {
+      "code": "120",
+      "label": "Mongolia",
+      "flag": "mn"
+    },
+    {
+      "code": "242",
+      "label": "Montenegro",
+      "flag": "242"
+    },
+    {
+      "code": "243",
+      "label": "Montserrat",
+      "flag": "243"
+    },
+    {
+      "code": "121",
+      "label": "Morocco",
+      "flag": "ma"
+    },
+    {
+      "code": "124",
+      "label": "Mozambique ",
+      "flag": "mz"
+    },
+    {
+      "code": "197",
+      "label": "Myanmar",
+      "flag": "197"
+    },
+    {
+      "code": "125",
+      "label": "Namibia",
+      "flag": "na"
+    },
+    {
+      "code": "126",
+      "label": "Nauru",
+      "flag": "nr"
+    },
+    {
+      "code": "127",
+      "label": "Nepal",
+      "flag": "np"
+    },
+    {
+      "code": "052",
+      "label": "Netherlands",
+      "flag": "nl"
+    },
+    {
+      "code": "267",
+      "label": "Netherlands Antilles",
+      "flag": "267"
+    },
+    {
+      "code": "244",
+      "label": "New Caledonia",
+      "flag": "244"
+    },
+    {
+      "code": "128",
+      "label": "New Zealand",
+      "flag": "nz"
+    },
+    {
+      "code": "129",
+      "label": "Nicaragua",
+      "flag": "ni"
+    },
+    {
+      "code": "131",
+      "label": "Niger",
+      "flag": "ng"
+    },
+    {
+      "code": "130",
+      "label": "Nigeria",
+      "flag": "ne"
+    },
+    {
+      "code": "245",
+      "label": "Niue",
+      "flag": "245"
+    },
+    {
+      "code": "246",
+      "label": "Norfolk Island",
+      "flag": "246"
+    },
+    {
+      "code": "132",
+      "label": "North Korea",
+      "flag": "kp"
+    },
+    {
+      "code": "133",
+      "label": "Northern Ireland (UK)",
+      "flag": "uk"
+    },
+    {
+      "code": "247",
+      "label": "Northern Mariana Islands",
+      "flag": "247"
+    },
+    {
+      "code": "134",
+      "label": "Norway (Norge)",
+      "flag": "no"
+    },
+    {
+      "code": "137",
+      "label": "Palau",
+      "flag": "pw"
+    },
+    {
+      "code": "194",
+      "label": "Palestine",
+      "flag": "ps"
+    },
+    {
+      "code": "138",
+      "label": "Panama",
+      "flag": "pa"
+    },
+    {
+      "code": "139",
+      "label": "Papua New Guinea ",
+      "flag": "pg"
+    },
+    {
+      "code": "140",
+      "label": "Paraguay",
+      "flag": "py"
+    },
+    {
+      "code": "141",
+      "label": "Peru",
+      "flag": "pe"
+    },
+    {
+      "code": "062",
+      "label": "Philippines",
+      "flag": "ph"
+    },
+    {
+      "code": "248",
+      "label": "Pitcairn",
+      "flag": "248"
+    },
+    {
+      "code": "142",
+      "label": "Poland",
+      "flag": "pl"
+    },
+    {
+      "code": "143",
+      "label": "Portugal",
+      "flag": "pt"
+    },
+    {
+      "code": "249",
+      "label": "Puerto Rico",
+      "flag": "249"
+    },
+    {
+      "code": "144",
+      "label": "Qatar",
+      "flag": "qa"
+    },
+    {
+      "code": "195",
+      "label": "Republic Of Kosovo",
+      "flag": "195"
+    },
+    {
+      "code": "250",
+      "label": "Reunion",
+      "flag": "250"
+    },
+    {
+      "code": "145",
+      "label": "Romania",
+      "flag": "ro"
+    },
+    {
+      "code": "146",
+      "label": "Russia",
+      "flag": "ru"
+    },
+    {
+      "code": "147",
+      "label": "Rwanda",
+      "flag": "rw"
+    },
+    {
+      "code": "269",
+      "label": "Saint Barthelemy",
+      "flag": "269"
+    },
+    {
+      "code": "251",
+      "label": "Saint Helena, Ascension and Tristan da Cunha",
+      "flag": "251"
+    },
+    {
+      "code": "196",
+      "label": "Saint Kitts and Nevis",
+      "flag": "kn"
+    },
+    {
+      "code": "148",
+      "label": "Saint Lucia",
+      "flag": "lc"
+    },
+    {
+      "code": "252",
+      "label": "Saint Lucia",
+      "flag": "252"
+    },
+    {
+      "code": "253",
+      "label": "Saint Martin (French part)",
+      "flag": "253"
+    },
+    {
+      "code": "254",
+      "label": "Saint Pierre and Miquelon",
+      "flag": "254"
+    },
+    {
+      "code": "255",
+      "label": "Saint Vincent and the Grenadines",
+      "flag": "255"
+    },
+    {
+      "code": "150",
+      "label": "Samoa",
+      "flag": "ws"
+    },
+    {
+      "code": "151",
+      "label": "San Marino",
+      "flag": "sm"
+    },
+    {
+      "code": "154",
+      "label": "Scotland",
+      "flag": "sq"
+    },
+    {
+      "code": "155",
+      "label": "Senegal",
+      "flag": "sn"
+    },
+    {
+      "code": "156",
+      "label": "Serbia",
+      "flag": "rs"
+    },
+    {
+      "code": "157",
+      "label": "Seychelles",
+      "flag": "sc"
+    },
+    {
+      "code": "158",
+      "label": "Sierra Leone",
+      "flag": "sl"
+    },
+    {
+      "code": "159",
+      "label": "Singapore",
+      "flag": "sg"
+    },
+    {
+      "code": "256",
+      "label": "Sint Maarten (Dutch part)",
+      "flag": "256"
+    },
+    {
+      "code": "160",
+      "label": "Slovakia",
+      "flag": "sk"
+    },
+    {
+      "code": "161",
+      "label": "Slovenia",
+      "flag": "si"
+    },
+    {
+      "code": "162",
+      "label": "Solomon Islands",
+      "flag": "sb"
+    },
+    {
+      "code": "163",
+      "label": "Somalia",
+      "flag": "so"
+    },
+    {
+      "code": "164",
+      "label": "South Africa",
+      "flag": "za"
+    },
+    {
+      "code": "257",
+      "label": "South Georgia and the South Sandwich Islands",
+      "flag": "257"
+    },
+    {
+      "code": "165",
+      "label": "South Korea",
+      "flag": "kr"
+    },
+    {
+      "code": "207",
+      "label": "South Sudan",
+      "flag": "207"
+    },
+    {
+      "code": "167",
+      "label": "Sri Lanka",
+      "flag": "lk"
+    },
+    {
+      "code": "168",
+      "label": "Sudan",
+      "flag": "sd"
+    },
+    {
+      "code": "169",
+      "label": "Suriname",
+      "flag": "sr"
+    },
+    {
+      "code": "258",
+      "label": "Svalbard and Jan Mayen",
+      "flag": "258"
+    },
+    {
+      "code": "171",
+      "label": "Sweden (Sverige)",
+      "flag": "se"
+    },
+    {
+      "code": "172",
+      "label": "Switzerland",
+      "flag": "ch"
+    },
+    {
+      "code": "173",
+      "label": "Syria",
+      "flag": "sy"
+    },
+    {
+      "code": "174",
+      "label": "Taiwan",
+      "flag": "tw"
+    },
+    {
+      "code": "175",
+      "label": "Tajikistan",
+      "flag": "tj"
+    },
+    {
+      "code": "176",
+      "label": "Tanzania",
+      "flag": "tz"
+    },
+    {
+      "code": "177",
+      "label": "Thailand",
+      "flag": "th"
+    },
+    {
+      "code": "178",
+      "label": "Togo",
+      "flag": "tg"
+    },
+    {
+      "code": "259",
+      "label": "Tokelau",
+      "flag": "259"
+    },
+    {
+      "code": "179",
+      "label": "Tonga",
+      "flag": "to"
+    },
+    {
+      "code": "180",
+      "label": "Trinidad and Tobago",
+      "flag": "tt"
+    },
+    {
+      "code": "181",
+      "label": "Tunisia",
+      "flag": "tn"
+    },
+    {
+      "code": "198",
+      "label": "Turkmenistan ",
+      "flag": "198"
+    },
+    {
+      "code": "260",
+      "label": "Turks and Caicos Islands",
+      "flag": "260"
+    },
+    {
+      "code": "183",
+      "label": "Tuvalu",
+      "flag": "tv"
+    },
+    {
+      "code": "266",
+      "label": "U.N.",
+      "flag": "266"
+    },
+    {
+      "code": "184",
+      "label": "Uganda",
+      "flag": "ug"
+    },
+    {
+      "code": "185",
+      "label": "Ukraine",
+      "flag": "ua"
+    },
+    {
+      "code": "056",
+      "label": "United Arab Emirates",
+      "flag": "ae"
+    },
+    {
+      "code": "261",
+      "label": "United States Minor Outlying Islands",
+      "flag": "261"
+    },
+    {
+      "code": "206",
+      "label": "United States of America",
+      "flag": "206"
+    },
+    {
+      "code": "186",
+      "label": "Uruguay",
+      "flag": "uy"
+    },
+    {
+      "code": "187",
+      "label": "Uzbekistan",
+      "flag": "uz"
+    },
+    {
+      "code": "262",
+      "label": "Vanuatu",
+      "flag": "262"
+    },
+    {
+      "code": "268",
+      "label": "Vatican City",
+      "flag": "268"
+    },
+    {
+      "code": "188",
+      "label": "Venezuela",
+      "flag": "ve"
+    },
+    {
+      "code": "189",
+      "label": "Vietnam",
+      "flag": "vn"
+    },
+    {
+      "code": "263",
+      "label": "Virgin Islands (U.S.)",
+      "flag": "263"
+    },
+    {
+      "code": "190",
+      "label": "Wales (UK)",
+      "flag": "uk"
+    },
+    {
+      "code": "264",
+      "label": "Wallis and Futuna",
+      "flag": "264"
+    },
+    {
+      "code": "265",
+      "label": "Western Sahara",
+      "flag": "265"
+    },
+    {
+      "code": "191",
+      "label": "Yemen",
+      "flag": "ye"
+    },
+    {
+      "code": "192",
+      "label": "Zambia",
+      "flag": "zm"
+    },
+    {
+      "code": "193",
+      "label": "Zimbabwe",
+      "flag": "zb"
+    }
+  ]
+}

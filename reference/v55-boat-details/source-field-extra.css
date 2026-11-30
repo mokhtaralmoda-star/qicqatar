@@ -1,0 +1,408 @@
+/* v55 source-field-extra.css
+ * Parent integration scope: main[data-product-id="boat-flow-details"].
+ * This file is intentionally not wired to or used to rewrite any active hash.
+ */
+
+main[data-product-id="boat-flow-details"] .boxForm_step3 .inputList {
+  display: grid;
+  grid-gap: 16px;
+  position: relative;
+}
+
+main[data-product-id="boat-flow-details"] .boxForm_step3 .placeholder-container,
+main[data-product-id="boat-flow-details"]
+  .boxForm_step4
+  .placeholder-container {
+  position: relative;
+  width: 100%;
+  z-index: 1;
+  max-width: 416px;
+  margin: 0 auto;
+}
+
+main[data-product-id="boat-flow-details"]
+  .boxForm_step3
+  .placeholder-container
+  label,
+main[data-product-id="boat-flow-details"]
+  .boxForm_step4
+  .placeholder-container
+  label {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  align-items: center;
+  letter-spacing: -0.02em;
+  color: rgba(82, 108, 130, 0.8);
+  pointer-events: none;
+  position: absolute;
+  transition: all 0.2s;
+  top: 16px;
+  left: 20px;
+}
+
+main[data-product-id="boat-flow-details"]
+  .boxForm_step3
+  .placeholder-container
+  + .error-input-message,
+main[data-product-id="boat-flow-details"]
+  .boxForm_step4
+  .placeholder-container
+  + .error-input-message {
+  max-width: 416px;
+  margin: 8px auto 0;
+}
+
+main[data-product-id="boat-flow-details"] .boxForm_step3 .error input,
+main[data-product-id="boat-flow-details"] .boxForm_step4 .error input {
+  border: 1px solid #f85836 !important;
+  background-color: #fff;
+}
+
+main[data-product-id="boat-flow-details"] .boxForm_step3 .error label,
+main[data-product-id="boat-flow-details"] .boxForm_step4 .error label {
+  color: #f85836 !important;
+  top: 16px;
+}
+
+main[data-product-id="boat-flow-details"] .boxForm_step3 .mainInp,
+main[data-product-id="boat-flow-details"] .boxForm_step4 .mainInp {
+  background-color: #f1f4f6;
+  border-radius: 12px;
+  box-sizing: border-box;
+  padding: 30px 50px 15px 20px;
+  height: 56px;
+  width: 100%;
+  border: 1px solid #f1f4f6;
+  outline: none;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  transition: 0.2s;
+  font-weight: 400;
+  color: #141414;
+  font-family: BoatMarinaIzmir;
+  background-position: right 20px center;
+}
+
+main[data-product-id="boat-flow-details"] .boxForm_step3 .mainInp.bigMainInp,
+main[data-product-id="boat-flow-details"] .boxForm_step4 .mainInp.bigMainInp {
+  font-size: 24px;
+  border-radius: 12px;
+  max-width: 100%;
+  height: 80px;
+}
+
+main[data-product-id="boat-flow-details"] .boxForm_step3 .bigInp_centered,
+main[data-product-id="boat-flow-details"] .boxForm_step4 .bigInp_centered {
+  max-width: 416px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+main[data-product-id="boat-flow-details"] .boxForm_step3 .bigInp_centered label,
+main[data-product-id="boat-flow-details"]
+  .boxForm_step4
+  .bigInp_centered
+  label {
+  top: 28px;
+}
+
+main[data-product-id="boat-flow-details"]
+  .boxForm_step3
+  .placeholder-container
+  input:focus
+  + label,
+main[data-product-id="boat-flow-details"]
+  .boxForm_step4
+  .placeholder-container
+  input:focus
+  + label,
+main[data-product-id="boat-flow-details"]
+  .boxForm_step3
+  .placeholder-container
+  input:not(:placeholder-shown)
+  + label,
+main[data-product-id="boat-flow-details"]
+  .boxForm_step4
+  .placeholder-container
+  input:not(:placeholder-shown)
+  + label {
+  top: 7px;
+  left: 20px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+main[data-product-id="boat-flow-details"] .boxForm_step3 .mainInp:hover,
+main[data-product-id="boat-flow-details"] .boxForm_step4 .mainInp:hover {
+  border: 1px solid #dae2e8;
+  box-shadow: 0 0 0 4px #ebf4ff;
+  background-color: #fff;
+  background-position: right 20px center;
+}
+
+main[data-product-id="boat-flow-details"] .boxForm_step3 .mainInp:focus,
+main[data-product-id="boat-flow-details"] .boxForm_step4 .mainInp:focus {
+  border: 1px solid rgba(43, 39, 255, 0.8);
+  box-shadow: 0 0 0 4px rgba(43, 39, 255, 0.15);
+  background: #fff;
+}
+
+main[data-product-id="boat-flow-details"] .boxForm_step3 .mainInp:active,
+main[data-product-id="boat-flow-details"] .boxForm_step3 .mainInp:focus,
+main[data-product-id="boat-flow-details"] .boxForm_step4 .mainInp:active,
+main[data-product-id="boat-flow-details"] .boxForm_step4 .mainInp:focus {
+  background-position: right 20px center;
+}
+
+main[data-product-id="boat-flow-details"] .boxForm_step3 .mainInp:active,
+main[data-product-id="boat-flow-details"] .boxForm_step4 .mainInp:active {
+  border: 1px solid #dae2e8;
+  box-shadow: none;
+  background-color: #fff;
+}
+
+main[data-product-id="boat-flow-details"]
+  .boxForm_step3
+  .acceptInp.mainInp:hover,
+main[data-product-id="boat-flow-details"]
+  .boxForm_step4
+  .acceptInp.mainInp:hover {
+  background-position: right 20px center;
+  background-image: url(/qic-product-assets/563288b9b07ee62db607.svg);
+  background-repeat: no-repeat;
+}
+
+main[data-product-id="boat-flow-details"]
+  .boxForm_step3
+  .mainInp:focus.acceptInp,
+main[data-product-id="boat-flow-details"]
+  .boxForm_step4
+  .mainInp:focus.acceptInp {
+  background-image: none;
+}
+
+main[data-product-id="boat-flow-details"] .boxForm_step3 .error .mainInp:focus,
+main[data-product-id="boat-flow-details"] .boxForm_step4 .error .mainInp:focus {
+  border: 1px solid rgba(43, 39, 255, 0.8) !important;
+  box-shadow: 0 0 0 4px rgba(43, 39, 255, 0.15) !important;
+  background-color: #fff;
+}
+
+main[data-product-id="boat-flow-details"]
+  .boxForm_step3
+  .error
+  .mainInp:focus
+  + label,
+main[data-product-id="boat-flow-details"]
+  .boxForm_step4
+  .error
+  .mainInp:focus
+  + label {
+  color: #5927ff !important;
+}
+
+main[data-product-id="boat-flow-details"]
+  .boxForm_step3
+  .bigInp_centered
+  .clearInput,
+main[data-product-id="boat-flow-details"]
+  .boxForm_step4
+  .bigInp_centered
+  .clearInput {
+  top: 35%;
+  margin: 0;
+  border: none;
+  right: 21px;
+  margin-top: 0 !important;
+  background: url(/qic-product-assets/2a5d1cd128b7497949c1.svg) no-repeat 50%;
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+}
+
+main[data-product-id="boat-flow-details"]
+  .boxForm_step3
+  .error-input-message[data-v-78b5afd8],
+main[data-product-id="boat-flow-details"]
+  .boxForm_step4
+  .error-input-message[data-v-78b5afd8] {
+  color: #ef3030;
+  font-size: 12px;
+  line-height: 1;
+  margin-top: 8px;
+}
+
+main[data-product-id="boat-flow-details"] .boxForm_step5 .num-input {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(82, 108, 130, 0.1);
+  border-radius: 8px;
+  width: 40px;
+  height: 64px;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transition: 0.1s;
+  display: none;
+}
+
+main[data-product-id="boat-flow-details"] .boxForm_step5 .num-input,
+main[data-product-id="boat-flow-details"] .boxForm_step5 .num-input .plus {
+  justify-content: center;
+  align-items: center;
+}
+
+main[data-product-id="boat-flow-details"] .boxForm_step5 .num-input .plus {
+  cursor: pointer;
+  width: 32px;
+  height: 50%;
+  display: flex;
+  border-bottom: 1px solid rgba(82, 108, 130, 0.2);
+}
+
+main[data-product-id="boat-flow-details"]
+  .boxForm_step5
+  .num-input
+  .plus:hover
+  svg
+  path,
+main[data-product-id="boat-flow-details"]
+  .boxForm_step5
+  .num-input
+  .minus:hover
+  svg
+  path {
+  fill: #1c1c1c;
+}
+
+main[data-product-id="boat-flow-details"] .boxForm_step5 .num-input .minus {
+  cursor: pointer;
+  width: 32px;
+  height: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+main[data-product-id="boat-flow-details"] .boxForm_step5 .num-input.show {
+  opacity: 1;
+  display: flex;
+}
+
+main[data-product-id="boat-flow-details"] .boxForm_step4 .info-vt {
+  background: #f1f4f6;
+  border-radius: 9px;
+  padding: 16px;
+  margin-top: 32px;
+  display: flex;
+  gap: 8px;
+}
+
+main[data-product-id="boat-flow-details"] .boxForm_step4 .info-vt p {
+  font-size: 14px;
+  line-height: 24px;
+  color: #1c1c1c;
+}
+
+main[data-product-id="boat-flow-details"] .boxForm_step4 .info-vt.info-vt-qid {
+  display: block;
+  flex-direction: column;
+}
+
+main[data-product-id="boat-flow-details"]
+  .boxForm_step4
+  .info-vt.info-vt-qid
+  .top-info-vt-qid {
+  border-radius: 9px;
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  justify-content: start;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+main[data-product-id="boat-flow-details"]
+  .boxForm_step4
+  .info-vt.info-vt-qid
+  img {
+  height: auto;
+  width: 100%;
+}
+
+main[data-product-id="boat-flow-details"] .boxForm_step4 .img-ar,
+main[data-product-id="boat-flow-details"].rtl .boxForm_step4 .img-en {
+  display: none;
+}
+
+main[data-product-id="boat-flow-details"].rtl .boxForm_step4 .img-ar {
+  display: block;
+}
+
+@media (max-width: 550px) {
+  main[data-product-id="boat-flow-details"]
+    .boxForm_step3
+    .placeholder-container
+    .mainInp,
+  main[data-product-id="boat-flow-details"]
+    .boxForm_step4
+    .placeholder-container
+    .mainInp {
+    height: 56px;
+  }
+
+  main[data-product-id="boat-flow-details"]
+    .boxForm_step3
+    .placeholder-container
+    .mainInp.bigMainInp,
+  main[data-product-id="boat-flow-details"]
+    .boxForm_step4
+    .placeholder-container
+    .mainInp.bigMainInp {
+    max-width: 100%;
+    height: 80px;
+  }
+
+  main[data-product-id="boat-flow-details"]
+    .boxForm_step3
+    .placeholder-container
+    label,
+  main[data-product-id="boat-flow-details"]
+    .boxForm_step4
+    .placeholder-container
+    label {
+    font-size: 15px;
+  }
+}
+
+main[data-product-id="boat-flow-details"].rtl .boxForm_step3 .mainInp {
+  direction: ltr;
+  text-align: right;
+  padding: 30px 20px 15px 60px;
+  background-position: left 20px center;
+}
+
+main[data-product-id="boat-flow-details"].rtl .boxForm_step4 .mainInp,
+main[data-product-id="boat-flow-details"].rtl .boxForm_step4 .mainInp:active,
+main[data-product-id="boat-flow-details"].rtl .boxForm_step4 .mainInp:focus,
+main[data-product-id="boat-flow-details"].rtl .boxForm_step4 .mainInp:hover {
+  direction: ltr;
+  text-align: left;
+  padding: 30px 60px 15px 20px;
+  background-position: left 20px center;
+}
+
+main[data-product-id="boat-flow-details"].rtl
+  .boxForm_step3
+  .placeholder-container
+  label,
+main[data-product-id="boat-flow-details"].rtl
+  .boxForm_step4
+  .placeholder-container
+  label {
+  right: 20px;
+}

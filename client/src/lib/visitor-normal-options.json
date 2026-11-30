@@ -1,0 +1,3926 @@
+{
+  "durations": {
+    "ar": [
+      {
+        "code": "V30",
+        "title": "شهر واحد",
+        "duration": 30
+      },
+      {
+        "code": "V60",
+        "title": "شهران ",
+        "duration": 60
+      },
+      {
+        "code": "V90",
+        "title": "3 أشهر",
+        "duration": 90
+      },
+      {
+        "code": "V120",
+        "title": "4 أشهر",
+        "duration": 120
+      },
+      {
+        "code": "V150",
+        "title": "5 أشهر",
+        "duration": 150
+      },
+      {
+        "code": "V180",
+        "title": "6 أشهر",
+        "duration": 180
+      },
+      {
+        "code": "V210",
+        "title": "7 أشهر",
+        "duration": 210
+      },
+      {
+        "code": "V240",
+        "title": "8 أشهر",
+        "duration": 240
+      },
+      {
+        "code": "V270",
+        "title": "9 أشهر",
+        "duration": 270
+      },
+      {
+        "code": "V300",
+        "title": "10 أشهر",
+        "duration": 300
+      },
+      {
+        "code": "V330",
+        "title": "11 شهر",
+        "duration": 330
+      },
+      {
+        "code": "V365",
+        "title": "12 شهر",
+        "duration": 365
+      }
+    ],
+    "en": [
+      {
+        "code": "V30",
+        "title": "1 month",
+        "duration": 30
+      },
+      {
+        "code": "V60",
+        "title": "2 months",
+        "duration": 60
+      },
+      {
+        "code": "V90",
+        "title": "3 months",
+        "duration": 90
+      },
+      {
+        "code": "V120",
+        "title": "4 months",
+        "duration": 120
+      },
+      {
+        "code": "V150",
+        "title": "5 months",
+        "duration": 150
+      },
+      {
+        "code": "V180",
+        "title": "6 months",
+        "duration": 180
+      },
+      {
+        "code": "V210",
+        "title": "7 months",
+        "duration": 210
+      },
+      {
+        "code": "V240",
+        "title": "8 months",
+        "duration": 240
+      },
+      {
+        "code": "V270",
+        "title": "9 months",
+        "duration": 270
+      },
+      {
+        "code": "V300",
+        "title": "10 months",
+        "duration": 300
+      },
+      {
+        "code": "V330",
+        "title": "11 months",
+        "duration": 330
+      },
+      {
+        "code": "V365",
+        "title": "12 months",
+        "duration": 365
+      }
+    ]
+  },
+  "nationalities": {
+    "ar": [
+      {
+        "countryCode": "004",
+        "name": "أفغانستان",
+        "iso": "AF",
+        "searchString": "Afghanistan,أفغانستان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/795b7c1120fdde793378.svg"
+      },
+      {
+        "countryCode": "008",
+        "name": "ألبانيا",
+        "iso": "AL",
+        "searchString": "Albania,ألبانيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/a436e92d434c99fec9e8.svg"
+      },
+      {
+        "countryCode": "012",
+        "name": "الجزائر",
+        "iso": "DZ",
+        "searchString": "Algeria,الجزائر",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/0cb6605b4edfe9f5ac1b.svg"
+      },
+      {
+        "countryCode": "016",
+        "name": "ساموا الأمريكية",
+        "iso": "AS",
+        "searchString": "American Samoa,ساموا الأمريكية",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/ae7107daa36194916496.svg"
+      },
+      {
+        "countryCode": "020",
+        "name": "أندورا",
+        "iso": "AD",
+        "searchString": "Andorra,أندورا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/ffa24af1aedc14c5423f.svg"
+      },
+      {
+        "countryCode": "024",
+        "name": "أنغولا",
+        "iso": "AO",
+        "searchString": "Angola,أنغولا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/f1377c9020eb16b857e9.svg"
+      },
+      {
+        "countryCode": "660",
+        "name": "أنغيلا",
+        "iso": "AI",
+        "searchString": "Anguilla,أنغيلا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/4ea0e49850bb08a53be9.svg"
+      },
+      {
+        "countryCode": "028",
+        "name": "أنتيغوا وبربودا",
+        "iso": "AG",
+        "searchString": "Antigua and Barbuda,أنتيغوا وبربودا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/9fb58546517846632c00.svg"
+      },
+      {
+        "countryCode": "032",
+        "name": "الأرجنتين",
+        "iso": "AR",
+        "searchString": "Argentina,الأرجنتين",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/ac55511526d7516841e9.svg"
+      },
+      {
+        "countryCode": "051",
+        "name": "أرمينيا",
+        "iso": "AM",
+        "searchString": "Armenia,أرمينيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/b46313a550e02bd220bd.svg"
+      },
+      {
+        "countryCode": "533",
+        "name": "جزيرة أروبا",
+        "iso": "AW",
+        "searchString": "Aruba,جزيرة أروبا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/5d64a8624e0d5c25beb0.svg"
+      },
+      {
+        "countryCode": "036",
+        "name": "أستراليا",
+        "iso": "AU",
+        "searchString": "Australia,أستراليا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/11c83ace2a145623bf14.svg"
+      },
+      {
+        "countryCode": "040",
+        "name": "النمسا",
+        "iso": "AT",
+        "searchString": "Austria,النمسا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/91b8a7d79ca9bff99c41.svg"
+      },
+      {
+        "countryCode": "031",
+        "name": "أذربيجان",
+        "iso": "AZ",
+        "searchString": "Azerbaijan,أذربيجان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/5cb552f6a3ab6cd606d9.svg"
+      },
+      {
+        "countryCode": "044",
+        "name": "البهاماس",
+        "iso": "BS",
+        "searchString": "Bahamas,البهاماس",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/201581883efb3f365765.svg"
+      },
+      {
+        "countryCode": "048",
+        "name": "البحرين",
+        "iso": "BH",
+        "searchString": "Bahrain,البحرين",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/689defae51c5e30b971a.svg"
+      },
+      {
+        "countryCode": "050",
+        "name": "بنغلاديش",
+        "iso": "BD",
+        "searchString": "Bangladesh,بنغلاديش",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/19fafd290b0bc4c7d9b2.svg"
+      },
+      {
+        "countryCode": "052",
+        "name": "بربادوس",
+        "iso": "BB",
+        "searchString": "Barbados,بربادوس",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/a101d5a13ce4c2e7702d.svg"
+      },
+      {
+        "countryCode": "112",
+        "name": "بيلاروسيا",
+        "iso": "BY",
+        "searchString": "Belarus,بيلاروسيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/52574e72abbd23bd1069.svg"
+      },
+      {
+        "countryCode": "056",
+        "name": "بلجيكا",
+        "iso": "BE",
+        "searchString": "Belgium,بلجيكا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/cce2f4858e4857f60c5d.svg"
+      },
+      {
+        "countryCode": "084",
+        "name": "بليز",
+        "iso": "BZ",
+        "searchString": "Belize,بليز",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/f8b97e8a5d985a12c244.svg"
+      },
+      {
+        "countryCode": "204",
+        "name": "بنين",
+        "iso": "BJ",
+        "searchString": "Benin,بنين",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/fa6d9448deca977264c0.svg"
+      },
+      {
+        "countryCode": "060",
+        "name": "برمودا",
+        "iso": "BM",
+        "searchString": "Bermuda,برمودا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/70093294a46ff28fcb57.svg"
+      },
+      {
+        "countryCode": "064",
+        "name": "بوتان",
+        "iso": "BT",
+        "searchString": "Bhutan,بوتان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/00660983feea5501b457.svg"
+      },
+      {
+        "countryCode": "068",
+        "name": "بوليفيا",
+        "iso": "BO",
+        "searchString": "Bolivia,بوليفيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/ea6de44229a05c6fae8c.svg"
+      },
+      {
+        "countryCode": "544",
+        "name": "البوسنة والهرسك",
+        "iso": "BA",
+        "searchString": "Bosnia and Herzegovina,البوسنة والهرسك",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/b19596001b09e046efdf.svg"
+      },
+      {
+        "countryCode": "072",
+        "name": "بوتسوانا",
+        "iso": "BW",
+        "searchString": "Botswana,بوتسوانا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/5d7da7bc97c6f45a6e3b.svg"
+      },
+      {
+        "countryCode": "076",
+        "name": "البرازيل",
+        "iso": "BR",
+        "searchString": "Brazil,البرازيل",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/8f8cab973f14580ca51c.svg"
+      },
+      {
+        "countryCode": "086",
+        "name": "إقليم المحيط الهندي البريطاني",
+        "iso": "IO",
+        "searchString": "British Indian Ocean Territory,إقليم المحيط الهندي البريطاني",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/ec01072bf73553fe2fbb.svg"
+      },
+      {
+        "countryCode": "092",
+        "name": "جزر العذراء البريطانية",
+        "iso": "VG",
+        "searchString": "British Virgin Islands,جزر العذراء البريطانية",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/9b37adede5051f415b80.svg"
+      },
+      {
+        "countryCode": "096",
+        "name": "بروناي",
+        "iso": "BN",
+        "searchString": "Brunei,بروناي",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/fcfe53328179e3c8930b.svg"
+      },
+      {
+        "countryCode": "100",
+        "name": "بلغاريا",
+        "iso": "BG",
+        "searchString": "Bulgaria,بلغاريا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/222cbd81931f661f270f.svg"
+      },
+      {
+        "countryCode": "854",
+        "name": "بوركينا فاسو",
+        "iso": "BF",
+        "searchString": "Burkina Faso,بوركينا فاسو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/e5ba2a7e4b76ac94002d.svg"
+      },
+      {
+        "countryCode": "108",
+        "name": "بوروندي",
+        "iso": "BI",
+        "searchString": "Burundi,بوروندي",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/d1d91ad51ff4c85bd738.svg"
+      },
+      {
+        "countryCode": "116",
+        "name": "كمبوديا",
+        "iso": "KH",
+        "searchString": "Cambodia,كمبوديا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/39dc9d193715315fb4ef.svg"
+      },
+      {
+        "countryCode": "120",
+        "name": "الكاميرون",
+        "iso": "CM",
+        "searchString": "Cameroon,الكاميرون",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/c5c2c947118021437a8a.svg"
+      },
+      {
+        "countryCode": "124",
+        "name": "كندا",
+        "iso": "CA",
+        "searchString": "Canada,كندا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/4fc72585e583ae19bd9e.svg"
+      },
+      {
+        "countryCode": "132",
+        "name": "الرأس الأخضر",
+        "iso": "CV",
+        "searchString": "Cape Verde,الرأس الأخضر",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/38cf33de079c2f264475.svg"
+      },
+      {
+        "countryCode": "136",
+        "name": "جزر كايمان",
+        "iso": "KY",
+        "searchString": "Cayman Islands,جزر كايمان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/4b6d0700540de3c36ad8.svg"
+      },
+      {
+        "countryCode": "140",
+        "name": "افريقيا الوسطى",
+        "iso": "CF",
+        "searchString": "Central African Republic,افريقيا الوسطى",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/688932db56903f578539.svg"
+      },
+      {
+        "countryCode": "148",
+        "name": "تشاد",
+        "iso": "TD",
+        "searchString": "Chad,تشاد",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/4f84c3141f4b3fc4eebc.svg"
+      },
+      {
+        "countryCode": "152",
+        "name": "تشيلي",
+        "iso": "CL",
+        "searchString": "Chile,تشيلي",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/f622a218865f2bc8c985.svg"
+      },
+      {
+        "countryCode": "156",
+        "name": "الصين",
+        "iso": "CN",
+        "searchString": "China,الصين",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/813bf9c98e98ca033a60.svg"
+      },
+      {
+        "countryCode": "162",
+        "name": "جزيرة كريسماس",
+        "iso": "CX",
+        "searchString": "Christmas Island,جزيرة كريسماس",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/a1cf369ce85af45cbdf3.svg"
+      },
+      {
+        "countryCode": "166",
+        "name": "جزر كوكوس (كيلينغ)",
+        "iso": "CC",
+        "searchString": "Cocos (Keeling) Islands,جزر كوكوس (كيلينغ)",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/3ffaa2785ac3fed7def2.svg"
+      },
+      {
+        "countryCode": "170",
+        "name": "كولومبيا",
+        "iso": "CO",
+        "searchString": "Colombia,كولومبيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/5ab15332cb2c32b78ea7.svg"
+      },
+      {
+        "countryCode": "174",
+        "name": "جزر القمر",
+        "iso": "KM",
+        "searchString": "Comoros,جزر القمر",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/fd657c82530990860871.svg"
+      },
+      {
+        "countryCode": "180",
+        "name": "الكونغو الديمقراطية",
+        "iso": "CD",
+        "searchString": "Democratic Republic of Congo,الكونغو الديمقراطية",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/f3913aa78caf2655724d.svg"
+      },
+      {
+        "countryCode": "178",
+        "name": "الكونغو برازافيل",
+        "iso": "CG",
+        "searchString": "Congo Brazzaville,الكونغو برازافيل",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/fd9e6f075a747dd37b40.svg"
+      },
+      {
+        "countryCode": "184",
+        "name": "جزر كوك",
+        "iso": "CK",
+        "searchString": "Cook Islands,جزر كوك",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/85799c29fbc09d5a3ae3.svg"
+      },
+      {
+        "countryCode": "188",
+        "name": "كوستا ريكا",
+        "iso": "CR",
+        "searchString": "Costa Rica,كوستا ريكا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/553ef8f619f1c403822e.svg"
+      },
+      {
+        "countryCode": "384",
+        "name": "كوت ديفوار",
+        "iso": "CI",
+        "searchString": "Ivory Coast,كوت ديفوار",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/219946c6afd724f6419e.svg"
+      },
+      {
+        "countryCode": "191",
+        "name": "كرواتيا",
+        "iso": "HR",
+        "searchString": "Croatia,كرواتيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/bb7686af5a3bdd021c62.svg"
+      },
+      {
+        "countryCode": "192",
+        "name": "كوبا",
+        "iso": "CU",
+        "searchString": "Cuba,كوبا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/3086e73d785c36a42380.svg"
+      },
+      {
+        "countryCode": "531",
+        "name": "كوراساو",
+        "iso": "CW",
+        "searchString": "Curacao,كوراساو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/f9f97eb831128468d518.svg"
+      },
+      {
+        "countryCode": "196",
+        "name": "قبرص",
+        "iso": "CY",
+        "searchString": "Cyprus,قبرص",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/1884e3ad943f2a9bf954.svg"
+      },
+      {
+        "countryCode": "200",
+        "name": "التشيك",
+        "iso": "CZ",
+        "searchString": "Czech Republic,التشيك",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/092ad009e8425a90b4eb.svg"
+      },
+      {
+        "countryCode": "208",
+        "name": "الدنمارك",
+        "iso": "DK",
+        "searchString": "Denmark,الدنمارك",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/71ee3c281b1eef2364e5.svg"
+      },
+      {
+        "countryCode": "262",
+        "name": "جيبوتي",
+        "iso": "DJ",
+        "searchString": "Djibouti,جيبوتي",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/595e20195552824f7a6e.svg"
+      },
+      {
+        "countryCode": "212",
+        "name": "دومينيكا",
+        "iso": "DM",
+        "searchString": "Dominica,دومينيكا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/27ccc43f6afe2e0baa56.svg"
+      },
+      {
+        "countryCode": "214",
+        "name": "جمهورية الدومينيكان",
+        "iso": "DO",
+        "searchString": "Dominican Republic,جمهورية الدومينيكان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/042f173411e2125fd858.svg"
+      },
+      {
+        "countryCode": "218",
+        "name": "الإكوادور",
+        "iso": "EC",
+        "searchString": "Ecuador,الإكوادور",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/29a7818f958159e42c64.svg"
+      },
+      {
+        "countryCode": "818",
+        "name": "مصر",
+        "iso": "EG",
+        "searchString": "Egypt,مصر",
+        "popularNationality": 20,
+        "flag": "/qic-product-assets/b799ede48cb6251a69c4.svg"
+      },
+      {
+        "countryCode": "222",
+        "name": "السلفادور",
+        "iso": "SV",
+        "searchString": "El Salvador,السلفادور",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/e753a026296b397a7232.svg"
+      },
+      {
+        "countryCode": "226",
+        "name": "غينيا الإستوائية",
+        "iso": "GQ",
+        "searchString": "Equatorial Guinea,غينيا الإستوائية",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/14a7709b07020956f9c2.svg"
+      },
+      {
+        "countryCode": "080",
+        "name": "إريتريا",
+        "iso": "ER",
+        "searchString": "Eritrea,إريتريا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/ba2e5e35c8f4fca7b66a.svg"
+      },
+      {
+        "countryCode": "233",
+        "name": "إستونيا",
+        "iso": "EE",
+        "searchString": "Estonia,إستونيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/5aa5a2bfeeb0ace593f4.svg"
+      },
+      {
+        "countryCode": "230",
+        "name": "أثيوبيا",
+        "iso": "ET",
+        "searchString": "Ethiopia,أثيوبيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/c5c13bb4f89b791fa37a.svg"
+      },
+      {
+        "countryCode": "238",
+        "name": "جزر فوكلاند",
+        "iso": "FK",
+        "searchString": "Falkland Islands,جزر فوكلاند",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/c3a335603604642a804a.svg"
+      },
+      {
+        "countryCode": "234",
+        "name": "جزر فارو",
+        "iso": "FO",
+        "searchString": "Faroe Islands,جزر فارو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/2ee408378949938915b1.svg"
+      },
+      {
+        "countryCode": "242",
+        "name": "فيجي",
+        "iso": "FJ",
+        "searchString": "Fiji,فيجي",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/43ae57812689424f4cde.svg"
+      },
+      {
+        "countryCode": "246",
+        "name": "فنلندا",
+        "iso": "FI",
+        "searchString": "Finland,فنلندا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/7f826581c39390cccc9e.svg"
+      },
+      {
+        "countryCode": "250",
+        "name": "فرنسا",
+        "iso": "FR",
+        "searchString": "France,فرنسا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/c41842bcb4cfd3a7da93.svg"
+      },
+      {
+        "countryCode": "254",
+        "name": "غيانا الفرنسية",
+        "iso": "GF",
+        "searchString": "French Guiana,غيانا الفرنسية",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/3f965422cb0f478beefc.svg"
+      },
+      {
+        "countryCode": "258",
+        "name": "بولينيزيا الفرنسية",
+        "iso": "PF",
+        "searchString": "French Polynesia,بولينيزيا الفرنسية",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/2b378711ab02f3c5ddef.svg"
+      },
+      {
+        "countryCode": "266",
+        "name": "الغابون",
+        "iso": "GA",
+        "searchString": "Gabon,الغابون",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/fad8ef792409e97d1b47.svg"
+      },
+      {
+        "countryCode": "270",
+        "name": "غامبيا",
+        "iso": "GM",
+        "searchString": "Gambia,غامبيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/f161b423a4af659684f6.svg"
+      },
+      {
+        "countryCode": "268",
+        "name": "جورجيا",
+        "iso": "GE",
+        "searchString": "Georgia,جورجيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/739fff60f44b7399e219.svg"
+      },
+      {
+        "countryCode": "280",
+        "name": "ألمانيا",
+        "iso": "DE",
+        "searchString": "Germany,ألمانيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/a4bbe37c431e591f9061.svg"
+      },
+      {
+        "countryCode": "288",
+        "name": "غانا",
+        "iso": "GH",
+        "searchString": "Ghana,غانا,Accra",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/bfe9a4b0af49453eac07.svg"
+      },
+      {
+        "countryCode": "292",
+        "name": "جبل طارق",
+        "iso": "GI",
+        "searchString": "جبل طارق,Gibraltar",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/91f8dea2c652f520dd6a.svg"
+      },
+      {
+        "countryCode": "300",
+        "name": "اليونان",
+        "iso": "GR",
+        "searchString": "Greece,اليونان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/3f581211f66b6a8c9479.svg"
+      },
+      {
+        "countryCode": "304",
+        "name": "غرينلاند",
+        "iso": "GL",
+        "searchString": "Greenland,غرينلاند",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/12705ffa9e980e25ab73.svg"
+      },
+      {
+        "countryCode": "308",
+        "name": "غرينادا",
+        "iso": "GD",
+        "searchString": "Grenada,غرينادا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/5ad76a3962f7c043a79f.svg"
+      },
+      {
+        "countryCode": "312",
+        "name": "جوادلوبي",
+        "iso": "GP",
+        "searchString": "Guadeloupe,جوادلوبي",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/410f99ae252a7595044e.svg"
+      },
+      {
+        "countryCode": "316",
+        "name": "غوام",
+        "iso": "GU",
+        "searchString": "Guam,غوام",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/6c7afb584b12864d48e3.svg"
+      },
+      {
+        "countryCode": "320",
+        "name": "غواتيمالا",
+        "iso": "GT",
+        "searchString": "Guatemala,غواتيمالا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/419432c34db62095d73c.svg"
+      },
+      {
+        "countryCode": "831",
+        "name": "غيرنسي",
+        "iso": "GG",
+        "searchString": "Guernsey,غيرنسي",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/d4c74ed6a97dbbac07e7.svg"
+      },
+      {
+        "countryCode": "324",
+        "name": "غينيا",
+        "iso": "GN",
+        "searchString": "Guinea,غينيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/eb989a7416dce5197b2a.svg"
+      },
+      {
+        "countryCode": "624",
+        "name": "غينيا بيساو",
+        "iso": "GW",
+        "searchString": "Guinea-Bissau,غينيا بيساو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/d1e72a07473aa8f5ffc9.svg"
+      },
+      {
+        "countryCode": "328",
+        "name": "غوايانا",
+        "iso": "GY",
+        "searchString": "Guyana,غوايانا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/1ef97dabcfc04d8a0e85.svg"
+      },
+      {
+        "countryCode": "332",
+        "name": "هايتي",
+        "iso": "HT",
+        "searchString": "Haiti,هايتي",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/df0b6c85ecc4f43e1f6d.svg"
+      },
+      {
+        "countryCode": "340",
+        "name": "هندوراس",
+        "iso": "HN",
+        "searchString": "Honduras,هندوراس",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/2dd42ef3b02c0145649f.svg"
+      },
+      {
+        "countryCode": "344",
+        "name": "هونج كونج",
+        "iso": "HK",
+        "searchString": "Hong Kong,هونج كونج",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/fbbc490cbffb13f15bdc.svg"
+      },
+      {
+        "countryCode": "348",
+        "name": "هنغاريا",
+        "iso": "HU",
+        "searchString": "Hungary,هنغاريا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/05d03f686ccf112d1e11.svg"
+      },
+      {
+        "countryCode": "352",
+        "name": "أيسلندا",
+        "iso": "IS",
+        "searchString": "Iceland,أيسلندا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/5a95497618ead5249811.svg"
+      },
+      {
+        "countryCode": "356",
+        "name": "الهند",
+        "iso": "IN",
+        "searchString": "India,الهند",
+        "popularNationality": 10,
+        "flag": "/qic-product-assets/1747e604c4d906634474.svg"
+      },
+      {
+        "countryCode": "360",
+        "name": "إندونيسيا",
+        "iso": "ID",
+        "searchString": "Indonesia,إندونيسيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/9a08f3b0eebcbc058f58.svg"
+      },
+      {
+        "countryCode": "364",
+        "name": "إيران ",
+        "iso": "IR",
+        "searchString": "Iran,إيران ",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/8bce55d5a0c06c709ad5.svg"
+      },
+      {
+        "countryCode": "368",
+        "name": "العراق",
+        "iso": "IQ",
+        "searchString": "Iraq,العراق",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/77c6cb8f35104b7f2311.svg"
+      },
+      {
+        "countryCode": "372",
+        "name": "أيرلندا",
+        "iso": "IE",
+        "searchString": "Ireland,أيرلندا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/9eb14c656447c5cd1960.svg"
+      },
+      {
+        "countryCode": "833",
+        "name": "جزيرة مان",
+        "iso": "IM",
+        "searchString": "Isle of Man,جزيرة مان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/f598077f1afe4d25685a.svg"
+      },
+      {
+        "countryCode": "380",
+        "name": "إيطاليا",
+        "iso": "IT",
+        "searchString": "Italy,إيطاليا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/f84a3359ff6a5a06a05f.svg"
+      },
+      {
+        "countryCode": "388",
+        "name": "جامايكا",
+        "iso": "JM",
+        "searchString": "Jamaica,جامايكا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/50762df0a253e2b2634c.svg"
+      },
+      {
+        "countryCode": "392",
+        "name": "اليابان",
+        "iso": "JP",
+        "searchString": "Japan,اليابان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/948b4bc272f66e841c8e.svg"
+      },
+      {
+        "countryCode": "832",
+        "name": "جيرسي",
+        "iso": "JE",
+        "searchString": "Jersey,جيرسي",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/2b00f850234a9c62c8c4.svg"
+      },
+      {
+        "countryCode": "400",
+        "name": "الأردن",
+        "iso": "JO",
+        "searchString": "Jordan,الأردن",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/258ac7e3dc25e75416d4.svg"
+      },
+      {
+        "countryCode": "398",
+        "name": "كازاخستان",
+        "iso": "KZ",
+        "searchString": "Kazakhstan,كازاخستان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/da44c7bcb69901bb021f.svg"
+      },
+      {
+        "countryCode": "404",
+        "name": "كينيا",
+        "iso": "KE",
+        "searchString": "Kenya,كينيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/d15e85417bd3be72caaa.svg"
+      },
+      {
+        "countryCode": "296",
+        "name": "كيريباتي",
+        "iso": "KI",
+        "searchString": "Kiribati,كيريباتي",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/5c9305b42eee88d56373.svg"
+      },
+      {
+        "countryCode": "991",
+        "name": "كوسوفو ",
+        "iso": "XK",
+        "searchString": "Republic of Kosovo,كوسوفو ",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/3e9f94f1bff500924b6a.svg"
+      },
+      {
+        "countryCode": "414",
+        "name": "الكويت",
+        "iso": "KW",
+        "searchString": "Kuwait,الكويت",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/3702821e87a8093af282.svg"
+      },
+      {
+        "countryCode": "417",
+        "name": "قرغيزستان",
+        "iso": "KG",
+        "searchString": "Kyrgyzstan,قرغيزستان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/aaacee46c82b48c11b7e.svg"
+      },
+      {
+        "countryCode": "418",
+        "name": "لاوس",
+        "iso": "LA",
+        "searchString": "Laos,لاوس",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/0cba0d10d4d26d8b2fb7.svg"
+      },
+      {
+        "countryCode": "428",
+        "name": "لاتفيا",
+        "iso": "LV",
+        "searchString": "Latvia,لاتفيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/623ed491fb950730415b.svg"
+      },
+      {
+        "countryCode": "422",
+        "name": "لبنان",
+        "iso": "LB",
+        "searchString": "Lebanon,لبنان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/cc56abd8d514f4f9060a.svg"
+      },
+      {
+        "countryCode": "426",
+        "name": "ليسوتو",
+        "iso": "LS",
+        "searchString": "Lesotho,ليسوتو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/d94e3c4adc03aecfb178.svg"
+      },
+      {
+        "countryCode": "430",
+        "name": "ليبيريا",
+        "iso": "LR",
+        "searchString": "Liberia,ليبيريا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/627bae586cb6e8856a5c.svg"
+      },
+      {
+        "countryCode": "434",
+        "name": "ليبيا",
+        "iso": "LY",
+        "searchString": "Libya,ليبيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/402b2a28d28cbe35894b.svg"
+      },
+      {
+        "countryCode": "438",
+        "name": "ليختنشتاين",
+        "iso": "LI",
+        "searchString": "Liechtenstein,ليختنشتاين",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/e8aed433fd1b41d8e6d4.svg"
+      },
+      {
+        "countryCode": "440",
+        "name": "ليتوانيا",
+        "iso": "LT",
+        "searchString": "Lithuania,ليتوانيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/149ca073cf614bb4bb19.svg"
+      },
+      {
+        "countryCode": "442",
+        "name": "لوكسمبورغ",
+        "iso": "LU",
+        "searchString": "Luxembourg,لوكسمبورغ",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/d815ec87e600d925b115.svg"
+      },
+      {
+        "countryCode": "446",
+        "name": "ماكاو",
+        "iso": "MO",
+        "searchString": "Macau,ماكاو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/034aa1899f304a41c068.svg"
+      },
+      {
+        "countryCode": "807",
+        "name": "مقدونيا",
+        "iso": "MK",
+        "searchString": "Macedonia,مقدونيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/0685241c5c9561cc8f84.svg"
+      },
+      {
+        "countryCode": "450",
+        "name": "مدغشقر",
+        "iso": "MG",
+        "searchString": "Madagascar,مدغشقر",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/5daf68fb3086a668751b.svg"
+      },
+      {
+        "countryCode": "454",
+        "name": "ملاوي",
+        "iso": "MW",
+        "searchString": "Malawi,ملاوي",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/46abfdd8bdd7d16b2e44.svg"
+      },
+      {
+        "countryCode": "458",
+        "name": "ماليزيا",
+        "iso": "MY",
+        "searchString": "Malaysia,ماليزيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/a934180fca7c13320ab7.svg"
+      },
+      {
+        "countryCode": "462",
+        "name": "جزر المالديف",
+        "iso": "MV",
+        "searchString": "Maldives,جزر المالديف",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/ab3afaf7616206b8ec90.svg"
+      },
+      {
+        "countryCode": "466",
+        "name": "مالي",
+        "iso": "ML",
+        "searchString": "Mali,مالي",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/b120e53fb8b11e421a69.svg"
+      },
+      {
+        "countryCode": "470",
+        "name": "مالطا",
+        "iso": "MT",
+        "searchString": "Malta,مالطا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/5fb6ffc7f23f82d4bc7a.svg"
+      },
+      {
+        "countryCode": "584",
+        "name": "جزر مارشال",
+        "iso": "MH",
+        "searchString": "Marshall Islands,جزر مارشال",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/3c7e7d2bb01af732460c.svg"
+      },
+      {
+        "countryCode": "474",
+        "name": "مارتينيك",
+        "iso": "MQ",
+        "searchString": "Martinique,مارتينيك",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/f17fa99abeee13e86539.svg"
+      },
+      {
+        "countryCode": "478",
+        "name": "موريتانيا",
+        "iso": "MR",
+        "searchString": "Mauritania,موريتانيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/abe515b6c25d41d9a9c7.svg"
+      },
+      {
+        "countryCode": "480",
+        "name": "موريشيوس",
+        "iso": "MU",
+        "searchString": "Mauritius,موريشيوس",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/2ad32c585a2e1d6d0a2b.svg"
+      },
+      {
+        "countryCode": "175",
+        "name": "مايوت",
+        "iso": "YT",
+        "searchString": "Mayotte,مايوت",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/f60ea4bda70b9f8d4d58.svg"
+      },
+      {
+        "countryCode": "484",
+        "name": "المكسيك",
+        "iso": "MX",
+        "searchString": "Mexico,المكسيك",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/faa5752306f20e03b054.svg"
+      },
+      {
+        "countryCode": "583",
+        "name": "ميكرونيزيا",
+        "iso": "FM",
+        "searchString": "Micronesia,ميكرونيزيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/c843710fcbff2b118acc.svg"
+      },
+      {
+        "countryCode": "498",
+        "name": "مولدوفا",
+        "iso": "MD",
+        "searchString": "Moldova,مولدوفا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/73d616613e75cc562029.svg"
+      },
+      {
+        "countryCode": "492",
+        "name": "موناكو",
+        "iso": "MC",
+        "searchString": "Monaco,موناكو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/f5b07b16e9aac445a546.svg"
+      },
+      {
+        "countryCode": "496",
+        "name": "منغوليا",
+        "iso": "MN",
+        "searchString": "Mongolia,منغوليا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/a6d9d5b229de185f9c80.svg"
+      },
+      {
+        "countryCode": "499",
+        "name": "الجبل الأسود",
+        "iso": "ME",
+        "searchString": "Montenegro,الجبل الأسود",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/863c81248af9e5a98168.svg"
+      },
+      {
+        "countryCode": "500",
+        "name": "مونتسيرات",
+        "iso": "MS",
+        "searchString": "Montserrat,مونتسيرات",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/fd889f889cb454fd479d.svg"
+      },
+      {
+        "countryCode": "504",
+        "name": "المغرب",
+        "iso": "MA",
+        "searchString": "Morocco,المغرب",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/4fd89ab238527388b161.svg"
+      },
+      {
+        "countryCode": "508",
+        "name": "موزمبيق",
+        "iso": "MZ",
+        "searchString": "Mozambique,موزمبيق",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/04011853d27805377feb.svg"
+      },
+      {
+        "countryCode": "104",
+        "name": "ميانمار",
+        "iso": "MM",
+        "searchString": "Myanmar,ميانمار",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/ed25dda5bb5e388b354e.svg"
+      },
+      {
+        "countryCode": "516",
+        "name": "ناميبيا",
+        "iso": "NA",
+        "searchString": "Namibia,ناميبيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/b53e27ef9d6f5d57542a.svg"
+      },
+      {
+        "countryCode": "520",
+        "name": "ناورو",
+        "iso": "NR",
+        "searchString": "Nauru,ناورو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/5905362e6f863488511e.svg"
+      },
+      {
+        "countryCode": "524",
+        "name": "نيبال",
+        "iso": "NP",
+        "searchString": "Nepal,نيبال",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/77a13ef8e4a49b72b7fe.svg"
+      },
+      {
+        "countryCode": "528",
+        "name": "هولندا",
+        "iso": "NL",
+        "searchString": "Netherlands,هولندا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/63327f6d6d9c148d26c6.svg"
+      },
+      {
+        "countryCode": "540",
+        "name": "كاليدونيا الجديدة",
+        "iso": "NC",
+        "searchString": "New Caledonia,كاليدونيا الجديدة",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/81cdc08af9dc25e56639.svg"
+      },
+      {
+        "countryCode": "554",
+        "name": "نيوزيلاندا",
+        "iso": "NZ",
+        "searchString": "New Zealand,نيوزيلاندا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/fab4869c964be0a36b5c.svg"
+      },
+      {
+        "countryCode": "558",
+        "name": "نيكاراغوا",
+        "iso": "NI",
+        "searchString": "Nicaragua,نيكاراغوا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/bc588cf5dcba1a7af967.svg"
+      },
+      {
+        "countryCode": "562",
+        "name": "النيجر",
+        "iso": "NE",
+        "searchString": "Niger,النيجر",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/0263d8159bfe5838c3d6.svg"
+      },
+      {
+        "countryCode": "566",
+        "name": "نيجيريا",
+        "iso": "NG",
+        "searchString": "Nigeria,نيجيريا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/d47dec565e171fc27dcf.svg"
+      },
+      {
+        "countryCode": "570",
+        "name": "نيوي",
+        "iso": "NU",
+        "searchString": "Niue,نيوي",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/fd539fac0065b0bf0e06.svg"
+      },
+      {
+        "countryCode": "574",
+        "name": "جزيرة نورفولك",
+        "iso": "NF",
+        "searchString": "Norfolk Island,جزيرة نورفولك",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/6cd772f8e4649219adb2.svg"
+      },
+      {
+        "countryCode": "408",
+        "name": "كوريا الشمالية ",
+        "iso": "KP",
+        "searchString": "North Korea,كوريا الشمالية ",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/b54f429d108512523ae1.svg"
+      },
+      {
+        "countryCode": "580",
+        "name": "جزر مريانا الشمالية",
+        "iso": "MP",
+        "searchString": "Northern Mariana Islands,جزر مريانا الشمالية",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/cff78be361c387e28e23.svg"
+      },
+      {
+        "countryCode": "578",
+        "name": "النرويج",
+        "iso": "NO",
+        "searchString": "Norway,النرويج",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/579fd60cf4974b8a905d.svg"
+      },
+      {
+        "countryCode": "512",
+        "name": "سلطنة عمان",
+        "iso": "OM",
+        "searchString": "Oman,سلطنة عمان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/a983662a2cb16dc38d64.svg"
+      },
+      {
+        "countryCode": "586",
+        "name": "باكستان",
+        "iso": "PK",
+        "searchString": "Pakistan,باكستان",
+        "popularNationality": 30,
+        "flag": "/qic-product-assets/00d4489c79f7189605c1.svg"
+      },
+      {
+        "countryCode": "585",
+        "name": "بالاو",
+        "iso": "PW",
+        "searchString": "Palau,بالاو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/64d5770490f70b1701e9.svg"
+      },
+      {
+        "countryCode": "999",
+        "name": "فلسطين",
+        "iso": "PS",
+        "searchString": "Palestine,فلسطين",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/534a743eb4cf9958b7c8.svg"
+      },
+      {
+        "countryCode": "590",
+        "name": "بنما",
+        "iso": "PA",
+        "searchString": "Panama,بنما",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/c0e75866651fe87f92b9.svg"
+      },
+      {
+        "countryCode": "598",
+        "name": "بابوا غينيا الجديدة",
+        "iso": "PG",
+        "searchString": "Papua New Guinea,بابوا غينيا الجديدة",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/9e0af2f74755052e335d.svg"
+      },
+      {
+        "countryCode": "600",
+        "name": "باراغواي",
+        "iso": "PY",
+        "searchString": "Paraguay,باراغواي",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/96fd8fc35e86b0041ea6.svg"
+      },
+      {
+        "countryCode": "604",
+        "name": "بيرو",
+        "iso": "PE",
+        "searchString": "Peru,بيرو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/2b25a59aa9fea96f9c18.svg"
+      },
+      {
+        "countryCode": "608",
+        "name": "الفلبين",
+        "iso": "PH",
+        "searchString": "Philippines,الفلبين",
+        "popularNationality": 40,
+        "flag": "/qic-product-assets/96076f2e5800ef172b75.svg"
+      },
+      {
+        "countryCode": "616",
+        "name": "بولندا",
+        "iso": "PL",
+        "searchString": "Poland,بولندا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/c6bd60083e34cfd4e477.svg"
+      },
+      {
+        "countryCode": "620",
+        "name": "البرتغال",
+        "iso": "PT",
+        "searchString": "Portugal,البرتغال",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/4677d67c160ce0b49841.svg"
+      },
+      {
+        "countryCode": "630",
+        "name": "بورتوريكو",
+        "iso": "PR",
+        "searchString": "Puerto Rico,بورتوريكو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/e3e4230de03fd9a33aca.svg"
+      },
+      {
+        "countryCode": "634",
+        "name": "قطر",
+        "iso": "QA",
+        "searchString": "Qatar,قطر",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/a77dffc9a4c7682e2a85.svg"
+      },
+      {
+        "countryCode": "642",
+        "name": "رومانيا",
+        "iso": "RO",
+        "searchString": "Romania,رومانيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/3a5bb1e3fb20791d78c2.svg"
+      },
+      {
+        "countryCode": "643",
+        "name": "روسيا",
+        "iso": "RU",
+        "searchString": "Russian Federation,روسيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/86c8786dfea67a437216.svg"
+      },
+      {
+        "countryCode": "646",
+        "name": "رواندا",
+        "iso": "RW",
+        "searchString": "Rwanda,رواندا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/e0f9622f7c9f18c28266.svg"
+      },
+      {
+        "countryCode": "652",
+        "name": "سانت بارثولوميو",
+        "iso": "BL",
+        "searchString": "Saint Barthélemy,سانت بارثولوميو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/7b2e1e3652172676990d.svg"
+      },
+      {
+        "countryCode": "654",
+        "name": "سانت هيلينا",
+        "iso": "SH",
+        "searchString": "Saint Helena,سانت هيلينا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/6f812a1bd03819275ab8.svg"
+      },
+      {
+        "countryCode": "659",
+        "name": "سانت كيتس ونيفيس",
+        "iso": "KN",
+        "searchString": "Saint Kitts and Nevis,سانت كيتس ونيفيس",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/ee36c71253a2425db27c.svg"
+      },
+      {
+        "countryCode": "662",
+        "name": "سانت لوسيا",
+        "iso": "LC",
+        "searchString": "Saint Lucia,سانت لوسيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/91b266aa25f65b55b6c0.svg"
+      },
+      {
+        "countryCode": "663",
+        "name": "سانت مارتن",
+        "iso": "MF",
+        "searchString": "Saint Martin,سانت مارتن",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/9a25846a6d0777e6a166.svg"
+      },
+      {
+        "countryCode": "666",
+        "name": "سان بيير وميكلون",
+        "iso": "PM",
+        "searchString": "Saint Pierre and Miquelon,سان بيير وميكلون",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/d588506fceb2f0d2e168.svg"
+      },
+      {
+        "countryCode": "670",
+        "name": "سانت فنسنت وجزر غرينادين",
+        "iso": "VC",
+        "searchString": "Saint Vincent and the Grenadines,سانت فنسنت وجزر غرينادين",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/2185d140d58e0d126817.svg"
+      },
+      {
+        "countryCode": "882",
+        "name": "ساموا",
+        "iso": "WS",
+        "searchString": "Samoa,ساموا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/b34d6130de1a2e7aca99.svg"
+      },
+      {
+        "countryCode": "674",
+        "name": "سان مارينو",
+        "iso": "SM",
+        "searchString": "San Marino,سان مارينو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/1fbd087d30a5473e14c6.svg"
+      },
+      {
+        "countryCode": "682",
+        "name": "المملكة العربية السعودية",
+        "iso": "SA",
+        "searchString": "Saudi Arabia,المملكة العربية السعودية",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/5a6b183fd376bd17176a.svg"
+      },
+      {
+        "countryCode": "686",
+        "name": "السنغال",
+        "iso": "SN",
+        "searchString": "Senegal,السنغال",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/3cbba9b2fb0920afa8bd.svg"
+      },
+      {
+        "countryCode": "688",
+        "name": "صربيا",
+        "iso": "RS",
+        "searchString": "Serbia,صربيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/82d464f3a062383a5d76.svg"
+      },
+      {
+        "countryCode": "690",
+        "name": "سيشيل",
+        "iso": "SC",
+        "searchString": "Seychelles,سيشيل",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/9e834de411acba255a5e.svg"
+      },
+      {
+        "countryCode": "694",
+        "name": "سيرا ليون",
+        "iso": "SL",
+        "searchString": "Sierra Leone,سيرا ليون",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/cd41757db986897cae39.svg"
+      },
+      {
+        "countryCode": "702",
+        "name": "سنغافورة",
+        "iso": "SG",
+        "searchString": "Singapore,سنغافورة",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/67b9cacdf6c3d66d2b8d.svg"
+      },
+      {
+        "countryCode": "703",
+        "name": "سلوفاكيا",
+        "iso": "SK",
+        "searchString": "Slovakia,سلوفاكيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/49997487523fffe8966b.svg"
+      },
+      {
+        "countryCode": "705",
+        "name": "سلوفينيا",
+        "iso": "SI",
+        "searchString": "Slovenia,سلوفينيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/63212f651d6126fe8650.svg"
+      },
+      {
+        "countryCode": "090",
+        "name": "جزر سليمان",
+        "iso": "SB",
+        "searchString": "Solomon Islands,جزر سليمان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/e887447ccb72c241f85f.svg"
+      },
+      {
+        "countryCode": "706",
+        "name": "الصومال",
+        "iso": "SO",
+        "searchString": "Somalia,الصومال",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/98b745d79be0c3c905cb.svg"
+      },
+      {
+        "countryCode": "710",
+        "name": "جنوب أفريقيا",
+        "iso": "ZA",
+        "searchString": "South Africa,جنوب أفريقيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/9934385aa658f47d9da1.svg"
+      },
+      {
+        "countryCode": "410",
+        "name": "كوريا الجنوبية",
+        "iso": "KR",
+        "searchString": "South Korea,كوريا الجنوبية",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/bd7811d300c303b0a32b.svg"
+      },
+      {
+        "countryCode": "728",
+        "name": "جنوب السودان",
+        "iso": "SS",
+        "searchString": "South Sudan,جنوب السودان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/5243914f16cfc62b45c9.svg"
+      },
+      {
+        "countryCode": "724",
+        "name": "إسبانيا",
+        "iso": "ES",
+        "searchString": "Spain,إسبانيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/07242501181268f5cfb4.svg"
+      },
+      {
+        "countryCode": "144",
+        "name": "سيريلانكا",
+        "iso": "LK",
+        "searchString": "Sri Lanka,سيريلانكا",
+        "popularNationality": 50,
+        "flag": "/qic-product-assets/78a8faacd498e3ed5d8f.svg"
+      },
+      {
+        "countryCode": "736",
+        "name": "السودان",
+        "iso": "SD",
+        "searchString": "Sudan,السودان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/261ceabc395dfdd224a6.svg"
+      },
+      {
+        "countryCode": "740",
+        "name": "سورينام",
+        "iso": "SR",
+        "searchString": "Suriname,سورينام",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/c6b62480eb5242f4f4ad.svg"
+      },
+      {
+        "countryCode": "744",
+        "name": "سفالبارد ويان ماين",
+        "iso": "SJ",
+        "searchString": "Svalbard and Jan Mayen,سفالبارد ويان ماين",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/c9403a405241f92ce4f8.svg"
+      },
+      {
+        "countryCode": "748",
+        "name": "سوازيلاند",
+        "iso": "SZ",
+        "searchString": "Swaziland,سوازيلاند",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/1356fc9ec01b79f1608e.svg"
+      },
+      {
+        "countryCode": "752",
+        "name": "السويد",
+        "iso": "SE",
+        "searchString": "Sweden,السويد",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/55dc5cab8d081ec2e38b.svg"
+      },
+      {
+        "countryCode": "756",
+        "name": "سويسرا",
+        "iso": "CH",
+        "searchString": "Switzerland,سويسرا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/f0945611eeaa7836df37.svg"
+      },
+      {
+        "countryCode": "760",
+        "name": "سوريا",
+        "iso": "SY",
+        "searchString": "Syria,سوريا",
+        "popularNationality": 60,
+        "flag": "/qic-product-assets/bb5a52012ac71cb82670.svg"
+      },
+      {
+        "countryCode": "901",
+        "name": "تايوان",
+        "iso": "TW",
+        "searchString": "Taiwan,تايوان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/a71878e8ae1150f48735.svg"
+      },
+      {
+        "countryCode": "762",
+        "name": "طاجيكستان",
+        "iso": "TJ",
+        "searchString": "Tajikistan,طاجيكستان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/931cd20612088528aa8c.svg"
+      },
+      {
+        "countryCode": "834",
+        "name": "تنزانيا",
+        "iso": "TZ",
+        "searchString": "Tanzania,تنزانيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/8cb0f494505c663924e1.svg"
+      },
+      {
+        "countryCode": "764",
+        "name": "تايلاند",
+        "iso": "TH",
+        "searchString": "Thailand,تايلاند",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/4db50caf9c567d9f483f.svg"
+      },
+      {
+        "countryCode": "626",
+        "name": "تيمور الشرقية",
+        "iso": "TL",
+        "searchString": "Timor-Leste,تيمور الشرقية",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/e393d3fb1e356bad824d.svg"
+      },
+      {
+        "countryCode": "768",
+        "name": "توغو",
+        "iso": "TG",
+        "searchString": "Togo,توغو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/0b58e394f06f5b0aa1e5.svg"
+      },
+      {
+        "countryCode": "772",
+        "name": "توكيلاو",
+        "iso": "TK",
+        "searchString": "Tokelau,توكيلاو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/df4bbe0768135a86289c.svg"
+      },
+      {
+        "countryCode": "776",
+        "name": "تونغا",
+        "iso": "TO",
+        "searchString": "Tonga,تونغا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/f6e47122daa4a4c65c3d.svg"
+      },
+      {
+        "countryCode": "780",
+        "name": "ترينداد وتوباغو",
+        "iso": "TT",
+        "searchString": "Trinidad and Tobago,ترينداد وتوباغو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/1997d7937614ca56d375.svg"
+      },
+      {
+        "countryCode": "788",
+        "name": "تونس",
+        "iso": "TN",
+        "searchString": "Tunisia,تونس",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/90b6d53878443fe521ee.svg"
+      },
+      {
+        "countryCode": "792",
+        "name": "تركيا",
+        "iso": "TR",
+        "searchString": "Turkey,تركيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/bfe77ad6b88ed0390ade.svg"
+      },
+      {
+        "countryCode": "795",
+        "name": "تركمانستان",
+        "iso": "TM",
+        "searchString": "Turkmenistan,تركمانستان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/8a140b4321301072e16a.svg"
+      },
+      {
+        "countryCode": "796",
+        "name": "جزر توركس وكايكوس",
+        "iso": "TC",
+        "searchString": "Turks and Caicos Islands,جزر توركس وكايكوس",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/e2653743b5323c283367.svg"
+      },
+      {
+        "countryCode": "798",
+        "name": "توفالو",
+        "iso": "TV",
+        "searchString": "Tuvalu,توفالو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/45e8070f24685143e653.svg"
+      },
+      {
+        "countryCode": "850",
+        "name": "جزر فيرجن الأمريكية",
+        "iso": "VI",
+        "searchString": "US Virgin Islands,جزر فيرجن الأمريكية",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/968d30e864925a7d8751.svg"
+      },
+      {
+        "countryCode": "800",
+        "name": "أوغندا",
+        "iso": "UG",
+        "searchString": "Uganda,أوغندا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/7ecbaac09d89b6aac946.svg"
+      },
+      {
+        "countryCode": "804",
+        "name": "أوكرانيا",
+        "iso": "UA",
+        "searchString": "Ukraine,أوكرانيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/c2deb53d9400a7f91cc8.svg"
+      },
+      {
+        "countryCode": "784",
+        "name": "الإمارات العربية المتحدة",
+        "iso": "AE",
+        "searchString": "United Arab Emirates, UAE,الإمارات العربية المتحدة",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/6ab98f42f5d5c6887045.svg"
+      },
+      {
+        "countryCode": "826",
+        "name": "المملكة المتحدة",
+        "iso": "UK",
+        "searchString": "United Kingdom,UK,المملكة المتحدة",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/19bd9115d4a473977104.svg"
+      },
+      {
+        "countryCode": "840",
+        "name": "الولايات المتحدة الأمريكية",
+        "iso": "US",
+        "searchString": "United States of America,USA,الولايات المتحدة الأمريكية",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/a3f0a1be81004dc967db.svg"
+      },
+      {
+        "countryCode": "858",
+        "name": "الأوروغواي",
+        "iso": "UY",
+        "searchString": "Uruguay,الأوروغواي",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/a1fedc8403a152d9ba7a.svg"
+      },
+      {
+        "countryCode": "860",
+        "name": "أوزبكستان",
+        "iso": "UZ",
+        "searchString": "Uzbekistan,أوزبكستان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/6e5e590f4691aeb59f77.svg"
+      },
+      {
+        "countryCode": "548",
+        "name": "فانواتو",
+        "iso": "VU",
+        "searchString": "Vanuatu,فانواتو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/ec720f887d59d4c7cbc1.svg"
+      },
+      {
+        "countryCode": "336",
+        "name": "الفاتيكان",
+        "iso": "VA",
+        "searchString": "Vatican City,الفاتيكان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/3e3a4a0e608a421683c3.svg"
+      },
+      {
+        "countryCode": "862",
+        "name": "فنزويلا",
+        "iso": "VE",
+        "searchString": "Venezuela,فنزويلا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/cfc4aa554081aa13b54c.svg"
+      },
+      {
+        "countryCode": "704",
+        "name": "فيتنام",
+        "iso": "VN",
+        "searchString": "Vietnam,فيتنام",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/eb9405642d43ee529123.svg"
+      },
+      {
+        "countryCode": "876",
+        "name": "واليس وفوتونا",
+        "iso": "WF",
+        "searchString": "Wallis and Futuna,واليس وفوتونا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/f3eb141a3cce79608eb0.svg"
+      },
+      {
+        "countryCode": "732",
+        "name": "الصحراء الغربية",
+        "iso": "EH",
+        "searchString": "Western Sahara,الصحراء الغربية",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/04dcf66ddbf25b2cc121.svg"
+      },
+      {
+        "countryCode": "886",
+        "name": "اليمن",
+        "iso": "YE",
+        "searchString": "Yemen,اليمن",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/25d4610df10175dcd629.svg"
+      },
+      {
+        "countryCode": "894",
+        "name": "زامبيا",
+        "iso": "ZM",
+        "searchString": "Zambia,زامبيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/bb8166cd6953ce6ee328.svg"
+      },
+      {
+        "countryCode": "716",
+        "name": "زيمبابوي",
+        "iso": "ZW",
+        "searchString": "Zimbabwe,زيمبابوي",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/565af028b9bae2080eab.svg"
+      }
+    ],
+    "en": [
+      {
+        "countryCode": "004",
+        "name": "Afghanistan",
+        "iso": "AF",
+        "searchString": "Afghanistan,أفغانستان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/795b7c1120fdde793378.svg"
+      },
+      {
+        "countryCode": "008",
+        "name": "Albania",
+        "iso": "AL",
+        "searchString": "Albania,ألبانيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/a436e92d434c99fec9e8.svg"
+      },
+      {
+        "countryCode": "012",
+        "name": "Algeria",
+        "iso": "DZ",
+        "searchString": "Algeria,الجزائر",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/0cb6605b4edfe9f5ac1b.svg"
+      },
+      {
+        "countryCode": "016",
+        "name": "American Samoa",
+        "iso": "AS",
+        "searchString": "American Samoa,ساموا الأمريكية",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/ae7107daa36194916496.svg"
+      },
+      {
+        "countryCode": "020",
+        "name": "Andorra",
+        "iso": "AD",
+        "searchString": "Andorra,أندورا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/ffa24af1aedc14c5423f.svg"
+      },
+      {
+        "countryCode": "024",
+        "name": "Angola",
+        "iso": "AO",
+        "searchString": "Angola,أنغولا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/f1377c9020eb16b857e9.svg"
+      },
+      {
+        "countryCode": "660",
+        "name": "Anguilla",
+        "iso": "AI",
+        "searchString": "Anguilla,أنغيلا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/4ea0e49850bb08a53be9.svg"
+      },
+      {
+        "countryCode": "028",
+        "name": "Antigua and Barbuda",
+        "iso": "AG",
+        "searchString": "Antigua and Barbuda,أنتيغوا وبربودا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/9fb58546517846632c00.svg"
+      },
+      {
+        "countryCode": "032",
+        "name": "Argentina",
+        "iso": "AR",
+        "searchString": "Argentina,الأرجنتين",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/ac55511526d7516841e9.svg"
+      },
+      {
+        "countryCode": "051",
+        "name": "Armenia",
+        "iso": "AM",
+        "searchString": "Armenia,أرمينيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/b46313a550e02bd220bd.svg"
+      },
+      {
+        "countryCode": "533",
+        "name": "Aruba",
+        "iso": "AW",
+        "searchString": "Aruba,جزيرة أروبا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/5d64a8624e0d5c25beb0.svg"
+      },
+      {
+        "countryCode": "036",
+        "name": "Australia",
+        "iso": "AU",
+        "searchString": "Australia,أستراليا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/11c83ace2a145623bf14.svg"
+      },
+      {
+        "countryCode": "040",
+        "name": "Austria",
+        "iso": "AT",
+        "searchString": "Austria,النمسا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/91b8a7d79ca9bff99c41.svg"
+      },
+      {
+        "countryCode": "031",
+        "name": "Azerbaijan",
+        "iso": "AZ",
+        "searchString": "Azerbaijan,أذربيجان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/5cb552f6a3ab6cd606d9.svg"
+      },
+      {
+        "countryCode": "044",
+        "name": "Bahamas",
+        "iso": "BS",
+        "searchString": "Bahamas,البهاماس",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/201581883efb3f365765.svg"
+      },
+      {
+        "countryCode": "048",
+        "name": "Bahrain",
+        "iso": "BH",
+        "searchString": "Bahrain,البحرين",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/689defae51c5e30b971a.svg"
+      },
+      {
+        "countryCode": "050",
+        "name": "Bangladesh",
+        "iso": "BD",
+        "searchString": "Bangladesh,بنغلاديش",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/19fafd290b0bc4c7d9b2.svg"
+      },
+      {
+        "countryCode": "052",
+        "name": "Barbados",
+        "iso": "BB",
+        "searchString": "Barbados,بربادوس",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/a101d5a13ce4c2e7702d.svg"
+      },
+      {
+        "countryCode": "112",
+        "name": "Belarus",
+        "iso": "BY",
+        "searchString": "Belarus,بيلاروسيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/52574e72abbd23bd1069.svg"
+      },
+      {
+        "countryCode": "056",
+        "name": "Belgium",
+        "iso": "BE",
+        "searchString": "Belgium,بلجيكا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/cce2f4858e4857f60c5d.svg"
+      },
+      {
+        "countryCode": "084",
+        "name": "Belize",
+        "iso": "BZ",
+        "searchString": "Belize,بليز",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/f8b97e8a5d985a12c244.svg"
+      },
+      {
+        "countryCode": "204",
+        "name": "Benin",
+        "iso": "BJ",
+        "searchString": "Benin,بنين",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/fa6d9448deca977264c0.svg"
+      },
+      {
+        "countryCode": "060",
+        "name": "Bermuda",
+        "iso": "BM",
+        "searchString": "Bermuda,برمودا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/70093294a46ff28fcb57.svg"
+      },
+      {
+        "countryCode": "064",
+        "name": "Bhutan",
+        "iso": "BT",
+        "searchString": "Bhutan,بوتان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/00660983feea5501b457.svg"
+      },
+      {
+        "countryCode": "068",
+        "name": "Bolivia",
+        "iso": "BO",
+        "searchString": "Bolivia,بوليفيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/ea6de44229a05c6fae8c.svg"
+      },
+      {
+        "countryCode": "544",
+        "name": "Bosnia and Herzegovina",
+        "iso": "BA",
+        "searchString": "Bosnia and Herzegovina,البوسنة والهرسك",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/b19596001b09e046efdf.svg"
+      },
+      {
+        "countryCode": "072",
+        "name": "Botswana",
+        "iso": "BW",
+        "searchString": "Botswana,بوتسوانا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/5d7da7bc97c6f45a6e3b.svg"
+      },
+      {
+        "countryCode": "076",
+        "name": "Brazil",
+        "iso": "BR",
+        "searchString": "Brazil,البرازيل",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/8f8cab973f14580ca51c.svg"
+      },
+      {
+        "countryCode": "086",
+        "name": "British Indian Ocean Territory",
+        "iso": "IO",
+        "searchString": "British Indian Ocean Territory,إقليم المحيط الهندي البريطاني",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/ec01072bf73553fe2fbb.svg"
+      },
+      {
+        "countryCode": "092",
+        "name": "British Virgin Islands",
+        "iso": "VG",
+        "searchString": "British Virgin Islands,جزر العذراء البريطانية",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/9b37adede5051f415b80.svg"
+      },
+      {
+        "countryCode": "096",
+        "name": "Brunei",
+        "iso": "BN",
+        "searchString": "Brunei,بروناي",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/fcfe53328179e3c8930b.svg"
+      },
+      {
+        "countryCode": "100",
+        "name": "Bulgaria",
+        "iso": "BG",
+        "searchString": "Bulgaria,بلغاريا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/222cbd81931f661f270f.svg"
+      },
+      {
+        "countryCode": "854",
+        "name": "Burkina Faso",
+        "iso": "BF",
+        "searchString": "Burkina Faso,بوركينا فاسو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/e5ba2a7e4b76ac94002d.svg"
+      },
+      {
+        "countryCode": "108",
+        "name": "Burundi",
+        "iso": "BI",
+        "searchString": "Burundi,بوروندي",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/d1d91ad51ff4c85bd738.svg"
+      },
+      {
+        "countryCode": "116",
+        "name": "Cambodia",
+        "iso": "KH",
+        "searchString": "Cambodia,كمبوديا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/39dc9d193715315fb4ef.svg"
+      },
+      {
+        "countryCode": "120",
+        "name": "Cameroon",
+        "iso": "CM",
+        "searchString": "Cameroon,الكاميرون",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/c5c2c947118021437a8a.svg"
+      },
+      {
+        "countryCode": "124",
+        "name": "Canada",
+        "iso": "CA",
+        "searchString": "Canada,كندا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/4fc72585e583ae19bd9e.svg"
+      },
+      {
+        "countryCode": "132",
+        "name": "Cape Verde",
+        "iso": "CV",
+        "searchString": "Cape Verde,الرأس الأخضر",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/38cf33de079c2f264475.svg"
+      },
+      {
+        "countryCode": "136",
+        "name": "Cayman Islands",
+        "iso": "KY",
+        "searchString": "Cayman Islands,جزر كايمان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/4b6d0700540de3c36ad8.svg"
+      },
+      {
+        "countryCode": "140",
+        "name": "Central African Republic",
+        "iso": "CF",
+        "searchString": "Central African Republic,افريقيا الوسطى",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/688932db56903f578539.svg"
+      },
+      {
+        "countryCode": "148",
+        "name": "Chad",
+        "iso": "TD",
+        "searchString": "Chad,تشاد",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/4f84c3141f4b3fc4eebc.svg"
+      },
+      {
+        "countryCode": "152",
+        "name": "Chile",
+        "iso": "CL",
+        "searchString": "Chile,تشيلي",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/f622a218865f2bc8c985.svg"
+      },
+      {
+        "countryCode": "156",
+        "name": "China",
+        "iso": "CN",
+        "searchString": "China,الصين",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/813bf9c98e98ca033a60.svg"
+      },
+      {
+        "countryCode": "162",
+        "name": "Christmas Island",
+        "iso": "CX",
+        "searchString": "Christmas Island,جزيرة كريسماس",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/a1cf369ce85af45cbdf3.svg"
+      },
+      {
+        "countryCode": "166",
+        "name": "Cocos (Keeling) Islands",
+        "iso": "CC",
+        "searchString": "Cocos (Keeling) Islands,جزر كوكوس (كيلينغ)",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/3ffaa2785ac3fed7def2.svg"
+      },
+      {
+        "countryCode": "170",
+        "name": "Colombia",
+        "iso": "CO",
+        "searchString": "Colombia,كولومبيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/5ab15332cb2c32b78ea7.svg"
+      },
+      {
+        "countryCode": "174",
+        "name": "Comoros",
+        "iso": "KM",
+        "searchString": "Comoros,جزر القمر",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/fd657c82530990860871.svg"
+      },
+      {
+        "countryCode": "180",
+        "name": "Democratic Republic of Congo",
+        "iso": "CD",
+        "searchString": "Democratic Republic of Congo,الكونغو الديمقراطية",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/f3913aa78caf2655724d.svg"
+      },
+      {
+        "countryCode": "178",
+        "name": "Congo Brazzaville",
+        "iso": "CG",
+        "searchString": "Congo Brazzaville,الكونغو برازافيل",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/fd9e6f075a747dd37b40.svg"
+      },
+      {
+        "countryCode": "184",
+        "name": "Cook Islands",
+        "iso": "CK",
+        "searchString": "Cook Islands,جزر كوك",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/85799c29fbc09d5a3ae3.svg"
+      },
+      {
+        "countryCode": "188",
+        "name": "Costa Rica",
+        "iso": "CR",
+        "searchString": "Costa Rica,كوستا ريكا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/553ef8f619f1c403822e.svg"
+      },
+      {
+        "countryCode": "384",
+        "name": "Ivory Coast",
+        "iso": "CI",
+        "searchString": "Ivory Coast,كوت ديفوار",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/219946c6afd724f6419e.svg"
+      },
+      {
+        "countryCode": "191",
+        "name": "Croatia",
+        "iso": "HR",
+        "searchString": "Croatia,كرواتيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/bb7686af5a3bdd021c62.svg"
+      },
+      {
+        "countryCode": "192",
+        "name": "Cuba",
+        "iso": "CU",
+        "searchString": "Cuba,كوبا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/3086e73d785c36a42380.svg"
+      },
+      {
+        "countryCode": "531",
+        "name": "Curacao",
+        "iso": "CW",
+        "searchString": "Curacao,كوراساو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/f9f97eb831128468d518.svg"
+      },
+      {
+        "countryCode": "196",
+        "name": "Cyprus",
+        "iso": "CY",
+        "searchString": "Cyprus,قبرص",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/1884e3ad943f2a9bf954.svg"
+      },
+      {
+        "countryCode": "200",
+        "name": "Czech Republic",
+        "iso": "CZ",
+        "searchString": "Czech Republic,التشيك",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/092ad009e8425a90b4eb.svg"
+      },
+      {
+        "countryCode": "208",
+        "name": "Denmark",
+        "iso": "DK",
+        "searchString": "Denmark,الدنمارك",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/71ee3c281b1eef2364e5.svg"
+      },
+      {
+        "countryCode": "262",
+        "name": "Djibouti",
+        "iso": "DJ",
+        "searchString": "Djibouti,جيبوتي",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/595e20195552824f7a6e.svg"
+      },
+      {
+        "countryCode": "212",
+        "name": "Dominica",
+        "iso": "DM",
+        "searchString": "Dominica,دومينيكا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/27ccc43f6afe2e0baa56.svg"
+      },
+      {
+        "countryCode": "214",
+        "name": "Dominican Republic",
+        "iso": "DO",
+        "searchString": "Dominican Republic,جمهورية الدومينيكان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/042f173411e2125fd858.svg"
+      },
+      {
+        "countryCode": "218",
+        "name": "Ecuador",
+        "iso": "EC",
+        "searchString": "Ecuador,الإكوادور",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/29a7818f958159e42c64.svg"
+      },
+      {
+        "countryCode": "818",
+        "name": "Egypt",
+        "iso": "EG",
+        "searchString": "Egypt,مصر",
+        "popularNationality": 20,
+        "flag": "/qic-product-assets/b799ede48cb6251a69c4.svg"
+      },
+      {
+        "countryCode": "222",
+        "name": "El Salvador",
+        "iso": "SV",
+        "searchString": "El Salvador,السلفادور",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/e753a026296b397a7232.svg"
+      },
+      {
+        "countryCode": "226",
+        "name": "Equatorial Guinea",
+        "iso": "GQ",
+        "searchString": "Equatorial Guinea,غينيا الإستوائية",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/14a7709b07020956f9c2.svg"
+      },
+      {
+        "countryCode": "080",
+        "name": "Eritrea",
+        "iso": "ER",
+        "searchString": "Eritrea,إريتريا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/ba2e5e35c8f4fca7b66a.svg"
+      },
+      {
+        "countryCode": "233",
+        "name": "Estonia",
+        "iso": "EE",
+        "searchString": "Estonia,إستونيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/5aa5a2bfeeb0ace593f4.svg"
+      },
+      {
+        "countryCode": "230",
+        "name": "Ethiopia",
+        "iso": "ET",
+        "searchString": "Ethiopia,أثيوبيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/c5c13bb4f89b791fa37a.svg"
+      },
+      {
+        "countryCode": "238",
+        "name": "Falkland Islands",
+        "iso": "FK",
+        "searchString": "Falkland Islands,جزر فوكلاند",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/c3a335603604642a804a.svg"
+      },
+      {
+        "countryCode": "234",
+        "name": "Faroe Islands",
+        "iso": "FO",
+        "searchString": "Faroe Islands,جزر فارو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/2ee408378949938915b1.svg"
+      },
+      {
+        "countryCode": "242",
+        "name": "Fiji",
+        "iso": "FJ",
+        "searchString": "Fiji,فيجي",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/43ae57812689424f4cde.svg"
+      },
+      {
+        "countryCode": "246",
+        "name": "Finland",
+        "iso": "FI",
+        "searchString": "Finland,فنلندا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/7f826581c39390cccc9e.svg"
+      },
+      {
+        "countryCode": "250",
+        "name": "France",
+        "iso": "FR",
+        "searchString": "France,فرنسا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/c41842bcb4cfd3a7da93.svg"
+      },
+      {
+        "countryCode": "254",
+        "name": "French Guiana",
+        "iso": "GF",
+        "searchString": "French Guiana,غيانا الفرنسية",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/3f965422cb0f478beefc.svg"
+      },
+      {
+        "countryCode": "258",
+        "name": "French Polynesia",
+        "iso": "PF",
+        "searchString": "French Polynesia,بولينيزيا الفرنسية",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/2b378711ab02f3c5ddef.svg"
+      },
+      {
+        "countryCode": "266",
+        "name": "Gabon",
+        "iso": "GA",
+        "searchString": "Gabon,الغابون",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/fad8ef792409e97d1b47.svg"
+      },
+      {
+        "countryCode": "270",
+        "name": "Gambia",
+        "iso": "GM",
+        "searchString": "Gambia,غامبيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/f161b423a4af659684f6.svg"
+      },
+      {
+        "countryCode": "268",
+        "name": "Georgia",
+        "iso": "GE",
+        "searchString": "Georgia,جورجيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/739fff60f44b7399e219.svg"
+      },
+      {
+        "countryCode": "280",
+        "name": "Germany",
+        "iso": "DE",
+        "searchString": "Germany,ألمانيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/a4bbe37c431e591f9061.svg"
+      },
+      {
+        "countryCode": "288",
+        "name": "Ghana",
+        "iso": "GH",
+        "searchString": "Ghana,غانا,Accra",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/bfe9a4b0af49453eac07.svg"
+      },
+      {
+        "countryCode": "292",
+        "name": "Gibraltar",
+        "iso": "GI",
+        "searchString": "جبل طارق,Gibraltar",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/91f8dea2c652f520dd6a.svg"
+      },
+      {
+        "countryCode": "300",
+        "name": "Greece",
+        "iso": "GR",
+        "searchString": "Greece,اليونان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/3f581211f66b6a8c9479.svg"
+      },
+      {
+        "countryCode": "304",
+        "name": "Greenland",
+        "iso": "GL",
+        "searchString": "Greenland,غرينلاند",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/12705ffa9e980e25ab73.svg"
+      },
+      {
+        "countryCode": "308",
+        "name": "Grenada",
+        "iso": "GD",
+        "searchString": "Grenada,غرينادا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/5ad76a3962f7c043a79f.svg"
+      },
+      {
+        "countryCode": "312",
+        "name": "Guadeloupe",
+        "iso": "GP",
+        "searchString": "Guadeloupe,جوادلوبي",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/410f99ae252a7595044e.svg"
+      },
+      {
+        "countryCode": "316",
+        "name": "Guam",
+        "iso": "GU",
+        "searchString": "Guam,غوام",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/6c7afb584b12864d48e3.svg"
+      },
+      {
+        "countryCode": "320",
+        "name": "Guatemala",
+        "iso": "GT",
+        "searchString": "Guatemala,غواتيمالا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/419432c34db62095d73c.svg"
+      },
+      {
+        "countryCode": "831",
+        "name": "Guernsey",
+        "iso": "GG",
+        "searchString": "Guernsey,غيرنسي",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/d4c74ed6a97dbbac07e7.svg"
+      },
+      {
+        "countryCode": "324",
+        "name": "Guinea",
+        "iso": "GN",
+        "searchString": "Guinea,غينيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/eb989a7416dce5197b2a.svg"
+      },
+      {
+        "countryCode": "624",
+        "name": "Guinea-Bissau",
+        "iso": "GW",
+        "searchString": "Guinea-Bissau,غينيا بيساو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/d1e72a07473aa8f5ffc9.svg"
+      },
+      {
+        "countryCode": "328",
+        "name": "Guyana",
+        "iso": "GY",
+        "searchString": "Guyana,غوايانا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/1ef97dabcfc04d8a0e85.svg"
+      },
+      {
+        "countryCode": "332",
+        "name": "Haiti",
+        "iso": "HT",
+        "searchString": "Haiti,هايتي",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/df0b6c85ecc4f43e1f6d.svg"
+      },
+      {
+        "countryCode": "340",
+        "name": "Honduras",
+        "iso": "HN",
+        "searchString": "Honduras,هندوراس",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/2dd42ef3b02c0145649f.svg"
+      },
+      {
+        "countryCode": "344",
+        "name": "Hong Kong",
+        "iso": "HK",
+        "searchString": "Hong Kong,هونج كونج",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/fbbc490cbffb13f15bdc.svg"
+      },
+      {
+        "countryCode": "348",
+        "name": "Hungary",
+        "iso": "HU",
+        "searchString": "Hungary,هنغاريا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/05d03f686ccf112d1e11.svg"
+      },
+      {
+        "countryCode": "352",
+        "name": "Iceland",
+        "iso": "IS",
+        "searchString": "Iceland,أيسلندا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/5a95497618ead5249811.svg"
+      },
+      {
+        "countryCode": "356",
+        "name": "India",
+        "iso": "IN",
+        "searchString": "India,الهند",
+        "popularNationality": 10,
+        "flag": "/qic-product-assets/1747e604c4d906634474.svg"
+      },
+      {
+        "countryCode": "360",
+        "name": "Indonesia",
+        "iso": "ID",
+        "searchString": "Indonesia,إندونيسيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/9a08f3b0eebcbc058f58.svg"
+      },
+      {
+        "countryCode": "364",
+        "name": "Iran",
+        "iso": "IR",
+        "searchString": "Iran,إيران ",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/8bce55d5a0c06c709ad5.svg"
+      },
+      {
+        "countryCode": "368",
+        "name": "Iraq",
+        "iso": "IQ",
+        "searchString": "Iraq,العراق",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/77c6cb8f35104b7f2311.svg"
+      },
+      {
+        "countryCode": "372",
+        "name": "Ireland",
+        "iso": "IE",
+        "searchString": "Ireland,أيرلندا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/9eb14c656447c5cd1960.svg"
+      },
+      {
+        "countryCode": "833",
+        "name": "Isle of Man",
+        "iso": "IM",
+        "searchString": "Isle of Man,جزيرة مان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/f598077f1afe4d25685a.svg"
+      },
+      {
+        "countryCode": "380",
+        "name": "Italy",
+        "iso": "IT",
+        "searchString": "Italy,إيطاليا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/f84a3359ff6a5a06a05f.svg"
+      },
+      {
+        "countryCode": "388",
+        "name": "Jamaica",
+        "iso": "JM",
+        "searchString": "Jamaica,جامايكا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/50762df0a253e2b2634c.svg"
+      },
+      {
+        "countryCode": "392",
+        "name": "Japan",
+        "iso": "JP",
+        "searchString": "Japan,اليابان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/948b4bc272f66e841c8e.svg"
+      },
+      {
+        "countryCode": "832",
+        "name": "Jersey",
+        "iso": "JE",
+        "searchString": "Jersey,جيرسي",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/2b00f850234a9c62c8c4.svg"
+      },
+      {
+        "countryCode": "400",
+        "name": "Jordan",
+        "iso": "JO",
+        "searchString": "Jordan,الأردن",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/258ac7e3dc25e75416d4.svg"
+      },
+      {
+        "countryCode": "398",
+        "name": "Kazakhstan",
+        "iso": "KZ",
+        "searchString": "Kazakhstan,كازاخستان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/da44c7bcb69901bb021f.svg"
+      },
+      {
+        "countryCode": "404",
+        "name": "Kenya",
+        "iso": "KE",
+        "searchString": "Kenya,كينيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/d15e85417bd3be72caaa.svg"
+      },
+      {
+        "countryCode": "296",
+        "name": "Kiribati",
+        "iso": "KI",
+        "searchString": "Kiribati,كيريباتي",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/5c9305b42eee88d56373.svg"
+      },
+      {
+        "countryCode": "991",
+        "name": "Republic of Kosovo",
+        "iso": "XK",
+        "searchString": "Republic of Kosovo,كوسوفو ",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/3e9f94f1bff500924b6a.svg"
+      },
+      {
+        "countryCode": "414",
+        "name": "Kuwait",
+        "iso": "KW",
+        "searchString": "Kuwait,الكويت",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/3702821e87a8093af282.svg"
+      },
+      {
+        "countryCode": "417",
+        "name": "Kyrgyzstan",
+        "iso": "KG",
+        "searchString": "Kyrgyzstan,قرغيزستان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/aaacee46c82b48c11b7e.svg"
+      },
+      {
+        "countryCode": "418",
+        "name": "Laos",
+        "iso": "LA",
+        "searchString": "Laos,لاوس",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/0cba0d10d4d26d8b2fb7.svg"
+      },
+      {
+        "countryCode": "428",
+        "name": "Latvia",
+        "iso": "LV",
+        "searchString": "Latvia,لاتفيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/623ed491fb950730415b.svg"
+      },
+      {
+        "countryCode": "422",
+        "name": "Lebanon",
+        "iso": "LB",
+        "searchString": "Lebanon,لبنان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/cc56abd8d514f4f9060a.svg"
+      },
+      {
+        "countryCode": "426",
+        "name": "Lesotho",
+        "iso": "LS",
+        "searchString": "Lesotho,ليسوتو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/d94e3c4adc03aecfb178.svg"
+      },
+      {
+        "countryCode": "430",
+        "name": "Liberia",
+        "iso": "LR",
+        "searchString": "Liberia,ليبيريا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/627bae586cb6e8856a5c.svg"
+      },
+      {
+        "countryCode": "434",
+        "name": "Libya",
+        "iso": "LY",
+        "searchString": "Libya,ليبيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/402b2a28d28cbe35894b.svg"
+      },
+      {
+        "countryCode": "438",
+        "name": "Liechtenstein",
+        "iso": "LI",
+        "searchString": "Liechtenstein,ليختنشتاين",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/e8aed433fd1b41d8e6d4.svg"
+      },
+      {
+        "countryCode": "440",
+        "name": "Lithuania",
+        "iso": "LT",
+        "searchString": "Lithuania,ليتوانيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/149ca073cf614bb4bb19.svg"
+      },
+      {
+        "countryCode": "442",
+        "name": "Luxembourg",
+        "iso": "LU",
+        "searchString": "Luxembourg,لوكسمبورغ",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/d815ec87e600d925b115.svg"
+      },
+      {
+        "countryCode": "446",
+        "name": "Macau",
+        "iso": "MO",
+        "searchString": "Macau,ماكاو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/034aa1899f304a41c068.svg"
+      },
+      {
+        "countryCode": "807",
+        "name": "Macedonia",
+        "iso": "MK",
+        "searchString": "Macedonia,مقدونيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/0685241c5c9561cc8f84.svg"
+      },
+      {
+        "countryCode": "450",
+        "name": "Madagascar",
+        "iso": "MG",
+        "searchString": "Madagascar,مدغشقر",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/5daf68fb3086a668751b.svg"
+      },
+      {
+        "countryCode": "454",
+        "name": "Malawi",
+        "iso": "MW",
+        "searchString": "Malawi,ملاوي",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/46abfdd8bdd7d16b2e44.svg"
+      },
+      {
+        "countryCode": "458",
+        "name": "Malaysia",
+        "iso": "MY",
+        "searchString": "Malaysia,ماليزيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/a934180fca7c13320ab7.svg"
+      },
+      {
+        "countryCode": "462",
+        "name": "Maldives",
+        "iso": "MV",
+        "searchString": "Maldives,جزر المالديف",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/ab3afaf7616206b8ec90.svg"
+      },
+      {
+        "countryCode": "466",
+        "name": "Mali",
+        "iso": "ML",
+        "searchString": "Mali,مالي",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/b120e53fb8b11e421a69.svg"
+      },
+      {
+        "countryCode": "470",
+        "name": "Malta",
+        "iso": "MT",
+        "searchString": "Malta,مالطا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/5fb6ffc7f23f82d4bc7a.svg"
+      },
+      {
+        "countryCode": "584",
+        "name": "Marshall Islands",
+        "iso": "MH",
+        "searchString": "Marshall Islands,جزر مارشال",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/3c7e7d2bb01af732460c.svg"
+      },
+      {
+        "countryCode": "474",
+        "name": "Martinique",
+        "iso": "MQ",
+        "searchString": "Martinique,مارتينيك",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/f17fa99abeee13e86539.svg"
+      },
+      {
+        "countryCode": "478",
+        "name": "Mauritania",
+        "iso": "MR",
+        "searchString": "Mauritania,موريتانيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/abe515b6c25d41d9a9c7.svg"
+      },
+      {
+        "countryCode": "480",
+        "name": "Mauritius",
+        "iso": "MU",
+        "searchString": "Mauritius,موريشيوس",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/2ad32c585a2e1d6d0a2b.svg"
+      },
+      {
+        "countryCode": "175",
+        "name": "Mayotte",
+        "iso": "YT",
+        "searchString": "Mayotte,مايوت",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/f60ea4bda70b9f8d4d58.svg"
+      },
+      {
+        "countryCode": "484",
+        "name": "Mexico",
+        "iso": "MX",
+        "searchString": "Mexico,المكسيك",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/faa5752306f20e03b054.svg"
+      },
+      {
+        "countryCode": "583",
+        "name": "Micronesia",
+        "iso": "FM",
+        "searchString": "Micronesia,ميكرونيزيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/c843710fcbff2b118acc.svg"
+      },
+      {
+        "countryCode": "498",
+        "name": "Moldova",
+        "iso": "MD",
+        "searchString": "Moldova,مولدوفا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/73d616613e75cc562029.svg"
+      },
+      {
+        "countryCode": "492",
+        "name": "Monaco",
+        "iso": "MC",
+        "searchString": "Monaco,موناكو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/f5b07b16e9aac445a546.svg"
+      },
+      {
+        "countryCode": "496",
+        "name": "Mongolia",
+        "iso": "MN",
+        "searchString": "Mongolia,منغوليا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/a6d9d5b229de185f9c80.svg"
+      },
+      {
+        "countryCode": "499",
+        "name": "Montenegro",
+        "iso": "ME",
+        "searchString": "Montenegro,الجبل الأسود",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/863c81248af9e5a98168.svg"
+      },
+      {
+        "countryCode": "500",
+        "name": "Montserrat",
+        "iso": "MS",
+        "searchString": "Montserrat,مونتسيرات",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/fd889f889cb454fd479d.svg"
+      },
+      {
+        "countryCode": "504",
+        "name": "Morocco",
+        "iso": "MA",
+        "searchString": "Morocco,المغرب",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/4fd89ab238527388b161.svg"
+      },
+      {
+        "countryCode": "508",
+        "name": "Mozambique",
+        "iso": "MZ",
+        "searchString": "Mozambique,موزمبيق",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/04011853d27805377feb.svg"
+      },
+      {
+        "countryCode": "104",
+        "name": "Myanmar",
+        "iso": "MM",
+        "searchString": "Myanmar,ميانمار",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/ed25dda5bb5e388b354e.svg"
+      },
+      {
+        "countryCode": "516",
+        "name": "Namibia",
+        "iso": "NA",
+        "searchString": "Namibia,ناميبيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/b53e27ef9d6f5d57542a.svg"
+      },
+      {
+        "countryCode": "520",
+        "name": "Nauru",
+        "iso": "NR",
+        "searchString": "Nauru,ناورو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/5905362e6f863488511e.svg"
+      },
+      {
+        "countryCode": "524",
+        "name": "Nepal",
+        "iso": "NP",
+        "searchString": "Nepal,نيبال",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/77a13ef8e4a49b72b7fe.svg"
+      },
+      {
+        "countryCode": "528",
+        "name": "Netherlands",
+        "iso": "NL",
+        "searchString": "Netherlands,هولندا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/63327f6d6d9c148d26c6.svg"
+      },
+      {
+        "countryCode": "540",
+        "name": "New Caledonia",
+        "iso": "NC",
+        "searchString": "New Caledonia,كاليدونيا الجديدة",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/81cdc08af9dc25e56639.svg"
+      },
+      {
+        "countryCode": "554",
+        "name": "New Zealand",
+        "iso": "NZ",
+        "searchString": "New Zealand,نيوزيلاندا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/fab4869c964be0a36b5c.svg"
+      },
+      {
+        "countryCode": "558",
+        "name": "Nicaragua",
+        "iso": "NI",
+        "searchString": "Nicaragua,نيكاراغوا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/bc588cf5dcba1a7af967.svg"
+      },
+      {
+        "countryCode": "562",
+        "name": "Niger",
+        "iso": "NE",
+        "searchString": "Niger,النيجر",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/0263d8159bfe5838c3d6.svg"
+      },
+      {
+        "countryCode": "566",
+        "name": "Nigeria",
+        "iso": "NG",
+        "searchString": "Nigeria,نيجيريا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/d47dec565e171fc27dcf.svg"
+      },
+      {
+        "countryCode": "570",
+        "name": "Niue",
+        "iso": "NU",
+        "searchString": "Niue,نيوي",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/fd539fac0065b0bf0e06.svg"
+      },
+      {
+        "countryCode": "574",
+        "name": "Norfolk Island",
+        "iso": "NF",
+        "searchString": "Norfolk Island,جزيرة نورفولك",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/6cd772f8e4649219adb2.svg"
+      },
+      {
+        "countryCode": "408",
+        "name": "North Korea",
+        "iso": "KP",
+        "searchString": "North Korea,كوريا الشمالية ",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/b54f429d108512523ae1.svg"
+      },
+      {
+        "countryCode": "580",
+        "name": "Northern Mariana Islands",
+        "iso": "MP",
+        "searchString": "Northern Mariana Islands,جزر مريانا الشمالية",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/cff78be361c387e28e23.svg"
+      },
+      {
+        "countryCode": "578",
+        "name": "Norway",
+        "iso": "NO",
+        "searchString": "Norway,النرويج",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/579fd60cf4974b8a905d.svg"
+      },
+      {
+        "countryCode": "512",
+        "name": "Oman",
+        "iso": "OM",
+        "searchString": "Oman,سلطنة عمان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/a983662a2cb16dc38d64.svg"
+      },
+      {
+        "countryCode": "586",
+        "name": "Pakistan",
+        "iso": "PK",
+        "searchString": "Pakistan,باكستان",
+        "popularNationality": 30,
+        "flag": "/qic-product-assets/00d4489c79f7189605c1.svg"
+      },
+      {
+        "countryCode": "585",
+        "name": "Palau",
+        "iso": "PW",
+        "searchString": "Palau,بالاو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/64d5770490f70b1701e9.svg"
+      },
+      {
+        "countryCode": "999",
+        "name": "Palestine",
+        "iso": "PS",
+        "searchString": "Palestine,فلسطين",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/534a743eb4cf9958b7c8.svg"
+      },
+      {
+        "countryCode": "590",
+        "name": "Panama",
+        "iso": "PA",
+        "searchString": "Panama,بنما",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/c0e75866651fe87f92b9.svg"
+      },
+      {
+        "countryCode": "598",
+        "name": "Papua New Guinea",
+        "iso": "PG",
+        "searchString": "Papua New Guinea,بابوا غينيا الجديدة",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/9e0af2f74755052e335d.svg"
+      },
+      {
+        "countryCode": "600",
+        "name": "Paraguay",
+        "iso": "PY",
+        "searchString": "Paraguay,باراغواي",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/96fd8fc35e86b0041ea6.svg"
+      },
+      {
+        "countryCode": "604",
+        "name": "Peru",
+        "iso": "PE",
+        "searchString": "Peru,بيرو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/2b25a59aa9fea96f9c18.svg"
+      },
+      {
+        "countryCode": "608",
+        "name": "Philippines",
+        "iso": "PH",
+        "searchString": "Philippines,الفلبين",
+        "popularNationality": 40,
+        "flag": "/qic-product-assets/96076f2e5800ef172b75.svg"
+      },
+      {
+        "countryCode": "616",
+        "name": "Poland",
+        "iso": "PL",
+        "searchString": "Poland,بولندا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/c6bd60083e34cfd4e477.svg"
+      },
+      {
+        "countryCode": "620",
+        "name": "Portugal",
+        "iso": "PT",
+        "searchString": "Portugal,البرتغال",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/4677d67c160ce0b49841.svg"
+      },
+      {
+        "countryCode": "630",
+        "name": "Puerto Rico",
+        "iso": "PR",
+        "searchString": "Puerto Rico,بورتوريكو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/e3e4230de03fd9a33aca.svg"
+      },
+      {
+        "countryCode": "634",
+        "name": "Qatar",
+        "iso": "QA",
+        "searchString": "Qatar,قطر",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/a77dffc9a4c7682e2a85.svg"
+      },
+      {
+        "countryCode": "642",
+        "name": "Romania",
+        "iso": "RO",
+        "searchString": "Romania,رومانيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/3a5bb1e3fb20791d78c2.svg"
+      },
+      {
+        "countryCode": "643",
+        "name": "Russian Federation",
+        "iso": "RU",
+        "searchString": "Russian Federation,روسيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/86c8786dfea67a437216.svg"
+      },
+      {
+        "countryCode": "646",
+        "name": "Rwanda",
+        "iso": "RW",
+        "searchString": "Rwanda,رواندا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/e0f9622f7c9f18c28266.svg"
+      },
+      {
+        "countryCode": "652",
+        "name": "Saint Barthélemy",
+        "iso": "BL",
+        "searchString": "Saint Barthélemy,سانت بارثولوميو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/7b2e1e3652172676990d.svg"
+      },
+      {
+        "countryCode": "654",
+        "name": "Saint Helena",
+        "iso": "SH",
+        "searchString": "Saint Helena,سانت هيلينا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/6f812a1bd03819275ab8.svg"
+      },
+      {
+        "countryCode": "659",
+        "name": "Saint Kitts and Nevis",
+        "iso": "KN",
+        "searchString": "Saint Kitts and Nevis,سانت كيتس ونيفيس",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/ee36c71253a2425db27c.svg"
+      },
+      {
+        "countryCode": "662",
+        "name": "Saint Lucia",
+        "iso": "LC",
+        "searchString": "Saint Lucia,سانت لوسيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/91b266aa25f65b55b6c0.svg"
+      },
+      {
+        "countryCode": "663",
+        "name": "Saint Martin",
+        "iso": "MF",
+        "searchString": "Saint Martin,سانت مارتن",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/9a25846a6d0777e6a166.svg"
+      },
+      {
+        "countryCode": "666",
+        "name": "Saint Pierre and Miquelon",
+        "iso": "PM",
+        "searchString": "Saint Pierre and Miquelon,سان بيير وميكلون",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/d588506fceb2f0d2e168.svg"
+      },
+      {
+        "countryCode": "670",
+        "name": "Saint Vincent and the Grenadines",
+        "iso": "VC",
+        "searchString": "Saint Vincent and the Grenadines,سانت فنسنت وجزر غرينادين",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/2185d140d58e0d126817.svg"
+      },
+      {
+        "countryCode": "882",
+        "name": "Samoa",
+        "iso": "WS",
+        "searchString": "Samoa,ساموا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/b34d6130de1a2e7aca99.svg"
+      },
+      {
+        "countryCode": "674",
+        "name": "San Marino",
+        "iso": "SM",
+        "searchString": "San Marino,سان مارينو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/1fbd087d30a5473e14c6.svg"
+      },
+      {
+        "countryCode": "682",
+        "name": "Saudi Arabia",
+        "iso": "SA",
+        "searchString": "Saudi Arabia,المملكة العربية السعودية",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/5a6b183fd376bd17176a.svg"
+      },
+      {
+        "countryCode": "686",
+        "name": "Senegal",
+        "iso": "SN",
+        "searchString": "Senegal,السنغال",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/3cbba9b2fb0920afa8bd.svg"
+      },
+      {
+        "countryCode": "688",
+        "name": "Serbia",
+        "iso": "RS",
+        "searchString": "Serbia,صربيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/82d464f3a062383a5d76.svg"
+      },
+      {
+        "countryCode": "690",
+        "name": "Seychelles",
+        "iso": "SC",
+        "searchString": "Seychelles,سيشيل",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/9e834de411acba255a5e.svg"
+      },
+      {
+        "countryCode": "694",
+        "name": "Sierra Leone",
+        "iso": "SL",
+        "searchString": "Sierra Leone,سيرا ليون",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/cd41757db986897cae39.svg"
+      },
+      {
+        "countryCode": "702",
+        "name": "Singapore",
+        "iso": "SG",
+        "searchString": "Singapore,سنغافورة",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/67b9cacdf6c3d66d2b8d.svg"
+      },
+      {
+        "countryCode": "703",
+        "name": "Slovakia",
+        "iso": "SK",
+        "searchString": "Slovakia,سلوفاكيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/49997487523fffe8966b.svg"
+      },
+      {
+        "countryCode": "705",
+        "name": "Slovenia",
+        "iso": "SI",
+        "searchString": "Slovenia,سلوفينيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/63212f651d6126fe8650.svg"
+      },
+      {
+        "countryCode": "090",
+        "name": "Solomon Islands",
+        "iso": "SB",
+        "searchString": "Solomon Islands,جزر سليمان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/e887447ccb72c241f85f.svg"
+      },
+      {
+        "countryCode": "706",
+        "name": "Somalia",
+        "iso": "SO",
+        "searchString": "Somalia,الصومال",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/98b745d79be0c3c905cb.svg"
+      },
+      {
+        "countryCode": "710",
+        "name": "South Africa",
+        "iso": "ZA",
+        "searchString": "South Africa,جنوب أفريقيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/9934385aa658f47d9da1.svg"
+      },
+      {
+        "countryCode": "410",
+        "name": "South Korea",
+        "iso": "KR",
+        "searchString": "South Korea,كوريا الجنوبية",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/bd7811d300c303b0a32b.svg"
+      },
+      {
+        "countryCode": "728",
+        "name": "South Sudan",
+        "iso": "SS",
+        "searchString": "South Sudan,جنوب السودان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/5243914f16cfc62b45c9.svg"
+      },
+      {
+        "countryCode": "724",
+        "name": "Spain",
+        "iso": "ES",
+        "searchString": "Spain,إسبانيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/07242501181268f5cfb4.svg"
+      },
+      {
+        "countryCode": "144",
+        "name": "Sri Lanka",
+        "iso": "LK",
+        "searchString": "Sri Lanka,سيريلانكا",
+        "popularNationality": 50,
+        "flag": "/qic-product-assets/78a8faacd498e3ed5d8f.svg"
+      },
+      {
+        "countryCode": "736",
+        "name": "Sudan",
+        "iso": "SD",
+        "searchString": "Sudan,السودان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/261ceabc395dfdd224a6.svg"
+      },
+      {
+        "countryCode": "740",
+        "name": "Suriname",
+        "iso": "SR",
+        "searchString": "Suriname,سورينام",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/c6b62480eb5242f4f4ad.svg"
+      },
+      {
+        "countryCode": "744",
+        "name": "Svalbard and Jan Mayen",
+        "iso": "SJ",
+        "searchString": "Svalbard and Jan Mayen,سفالبارد ويان ماين",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/c9403a405241f92ce4f8.svg"
+      },
+      {
+        "countryCode": "748",
+        "name": "Swaziland",
+        "iso": "SZ",
+        "searchString": "Swaziland,سوازيلاند",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/1356fc9ec01b79f1608e.svg"
+      },
+      {
+        "countryCode": "752",
+        "name": "Sweden",
+        "iso": "SE",
+        "searchString": "Sweden,السويد",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/55dc5cab8d081ec2e38b.svg"
+      },
+      {
+        "countryCode": "756",
+        "name": "Switzerland",
+        "iso": "CH",
+        "searchString": "Switzerland,سويسرا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/f0945611eeaa7836df37.svg"
+      },
+      {
+        "countryCode": "760",
+        "name": "Syria",
+        "iso": "SY",
+        "searchString": "Syria,سوريا",
+        "popularNationality": 60,
+        "flag": "/qic-product-assets/bb5a52012ac71cb82670.svg"
+      },
+      {
+        "countryCode": "901",
+        "name": "Taiwan",
+        "iso": "TW",
+        "searchString": "Taiwan,تايوان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/a71878e8ae1150f48735.svg"
+      },
+      {
+        "countryCode": "762",
+        "name": "Tajikistan",
+        "iso": "TJ",
+        "searchString": "Tajikistan,طاجيكستان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/931cd20612088528aa8c.svg"
+      },
+      {
+        "countryCode": "834",
+        "name": "Tanzania",
+        "iso": "TZ",
+        "searchString": "Tanzania,تنزانيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/8cb0f494505c663924e1.svg"
+      },
+      {
+        "countryCode": "764",
+        "name": "Thailand",
+        "iso": "TH",
+        "searchString": "Thailand,تايلاند",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/4db50caf9c567d9f483f.svg"
+      },
+      {
+        "countryCode": "626",
+        "name": "Timor-Leste",
+        "iso": "TL",
+        "searchString": "Timor-Leste,تيمور الشرقية",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/e393d3fb1e356bad824d.svg"
+      },
+      {
+        "countryCode": "768",
+        "name": "Togo",
+        "iso": "TG",
+        "searchString": "Togo,توغو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/0b58e394f06f5b0aa1e5.svg"
+      },
+      {
+        "countryCode": "772",
+        "name": "Tokelau",
+        "iso": "TK",
+        "searchString": "Tokelau,توكيلاو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/df4bbe0768135a86289c.svg"
+      },
+      {
+        "countryCode": "776",
+        "name": "Tonga",
+        "iso": "TO",
+        "searchString": "Tonga,تونغا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/f6e47122daa4a4c65c3d.svg"
+      },
+      {
+        "countryCode": "780",
+        "name": "Trinidad and Tobago",
+        "iso": "TT",
+        "searchString": "Trinidad and Tobago,ترينداد وتوباغو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/1997d7937614ca56d375.svg"
+      },
+      {
+        "countryCode": "788",
+        "name": "Tunisia",
+        "iso": "TN",
+        "searchString": "Tunisia,تونس",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/90b6d53878443fe521ee.svg"
+      },
+      {
+        "countryCode": "792",
+        "name": "Turkey",
+        "iso": "TR",
+        "searchString": "Turkey,تركيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/bfe77ad6b88ed0390ade.svg"
+      },
+      {
+        "countryCode": "795",
+        "name": "Turkmenistan",
+        "iso": "TM",
+        "searchString": "Turkmenistan,تركمانستان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/8a140b4321301072e16a.svg"
+      },
+      {
+        "countryCode": "796",
+        "name": "Turks and Caicos Islands",
+        "iso": "TC",
+        "searchString": "Turks and Caicos Islands,جزر توركس وكايكوس",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/e2653743b5323c283367.svg"
+      },
+      {
+        "countryCode": "798",
+        "name": "Tuvalu",
+        "iso": "TV",
+        "searchString": "Tuvalu,توفالو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/45e8070f24685143e653.svg"
+      },
+      {
+        "countryCode": "850",
+        "name": "US Virgin Islands",
+        "iso": "VI",
+        "searchString": "US Virgin Islands,جزر فيرجن الأمريكية",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/968d30e864925a7d8751.svg"
+      },
+      {
+        "countryCode": "800",
+        "name": "Uganda",
+        "iso": "UG",
+        "searchString": "Uganda,أوغندا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/7ecbaac09d89b6aac946.svg"
+      },
+      {
+        "countryCode": "804",
+        "name": "Ukraine",
+        "iso": "UA",
+        "searchString": "Ukraine,أوكرانيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/c2deb53d9400a7f91cc8.svg"
+      },
+      {
+        "countryCode": "784",
+        "name": "United Arab Emirates",
+        "iso": "AE",
+        "searchString": "United Arab Emirates, UAE,الإمارات العربية المتحدة",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/6ab98f42f5d5c6887045.svg"
+      },
+      {
+        "countryCode": "826",
+        "name": "United Kingdom",
+        "iso": "UK",
+        "searchString": "United Kingdom,UK,المملكة المتحدة",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/19bd9115d4a473977104.svg"
+      },
+      {
+        "countryCode": "840",
+        "name": "United States of America",
+        "iso": "US",
+        "searchString": "United States of America,USA,الولايات المتحدة الأمريكية",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/a3f0a1be81004dc967db.svg"
+      },
+      {
+        "countryCode": "858",
+        "name": "Uruguay",
+        "iso": "UY",
+        "searchString": "Uruguay,الأوروغواي",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/a1fedc8403a152d9ba7a.svg"
+      },
+      {
+        "countryCode": "860",
+        "name": "Uzbekistan",
+        "iso": "UZ",
+        "searchString": "Uzbekistan,أوزبكستان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/6e5e590f4691aeb59f77.svg"
+      },
+      {
+        "countryCode": "548",
+        "name": "Vanuatu",
+        "iso": "VU",
+        "searchString": "Vanuatu,فانواتو",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/ec720f887d59d4c7cbc1.svg"
+      },
+      {
+        "countryCode": "336",
+        "name": "Vatican City",
+        "iso": "VA",
+        "searchString": "Vatican City,الفاتيكان",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/3e3a4a0e608a421683c3.svg"
+      },
+      {
+        "countryCode": "862",
+        "name": "Venezuela",
+        "iso": "VE",
+        "searchString": "Venezuela,فنزويلا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/cfc4aa554081aa13b54c.svg"
+      },
+      {
+        "countryCode": "704",
+        "name": "Vietnam",
+        "iso": "VN",
+        "searchString": "Vietnam,فيتنام",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/eb9405642d43ee529123.svg"
+      },
+      {
+        "countryCode": "876",
+        "name": "Wallis and Futuna",
+        "iso": "WF",
+        "searchString": "Wallis and Futuna,واليس وفوتونا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/f3eb141a3cce79608eb0.svg"
+      },
+      {
+        "countryCode": "732",
+        "name": "Western Sahara",
+        "iso": "EH",
+        "searchString": "Western Sahara,الصحراء الغربية",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/04dcf66ddbf25b2cc121.svg"
+      },
+      {
+        "countryCode": "886",
+        "name": "Yemen",
+        "iso": "YE",
+        "searchString": "Yemen,اليمن",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/25d4610df10175dcd629.svg"
+      },
+      {
+        "countryCode": "894",
+        "name": "Zambia",
+        "iso": "ZM",
+        "searchString": "Zambia,زامبيا",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/bb8166cd6953ce6ee328.svg"
+      },
+      {
+        "countryCode": "716",
+        "name": "Zimbabwe",
+        "iso": "ZW",
+        "searchString": "Zimbabwe,زيمبابوي",
+        "popularNationality": 0,
+        "flag": "/qic-product-assets/565af028b9bae2080eab.svg"
+      }
+    ]
+  }
+}

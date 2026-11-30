@@ -1,0 +1,38 @@
+{
+  "ar": {
+    "relations": [
+      { "code": "001", "label": "أخ" },
+      { "code": "003", "label": "ولي أمر" },
+      { "code": "005", "label": "زوج" },
+      { "code": "007", "label": "أب / أم" },
+      { "code": "009", "label": "أخت" },
+      { "code": "010", "label": "زوجة" },
+      { "code": "011", "label": "إبن" },
+      { "code": "012", "label": "بنت" },
+      { "code": "013", "label": "قريب" },
+      { "code": "014", "label": "آخر" }
+    ],
+    "genders": [
+      { "code": "1", "label": "ذكر" },
+      { "code": "2", "label": "أنثى" }
+    ]
+  },
+  "en": {
+    "relations": [
+      { "code": "001", "label": "Brother" },
+      { "code": "003", "label": "Dependent" },
+      { "code": "005", "label": "Husband" },
+      { "code": "007", "label": "Parents" },
+      { "code": "009", "label": "Sister" },
+      { "code": "010", "label": "Spouse" },
+      { "code": "011", "label": "Son" },
+      { "code": "012", "label": "Daughter" },
+      { "code": "013", "label": "Relative" },
+      { "code": "014", "label": "Others" }
+    ],
+    "genders": [
+      { "code": "1", "label": "Male" },
+      { "code": "2", "label": "Female" }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+/* Public PAB document: LTR html/body and native thin root scrollbar. Keep
+   field RTL inside captured mains. Members list has no scrollbar naturally;
+   its taller form uses the same native gutter as QID. Rules release on exit. */
+:is(html, body):has(
+  main:is(
+    [data-product-id="accidents-flow-user-id"],
+    [data-product-id="accidents-flow-members"],
+    [data-product-id="accidents-flow-user-startdate"],
+    [data-product-id="accidents-flow-user-contacts"],
+    [data-product-id="accidents-flow-payment-select-plan"]
+  )
+) {
+  direction: ltr;
+}
+/* Native chunk-vendors-eb885095.30ba6bda.css document rule. */
+html:has(
+  main:is(
+    [data-product-id="accidents-flow-user-id"],
+    [data-product-id="accidents-flow-members"],
+    [data-product-id="accidents-flow-user-startdate"],
+    [data-product-id="accidents-flow-user-contacts"],
+    [data-product-id="accidents-flow-payment-select-plan"]
+  )
+) {
+  scrollbar-width: thin;
+  scrollbar-color: #b3c0c8 hsla(0, 0%, 92%, 0.2);
+}
+:is(html, body):has(
+    main:is(
+      [data-product-id="accidents-flow-user-id"],
+      [data-product-id="accidents-flow-members"],
+      [data-product-id="accidents-flow-user-startdate"],
+      [data-product-id="accidents-flow-user-contacts"],
+      [data-product-id="accidents-flow-payment-select-plan"]
+    )
+  )::-webkit-scrollbar,
+:is(html, body):has(
+    main:is(
+      [data-product-id="accidents-flow-user-id"],
+      [data-product-id="accidents-flow-members"],
+      [data-product-id="accidents-flow-user-startdate"],
+      [data-product-id="accidents-flow-user-contacts"],
+      [data-product-id="accidents-flow-payment-select-plan"]
+    )
+  )::-webkit-scrollbar-track,
+:is(html, body):has(
+    main:is(
+      [data-product-id="accidents-flow-user-id"],
+      [data-product-id="accidents-flow-members"],
+      [data-product-id="accidents-flow-user-startdate"],
+      [data-product-id="accidents-flow-user-contacts"],
+      [data-product-id="accidents-flow-payment-select-plan"]
+    )
+  )::-webkit-scrollbar-thumb {
+  all: revert;
+}

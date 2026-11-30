@@ -1,0 +1,92 @@
+/* PolicyLimitDescription + ModalQC side/outline. Shared chrome comes from versioned coverage CSS. */
+main[data-product-id="life-classic-flow-limits"]
+  .qic-life-classic-limit-info__header {
+  padding-bottom: 0 !important;
+  margin-bottom: 16px;
+}
+main[data-product-id="life-classic-flow-limits"]
+  .qic-life-classic-limit-info
+  .plan__title {
+  color: var(--colorTxtSrfPrimary);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+}
+main[data-product-id="life-classic-flow-limits"]
+  .qic-life-classic-limit-info
+  .plan__description {
+  color: var(--colorTxtSrfSecondary);
+}
+main[data-product-id="life-classic-flow-limits"]
+  .qic-life-classic-limit-info
+  .covers {
+  padding: var(--spacing-3) 0;
+  margin-top: var(--spacing-5);
+  flex-direction: column;
+  align-self: stretch;
+  align-items: flex-start;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-limits"]
+  .qic-life-classic-limit-info
+  .covers__item {
+  padding: var(--spacing-5) 0;
+  align-items: center;
+  gap: var(--spacing-5);
+  border-bottom: 1px solid var(--colorBrdrSrfPrimary);
+  background: var(--colorBgSrfPrimary);
+  color: var(--colorTxtSrfPrimary);
+  align-self: stretch;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-limits"]
+  .qic-life-classic-limit-info
+  .covers__item:last-child {
+  border-bottom: none;
+}
+main[data-product-id="life-classic-flow-limits"]
+  .qic-life-classic-limit-info
+  .covers__item-info {
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--spacing-2);
+  flex-direction: column;
+  flex: 1 0 0;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-limits"]
+  .qic-life-classic-limit-info
+  .covers__item-description {
+  color: var(--colorTxtSrfSecondary);
+}
+main[data-product-id="life-classic-flow-limits"]
+  .qic-life-classic-limit-info__unavailable {
+  color: var(--colorTxtSrfSecondary);
+  line-height: 1.5;
+}
+main[data-product-id="life-classic-flow-limits"]
+  .qic-life-classic-limit-info__footer {
+  display: flex;
+  flex-shrink: 0;
+  padding-top: var(--spacing-5);
+}
+main[data-product-id="life-classic-flow-limits"]
+  .qic-life-classic-limit-info__footer
+  button {
+  width: 100%;
+  height: 64px;
+  border: 1px solid var(--colorBrdrBtnOutlineDefault, #6961f2);
+  border-radius: var(--radius-4);
+  background: transparent;
+  color: var(--colorTxtBtnOutlineDefault, #6961f2);
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+/* ModalQC close icon sits above the teleported header, as in the original. */
+main[data-product-id="life-classic-flow-limits"]
+  .qic-life-classic-limit-info
+  .qic-life-classic-coverage__top-close {
+  z-index: 2;
+  pointer-events: auto;
+}

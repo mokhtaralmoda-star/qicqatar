@@ -1,0 +1,1075 @@
+/* qic-product-styles-scoped: recovered public life-sales-flow source selectors; product=life-classic-flow-limits */
+@import url("/qic-pages/life-classic-flow-coverage.css?v=limits-v12-r2");
+@import url("/qic-pages/life-classic-flow-limit-info.css?v=limits-v13-r3");
+
+@font-face {
+  font-family: "PP Neue Montreal Arabic Fallback";
+  src: local("Tahoma");
+  font-display: swap;
+  size-adjust: 105%;
+}
+
+@font-face {
+  font-family: "PP Neue Montreal";
+  src: url("/qic-assets/font-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PP Neue Montreal";
+  src: url("/qic-assets/font-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PP Neue Montreal";
+  src: url("/qic-assets/font-semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PP Neue Montreal Arabic";
+  src: url("/qic-assets/font-arabic-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PP Neue Montreal Arabic";
+  src: url("/qic-assets/font-arabic-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PP Neue Montreal Arabic";
+  src: url("/qic-assets/font-arabic-semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+main[data-product-id="life-classic-flow-limits"] {
+  --font-family-main: "PP Neue Montreal", sans-serif;
+  --font-family-rtl:
+    "PP Neue Montreal Arabic", "PP Neue Montreal Arabic Fallback", sans-serif;
+  --lh-heading-2: 50px;
+  --colorBgSrfPrimary: #fff;
+  --colorBgSrfSecondary: #f5f5ff;
+  --colorBgSrfTertiary: #f1effa;
+  --colorBgSrfBrandPurple: #e3e8ff;
+  --colorBgSrfAccentBrand: #6568f4;
+  --colorAccentPurple200: #e3e8ff;
+  --colorAccentPurple300: #d5ddff;
+  --colorTxtSrfPrimary: #1c1c1c;
+  --colorTxtSrfSecondary: #53555c;
+  --colorTxtSrfTertiary: #636570;
+  --colorTxtSrfGhost: #a2a5b2;
+  --colorBrdrSrfSecondary: #dedaf1;
+  --colorBrdrSrfBrandPurple: #6568f4;
+  --colorBrdrBtnOutlineDefault: #dedaf1;
+  --colorTxtBtnPrimaryDefault: #fff;
+  --colorBgBtnPrimaryDefault: #6568f4;
+  --colorBgBtnPrimaryHover: #494bb5;
+  --colorBgBtnSecondaryDefault: #f5f5ff;
+  --colorBgBtnSecondaryHover: #e3e8ff;
+  --colorBrdrBtnSecondaryDefault: #e3e8ff;
+  --spacing-2-5: 6px;
+  --spacing-3: 8px;
+  --spacing-4: 12px;
+  --spacing-5: 16px;
+  --spacing-6: 20px;
+  --spacing-7: 24px;
+  --spacing-8: 32px;
+  --spacing-9: 48px;
+  --radius-2: 4px;
+  --radius-4: 12px;
+  --radius-5: 16px;
+  --radius-8: 32px;
+  box-sizing: border-box;
+  min-height: 100vh;
+  background: var(--colorBgSrfSecondary);
+  color: var(--colorTxtSrfPrimary);
+  font-family: var(--font-family-main);
+  line-height: 1;
+}
+main[data-product-id="life-classic-flow-limits"][dir="rtl"] {
+  --font-family-main: var(--font-family-rtl);
+  --lh-heading-2: 54px;
+  direction: rtl;
+  font-family: var(--font-family-rtl);
+}
+main[data-product-id="life-classic-flow-limits"] *,
+main[data-product-id="life-classic-flow-limits"] *::before,
+main[data-product-id="life-classic-flow-limits"] *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 none;
+  vertical-align: baseline;
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+  -webkit-overflow-scrolling: touch;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+main[data-product-id="life-classic-flow-limits"] button {
+  font: inherit;
+}
+main[data-product-id="life-classic-flow-limits"] .flow-shell {
+  background-color: var(--colorBgSrfSecondary);
+  justify-content: center;
+  align-items: stretch;
+  min-height: 100vh;
+  padding-top: 0;
+  display: flex;
+  direction: inherit;
+}
+main[data-product-id="life-classic-flow-limits"] .flow-shell__container {
+  align-items: stretch;
+  gap: 0;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-limits"] .flow-shell__header {
+  min-width: 390px;
+  margin: 0 auto;
+}
+main[data-product-id="life-classic-flow-limits"] .flow-shell__header--inline {
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1440px;
+  padding: 0;
+  display: flex;
+  position: relative;
+}
+main[data-product-id="life-classic-flow-limits"] .flow-header {
+  flex: unset;
+  padding: 36px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+main[data-product-id="life-classic-flow-limits"] .flow-header__arrow {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--colorTxtSrfSecondary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+main[data-product-id="life-classic-flow-limits"] .flow-header__arrow--local {
+  transform: none;
+}
+main[data-product-id="life-classic-flow-limits"][dir="rtl"]
+  .flow-header__arrow--local {
+  transform: rotate(180deg);
+}
+main[data-product-id="life-classic-flow-limits"][dir="rtl"] .flow-header {
+  direction: ltr;
+}
+main[data-product-id="life-classic-flow-limits"] .flow-header__logo-container {
+  flex: 1;
+  justify-content: center;
+  min-width: 76px;
+  min-height: 24px;
+  display: flex;
+  position: relative;
+}
+main[data-product-id="life-classic-flow-limits"]
+  .flow-header__logo-container--inline-header {
+  flex: unset;
+}
+main[data-product-id="life-classic-flow-limits"] .flow-header__logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 4px;
+  text-decoration: none;
+}
+main[data-product-id="life-classic-flow-limits"] .flow-logo__icon {
+  flex-shrink: 0;
+  width: 76px;
+  height: 24px;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-limits"] .flow-header__language-link {
+  color: var(--colorTxtSrfSecondary);
+  font-size: 14px;
+  line-height: 20px;
+  position: absolute;
+  top: 36px;
+  inset-inline-start: 76px;
+  text-decoration: none;
+  z-index: 1;
+}
+main[data-product-id="life-classic-flow-limits"]
+  .flow-header__language-link:hover {
+  text-decoration: underline;
+}
+main[data-product-id="life-classic-flow-limits"]
+  .flow-shell__progress-bar--inline {
+  max-width: 732px;
+  margin: 0;
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%);
+  width: 100%;
+}
+main[data-product-id="life-classic-flow-limits"] .ds-progress-bar-named {
+  gap: var(--spacing-3);
+  flex-direction: column;
+  width: 100%;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-limits"]
+  .ds-progress-bar-named__container {
+  width: 100%;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-limits"]
+  .ds-progress-bar-named__wrapper {
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--spacing-2-5);
+  flex-direction: column;
+  width: 100%;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-limits"] .ds-progress-bar-named__title {
+  color: var(--colorTxtSrfGhost);
+  text-align: center;
+  transition: color 0.3s ease-in-out;
+  font-size: 14px;
+  line-height: 20px;
+}
+main[data-product-id="life-classic-flow-limits"]
+  .ds-progress-bar-named__title--active {
+  color: var(--colorTxtSrfPrimary);
+}
+main[data-product-id="life-classic-flow-limits"]
+  .ds-progress-bar-named__segment {
+  background-color: var(--colorAccentPurple200);
+  border-radius: var(--radius-4);
+  width: 100%;
+  height: 4px;
+  position: relative;
+  overflow: hidden;
+}
+main[data-product-id="life-classic-flow-limits"]
+  .ds-progress-bar-named__segment--active {
+  background-color: var(--colorAccentPurple300);
+}
+main[data-product-id="life-classic-flow-limits"]
+  .ds-progress-bar-named__sub-progress {
+  display: none;
+}
+main[data-product-id="life-classic-flow-limits"] .flow-shell__main-content {
+  gap: var(--spacing-6);
+  width: 100%;
+  max-width: 1440px;
+  padding: var(--spacing-7) 100px;
+  flex-direction: column;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-limits"] .flow-shell__content-wrapper {
+  gap: var(--spacing-6);
+  justify-content: center;
+  width: 100%;
+  margin: auto;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-limits"] .general-layout {
+  justify-content: center;
+  align-self: stretch;
+  align-items: flex-start;
+  gap: 20px;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-limits"] .general-layout__main-card {
+  width: 100%;
+  max-width: 800px;
+}
+main[data-product-id="life-classic-flow-limits"] .flow-shell__card-content {
+  padding: var(--spacing-8);
+  gap: var(--spacing-8);
+  border-radius: var(--radius-8);
+  background-color: var(--colorBgSrfPrimary);
+  flex-direction: column;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-limits"] .flow-shell__card-header {
+  gap: var(--spacing-3);
+  flex-direction: column;
+  align-self: stretch;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-limits"] .flow-shell__title {
+  color: var(--colorTxtSrfPrimary);
+  white-space: normal;
+}
+main[data-product-id="life-classic-flow-limits"] .flow-shell__title > h1 {
+  margin: 0;
+  white-space: pre-wrap;
+}
+main[data-product-id="life-classic-flow-limits"] .heading-2 {
+  font-family: var(--font-family-main);
+  font-size: 36px;
+  line-height: var(--lh-heading-2);
+  font-weight: 600;
+}
+main[data-product-id="life-classic-flow-limits"] .heading-3 {
+  font-family: var(--font-family-main);
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 600;
+  margin: 0;
+}
+main[data-product-id="life-classic-flow-limits"] .heading-6 {
+  font-family: var(--font-family-main);
+  font-size: 18px;
+  line-height: 22px;
+  font-weight: 600;
+}
+main[data-product-id="life-classic-flow-limits"] .text-medium {
+  font-family: var(--font-family-main);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+}
+main[data-product-id="life-classic-flow-limits"] .text-regular {
+  font-family: var(--font-family-main);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+}
+main[data-product-id="life-classic-flow-limits"] .text-small-medium {
+  font-family: var(--font-family-main);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+main[data-product-id="life-classic-flow-limits"] .text-small-regular {
+  font-family: var(--font-family-main);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+main[data-product-id="life-classic-flow-limits"] .align-start {
+  text-align: start;
+}
+main[data-product-id="life-classic-flow-limits"] .reference-price-note {
+  margin: 8px 0 0;
+  color: var(--colorTxtSrfGhost);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+}
+main[data-product-id="life-classic-flow-limits"] .select-plan__cards {
+  justify-content: center;
+  align-self: stretch;
+  align-items: flex-start;
+  gap: 16px;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-limits"] .select-plan-card {
+  padding: var(--spacing-9) var(--spacing-8) var(--spacing-8);
+  align-items: center;
+  gap: var(--spacing-8);
+  border: 2px solid var(--colorBrdrSrfSecondary);
+  background: var(--colorBgSrfPrimary);
+  border-radius: 32px;
+  flex-direction: column;
+  flex: 1 0 0;
+  align-self: stretch;
+  display: flex;
+  position: relative;
+  min-width: 0;
+}
+main[data-product-id="life-classic-flow-limits"] .select-plan-card--max {
+  border-color: var(--colorBrdrSrfBrandPurple);
+}
+main[data-product-id="life-classic-flow-limits"] .select-plan-card__name {
+  color: var(--colorTxtSrfSecondary);
+  text-align: center;
+}
+main[data-product-id="life-classic-flow-limits"] .select-plan-card__price {
+  color: var(--colorTxtSrfPrimary);
+  text-align: center;
+  margin: 0;
+}
+main[data-product-id="life-classic-flow-limits"]
+  .select-plan-card__select-button {
+  width: 100%;
+  height: 64px;
+  padding: var(--spacing-6) var(--spacing-8);
+  border: 0;
+  border-radius: var(--radius-5);
+  color: var(--colorTxtBtnPrimaryDefault);
+  background: var(--colorBgBtnPrimaryDefault);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  cursor: pointer;
+}
+main[data-product-id="life-classic-flow-limits"]
+  .select-plan-card__select-button.ds-base-button--secondary {
+  color: #6568f4;
+  background: var(--colorBgBtnSecondaryDefault);
+  border: 1px solid var(--colorBrdrBtnSecondaryDefault);
+}
+main[data-product-id="life-classic-flow-limits"]
+  .select-plan-card__select-button:hover {
+  background: var(--colorBgBtnPrimaryHover);
+}
+main[data-product-id="life-classic-flow-limits"]
+  .select-plan-card__select-button.ds-base-button--secondary:hover {
+  background: var(--colorBgBtnSecondaryHover);
+}
+main[data-product-id="life-classic-flow-limits"] .select-plan-card__covers {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+main[data-product-id="life-classic-flow-limits"] .select-plan-card__cover {
+  padding: var(--spacing-4) 0;
+  align-items: center;
+  gap: var(--spacing-3);
+  border-bottom: 1px solid var(--colorBrdrBtnOutlineDefault);
+  align-self: stretch;
+  display: flex;
+  color: var(--colorTxtSrfPrimary);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+}
+main[data-product-id="life-classic-flow-limits"] .select-plan-card__cover-icon {
+  flex: 0 0 24px;
+  color: var(--colorBgSrfAccentBrand);
+}
+main[data-product-id="life-classic-flow-limits"]
+  .select-plan-card__cover--excluded {
+  color: var(--colorTxtSrfGhost);
+  text-decoration-line: line-through;
+}
+main[data-product-id="life-classic-flow-limits"]
+  .select-plan-card__cover--excluded
+  .select-plan-card__cover-icon {
+  color: #c5c1db;
+}
+main[data-product-id="life-classic-flow-limits"] .select-plan-card__footer {
+  color: var(--colorTxtSrfPrimary);
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  display: flex;
+  text-align: center;
+}
+main[data-product-id="life-classic-flow-limits"] .select-plan-card__badge {
+  position: absolute;
+  top: -10px;
+  left: 38px;
+  min-height: 28px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--colorBgSrfTertiary);
+  color: var(--colorTxtSrfSecondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+main[data-product-id="life-classic-flow-limits"]
+  .select-plan-card__badge
+  .ds-base-badge__text {
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: 500;
+}
+main[data-product-id="life-classic-flow-limits"] .reviews {
+  gap: var(--spacing-3);
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-limits"] .reviews__description {
+  gap: var(--spacing-7);
+  flex-direction: column;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-limits"] .coverage {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--colorBgSrfAccentBrand);
+  cursor: pointer;
+  text-decoration: none;
+}
+main[data-product-id="life-classic-flow-limits"] .coverage:hover {
+  text-decoration: underline;
+}
+main[data-product-id="life-classic-flow-limits"] .review-carousel {
+  width: 100%;
+  max-width: 420px;
+}
+main[data-product-id="life-classic-flow-limits"]
+  .ds-carousel__viewport-restricted {
+  overflow: hidden;
+}
+main[data-product-id="life-classic-flow-limits"] .ds-carousel__container {
+  gap: 16px;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-limits"] .ds-carousel__container > div {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+main[data-product-id="life-classic-flow-limits"] .review-card {
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: var(--spacing-5);
+  flex-direction: column;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-limits"] .review-card__text {
+  margin: 0;
+  color: var(--colorTxtSrfPrimary);
+  font-size: 16px;
+  line-height: 24px;
+}
+main[data-product-id="life-classic-flow-limits"] .review-card__author {
+  align-items: center;
+  gap: var(--spacing-3);
+  align-self: stretch;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-limits"] .review-card__avatar {
+  border: 1px solid #0000001f;
+  background: var(--colorBgSrfPrimary);
+  border-radius: 100px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  object-fit: cover;
+}
+main[data-product-id="life-classic-flow-limits"]
+  .review-card__author-description {
+  flex-direction: column;
+  align-items: flex-start;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-limits"] .review-card__name {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+main[data-product-id="life-classic-flow-limits"] .review-card__date {
+  color: var(--colorTxtSrfSecondary);
+  font-size: 12px;
+  line-height: 16px;
+}
+main[data-product-id="life-classic-flow-limits"] .ds-carousel__dots {
+  margin-top: var(--spacing-7);
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+main[data-product-id="life-classic-flow-limits"] .ds-pagination-dots__item {
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-limits"] .ds-pagination-dots__dot {
+  width: 14px;
+  height: 8px;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  outline: none;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  padding: 1px 3px;
+  display: flex;
+}
+main[data-product-id="life-classic-flow-limits"]
+  .ds-pagination-dots__dot[data-active="true"] {
+  width: 30px;
+  cursor: default;
+}
+main[data-product-id="life-classic-flow-limits"]
+  .ds-pagination-dots__dot-inner {
+  background: #6568f429;
+  border-radius: var(--radius-2);
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+main[data-product-id="life-classic-flow-limits"]
+  .ds-pagination-dots__dot[data-active="true"]
+  .ds-pagination-dots__dot-inner {
+  background: #6568f466;
+}
+main[data-product-id="life-classic-flow-limits"]
+  [data-local-review-slide][hidden] {
+  display: none !important;
+}
+@media (width<=1439px) {
+  main[data-product-id="life-classic-flow-limits"] .flow-shell__main-content {
+    padding-inline: var(--spacing-8);
+  }
+  main[data-product-id="life-classic-flow-limits"] .select-plan-card__price {
+    max-width: 125px;
+  }
+  main[data-product-id="life-classic-flow-limits"] .reviews {
+    max-width: 352px;
+    flex-basis: 352px;
+    width: 352px;
+  }
+}
+@media (width<=1087px) {
+  main[data-product-id="life-classic-flow-limits"] .flow-shell__main-content {
+    padding-inline: var(--spacing-8);
+  }
+  main[data-product-id="life-classic-flow-limits"]
+    .flow-shell__content-wrapper {
+    flex-direction: column;
+  }
+  main[data-product-id="life-classic-flow-limits"] .select-plan-card {
+    padding: var(--spacing-7);
+    gap: var(--spacing-5);
+  }
+  main[data-product-id="life-classic-flow-limits"] .select-plan-card__price {
+    max-width: 100%;
+    color: var(--txt-srf-primary, #1c1c1c);
+    text-align: center;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 24px;
+  }
+  main[data-product-id="life-classic-flow-limits"] .general-layout,
+  main[data-product-id="life-classic-flow-limits"] .reviews {
+    width: 100%;
+    max-width: 100%;
+  }
+  main[data-product-id="life-classic-flow-limits"] .reviews {
+    background-color: transparent;
+  }
+  main[data-product-id="life-classic-flow-limits"] .select-plan__cards {
+    width: 100%;
+  }
+  main[data-product-id="life-classic-flow-limits"] .general-layout {
+    flex-direction: column;
+  }
+  main[data-product-id="life-classic-flow-limits"]
+    .general-layout
+    > .general-layout__main-card {
+    max-width: 100%;
+  }
+}
+@media (width<=767px) {
+  main[data-product-id="life-classic-flow-limits"]
+    .flow-shell__container--inline {
+    min-width: 100%;
+  }
+  main[data-product-id="life-classic-flow-limits"] .flow-shell__header--inline {
+    display: block;
+    min-width: 0;
+  }
+  main[data-product-id="life-classic-flow-limits"] .flow-header {
+    padding: var(--spacing-8) var(--spacing-5) var(--spacing-5);
+  }
+  main[data-product-id="life-classic-flow-limits"]
+    .flow-shell__title.heading-2 {
+    font-size: 28px;
+    line-height: 32px;
+  }
+  main[data-product-id="life-classic-flow-limits"]
+    .flow-shell__progress-bar--inline {
+    max-width: 488px;
+    padding: var(--spacing-5);
+    margin: auto;
+    position: relative;
+    left: auto;
+    transform: none;
+  }
+  main[data-product-id="life-classic-flow-limits"] .flow-shell__main-content {
+    padding: 0;
+  }
+  main[data-product-id="life-classic-flow-limits"]
+    .flow-shell__content-wrapper {
+    gap: var(--spacing-6);
+    flex-direction: column;
+  }
+  main[data-product-id="life-classic-flow-limits"] .general-layout {
+    padding-block: var(--spacing-3);
+  }
+  main[data-product-id="life-classic-flow-limits"] .flow-shell__card-content {
+    width: 100%;
+    padding: var(--spacing-7) var(--spacing-6);
+  }
+  main[data-product-id="life-classic-flow-limits"] .select-plan__cards {
+    flex-direction: column;
+  }
+  main[data-product-id="life-classic-flow-limits"] .select-plan-card {
+    width: 100%;
+  }
+  main[data-product-id="life-classic-flow-limits"] .select-plan-card__price {
+    font-size: 24px;
+    line-height: 32px;
+  }
+  main[data-product-id="life-classic-flow-limits"] .reviews {
+    padding: var(--spacing-8) var(--spacing-6);
+  }
+  main[data-product-id="life-classic-flow-limits"]
+    .select-plan-card__select-button {
+    height: 56px;
+    padding: var(--spacing-5) var(--spacing-6);
+    border-radius: var(--radius-4);
+  }
+}
+
+/* Source-backed InsuranceLimits / PolicyLimitCards selectors, scoped to this page only. */
+main[data-product-id="life-classic-flow-limits"] {
+  --colorBgSrfSecondary: #f7f6ff;
+  background: var(--colorBgSrfSecondary);
+}
+
+main[data-product-id="life-classic-flow-limits"] .policy-limit__main-card {
+  gap: var(--spacing-8);
+}
+
+main[data-product-id="life-classic-flow-limits"] .policy-limit__back-row {
+  align-self: stretch;
+  display: flex;
+  justify-content: flex-start;
+}
+
+main[data-product-id="life-classic-flow-limits"] .policy-limit__back-button {
+  align-items: center;
+  gap: var(--spacing-3);
+  min-height: 32px;
+  padding: 0;
+  color: var(--colorTxtSrfSecondary);
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+main[data-product-id="life-classic-flow-limits"]
+  .policy-limit__back-button:hover {
+  color: var(--colorTxtSrfPrimary);
+}
+
+main[data-product-id="life-classic-flow-limits"] .policy-limit__back-icon {
+  flex: 0 0 20px;
+}
+
+main[data-product-id="life-classic-flow-limits"] .policy-limit__card-header {
+  gap: var(--spacing-3);
+}
+
+main[data-product-id="life-classic-flow-limits"] .policy-limit__subtitle {
+  color: var(--colorTxtSrfSecondary);
+  line-height: 24px;
+}
+
+main[data-product-id="life-classic-flow-limits"] .heading-5 {
+  color: var(--colorTxtSrfPrimary);
+  font-family: var(--font-family-main);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+main[data-product-id="life-classic-flow-limits"] .policy-limit-card {
+  gap: var(--spacing-4);
+  flex-direction: column;
+  display: flex;
+}
+
+main[data-product-id="life-classic-flow-limits"] .policy-limit-card__headers {
+  padding: 0 var(--spacing-7);
+  color: var(--colorTxtSrfTertiary);
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  display: flex;
+}
+
+main[data-product-id="life-classic-flow-limits"]
+  .policy-limit-card__col--limit {
+  text-align: left;
+}
+
+main[data-product-id="life-classic-flow-limits"]
+  .policy-limit-card__col--price {
+  text-align: right;
+}
+
+main[data-product-id="life-classic-flow-limits"] .policy-limit-card__list {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 24px;
+  display: flex;
+}
+
+main[data-product-id="life-classic-flow-limits"]
+  .policy-limit-card__radio-card {
+  position: relative;
+  width: 100%;
+  padding: var(--spacing-6);
+  border: 1px solid var(--colorBrdrSrfSecondary);
+  border-radius: var(--radius-5);
+  background: var(--colorBgSrfPrimary);
+  box-shadow: 0 1px 3px rgb(28 28 28 / 6%);
+  align-items: flex-start;
+  cursor: pointer;
+  display: flex;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+main[data-product-id="life-classic-flow-limits"]
+  .policy-limit-card__radio-card:hover,
+main[data-product-id="life-classic-flow-limits"]
+  .policy-limit-card__radio-card:focus-within {
+  border-color: var(--colorBrdrSrfBrandPurple);
+  box-shadow: 0 4px 12px rgb(28 28 28 / 10%);
+}
+
+main[data-product-id="life-classic-flow-limits"]
+  .policy-limit-card__radio-card.ds-base-radio-button--checked {
+  border-color: var(--colorBrdrSrfBrandPurple);
+}
+
+main[data-product-id="life-classic-flow-limits"] .ds-base-radio-button__input {
+  cursor: pointer;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+main[data-product-id="life-classic-flow-limits"]
+  .ds-base-radio-button__checkmark {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  border: 1px solid var(--colorTxtSrfGhost);
+  border-radius: 50%;
+  background: var(--colorBgSrfPrimary);
+  display: block;
+  position: relative;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+main[data-product-id="life-classic-flow-limits"]
+  .ds-base-radio-button__checkmark::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--colorBgSrfAccentBrand);
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+main[data-product-id="life-classic-flow-limits"]
+  .ds-base-radio-button--checked
+  .ds-base-radio-button__checkmark {
+  border-color: var(--colorBrdrSrfBrandPurple);
+}
+
+main[data-product-id="life-classic-flow-limits"]
+  .ds-base-radio-button--checked
+  .ds-base-radio-button__checkmark::after {
+  display: block;
+}
+
+main[data-product-id="life-classic-flow-limits"]
+  .ds-base-radio-button__content {
+  width: 100%;
+  margin-inline-start: var(--spacing-4);
+}
+
+main[data-product-id="life-classic-flow-limits"] .policy-limit-card__item {
+  gap: var(--spacing-4);
+  align-self: stretch;
+  display: flex;
+}
+
+main[data-product-id="life-classic-flow-limits"] .policy-limit-card__content {
+  flex: 1 0 0;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 6px;
+  flex-direction: column;
+  display: flex;
+  min-width: 0;
+}
+
+main[data-product-id="life-classic-flow-limits"] .policy-limit-card__header {
+  align-items: center;
+  gap: var(--spacing-3);
+  min-height: 24px;
+  color: var(--colorTxtSrfPrimary);
+  display: flex;
+}
+
+main[data-product-id="life-classic-flow-limits"] .policy-limit-card__title {
+  text-align: start;
+}
+
+main[data-product-id="life-classic-flow-limits"] .policy-limit-card__price {
+  flex: 0 0 auto;
+  color: var(--colorTxtSrfPrimary);
+  text-align: right;
+  white-space: nowrap;
+}
+
+main[data-product-id="life-classic-flow-limits"] .policy-limit-description {
+  align-items: center;
+  gap: var(--spacing-3);
+  width: fit-content;
+  padding: var(--spacing-2) 0;
+  color: var(--colorBgSrfAccentBrand);
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+}
+
+main[data-product-id="life-classic-flow-limits"]
+  .policy-limit-description:hover {
+  text-decoration: underline;
+}
+
+main[data-product-id="life-classic-flow-limits"]
+  .policy-limit-description__title {
+  color: inherit;
+}
+
+main[data-product-id="life-classic-flow-limits"]
+  .policy-limit-description__icon {
+  flex: 0 0 16px;
+}
+
+main[data-product-id="life-classic-flow-limits"][dir="rtl"]
+  .policy-limit-description__icon {
+  transform: rotate(180deg);
+}
+
+main[data-product-id="life-classic-flow-limits"] .policy-limit-card__badge {
+  position: absolute;
+  top: -12px;
+  left: 24px;
+  min-height: 28px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #e4f5e5;
+  color: #147d39;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+main[data-product-id="life-classic-flow-limits"]
+  .policy-limit-card__badge
+  .ds-base-badge__text {
+  padding-inline: var(--spacing-2);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+@media (width <= 767px) {
+  main[data-product-id="life-classic-flow-limits"] .policy-limit-card__headers {
+    padding-inline: var(--spacing-5);
+  }
+
+  main[data-product-id="life-classic-flow-limits"]
+    .policy-limit-card__radio-card {
+    padding: var(--spacing-5);
+  }
+
+  main[data-product-id="life-classic-flow-limits"] .policy-limit-card__title {
+    max-width: 165px;
+  }
+
+  main[data-product-id="life-classic-flow-limits"] .policy-limit-card__price {
+    font-size: 18px;
+    line-height: 24px;
+  }
+}
+
+main[data-product-id="life-classic-flow-limits"] .policy-limit-details[hidden] {
+  display: none;
+}
+
+main[data-product-id="life-classic-flow-limits"] .policy-limit__footer {
+  align-self: stretch;
+  display: flex;
+  justify-content: flex-start;
+}
+
+main[data-product-id="life-classic-flow-limits"] .policy-limit__continue {
+  min-width: 180px;
+  min-height: 56px;
+  padding: var(--spacing-5) var(--spacing-7);
+  border: 0;
+  border-radius: var(--radius-5);
+  color: var(--colorTxtBtnPrimaryDefault);
+  background: var(--colorBgBtnPrimaryDefault);
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+main[data-product-id="life-classic-flow-limits"] .policy-limit__continue:hover {
+  background: var(--colorBgBtnPrimaryHover);
+}
+
+@media (width <= 767px) {
+  main[data-product-id="life-classic-flow-limits"] .policy-limit__continue {
+    width: 100%;
+  }
+}

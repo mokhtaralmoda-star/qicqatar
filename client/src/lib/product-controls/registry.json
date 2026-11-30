@@ -1,0 +1,58 @@
+{
+  "visitors": {
+    "module": "./visitors.ts",
+    "exportName": "installVisitorControls"
+  },
+  "travel": {
+    "module": "./travel.ts",
+    "exportName": "installTravelControls"
+  },
+  "hotels": {
+    "module": "./hotels.ts",
+    "exportName": "installHotelsControls"
+  },
+  "life-health": {
+    "module": "./life-health.ts",
+    "exportName": "installLifeHealthControls"
+  },
+  "home": {
+    "module": "./home.ts",
+    "exportName": "installHomeControls"
+  },
+  "accidents": {
+    "module": "./accidents.ts",
+    "exportName": "installAccidentsControls"
+  },
+  "boat": {
+    "module": "./boat.ts",
+    "exportName": "installBoatProductControls"
+  },
+  "golf": {
+    "module": "./golf.ts",
+    "exportName": "installGolfControls"
+  },
+  "business": {
+    "module": "./business.ts",
+    "exportName": "installBusinessControls"
+  },
+  "school": {
+    "module": "./school.ts",
+    "exportName": "installSchoolControls"
+  },
+  "retirement": {
+    "module": "./retirement.ts",
+    "exportName": "installRetirementControls"
+  },
+  "education": {
+    "module": "./education.ts",
+    "exportName": "installEducationControls"
+  },
+  "bills": {
+    "module": "./bills.ts",
+    "exportName": "installBillsControls"
+  },
+  "gadget": {
+    "module": "./gadget.ts",
+    "exportName": "installGadgetControls"
+  }
+}

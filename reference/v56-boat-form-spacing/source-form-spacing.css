@@ -1,0 +1,3 @@
+.groupInput{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));grid-gap:16px}
+.inputList{display:grid;grid-gap:16px;position:relative}
+.btn.btnMrg{margin-top:40px}

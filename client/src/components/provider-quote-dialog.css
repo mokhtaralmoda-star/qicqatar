@@ -1,0 +1,221 @@
+.qic-provider-quote-launcher,
+.qic-provider-quote__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 16px;
+  background: #6568f4;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.qic-provider-quote-launcher:hover,
+.qic-provider-quote__button:hover {
+  background: #5356df;
+}
+
+.qic-provider-quote-launcher--floating {
+  position: fixed;
+  z-index: 60;
+  bottom: 16px;
+  left: 16px;
+  max-width: calc(100vw - 32px);
+  box-shadow: 0 5px 18px rgb(43 39 88 / 20%);
+}
+
+.qic-provider-quote-launcher:focus-visible,
+.qic-provider-quote button:focus-visible,
+.qic-provider-quote a:focus-visible {
+  outline: 3px solid #a6a8ff;
+  outline-offset: 3px;
+}
+
+html:has(dialog.qic-provider-quote[open]),
+body:has(dialog.qic-provider-quote[open]) {
+  overflow: hidden;
+}
+
+.qic-provider-quote {
+  box-sizing: border-box;
+  width: min(1180px, calc(100vw - 32px));
+  height: calc(100dvh - 32px);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  border: 1px solid #dedcf4;
+  border-radius: 16px;
+  padding: 0;
+  background: #fff;
+  color: #2e2c3a;
+  font: inherit;
+  overflow: hidden;
+}
+
+.qic-provider-quote[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.qic-provider-quote::backdrop {
+  background: rgb(26 23 46 / 65%);
+}
+
+.qic-provider-quote__header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid #e9e7f4;
+  padding: 12px 20px;
+  background: #fff;
+}
+
+.qic-provider-quote__header h2 {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.qic-provider-quote__header p {
+  margin: 3px 0 0;
+  color: #706a83;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.qic-provider-quote__close {
+  display: grid;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 10px;
+  background: #f4f3fb;
+  color: #37344b;
+  cursor: pointer;
+  font: inherit;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.qic-provider-quote__disclosure {
+  flex: none;
+  margin: 0;
+  padding: 10px 20px;
+  background: #f4f3fb;
+  color: #4d4960;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.qic-provider-quote__viewport {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  background: #fff;
+}
+
+.qic-provider-quote__frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+}
+
+.qic-provider-quote__loading {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  left: 50%;
+  margin: 0;
+  border: 1px solid #dedcf4;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: #fff;
+  color: #4d4960;
+  font-size: 12px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.qic-provider-quote__consent {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px;
+}
+
+.qic-provider-quote__consent p {
+  margin: 0;
+  color: #706a83;
+  font-size: 15px;
+}
+
+.qic-provider-quote__footer {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid #e9e7f4;
+  padding: 10px 20px;
+  background: #fff;
+}
+
+.qic-provider-quote__footer p {
+  max-width: 800px;
+  margin: 0;
+  color: #706a83;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.qic-provider-quote__footer a {
+  flex: none;
+  color: #5356df;
+  font-size: 13px;
+  line-height: 1.5;
+  text-decoration: underline;
+}
+
+@media (max-width: 767px) {
+  .qic-provider-quote {
+    width: 100vw;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .qic-provider-quote__header {
+    padding: 8px 12px;
+  }
+
+  .qic-provider-quote__header h2 {
+    font-size: 16px;
+  }
+
+  .qic-provider-quote__disclosure {
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+
+  .qic-provider-quote__footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 8px 12px max(8px, env(safe-area-inset-bottom));
+  }
+}
