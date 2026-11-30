@@ -14,7 +14,6 @@ import enMenu from "@/lib/reference/en-menu.html?raw";
 import arMenu from "@/lib/reference/ar-menu.html?raw";
 import actionData from "@/lib/reference/snapshot-actions.json";
 import CarPlanDialog from "@/components/CarPlanDialog";
-import ProviderQuoteLauncher from "@/components/ProviderQuoteDialog";
 import { flowEntryPath } from "@/lib/original-flow-pages";
 import { qatarPhoneDigits } from "@/lib/local-phone";
 import {
@@ -876,9 +875,6 @@ export default function Home({
           );
         }}
       />
-      {product?.id === "car" ? (
-        <ProviderQuoteLauncher locale={locale} floating />
-      ) : null}
       {panel &&
         !["menu", "callback", "wordings", "uncaptured"].includes(panel) && (
           <div
