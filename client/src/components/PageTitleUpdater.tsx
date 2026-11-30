@@ -6,7 +6,7 @@ export default function PageTitleUpdater() {
   const [location] = useLocation();
 
   useEffect(() => {
-    if (location === "/" || location.startsWith("/ar") || location.startsWith("/en")) return;
+    if (location === "/" || location.startsWith("/ar") || location.startsWith("/en")) { updatePage("شركة قطر للتأمين"); return; }
     let title = "?????? ????????"; // Default title
 
     // Map all routes to Arabic page names
