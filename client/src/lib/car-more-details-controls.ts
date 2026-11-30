@@ -404,6 +404,7 @@ export function installCarMoreDetailsControls(
     closePopup();
     nextPopup.dataset.localCarMoreDetailsPopup = field;
     scope.appendChild(nextPopup);
+    nextPopup.addEventListener("mousedown", event => event.preventDefault());
     positionPopup(nextPopup, input);
     popup = nextPopup;
     openField = field;
