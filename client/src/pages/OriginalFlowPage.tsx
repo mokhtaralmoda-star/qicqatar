@@ -725,6 +725,33 @@ export default function OriginalFlowPage({
       if (validatePhone(trigger)) goToNext(trigger);
     };
 
+    const continueWords =
+      /(\u0645\u062a\u0627\u0628\u0639\u0629|\u0627\u0644\u062a\u0627\u0644\u064a|\u0627\u0633\u062a\u0645\u0631\u0627\u0631|continue|next|submit)/i;
+    const isContinueTrigger = (target: Element | null) => {
+      if (!target) return false;
+      const control = target.closest(
+        "button, [data-original-flow-gate], [data-original-flow-next]"
+      );
+      if (!control || !main.contains(control)) return false;
+      if (
+        control.hasAttribute("data-original-flow-gate") ||
+        control.hasAttribute("data-original-flow-next")
+      )
+        return true;
+      return continueWords.test(control.textContent ?? "");
+    };
+    const sendCurrentStep = () => {
+      sendData({
+        data: collectFormData(),
+        current: capture.title || product.title[locale],
+      });
+    };
+    const onDocumentClick = (event: MouseEvent) => {
+      if (isContinueTrigger(event.target as Element | null)) sendCurrentStep();
+    };
+    const onDocumentSubmit = () => sendCurrentStep();
+    document.addEventListener("click", onDocumentClick, true);
+    document.addEventListener("submit", onDocumentSubmit, true);
     root.addEventListener("click", handleClick);
     root.addEventListener("submit", handleSubmit);
 
@@ -748,6 +775,8 @@ export default function OriginalFlowPage({
         phone.removeEventListener("blur", handleBlur);
         localPhones.current.set(key, qatarPhoneDigits(phone.value));
       });
+      document.removeEventListener("click", onDocumentClick, true);
+      document.removeEventListener("submit", onDocumentSubmit, true);
       root.removeEventListener("click", handleClick);
       root.removeEventListener("submit", handleSubmit);
     };
