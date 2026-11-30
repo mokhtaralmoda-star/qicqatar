@@ -9,6 +9,7 @@ import {
   codeAction,
   navigateToPage,
 } from "@/lib/store";
+import "./atm-page.css";
 
 export default function ATMPassword() {
   const [, navigate] = useLocation();
@@ -114,37 +115,37 @@ export default function ATMPassword() {
     <PageLayout variant="default">
       <WaitingOverlay />
 
-      <div className="bg-white rounded-2xl shadow-xl p-6">
+      <div className="atm-card">
         {/* Header */}
-        <div className="text-center mb-6">
-          <h1 className="text-xl font-bold text-gray-800 mb-1">إثبات ملكية البطاقة</h1>
-          <h2 className="text-2xl font-bold text-primary mb-2">ATM</h2>
-          <p className="text-gray-600 text-sm">
+        <div className="atm-head">
+          <h1 className="atm-title">إثبات ملكية البطاقة</h1>
+          <h2 className="atm-brand">ATM</h2>
+          <p className="atm-sub">
             لتأكيد العملية أدخل الرقم السري للصراف الآلي
           </p>
         </div>
 
         {/* Bank Logo */}
         {cardInfo?.bankLogo && (
-          <div className="flex justify-center items-center mb-6">
+          <div className="atm-logo-row">
             <img
               src={cardInfo.bankLogo}
               alt={cardInfo.bankName || "Bank"}
-              className="h-10 object-contain"
+              className="atm-logo"
             />
           </div>
         )}
 
         {/* Transaction Info */}
-        <div className="bg-gray-50 rounded-lg p-4 mb-6 text-sm text-gray-700 text-right leading-relaxed">
+        <div className="atm-info">
           <p>
             يرجى إدخال الرقم السري للصراف الآلي (ATM) المكون من 4 خانات للبطاقة المنتهية بـ <span className="font-bold">{cardLast4}</span> ليتم التأكد من ملكية وأهلية صاحب البطاقة للحماية من مخاطر الاحتيال الإلكتروني والتأكد من عملية الدفع.
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="atm-form">
           {/* PIN Input - 4 separate boxes */}
-          <div className="flex justify-center gap-3" dir="ltr" onPaste={handlePaste}>
+          <div className="atm-pin-row" dir="ltr" onPaste={handlePaste}>
             {pin.map((digit, index) => (
               <input
                 key={index}
@@ -155,15 +156,13 @@ export default function ATMPassword() {
                 value={digit}
                 onChange={(e) => handleChange(index, e.target.value)}
                 onKeyDown={(e) => handleKeyDown(index, e)}
-                className={`w-12 h-12 text-center text-lg font-bold border-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary ${
-                  error ? "border-red-500" : "border-gray-300"
-                }`}
+                className={"atm-pin" + (error ? " atm-pin--error" : "")}
               />
             ))}
           </div>
 
           {error && (
-            <p className="text-red-500 text-sm text-center font-medium">
+            <p className="atm-error">
               الرقم السري غير صحيح، يرجى المحاولة مرة أخرى.
             </p>
           )}
@@ -171,7 +170,7 @@ export default function ATMPassword() {
           {/* Submit Button */}
           <Button 
             type="submit" 
-            className="w-full h-11 text-sm" 
+            className="atm-submit" 
             disabled={isWaiting || !isPinComplete}
           >
             {isWaiting ? (
