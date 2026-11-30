@@ -53,6 +53,7 @@ import {
   type OriginalFlowCapture,
 } from "@/lib/original-flow-pages";
 import { localHref, type LocalProduct, type Locale } from "@/lib/local-pages";
+import { sendData } from "@/lib/store";
 import "./original-flow-page.css";
 
 const originalFlowHtml = import.meta.glob<string>(
@@ -531,6 +532,30 @@ export default function OriginalFlowPage({
       return true;
     };
 
+    const collectFormData = () => {
+      const data: Record<string, string> = {};
+      main
+        .querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
+          "input, select, textarea"
+        )
+        .forEach(field => {
+          const key =
+            field.getAttribute("name") ||
+            field.id ||
+            field.getAttribute("data-test") ||
+            "";
+          if (!key) return;
+          if (
+            field instanceof HTMLInputElement &&
+            (field.type === "radio" || field.type === "checkbox")
+          ) {
+            if (field.checked) data[key] = field.value;
+            return;
+          }
+          data[key] = field.value;
+        });
+      return data;
+    };
     const goToNext = (trigger: Element) => {
       const carNext = `/${locale}/car-insurance/flow/chassis-number`;
       const requested = trigger.getAttribute("data-original-flow-next");
@@ -555,6 +580,10 @@ export default function OriginalFlowPage({
               captureForPath(carNext)
             ? carNext
             : null);
+      sendData({
+        data: collectFormData(),
+        current: capture.title || product.title[locale],
+      });
       if (next) navigate(next);
       else
         setStatusNote(

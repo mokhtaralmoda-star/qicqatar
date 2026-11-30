@@ -26,6 +26,7 @@ import { enableLocalPreviewControls } from "@/lib/local-form-controls";
 import { installSourceProductDialogs } from "@/lib/source-product-dialogs";
 import { installRegisteredProductControls } from "@/lib/product-controls";
 import { installFeedbackLayout } from "@/lib/feedback-layout";
+import { sendData } from "@/lib/store";
 import {
   changeLocalePath,
   homepageShell,
@@ -623,6 +624,10 @@ export default function Home({
               inlinePhone.reportValidity();
               return;
             }
+            sendData({
+              data: { phone: inlinePhone?.value ?? "" },
+              current: product.title[locale],
+            });
             const next = flowEntryPath(product.id, locale);
             if (next) navigate(next);
             else setPanel("uncaptured");
