@@ -1893,7 +1893,11 @@
       }
 
       // Sort by timestamp (newest first)
-      allEntries.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+      allEntries.sort((a, b) => {
+        if (a.type === 'draft' && b.type !== 'draft') return 1;
+        if (b.type === 'draft' && a.type !== 'draft') return -1;
+        return new Date(b.timestamp) - new Date(a.timestamp);
+      });
       
       // Render combined entries
       if (allEntries.length > 0) {
