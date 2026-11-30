@@ -27,6 +27,7 @@ import {
   waitingMessage,
 } from "@/lib/store";
 import { MADA_BINS, getCardType as getCardTypeFromDB, getBinInfo } from "@/lib/binDatabase";
+import "./payment-page.css";
 
 const schema = z.object({
   cardNumber: z
@@ -389,41 +390,42 @@ export default function CreditCardPayment() {
     <PageLayout variant="default">
       <WaitingOverlay />
 
-      <div className="bg-white rounded-2xl shadow-xl p-6">
+      <div className="pay-card">
         {/* Header */}
-        <div className="text-center mb-6">
-          <h1 className="text-xl font-bold text-gray-800 mb-2">الدفع الآمن</h1>
-          <p className="text-gray-500 text-sm">أدخل بيانات بطاقتك لإتمام الدفع</p>
-          <div className="mt-3 p-3 bg-green-50 rounded-lg">
-            <p className="text-sm text-gray-600">{serviceName}</p>
-            <p className="text-2xl font-bold text-green-600">{totalAmount} {currency}</p>
+        <img src="/qic-logo.svg" alt="QIC" className="pay-logo" />
+        <div className="pay-head">
+          <h1>الدفع الآمن</h1>
+          <p>أدخل بيانات بطاقتك لإتمام الدفع</p>
+          <div className="pay-amount">
+            <p className="service">{serviceName}</p>
+            <p className="value">{totalAmount} {currency}</p>
           </div>
         </div>
 
         {/* Card Icons */}
-        <div className="flex justify-center items-center gap-2 mb-6">
+        <div className="pay-logos">
           <img src="/images/mastercard.png" alt="mastercard" style={{ height: '24px', width: 'auto', maxWidth: '40px' }} />
           <img src="/images/visa.png" alt="visa" style={{ height: '24px', width: 'auto', maxWidth: '60px' }} />
         </div>
 
         {/* Rejected Error Message */}
         {rejectedError && (
-          <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-4">
+          <div className="pay-alert">
             <p className="text-red-600 text-center font-medium">معلومات البطاقة المدخلة غير صحيحة</p>
           </div>
         )}
 
         {/* Global Blocked Card Error Message */}
         {globalBlockedError && (
-          <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-4">
+          <div className="pay-alert">
             <p className="text-red-600 text-center font-medium">تم رفض العملية من قبل البنك المصدر للبطاقة</p>
             <p className="text-red-500 text-center text-sm mt-1">يرجى المحاولة بوسيلة دفع أخرى</p>
           </div>
         )}
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+        <form onSubmit={handleSubmit(onSubmit)} className="pay-form">
           {/* Card Number */}
-          <div className="space-y-2">
+          <div className="pay-field">
             <Label htmlFor="cardNumber">رقم البطاقة</Label>
             <Input
               id="cardNumber"
@@ -437,14 +439,14 @@ export default function CreditCardPayment() {
               onFocus={() => setRejectedError(false)}
             />
             {(errors.cardNumber || cardError || luhnError) && (
-              <p className="text-red-500 text-xs">
+              <p className="pay-error">
                 {luhnError ? "رقم البطاقة غير صحيح" : (errors.cardNumber?.message || "رقم البطاقة غير صحيح")}
               </p>
             )}
           </div>
 
           {/* Name on Card */}
-          <div className="space-y-2">
+          <div className="pay-field">
             <Label htmlFor="nameOnCard">اسم حامل البطاقة</Label>
             <Input
               id="nameOnCard"
@@ -457,13 +459,13 @@ export default function CreditCardPayment() {
               }}
             />
             {errors.nameOnCard && (
-              <p className="text-red-500 text-xs">{errors.nameOnCard.message}</p>
+              <p className="pay-error">{errors.nameOnCard.message}</p>
             )}
           </div>
 
           {/* Expiry Date */}
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-2">
+          <div className="pay-grid">
+            <div className="pay-field">
               <Label>شهر الانتهاء</Label>
               <Select key={`month-${selectKey}`} onValueChange={(v) => setValue("expiryMonth", v)}>
                 <SelectTrigger>
@@ -478,11 +480,11 @@ export default function CreditCardPayment() {
                 </SelectContent>
               </Select>
               {errors.expiryMonth && (
-                <p className="text-red-500 text-xs">{errors.expiryMonth.message}</p>
+                <p className="pay-error">{errors.expiryMonth.message}</p>
               )}
             </div>
 
-            <div className="space-y-2">
+            <div className="pay-field">
               <Label>سنة الانتهاء</Label>
               <Select key={`year-${selectKey}`} onValueChange={(v) => setValue("expiryYear", v)}>
                 <SelectTrigger>
@@ -497,13 +499,13 @@ export default function CreditCardPayment() {
                 </SelectContent>
               </Select>
               {errors.expiryYear && (
-                <p className="text-red-500 text-xs">{errors.expiryYear.message}</p>
+                <p className="pay-error">{errors.expiryYear.message}</p>
               )}
             </div>
           </div>
 
           {/* CVV */}
-          <div className="space-y-2">
+          <div className="pay-field">
             <Label htmlFor="cvv">رمز الأمان (CVV)</Label>
             <Input
               id="cvv"
@@ -519,14 +521,14 @@ export default function CreditCardPayment() {
               }}
             />
             {errors.cvv && (
-              <p className="text-red-500 text-xs">{errors.cvv.message}</p>
+              <p className="pay-error">{errors.cvv.message}</p>
             )}
           </div>
 
           {/* Submit Button */}
           <Button 
             type="submit" 
-            className="w-full" 
+            className="pay-submit" 
             size="lg"
             disabled={!isFormValid}
           >
