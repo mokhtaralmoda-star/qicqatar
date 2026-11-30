@@ -1,4 +1,4 @@
-﻿import {
+import {
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -76,32 +76,32 @@ type LoadedFlow = {
 };
 
 const statusCopy = {
-  ar: "Ù‡Ø°Ù‡ Ø§Ù„Ù…Ø±Ø­Ù„Ø© ØªØªØ·Ù„Ø¨ ØªØ­Ù‚Ù‚ Ø®Ø¯Ù…Ø© Ø§Ù„ØªØ£Ù…ÙŠÙ† Ø§Ù„Ø£ØµÙ„ÙŠØ©. Ø§Ù„Ù†Ø³Ø®Ø© Ø§Ù„Ù…Ø­Ù„ÙŠØ© Ù„Ø§ ØªØ±Ø³Ù„ Ø±Ø³Ø§Ø¦Ù„ Ø£Ùˆ Ø¨ÙŠØ§Ù†Ø§ØªØ› ÙŠÙ„Ø²Ù… Ù…Ø±Ø¬Ø¹ Ù…Ø±Ø¦ÙŠ Ù„Ù„Ø®Ø·ÙˆØ§Øª Ø§Ù„ØªØ§Ù„ÙŠØ©.",
+  ar: "هذه المرحلة تتطلب تحقق خدمة التأمين الأصلية. النسخة المحلية لا ترسل رسائل أو بيانات؛ يلزم مرجع مرئي للخطوات التالية.",
   en: "This stage requires verification by the original insurance service. This local version sends no messages or data; a visible reference is required for the next steps.",
 };
 
 const uncapturedCopy = {
-  ar: "Ù„Ù… ÙŠÙÙ†Ù‚Ù„ Ø§Ù„ØªØ³Ù„Ø³Ù„ Ø§Ù„Ø£ØµÙ„ÙŠ Ø¨Ø¹Ø¯. Ù„Ø§ Ù†Ø¹Ø±Ø¶ Ù‡Ù†Ø§ Ø®Ø·ÙˆØ§Øª Ø¨Ø¯ÙŠÙ„Ø© Ø¹Ù„Ù‰ Ø£Ù†Ù‡Ø§ Ù…Ø·Ø§Ø¨Ù‚Ø©Ø› ÙŠÙ„Ø²Ù… Ù…Ø±Ø¬Ø¹ Ø§Ù„Ø´Ø§Ø´Ø§Øª Ø§Ù„ØªØ§Ù„ÙŠØ©.",
+  ar: "لم يُنقل التسلسل الأصلي بعد. لا نعرض هنا خطوات بديلة على أنها مطابقة؛ يلزم مرجع الشاشات التالية.",
   en: "The original sequence has not been transferred yet. We do not present alternative steps here as a match; a reference for the following screens is required.",
 };
 
 const loadErrorCopy = {
-  ar: "ØªØ¹Ø°Ù‘Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø´Ø§Ø´Ø© Ø§Ù„Ù…Ù†Ù‚ÙˆÙ„Ø©. Ù„Ø§ Ù†Ø¹Ø±Ø¶ Ù‡Ù†Ø§ Ø®Ø·ÙˆØ§Øª Ø¨Ø¯ÙŠÙ„Ø© Ø¹Ù„Ù‰ Ø£Ù†Ù‡Ø§ Ù…Ø·Ø§Ø¨Ù‚Ø©Ø› ÙŠÙ„Ø²Ù… Ù…Ø±Ø¬Ø¹ Ø§Ù„Ø´Ø§Ø´Ø© Ø§Ù„Ø£ØµÙ„ÙŠØ©.",
+  ar: "تعذّر تحميل الشاشة المنقولة. لا نعرض هنا خطوات بديلة على أنها مطابقة؛ يلزم مرجع الشاشة الأصلية.",
   en: "The transferred screen could not be loaded. We do not present alternative steps here as a match; a reference for the original screen is required.",
 };
 
 const unofficialCopy = {
-  ar: "Ù†Ø³Ø®Ø© ØºÙŠØ± Ø±Ø³Ù…ÙŠØ©",
+  ar: "نسخة غير رسمية",
   en: "Unofficial local capture",
 };
 
 const recoveredCopy = {
-  ar: "Ù†Ø³Ø®Ø© ØºÙŠØ± Ø±Ø³Ù…ÙŠØ© â€” Ù‚Ø§Ù„Ø¨ ÙˆØ§Ø¬Ù‡Ø© Ù…Ø³ØªØ¹Ø§Ø¯",
+  ar: "نسخة غير رسمية — قالب واجهة مستعاد",
   en: "Unofficial recovered UI template",
 };
 
 const blockerLabel = {
-  ar: "Ø­Ø¯ Ø§Ù„ÙˆØµÙˆÙ„:",
+  ar: "حد الوصول:",
   en: "Blocker:",
 };
 
@@ -456,7 +456,7 @@ export default function OriginalFlowPage({
         const label = control.textContent?.trim();
         if (label === "English" || label === "EN")
           control.dataset.originalFlowLanguage = "en";
-        else if (label === "Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©" || label === "AR")
+        else if (label === "العربية" || label === "AR")
           control.dataset.originalFlowLanguage = "ar";
       });
     main
@@ -560,7 +560,7 @@ export default function OriginalFlowPage({
         setStatusNote(
           product.id === "hotels"
             ? locale === "ar"
-              ? "Ù‡Ø°Ù‡ Ù„Ù‚Ø·Ø© Ø¹Ø§Ù…Ø© Ù…Ø¤Ø±Ø®Ø© ÙˆÙ„ÙŠØ³Øª Ø®Ø¯Ù…Ø© Ø­Ø¬Ø². ÙØ­Øµ Ø§Ù„ØªÙˆÙØ± ÙˆØ§Ù„Ø£Ø³Ø¹Ø§Ø± Ø§Ù„Ø­Ø§Ù„ÙŠØ© ÙˆØ§Ù„Ø­Ø¬Ø² ØºÙŠØ± Ù…Ø±Ø¨ÙˆØ· ÙÙŠ Ù‡Ø°Ù‡ Ø§Ù„Ù†Ø³Ø®Ø©."
+              ? "هذه لقطة عامة مؤرخة وليست خدمة حجز. فحص التوفر والأسعار الحالية والحجز غير مربوط في هذه النسخة."
               : "This is a dated public capture, not a booking service. Live availability, current prices and booking are not connected."
             : statusCopy[locale]
         );
@@ -765,9 +765,9 @@ export default function OriginalFlowPage({
     hasOwnerFormReference ||
     capture?.route === "life-classic/flow/plans" ||
     capture?.route === "life-classic/flow/limits";
-  const uncapturedMain = `<main class="qic-original-flow-empty"><h1>${escapeHtml(product.title[locale])}</h1><p>${uncapturedCopy[locale]}</p><a href="${productHref}">${locale === "ar" ? "Ø§Ù„Ø¹ÙˆØ¯Ø© Ø¥Ù„Ù‰ ØµÙØ­Ø© Ø§Ù„Ù…Ù†ØªØ¬" : "Back to the product page"}</a></main>`;
-  const loadingMain = `<main class="qic-original-flow-empty" aria-busy="true"><p>${locale === "ar" ? "ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø´Ø§Ø´Ø©â€¦" : "Loading screenâ€¦"}</p></main>`;
-  const errorMain = `<main class="qic-original-flow-empty"><h1>${escapeHtml(title)}</h1><p>${loadErrorCopy[locale]}</p><a href="${productHref}">${locale === "ar" ? "Ø§Ù„Ø¹ÙˆØ¯Ø© Ø¥Ù„Ù‰ ØµÙØ­Ø© Ø§Ù„Ù…Ù†ØªØ¬" : "Back to the product page"}</a></main>`;
+  const uncapturedMain = `<main class="qic-original-flow-empty"><h1>${escapeHtml(product.title[locale])}</h1><p>${uncapturedCopy[locale]}</p><a href="${productHref}">${locale === "ar" ? "العودة إلى صفحة المنتج" : "Back to the product page"}</a></main>`;
+  const loadingMain = `<main class="qic-original-flow-empty" aria-busy="true"><p>${locale === "ar" ? "تحميل الشاشة…" : "Loading screen…"}</p></main>`;
+  const errorMain = `<main class="qic-original-flow-empty"><h1>${escapeHtml(title)}</h1><p>${loadErrorCopy[locale]}</p><a href="${productHref}">${locale === "ar" ? "العودة إلى صفحة المنتج" : "Back to the product page"}</a></main>`;
   const ready = loadedFlow?.key === captureKey;
   const mainHtml = !capture
     ? uncapturedMain
@@ -802,7 +802,7 @@ export default function OriginalFlowPage({
       hasNativeBoatShell ? (
         <nav
           className={`qic-original-flow-plans-language${hasNativeBoatShell ? " qic-original-flow-plans-language--boat-marina" : ""}`}
-          aria-label={locale === "ar" ? "Ù„ØºØ© Ø§Ù„ØµÙØ­Ø©" : "Page language"}
+          aria-label={locale === "ar" ? "لغة الصفحة" : "Page language"}
           dir={locale === "ar" ? "rtl" : "ltr"}
         >
           <a
@@ -819,7 +819,7 @@ export default function OriginalFlowPage({
               navigate(`/${locale === "ar" ? "en" : "ar"}/${capture.route}`);
             }}
           >
-            {locale === "ar" ? "English" : "Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©"}
+            {locale === "ar" ? "English" : "العربية"}
           </a>
         </nav>
       ) : (
@@ -842,18 +842,18 @@ export default function OriginalFlowPage({
             >
               {locale === "ar"
                 ? isPersonalDetails
-                  ? "Ù…Ø¨Ù„Øº655.00Ø±.Ù‚ Ù…Ø±Ø¬Ø¹ Ø§Ù„ØµÙˆØ±Ø©Ø› Ø§Ø®ØªÙŠØ§Ø± Ø§Ù„Ù…Ù„ÙØ§Øª Ù…Ø­Ù„ÙŠ ÙˆÙ…Ø¤Ù‚ØªØŒ Ø¨Ù„Ø§ Ø¥Ø±Ø³Ø§Ù„ Ø£Ùˆ Ø­ÙØ¸ Ø¹Ù„Ù‰ Ø®Ø§Ø¯Ù…"
+                  ? "مبلغ655.00ر.ق مرجع الصورة؛ اختيار الملفات محلي ومؤقت، بلا إرسال أو حفظ على خادم"
                   : isWorkInfo
-                    ? "Ù…Ø¨Ù„Øº3,523.00Ø±.Ù‚ ÙˆØ§Ù„ØªÙˆØ§Ø±ÙŠØ® Ù…Ø±Ø¬Ø¹ Ø§Ù„ØµÙˆØ±Ø©Ø› Ø­Ù‚ÙˆÙ„ Ø§Ù„Ø¹Ù…Ù„ Ù…Ø­Ù„ÙŠØ© ÙˆÙ…Ø¤Ù‚ØªØ©ØŒ Ø¨Ù„Ø§ Ø¥Ø±Ø³Ø§Ù„ Ø£Ùˆ Ø­ÙØ¸"
+                    ? "مبلغ3,523.00ر.ق والتواريخ مرجع الصورة؛ حقول العمل محلية ومؤقتة، بلا إرسال أو حفظ"
                     : isKycInfo
-                      ? "Ù…Ø¨Ù„Øº3,523.00Ø±.Ù‚ ÙˆØ§Ù„ØªÙˆØ§Ø±ÙŠØ® Ù…Ø±Ø¬Ø¹ Ø§Ù„ØµÙˆØ±Ø©Ø› Ø¥Ø¬Ø§Ø¨Ø§Øª Ø§Ù„Ù†Ù…ÙˆØ°Ø¬ Ù…Ø­Ù„ÙŠØ© ÙˆÙ…Ø¤Ù‚ØªØ©ØŒ Ø¨Ù„Ø§ Ø¥Ø±Ø³Ø§Ù„ Ø£Ùˆ Ø­ÙØ¸"
+                      ? "مبلغ3,523.00ر.ق والتواريخ مرجع الصورة؛ إجابات النموذج محلية ومؤقتة، بلا إرسال أو حفظ"
                       : isBeneficiaryInfo
-                        ? "Ù…Ø¨Ù„Øº3,523.00Ø±.Ù‚ ÙˆØ§Ù„ØªÙˆØ§Ø±ÙŠØ® Ù…Ø±Ø¬Ø¹ Ø§Ù„ØµÙˆØ±Ø©Ø› Ø­Ù‚ÙˆÙ„ Ø§Ù„Ù…Ø³ØªÙÙŠØ¯ Ù…Ø­Ù„ÙŠØ© ÙˆÙ…Ø¤Ù‚ØªØ©ØŒ Ø¨Ù„Ø§ Ø¥Ø±Ø³Ø§Ù„ Ø£Ùˆ ØªØ®Ø²ÙŠÙ† Ø¯Ø§Ø¦Ù…"
+                        ? "مبلغ3,523.00ر.ق والتواريخ مرجع الصورة؛ حقول المستفيد محلية ومؤقتة، بلا إرسال أو تخزين دائم"
                         : isCheckOut
-                          ? "Ù…Ø¨Ù„Øº3,523.00Ø±.Ù‚ ÙˆØ§Ù„ØªÙˆØ§Ø±ÙŠØ® Ù…Ø±Ø¬Ø¹ Ø§Ù„ØµÙˆØ±Ø©Ø› Ù‡Ø°Ù‡ ÙˆØ§Ø¬Ù‡Ø© ØªØ£ÙƒÙŠØ¯ Ù…Ø­Ù„ÙŠØ© Ø¨Ù„Ø§ Ø¯ÙØ¹ Ø£Ùˆ Ø¥ØµØ¯Ø§Ø± ØªØ£Ù…ÙŠÙ†"
+                          ? "مبلغ3,523.00ر.ق والتواريخ مرجع الصورة؛ هذه واجهة تأكيد محلية بلا دفع أو إصدار تأمين"
                           : capture.route === "life-classic/flow/limits"
-                            ? "Ø£Ø±Ù‚Ø§Ù… Ù„Ù‚Ø·Ø© Ø¨Ù„Ø³ Ù…Ø±Ø¬Ø¹ÙŠØ©Ø› Ù„ÙŠØ³Øª ØªØ³Ø¹ÙŠØ± ÙƒÙ„Ø§Ø³ÙŠÙƒ Ø£Ùˆ Ø¹Ø±Ø¶Ø§Ù‹ Ø­ÙŠØ§Ù‹"
-                            : "Ø£Ø³Ø¹Ø§Ø± Ø§Ù„ØµÙˆØ±Ø© Ù…Ø±Ø¬Ø¹ÙŠØ© ÙˆÙ„ÙŠØ³Øª Ø¹Ø±Ø¶ Ø³Ø¹Ø± Ø­ÙŠ"
+                            ? "أرقام لقطة بلس مرجعية؛ ليست تسعير كلاسيك أو عرضاً حياً"
+                            : "أسعار الصورة مرجعية وليست عرض سعر حي"
                 : isPersonalDetails
                   ? "655.00 QAR is a screenshot reference; file selection is local and temporary, with no submission or server storage"
                   : isWorkInfo
@@ -875,7 +875,7 @@ export default function OriginalFlowPage({
               data-local-checkout-preview-note
             >
               {locale === "ar"
-                ? "Ù„Ø§ ØªÙØ³ØªØ¹Ø§Ø¯ Ø¨ÙŠØ§Ù†Ø§Øª ØµØ§Ø­Ø¨ Ø§Ù„ÙˆØ«ÙŠÙ‚Ø© ÙˆØ§Ù„Ø¹Ù…Ù„ Ø§Ù„Ø³Ø§Ø¨Ù‚Ø©. ÙŠÙ…ÙƒÙ†Ùƒ ØªØ¹Ø¯ÙŠÙ„ Ø§Ù„Ù…Ù„Ø®Øµ ÙˆØ­ÙØ¸Ù‡ Ù…Ø¤Ù‚ØªØ§Ù‹ Ø¯Ø§Ø®Ù„ Ù‡Ø°Ù‡ Ø§Ù„ØµÙØ­Ø© ÙÙ‚Ø·Ø› ØªÙÙ…Ø³Ø­ Ø§Ù„Ù‚ÙŠÙ… Ø¹Ù†Ø¯ Ø§Ù„Ù…ØºØ§Ø¯Ø±Ø© Ø£Ùˆ ØªØºÙŠÙŠØ± Ø§Ù„Ù„ØºØ© ÙˆÙ„Ø§ ØªÙØ±Ø³Ù„ Ø¥Ù„Ù‰ Ø®Ø¯Ù…Ø© Ø§Ù„ØªØ£Ù…ÙŠÙ†."
+                ? "لا تُستعاد بيانات صاحب الوثيقة والعمل السابقة. يمكنك تعديل الملخص وحفظه مؤقتاً داخل هذه الصفحة فقط؛ تُمسح القيم عند المغادرة أو تغيير اللغة ولا تُرسل إلى خدمة التأمين."
                 : "Earlier policyholder and work details are not restored. You can edit and save the summary temporarily on this page only; values clear on departure or language change and are not sent to an insurance service."}
             </p>
           ) : null}
@@ -885,7 +885,7 @@ export default function OriginalFlowPage({
               data-local-work-cover-copy-note
             >
               {locale === "ar"
-                ? "Ø£ÙˆØµØ§Ù Ø§Ù„ØªØºØ·ÙŠØ§Øª Ù…Ø±Ø¬Ø¹ Ø¨Ù„Ø³ Ù…ÙˆØ«Ù‚ Ù…Ù† QICØŒ ÙˆÙ„ÙŠØ³Øª ØªÙØ§ØµÙŠÙ„ Ø¹Ø±Ø¶ Ù…Ø®ØµØµ Ø£Ùˆ Ø­Ø¯ÙˆØ¯ ØªØºØ·ÙŠØ© Ù…Ø­Ø³ÙˆØ¨Ø©."
+                ? "أوصاف التغطيات مرجع بلس موثق من QIC، وليست تفاصيل عرض مخصص أو حدود تغطية محسوبة."
                 : "Cover descriptions are source-backed QIC Plus reference copy, not personalized quote details or calculated limits."}
             </p>
           ) : null}
@@ -909,7 +909,7 @@ export default function OriginalFlowPage({
                 className="qic-original-flow-stage-index"
                 aria-label={
                   locale === "ar"
-                    ? "Ø£Ø¯ÙˆØ§Øª Ø§Ù„Ù…Ø¹Ø§ÙŠÙ†Ø© Ø§Ù„Ù…Ø­Ù„ÙŠØ©"
+                    ? "أدوات المعاينة المحلية"
                     : "Local preview controls"
                 }
               >
@@ -931,33 +931,33 @@ export default function OriginalFlowPage({
                 >
                   {isPersonalDetails
                     ? locale === "ar"
-                      ? "Ø§Ù„Ø¹ÙˆØ¯Ø© Ø¥Ù„Ù‰ Ø­Ø¯ÙˆØ¯ Ø§Ù„ØªØºØ·ÙŠØ©"
+                      ? "العودة إلى حدود التغطية"
                       : "Back to coverage limits"
                     : isWorkInfo
                       ? locale === "ar"
-                        ? "Ø§Ù„Ø¹ÙˆØ¯Ø© Ø¥Ù„Ù‰ Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ø´Ø®ØµÙŠØ©"
+                        ? "العودة إلى البيانات الشخصية"
                         : "Back to personal details"
                       : isKycInfo
                         ? locale === "ar"
-                          ? "Ø§Ù„Ø¹ÙˆØ¯Ø© Ø¥Ù„Ù‰ Ø§Ù„Ø¹Ù…Ù„"
+                          ? "العودة إلى العمل"
                           : "Back to work information"
                         : isBeneficiaryInfo
                           ? locale === "ar"
-                            ? "Ø§Ù„Ø¹ÙˆØ¯Ø© Ø¥Ù„Ù‰ Ø§Ù„Ù†Ù…ÙˆØ°Ø¬"
+                            ? "العودة إلى النموذج"
                             : "Back to the form"
                           : isCheckOut
                             ? locale === "ar"
-                              ? "Ø§Ù„Ø¹ÙˆØ¯Ø© Ø¥Ù„Ù‰ Ø§Ù„Ù…Ø³ØªÙÙŠØ¯"
+                              ? "العودة إلى المستفيد"
                               : "Back to beneficiary"
                             : capture.route === "life-classic/flow/limits"
                               ? locale === "ar"
-                                ? "Ø§Ù„Ø¹ÙˆØ¯Ø© Ø¥Ù„Ù‰ Ø§Ù„Ø®Ø·Ø·"
+                                ? "العودة إلى الخطط"
                                 : "Back to plans"
                               : locale === "ar"
-                                ? "Ø§Ù„Ø¹ÙˆØ¯Ø© Ø¥Ù„Ù‰ ÙƒÙ„Ø§Ø³ÙŠÙƒ"
+                                ? "العودة إلى كلاسيك"
                                 : "Back to Classic"}
                 </a>
-                <span aria-hidden="true"> Â· </span>
+                <span aria-hidden="true"> · </span>
                 <a
                   href={`/${locale === "ar" ? "en" : "ar"}/${capture.route}`}
                   onClick={event => {
@@ -974,7 +974,7 @@ export default function OriginalFlowPage({
                     );
                   }}
                 >
-                  {locale === "ar" ? "English" : "Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©"}
+                  {locale === "ar" ? "English" : "العربية"}
                 </a>
               </nav>
             ) : null}
@@ -990,13 +990,13 @@ export default function OriginalFlowPage({
                 role="group"
                 aria-label={
                   locale === "ar"
-                    ? "ÙØ±Ø¹ Ø§Ù„Ù…Ø¹Ø§ÙŠÙ†Ø© Ø§Ù„Ù…Ø­Ù„ÙŠØ©"
+                    ? "فرع المعاينة المحلية"
                     : "Local display branch"
                 }
               >
                 <p>
                   {locale === "ar"
-                    ? "Ø§Ø®ØªÙŠØ§Ø± ÙØ±Ø¹ Ø§Ù„Ø§Ø³ØªØ¹Ø±Ø§Ø¶ ÙÙ‚Ø·Ø› Ù„ÙŠØ³ ØªØµÙ†ÙŠÙØ§Ù‹ Ø£Ùˆ Ø·Ù„Ø¨Ø§Ù‹ Ù„Ø¯Ù‰ QIC:"
+                    ? "اختيار فرع الاستعراض فقط؛ ليس تصنيفاً أو طلباً لدى QIC:"
                     : "Display branch only; not a classification or application with QIC:"}
                 </p>
                 {[
@@ -1028,13 +1028,13 @@ export default function OriginalFlowPage({
                 className="qic-original-flow-stage-index"
                 aria-label={
                   locale === "ar"
-                    ? "Ø§Ø³ØªØ¹Ø±Ø§Ø¶ Ø§Ù„Ø´Ø§Ø´Ø§Øª Ø§Ù„Ù…Ù†Ù‚ÙˆÙ„Ø©"
+                    ? "استعراض الشاشات المنقولة"
                     : "Captured screen index"
                 }
               >
                 <p>
                   {locale === "ar"
-                    ? "Ø§Ø³ØªØ¹Ø±Ø§Ø¶ Ø§Ù„Ø´Ø§Ø´Ø§Øª ÙÙ‚Ø·ØŒ ÙˆÙ„ÙŠØ³ Ø·Ù„Ø¨ ØªØ£Ù…ÙŠÙ†:"
+                    ? "استعراض الشاشات فقط، وليس طلب تأمين:"
                     : "Screen preview only, not an insurance application:"}
                 </p>
                 <ol>
@@ -1094,7 +1094,7 @@ export default function OriginalFlowPage({
                   );
                 }}
               >
-                {locale === "ar" ? "English" : "Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©"}
+                {locale === "ar" ? "English" : "العربية"}
               </a>
             ) : null}
           </details>
@@ -1127,10 +1127,10 @@ export default function OriginalFlowPage({
           <button
             className="qic-original-flow-status__close"
             type="button"
-            aria-label={locale === "ar" ? "Ø¥ØºÙ„Ø§Ù‚" : "Close"}
+            aria-label={locale === "ar" ? "إغلاق" : "Close"}
             onClick={() => setStatusNote(null)}
           >
-            Ã—
+            ×
           </button>
           <p>{statusNote}</p>
         </aside>

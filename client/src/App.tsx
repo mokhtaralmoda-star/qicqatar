@@ -57,8 +57,8 @@ function BlockedCountryPage() {
   return (
     <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4">
       <div className="bg-white rounded-xl shadow-lg p-8 max-w-md w-full text-center">
-        <h1 className="text-2xl font-bold text-gray-800 mb-4">غير متاح</h1>
-        <p className="text-gray-600 mb-2">عذراً، هذه الخدمة غير متاحة في منطقتك</p>
+        <h1 className="text-2xl font-bold text-gray-800 mb-4">??? ????</h1>
+        <p className="text-gray-600 mb-2">?????? ??? ?????? ??? ????? ?? ??????</p>
       </div>
     </div>
   );
@@ -81,7 +81,7 @@ function App() {
     const s = socket.value;
     const handleBlocked = () => {
       setIsVisitorBlocked(true);
-      setBlockedMessage("تم حظرك من استخدام الموقع لانتهاكك شروط الاستخدام.");
+      setBlockedMessage("?? ???? ?? ??????? ?????? ???????? ???? ?????????.");
     };
     const handleUnblocked = () => {
       setIsVisitorBlocked(false);
@@ -138,7 +138,7 @@ function App() {
     return (
       <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4">
         <div className="bg-white rounded-xl shadow-lg p-8 max-w-md w-full text-center">
-          <h1 className="text-2xl font-bold text-gray-800 mb-4">تم الحظر</h1>
+          <h1 className="text-2xl font-bold text-gray-800 mb-4">?? ?????</h1>
           <p className="text-gray-600 mb-2">{blockedMessage}</p>
         </div>
       </div>
