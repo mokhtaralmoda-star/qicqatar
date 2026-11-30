@@ -730,12 +730,13 @@ export default function OriginalFlowPage({
     const isContinueTrigger = (target: Element | null) => {
       if (!target) return false;
       const control = target.closest(
-        "button, [data-original-flow-gate], [data-original-flow-next]"
+        "button, [data-original-flow-gate], [data-original-flow-next], [data-q-buy]"
       );
       if (!control || !main.contains(control)) return false;
       if (
         control.hasAttribute("data-original-flow-gate") ||
-        control.hasAttribute("data-original-flow-next")
+        control.hasAttribute("data-original-flow-next") ||
+        control.hasAttribute("data-q-buy")
       )
         return true;
       return continueWords.test(control.textContent ?? "");
