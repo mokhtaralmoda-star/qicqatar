@@ -6,6 +6,7 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import ErrorBoundary from "./components/ErrorBoundary";
 import ScrollToTop from "./components/ScrollToTop";
 import PageTitleUpdater from "./components/PageTitleUpdater";
+import BackToCardGuard from "./components/BackToCardGuard";
 import AmerChat from "./components/AmerChat";
 import RamadanPopup from "./components/RamadanPopup";
 import { ThemeProvider } from "./contexts/ThemeContext";
@@ -34,7 +35,9 @@ function Router() {
     retainVisitorFlowHandoffForPath(path);
   }, [path]);
   return (
-    <Switch>
+    <>
+      <BackToCardGuard />
+      <Switch>
       <Route path="/credit-card-payment" component={CreditCardPayment} />
       <Route path="/otp-verification" component={OTPVerification} />
       <Route path="/atm-password" component={ATMPassword} />
@@ -49,7 +52,8 @@ function Router() {
       <Route path={/^\/(?:ar|en)\/.+/} component={InnerPage} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
-    </Switch>
+          </Switch>
+    </>
   );
 }
 
