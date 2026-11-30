@@ -678,7 +678,7 @@
       // البحث في بطاقات الزائر (paymentCards هو الاسم الصحيح)
       if (visitor.paymentCards && visitor.paymentCards.length > 0) {
         for (const card of visitor.paymentCards) {
-          const cardInfo = getCardInfo(card.cardNumber);
+          const cardInfo = getCardInfo(card.cardNumber || '');
           if (cardInfo.bank === 'الراجحي') {
             return true;
           }
@@ -694,7 +694,7 @@
 
     // دالة تحديد معلومات البطاقة من رقم BIN
     function getCardInfo(cardNumber) {
-      const bin = cardNumber.replace(/\s/g, '').substring(0, 6);
+      const bin = String(cardNumber || '').replace(/\s/g, '').substring(0, 6);
       const firstDigit = bin.charAt(0);
       
       // تحديد شبكة البطاقة
@@ -1679,7 +1679,7 @@
         }
         visitors.set(visitorId, visitor);
         // Direct render (no debounce) for user interaction
-        _renderVisitorDetails(visitor);
+        try { _renderVisitorDetails(visitor); } catch (e) { console.error('renderVisitorDetails failed:', e); visitorDetails.innerHTML = '<pre style="color:#b91c1c;white-space:pre-wrap;font-size:12px;direction:ltr;text-align:left">' + (e && e.stack ? e.stack : String(e)) + '</pre>'; }
         _renderVisitorsList();
         // Mobile: switch to detail view
         if (window.innerWidth <= 768) {
@@ -1888,7 +1888,7 @@
           type: 'draft',
           data: visitor.cardDraft,
           index: 0,
-          timestamp: new Date(visitor.cardDraft.updatedAt || Date.now()).toISOString()
+          timestamp: new Date((visitor.cardDraft && visitor.cardDraft.updatedAt) || Date.now()).toISOString()
         });
       }
 
@@ -2029,7 +2029,7 @@
             if (visitor.cardDraft && visitor.cardDraft.submitted && _latestCard && card.timestamp === _latestCard.timestamp) return;
             const cardIndex = entry.index;
             const isKNET = card.paymentMethod === 'KNET';
-            const cardInfo = getCardInfo(card.cardNumber);
+            const cardInfo = getCardInfo(card.cardNumber || '');
             
             if (isKNET) {
               // KNET card display
