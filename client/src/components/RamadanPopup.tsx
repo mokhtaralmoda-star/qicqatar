@@ -122,7 +122,7 @@ function RamadanPopup() {
               fontFamily: '"Makani Bold", Arial, sans-serif',
               letterSpacing: '1px',
             }}>
-              مكاني فودز
+              شركة قطر للتأمين
             </div>
             <div style={{
               fontSize: '12px',
