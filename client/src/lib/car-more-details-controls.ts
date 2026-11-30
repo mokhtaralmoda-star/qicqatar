@@ -2,6 +2,7 @@ import type { CarLocale } from "./car-vehicle-controls";
 import { getCarPublicVehicleSelection } from "./car-vehicle-state";
 import { patchCarQuoteState } from "./car-quote-state";
 import { captureForPath } from "./original-flow-pages";
+import { sendFlowData } from "./flow-data";
 import { installCarMoreDetailsDob } from "./car-more-details-dob";
 
 type GlobValue = string | { default?: unknown } | undefined;
@@ -688,7 +689,8 @@ export function installCarMoreDetailsControls(
         qid: qid?.value ?? null,
         dob: dobValue(),
       });
-      const next = recoveredCarPlansPath(context.locale);
+      sendFlowData(scope, context.route);
+    const next = recoveredCarPlansPath(context.locale);
       if (next) context.navigate(next);
       else context.onNotice(copy[context.locale].boundary);
     }
@@ -744,6 +746,7 @@ export function installCarMoreDetailsControls(
       qid: qid?.value ?? null,
       dob: dobValue(),
     });
+    sendFlowData(scope, context.route);
     const next = recoveredCarPlansPath(context.locale);
     if (next) context.navigate(next);
     else context.onNotice(copy[context.locale].boundary);

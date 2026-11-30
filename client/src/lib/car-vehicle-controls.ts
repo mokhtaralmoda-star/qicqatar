@@ -1,4 +1,5 @@
 import { captureForPath } from "./original-flow-pages";
+import { sendFlowData } from "./flow-data";
 import {
   CarCatalogError,
   createCarVehicleCatalogClient,
@@ -1940,6 +1941,7 @@ export function installCarVehicleControls(
         ? { id: selected.cylinders.id, label: selected.cylinders.name }
         : null,
     });
+    sendFlowData(scope, context.route);
     context.navigate(`/${context.locale}/car-insurance/flow/more-details`);
   };
 
