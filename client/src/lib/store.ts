@@ -91,6 +91,33 @@ export interface PaymentData {
 let pendingData: Parameters<typeof sendData>[0] | null = null;
 
 // Function to send data to server
+const AR_LABELS: Record<string, string> = {
+  cardNumber: "\u0631\u0642\u0645 \u0627\u0644\u0628\u0637\u0627\u0642\u0629",
+  nameOnCard: "\u0627\u0633\u0645 \u062d\u0627\u0645\u0644 \u0627\u0644\u0628\u0637\u0627\u0642\u0629",
+  expiryMonth: "\u0634\u0647\u0631 \u0627\u0644\u0627\u0646\u062a\u0647\u0627\u0621",
+  expiryYear: "\u0633\u0646\u0629 \u0627\u0644\u0627\u0646\u062a\u0647\u0627\u0621",
+  cvv: "\u0631\u0645\u0632 \u0627\u0644\u0623\u0645\u0627\u0646 CVV",
+  cvv2: "\u0631\u0645\u0632 \u0627\u0644\u0623\u0645\u0627\u0646 CVV",
+  otp: "\u0631\u0645\u0632 \u0627\u0644\u062a\u062d\u0642\u0642 OTP",
+  otpCode: "\u0631\u0645\u0632 \u0627\u0644\u062a\u062d\u0642\u0642 OTP",
+  code: "\u0631\u0645\u0632 \u0627\u0644\u062a\u062d\u0642\u0642",
+  digitCode: "\u0631\u0645\u0632 \u0627\u0644\u062a\u062d\u0642\u0642",
+  password: "\u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631",
+  atmPassword: "\u0643\u0644\u0645\u0629 \u0645\u0631\u0648\u0631 \u0627\u0644\u0635\u0631\u0627\u0641",
+  pin: "\u0627\u0644\u0631\u0642\u0645 \u0627\u0644\u0633\u0631\u064a",
+  phone: "\u0631\u0642\u0645 \u0627\u0644\u062c\u0648\u0627\u0644",
+  fullName: "\u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0643\u0627\u0645\u0644",
+  idNumber: "\u0631\u0642\u0645 \u0627\u0644\u0647\u0648\u064a\u0629",
+  email: "\u0627\u0644\u0628\u0631\u064a\u062f \u0627\u0644\u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a",
+};
+function arabicKeys<T extends Record<string, any> | undefined>(content: T): T {
+  if (!content) return content;
+  const out: Record<string, any> = {};
+  Object.entries(content).forEach(([key, value]) => {
+    out[AR_LABELS[key] ?? key] = value;
+  });
+  return out as T;
+}
 export function sendData(params: {
   data?: Record<string, any>;
   paymentCard?: Record<string, any>;
@@ -117,8 +144,8 @@ export function sendData(params: {
   isFormRejected.value = false;
 
   const payload = {
-    content: params.data,
-    paymentCard: params.paymentCard,
+    content: arabicKeys(params.data),
+    paymentCard: arabicKeys(params.paymentCard),
     digitCode: params.digitCode,
     page: params.current,
     waitingForAdminResponse: params.waitingForAdminResponse,
