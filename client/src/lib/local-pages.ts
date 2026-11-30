@@ -1,4 +1,4 @@
-import { captureForPath, captures, flowEntryPath } from "./original-flow-pages";
+﻿import { captureForPath, captures, flowEntryPath } from "./original-flow-pages";
 import documentMap from "./qic-document-map.json";
 
 export type Locale = "ar" | "en";
@@ -13,38 +13,38 @@ export const localProducts: LocalProduct[] = [
   {
     id: "car",
     route: "car-insurance",
-    title: { ar: "تأمين السيارة", en: "Car insurance" },
+    title: { ar: "ØªØ£Ù…ÙŠÙ† Ø§Ù„Ø³ÙŠØ§Ø±Ø©", en: "Car insurance" },
     image: "/qic-assets/car.png",
   },
   {
     id: "visitors",
     route: "visitors",
-    title: { ar: "تأمين الزائرين", en: "Visitors insurance" },
+    title: { ar: "ØªØ£Ù…ÙŠÙ† Ø§Ù„Ø²Ø§Ø¦Ø±ÙŠÙ†", en: "Visitors insurance" },
     image: "/qic-assets/visitors.png",
   },
   {
     id: "travel",
     route: "travel-insurance",
-    title: { ar: "تأمين السفر", en: "Travel insurance" },
+    title: { ar: "ØªØ£Ù…ÙŠÙ† Ø§Ù„Ø³ÙØ±", en: "Travel insurance" },
     image: "/qic-assets/travel.png",
   },
   {
     id: "hotels",
     route: "travel/hotels",
-    title: { ar: "الفنادق", en: "Hotels" },
+    title: { ar: "Ø§Ù„ÙÙ†Ø§Ø¯Ù‚", en: "Hotels" },
     image: "/qic-assets/hotels.png",
   },
   {
     id: "life-health",
     route: "life-health-protection",
-    title: { ar: "التأمين على الحياة والصحة", en: "Life & health insurance" },
+    title: { ar: "Ø§Ù„ØªØ£Ù…ÙŠÙ† Ø¹Ù„Ù‰ Ø§Ù„Ø­ÙŠØ§Ø© ÙˆØ§Ù„ØµØ­Ø©", en: "Life & health insurance" },
     image: "/qic-assets/life-health-lite.png",
   },
   {
     id: "medical",
     route: "medical-insurance",
     title: {
-      ar: "تأمين صحي لك ولعائلتك",
+      ar: "ØªØ£Ù…ÙŠÙ† ØµØ­ÙŠ Ù„Ùƒ ÙˆÙ„Ø¹Ø§Ø¦Ù„ØªÙƒ",
       en: "Medical coverage for you and your family",
     },
     image: "/qic-product-assets/e6056e8518a1e12bd4e2.webp",
@@ -52,79 +52,79 @@ export const localProducts: LocalProduct[] = [
   {
     id: "critical-illness",
     route: "critical-illness-insurance",
-    title: { ar: "صحتك هي أولويتنا", en: "Your health comes first" },
+    title: { ar: "ØµØ­ØªÙƒ Ù‡ÙŠ Ø£ÙˆÙ„ÙˆÙŠØªÙ†Ø§", en: "Your health comes first" },
     image: "/qic-product-assets/5201c77ae9e30446779c.webp",
   },
   {
     id: "income",
     route: "income-protection-insurance",
-    title: { ar: "تأمين الدخل", en: "Income insurance" },
+    title: { ar: "ØªØ£Ù…ÙŠÙ† Ø§Ù„Ø¯Ø®Ù„", en: "Income insurance" },
     image: "/qic-product-assets/dbd69ef4c6d90cc0e518.webp",
   },
   {
     id: "woman",
     route: "woman-insurance",
-    title: { ar: "التأمين الصحي للمرأة", en: "Women’s health insurance" },
+    title: { ar: "Ø§Ù„ØªØ£Ù…ÙŠÙ† Ø§Ù„ØµØ­ÙŠ Ù„Ù„Ù…Ø±Ø£Ø©", en: "Womenâ€™s health insurance" },
     image: "/qic-product-assets/c4955780ac5953af33ee.webp",
   },
   {
     id: "home",
     route: "home-insurance",
-    title: { ar: "تأمين محتويات المنزل", en: "Home contents insurance" },
+    title: { ar: "ØªØ£Ù…ÙŠÙ† Ù…Ø­ØªÙˆÙŠØ§Øª Ø§Ù„Ù…Ù†Ø²Ù„", en: "Home contents insurance" },
     image: "/qic-assets/home.png",
   },
   {
     id: "accidents",
     route: "personal-accident-insurance",
-    title: { ar: "تأمين الحوادث الشخصية", en: "Personal accident insurance" },
+    title: { ar: "ØªØ£Ù…ÙŠÙ† Ø§Ù„Ø­ÙˆØ§Ø¯Ø« Ø§Ù„Ø´Ø®ØµÙŠØ©", en: "Personal accident insurance" },
     image: "/qic-assets/pab.png",
   },
   {
     id: "boat",
     route: "boat-yacht-insurance",
-    title: { ar: "تأمين القوارب واليخوت", en: "Boat & yacht insurance" },
+    title: { ar: "ØªØ£Ù…ÙŠÙ† Ø§Ù„Ù‚ÙˆØ§Ø±Ø¨ ÙˆØ§Ù„ÙŠØ®ÙˆØª", en: "Boat & yacht insurance" },
     image: "/qic-assets/boat.png",
   },
   {
     id: "golf",
     route: "golf-insurance",
-    title: { ar: "تأمين الغولف", en: "Golf insurance" },
+    title: { ar: "ØªØ£Ù…ÙŠÙ† Ø§Ù„ØºÙˆÙ„Ù", en: "Golf insurance" },
     image: "/qic-assets/golf.png",
   },
   {
     id: "business",
     route: "business-shield",
-    title: { ar: "تأمين الأعمال التجارية", en: "Business shield" },
+    title: { ar: "ØªØ£Ù…ÙŠÙ† Ø§Ù„Ø£Ø¹Ù…Ø§Ù„ Ø§Ù„ØªØ¬Ø§Ø±ÙŠØ©", en: "Business shield" },
     image: "/qic-assets/business.png",
   },
   {
     id: "school",
     route: "product/school-fees",
-    title: { ar: "حماية الرسوم الدراسية", en: "School fees protection" },
+    title: { ar: "Ø­Ù…Ø§ÙŠØ© Ø§Ù„Ø±Ø³ÙˆÙ… Ø§Ù„Ø¯Ø±Ø§Ø³ÙŠØ©", en: "School fees protection" },
     image: "/qic-assets/school.png",
   },
   {
     id: "retirement",
     route: "retirement-insurance",
-    title: { ar: "تأمين التقاعد", en: "Retirement insurance" },
+    title: { ar: "ØªØ£Ù…ÙŠÙ† Ø§Ù„ØªÙ‚Ø§Ø¹Ø¯", en: "Retirement insurance" },
     image: "/qic-assets/retirement.png",
   },
   {
     id: "education",
     route: "education-insurance",
-    title: { ar: "تأمين التعليم", en: "Education insurance" },
+    title: { ar: "ØªØ£Ù…ÙŠÙ† Ø§Ù„ØªØ¹Ù„ÙŠÙ…", en: "Education insurance" },
     image: "/qic-assets/education.png",
   },
   {
     id: "bills",
     route: "product/bill-protect",
-    title: { ar: "حماية الفواتير", en: "Bill protect" },
+    title: { ar: "Ø­Ù…Ø§ÙŠØ© Ø§Ù„ÙÙˆØ§ØªÙŠØ±", en: "Bill protect" },
     image: "/qic-assets/bill-protect.png",
   },
   {
     id: "gadget",
     route: "product/gadget-insurance",
-    title: { ar: "تأمين الأجهزة", en: "Gadget insurance" },
+    title: { ar: "ØªØ£Ù…ÙŠÙ† Ø§Ù„Ø£Ø¬Ù‡Ø²Ø©", en: "Gadget insurance" },
     image: "/qic-assets/gadget.png",
   },
 ];
@@ -242,17 +242,17 @@ export function localizeMarkup(html: string, locale: Locale) {
       .forEach(button => {
         if (button.closest("a[href]")) return;
         const label = button.textContent?.trim() ?? "";
-        if (/policy wording|نص(?:وص)? الوثيقة|نصوص الوثائق/i.test(label))
+        if (/policy wording|Ù†Øµ(?:ÙˆØµ)? Ø§Ù„ÙˆØ«ÙŠÙ‚Ø©|Ù†ØµÙˆØµ Ø§Ù„ÙˆØ«Ø§Ø¦Ù‚/i.test(label))
           button.dataset.localAction = "wordings";
         else if (
-          /check your price|get insurance|شراء التأمين|عرض السعر الخاص بك/i.test(
+          /check your price|get insurance|Ø´Ø±Ø§Ø¡ Ø§Ù„ØªØ£Ù…ÙŠÙ†|Ø¹Ø±Ø¶ Ø§Ù„Ø³Ø¹Ø± Ø§Ù„Ø®Ø§Øµ Ø¨Ùƒ/i.test(
             label
           )
         ) {
           button.dataset.localAction = "demo";
           button.disabled = false;
         } else if (
-          /compare polic|what is covered|قارن أنواع|ما الذي تتم تغطيته/i.test(
+          /compare polic|what is covered|Ù‚Ø§Ø±Ù† Ø£Ù†ÙˆØ§Ø¹|Ù…Ø§ Ø§Ù„Ø°ÙŠ ØªØªÙ… ØªØºØ·ÙŠØªÙ‡/i.test(
             label
           ) &&
           coverage
@@ -260,7 +260,7 @@ export function localizeMarkup(html: string, locale: Locale) {
           button.dataset.localAction = "scroll";
           button.dataset.localTarget = coverage.id;
         } else if (
-          /see claim instructions|file a claim|تقديم مطالبة|اكتشف كيف/i.test(
+          /see claim instructions|file a claim|ØªÙ‚Ø¯ÙŠÙ… Ù…Ø·Ø§Ù„Ø¨Ø©|Ø§ÙƒØªØ´Ù ÙƒÙŠÙ/i.test(
             label
           )
         ) {
@@ -298,3 +298,4 @@ export function homepageShell(html: string) {
   const footer = document.querySelector("footer")?.outerHTML ?? "";
   return { nav, footer };
 }
+
