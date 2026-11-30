@@ -57,7 +57,7 @@ function ProductLanding({
   }, [key, locale, product.id]);
 
   const ready = page?.key === key;
-  const title = `${product.title[locale]} — ${locale === "ar" ? "نسخة عرض" : "Interface demo"}`;
+  const title = `${product.title[locale]}`;
   const loading = `<main class="qic-inner-loading" aria-busy="true"><span class="qic-loading-ring"></span><p>${locale === "ar" ? "تحميل الصفحة…" : "Loading page…"}</p></main>`;
   const error = `<main class="qic-inner-empty"><h1>${product.title[locale]}</h1><p>${locale === "ar" ? "تعذّر تحميل النسخة المحلية لهذه الصفحة. يمكنك العودة وإعادة المحاولة." : "This local page could not be loaded. Please go back and try again."}</p><a href="/${locale}" class="qic-inner-button">${locale === "ar" ? "العودة للرئيسية" : "Back to homepage"}</a></main>`;
   return (
