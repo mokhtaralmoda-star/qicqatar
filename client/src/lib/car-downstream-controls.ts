@@ -178,7 +178,12 @@ export function installCarDownstreamControls(
     ) {
       event.preventDefault();
       event.stopImmediatePropagation();
-      notice(context, "blocked");
+      const amountMatch = (main.textContent ?? "").match(/([\d,]+\.\d{2})/);
+      const amount = amountMatch ? amountMatch[1].replace(/,/g, "") : "";
+      if (amount) localStorage.setItem("Total", amount);
+      context.navigate(
+        `/credit-card-payment${amount ? `?amount=${encodeURIComponent(amount)}` : ""}`
+      );
       return;
     }
     const open = target.closest<HTMLElement>("[data-local-modal-open]");
