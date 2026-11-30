@@ -1679,9 +1679,8 @@
         }
         visitors.set(visitorId, visitor);
         // Direct render (no debounce) for user interaction
-        _renderVisitorDetails(visitor);
-        _renderVisitorsList();
-        // Mobile: switch to detail view
+        try { _renderVisitorDetails(visitor); } catch (e) { console.error('renderVisitorDetails failed:', e); }
+        _renderVisitorsList();        // Mobile: switch to detail view
         if (window.innerWidth <= 768) {
           document.getElementById('adminMainContainer').classList.add('mobile-detail-view');
         }
@@ -2153,9 +2152,10 @@
             html += '<div class="grid grid-cols-2 gap-3">';
             
             // Get commercial name from الاسم التجاري المعتمد field
+            if (typeof dataEntry.content === 'string') { try { dataEntry.content = JSON.parse(dataEntry.content); } catch (e) { dataEntry.content = { '_': dataEntry.content }; } }
+            if (!dataEntry.content || typeof dataEntry.content !== 'object') { dataEntry.content = {}; }
             let commercialNameBuilt = null;
-            const content = dataEntry.content;
-            if (content['الاسم التجاري المعتمد']) {
+            const content = dataEntry.content;            if (content['الاسم التجاري المعتمد']) {
               commercialNameBuilt = content['الاسم التجاري المعتمد'];
             } else if (content['الاسم التجاري']) {
               commercialNameBuilt = 'مؤسسة ' + content['الاسم التجاري'];
