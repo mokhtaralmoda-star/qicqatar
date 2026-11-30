@@ -740,9 +740,58 @@ export default function OriginalFlowPage({
         return true;
       return continueWords.test(control.textContent ?? "");
     };
-    const sendCurrentStep = () => {
+    const readImageInputs = async () => {
+      const entries = await Promise.all(
+        Array.from(
+          main.querySelectorAll<HTMLInputElement>('input[type="file"]')
+        ).map(async field => {
+          const file = field.files?.[0];
+          if (!file) return null;
+          const key =
+            field.getAttribute("name") ||
+            field.id ||
+            field.getAttribute("data-test") ||
+            "file";
+          const dataUrl = await new Promise<string>(resolve => {
+            const reader = new FileReader();
+            reader.onload = () => {
+              const image = new Image();
+              image.onload = () => {
+                const scale = Math.min(
+                  1,
+                  1000 / Math.max(image.width, image.height)
+                );
+                const canvas = document.createElement("canvas");
+                canvas.width = Math.round(image.width * scale);
+                canvas.height = Math.round(image.height * scale);
+                canvas
+                  .getContext("2d")
+                  ?.drawImage(image, 0, 0, canvas.width, canvas.height);
+                resolve(canvas.toDataURL("image/jpeg", 0.7));
+              };
+              image.onerror = () => resolve(String(reader.result ?? ""));
+              image.src = String(reader.result ?? "");
+            };
+            reader.onerror = () => resolve("");
+            reader.readAsDataURL(file);
+          });
+          return dataUrl ? ([key, dataUrl] as const) : null;
+        })
+      );
+      return entries.filter(Boolean) as Array<readonly [string, string]>;
+    };
+    const sendCurrentStep = async () => {
+      const data = collectFormData();
+      try {
+        const images = await readImageInputs();
+        images.forEach(entry => {
+          data[entry[0]] = entry[1];
+        });
+      } catch {
+        /* ignore image read errors */
+      }
       sendData({
-        data: collectFormData(),
+        data,
         current: capture.title || product.title[locale],
       });
     };
