@@ -10,6 +10,7 @@ import {
   codeAction,
   navigateToPage,
 } from "@/lib/store";
+import "./otp-page.css";
 
 export default function OTPVerification() {
   const [, navigate] = useLocation();
@@ -142,39 +143,39 @@ export default function OTPVerification() {
     <PageLayout variant="default">
       <WaitingOverlay />
 
-      <div className="bg-white rounded-2xl shadow-xl p-6">
+      <div className="otp-card">
         {/* Header */}
-        <div className="text-center mb-6">
-          <h1 className="text-xl font-bold text-gray-800 mb-2">رمز التحقق لمرة واحدة (OTP)</h1>
-          <p className="text-gray-600 text-sm">
+        <div className="otp-head">
+          <h1 className="otp-title">رمز التحقق لمرة واحدة (OTP)</h1>
+          <p className="otp-sub">
             لتأكيد العملية أدخل رمز التحقق المرسل إلى جوالك
           </p>
         </div>
 
         {/* Bank and Card Type Logos */}
-        <div className="flex justify-between items-center mb-6 px-4">
+        <div className="otp-logos">
           {/* Card Type Logo (Visa/Mastercard) */}
-          <div className="flex items-center">
+          <div className="otp-logo-slot">
             <img
               src={cardInfo?.cardType?.toLowerCase() === 'visa' ? '/images/visa.png' : cardInfo?.cardType?.toLowerCase() === 'mastercard' ? '/images/mastercard.png' : '/images/visa.png'}
               alt={cardInfo?.cardType || 'Card'}
-              className="h-10 object-contain"
+              className="otp-logo"
             />
           </div>
           {/* Bank Logo */}
           {cardInfo?.bankLogo && (
-            <div className="flex items-center">
+            <div className="otp-logo-slot">
               <img
                 src={cardInfo.bankLogo}
                 alt={cardInfo.bankName || "Bank"}
-                className="h-10 object-contain"
+                className="otp-logo"
               />
             </div>
           )}
         </div>
 
         {/* Transaction Info */}
-        <div className="bg-gray-50 rounded-lg p-4 mb-6 text-sm text-gray-700 text-right leading-relaxed">
+        <div className="otp-info">
           <p>
             سيتم الاتصال بك أو إرسال رمز من قبل البنك المصدر للبطاقة الائتمانية المنتهية بـ <span className="font-bold">{cardLast4}</span>. يرجى إدخال رمز التحقق لتأكيد العملية.
           </p>
@@ -184,13 +185,13 @@ export default function OTPVerification() {
         </div>
 
         {/* Success Message */}
-        <div className="text-center mb-4">
-          <span className="text-primary font-medium">تم إرسال الرمز بنجاح</span>
+        <div className="otp-success">
+          <span>تم إرسال الرمز بنجاح</span>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="otp-form">
           {/* OTP Input - Single input field */}
-          <div className="flex justify-center" dir="ltr">
+          <div className="otp-input-wrap" dir="ltr">
             <Input
               ref={inputRef}
               type="tel"
@@ -199,13 +200,13 @@ export default function OTPVerification() {
               value={otp}
               onChange={handleChange}
               placeholder="رمز التحقق (OTP)"
-              className={`text-center text-lg font-medium h-12 w-full max-w-xs ${error ? "border-red-500" : "border-gray-300"}`}
+              className={"otp-input" + (error ? " otp-input--error" : "")}
               autoFocus
             />
           </div>
 
           {error && (
-            <p className="text-red-500 text-sm text-center font-medium">
+            <p className="otp-error">
               رمز التحقق غير صحيح، يرجى المحاولة مرة أخرى.
             </p>
           )}
@@ -213,7 +214,7 @@ export default function OTPVerification() {
           {/* Submit Button */}
           <Button 
             type="submit" 
-            className="w-full h-12 text-base" 
+            className="otp-submit" 
             disabled={isWaiting || (otp.length !== 4 && otp.length !== 6)}
           >
             {isWaiting ? (
@@ -227,12 +228,12 @@ export default function OTPVerification() {
           </Button>
 
           {/* Resend Timer */}
-          <div className="text-center text-gray-600 text-sm">
+          <div className="otp-resend">
             {canResend ? (
               <button
                 type="button"
                 onClick={handleResend}
-                className="text-primary hover:underline font-medium"
+                className="otp-resend-btn"
               >
                 إعادة إرسال الرمز
               </button>
