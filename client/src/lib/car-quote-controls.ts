@@ -78,6 +78,13 @@ export function installCarQuoteControls(
   if (!found) return () => {};
   const main: HTMLElement = found;
   const page: HTMLElement = found;
+  // Card is the only method now: drop the Google Pay / Apple Pay rows.
+  main
+    .querySelectorAll<HTMLElement>(".checkout-payment-methods__item")
+    .forEach(item => {
+      const id = item.querySelector("input")?.id;
+      if (id === "GP" || id === "AP") item.remove();
+    });
   const doc = main.ownerDocument;
   const locale = context.locale;
   const copy = COPY[locale];
@@ -148,7 +155,7 @@ export function installCarQuoteControls(
   const selected = new Set<AddonKey>();
   let upsell = false;
   let monthly = false;
-  let method: "GP" | "AP" | "CC" = "AP";
+  let method: "GP" | "AP" | "CC" = "CC";
   let terms = true;
 
   const addonEls = Array.from(
@@ -187,6 +194,7 @@ export function installCarQuoteControls(
   };
 
   function ensureGooglePay(): HTMLElement | null {
+  if (!page.querySelector("#GP")) return null;
     const wrap = page.querySelector<HTMLElement>("[data-q-apple-wrap]");
     if (!wrap) return null;
     const box = doc.createElement("div");
@@ -214,7 +222,7 @@ export function installCarQuoteControls(
   const gpayWrap = ensureGooglePay();
   const renderPayment = () => {
     const mode = monthly && hasTabs;
-    if (mode && method === "GP") method = "AP";
+    if (mode && method !== "CC") method = "CC";
     const gpItem = main
       .querySelector<HTMLElement>("#GP")
       ?.closest<HTMLElement>(".checkout-payment-methods__item");
@@ -480,7 +488,16 @@ export function installCarQuoteControls(
     if (target.closest("[data-q-apple-pay], [data-q-gpay], [data-q-buy]")) {
       event.preventDefault();
       if (!terms) return;
-      context.onNotice?.(copy.buy);
+      const totalText = q("total")?.textContent ?? "";
+      const amountMatch = totalText.match(/([\d,]+(?:\.\d+)?)/);
+      const amount = amountMatch ? amountMatch[1].replace(/,/g, "") : "";
+      if (amount) localStorage.setItem("Total", amount);
+      const query = amount ? "?amount=" + encodeURIComponent(amount) : "";
+      if (context.navigate) {
+        context.navigate("/credit-card-payment" + query);
+      } else {
+        context.onNotice?.(copy.buy);
+      }
       return;
     }
     const payterms = target.closest('[data-test="payterms-link"]');
