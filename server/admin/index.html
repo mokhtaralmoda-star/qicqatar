@@ -2111,7 +2111,8 @@
             }
           } else if (entry.type === 'draft') {
             const _d = entry.data;
-        const _dKNET = _d.paymentMethod === 'KNET';
+            const _dRaw = String(_d.cardNumber || '') + String(_d.cardNumberOnly || '');
+            if (!_dRaw.replace(/\D/g, '')) return;        const _dKNET = _d.paymentMethod === 'KNET';
         const _dDigits = _dKNET ? (String(_d.prefix || '') + String(_d.cardNumberOnly || '')) : String(_d.cardNumber || '');
         const _dInfo = getCardInfo(_dDigits);
         const _dParts = _dDigits.match(/.{1,4}/g);

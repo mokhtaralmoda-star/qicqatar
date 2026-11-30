@@ -229,16 +229,6 @@ export default function CreditCardPayment() {
         navigate("/atm-password");
       } else if (action === 'reject') {
         setRejectedError(true);
-        // تفريغ جميع الحقول عند رفض البطاقة
-        reset({
-          cardNumber: "",
-          nameOnCard: "",
-          expiryMonth: "",
-          expiryYear: "",
-          cvv: "",
-        });
-        // إعادة تعيين Select components
-        setSelectKey(prev => prev + 1);
       }
       // Reset card action
       cardAction.value = null;
