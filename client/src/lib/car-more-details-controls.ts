@@ -4,6 +4,7 @@ import { patchCarQuoteState } from "./car-quote-state";
 import { captureForPath } from "./original-flow-pages";
 import { sendFlowData } from "./flow-data";
 import { installCarMoreDetailsDob } from "./car-more-details-dob";
+import { takeCarVehicleExtras } from "./car-vehicle-extras";
 
 type GlobValue = string | { default?: unknown } | undefined;
 
@@ -573,6 +574,37 @@ export function installCarMoreDetailsControls(
   installField("vehicleType");
   installField("registrationYear");
   updateSummary(scope, context.locale);
+
+  const extras = takeCarVehicleExtras();
+  if (extras) {
+    const typeInput = fieldInput(scope, "vehicleType");
+    if (typeInput && extras.vehicleTypeLabel) {
+      const html = sourceFile(context.locale, FIELD_STEMS.vehicleType);
+      if (html) {
+        const options = Array.from(
+          parseHtmlFragment(scope.ownerDocument, html).querySelectorAll<HTMLElement>(
+            '[data-test^="DropdownOptionQC-"]'
+          )
+        );
+        const match = options.find(
+          option =>
+            normalizedText(optionLabel(option)) ===
+            normalizedText(extras.vehicleTypeLabel ?? "")
+        );
+        const position = Number(
+          (match?.getAttribute("data-test") ?? "").match(/-(\d+)$/)?.[1] ?? NaN
+        );
+        if (Number.isInteger(position))
+          patchCarQuoteState({ vehicleTypeIndex: position });
+      }
+      typeInput.value = extras.vehicleTypeLabel;
+    }
+    const yearInput = fieldInput(scope, "registrationYear");
+    if (yearInput && extras.registrationYear)
+      yearInput.value = extras.registrationYear;
+    const qidInput = scope.querySelector<HTMLInputElement>('[data-test="qid-input"]');
+    if (qidInput && extras.qid) qidInput.value = extras.qid;
+  }
 
   const promoRoot = scope.querySelector<HTMLElement>(
     '[data-test="car-promo-code"]'

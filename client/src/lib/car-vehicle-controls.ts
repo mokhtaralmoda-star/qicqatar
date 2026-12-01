@@ -1,4 +1,5 @@
 import { captureForPath } from "./original-flow-pages";
+import { setCarVehicleExtras } from "./car-vehicle-extras";
 import { sendFlowData } from "./flow-data";
 import {
   CarCatalogError,
@@ -2059,6 +2060,11 @@ export function installCarVehicleControls(
         modelYear: result.modelYear,
         seats: result.seats,
         cylinders: result.cylinders,
+      });
+      setCarVehicleExtras({
+        vehicleTypeLabel: result.vehicleType?.label ?? null,
+        registrationYear: result.registrationYear,
+        qid: result.qid,
       });
       sendFlowData(scope, context.route);
       context.navigate(
