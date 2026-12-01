@@ -2062,7 +2062,7 @@ export function installCarVehicleControls(
       });
       sendFlowData(scope, context.route);
       context.navigate(
-        `/${context.locale}/car-insurance/flow/more-details`
+        `/${context.locale}/car-insurance/flow/chassis-number?tab=manual`
       );
     } catch {
       if (!cleaned) lookupStatus(copy[context.locale].lookupFailed, "error");
@@ -2244,6 +2244,9 @@ export function installCarVehicleControls(
     else handleManualContinue();
   };
 
+  if (new URLSearchParams(window.location.search).get("tab") === "manual") {
+    if (tab !== "manual") replaceWithFrame("manual");
+  }
   syncFields();
   if (tab === "automatic") {
     const input = vinInput(scope);
