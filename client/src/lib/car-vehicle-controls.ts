@@ -2151,9 +2151,9 @@ export function installCarVehicleControls(
       setCarVehicleExtras(extras);
       const reason = error instanceof Error ? error.message : "";
       setCarVehicleNotice(
-        reason === "vin-not-found"
+        reason === "vin-not-found" || reason === "timeout"
           ? missMessage()
-          : copy[context.locale].lookupFailed
+          : `${missMessage()} (${reason || "network"})`
       );
       context.navigate(detailsPath);
     }

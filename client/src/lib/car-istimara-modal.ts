@@ -451,6 +451,7 @@ export function openCarIstimaraModal(options: Options): void {
       plate,
       registrationYear: values.regYear || null,
       qid: values.qid || null,
+      vin: (values.vin ?? "").replace(/\s+/g, "").toLocaleUpperCase() || null,
     });
   });
   modal.appendChild(proceed);
