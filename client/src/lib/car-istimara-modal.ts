@@ -155,7 +155,7 @@ function postOcr(
 ): Promise<Record<string, unknown>> {
   return new Promise((resolve, reject) => {
     const body = new FormData();
-    body.append("image", file, "istimara.jpg");
+    body.append("image", file, (file as File).name || "istimara.jpg");
     const xhr = new XMLHttpRequest();
     xhr.open("POST", "/api/v3/ocr-istimara-" + side + "-side");
     xhr.upload.onprogress = event => {
@@ -364,7 +364,7 @@ export function openCarIstimaraModal(options: Options): void {
     setProgress: (pct: number) => void,
     error: HTMLElement
   ) => {
-    reveals[side]();
+    (side === "front" ? frontFields : backFields).hidden = false;
     if (file.size > MAX_BYTES) {
       error.hidden = false;
       return;
