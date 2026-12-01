@@ -2,27 +2,20 @@
 
 const read = p => fs.readFileSync(p, "utf8");
 const write = (p, s) => fs.writeFileSync(p, s, "utf8");
-const must = (file, from, to) => {
-  const s = read(file);
-  if (!s.includes(from)) throw new Error("ANCHOR MISSING in " + file);
-  write(file, s.split(from).join(to));
-  console.log("patched " + file);
-};
 
-// 1) proxy rule for the real API
+// ---------- 1) proxy ----------
 const red = "client/public/_redirects";
 const r = read(red);
 if (!r.includes("/api/v3/*")) {
   write(red, r.replace("/*  /index.html  200", "/api/v3/*  https://qic.online/api/v3/:splat  200\n/*  /index.html  200"));
-  console.log("patched _redirects");
-}
+  console.log("+ _redirects");
+} else console.log("= _redirects ok");
 
-// 2) dev proxy
-must("vite.config.ts",
-`  server: {
+const vc = read("vite.config.ts");
+if (!vc.includes('"/api/v3"')) {
+  write("vite.config.ts", vc.replace(`  server: {
     allowedHosts: true,
-  },`,
-`  server: {
+  },`, `  server: {
     allowedHosts: true,
     proxy: {
       "/api/v3": { target: "https://qic.online", changeOrigin: true },
@@ -32,10 +25,12 @@ must("vite.config.ts",
         rewrite: p => p.replace(/^\\/api\\/vehicle-catalog/, ""),
       },
     },
-  },`);
+  },`));
+  console.log("+ vite proxy");
+} else console.log("= vite ok");
 
-// 3) lookup module
-write("client/src/lib/car-plate-lookup.ts", `export type CarLookupChoice = { id: string; label: string };
+// ---------- 2) lookup module ----------
+fs.writeFileSync("client/src/lib/car-plate-lookup.ts", `export type CarLookupChoice = { id: string; label: string };
 
 export type CarLookupResult = {
   vin: string;
@@ -101,35 +96,41 @@ export async function lookupVehicle(input: {
     cylinders: choice(props?.cylindersId, props?.cylindersName),
   };
 }
-`);
+`, "utf8");
+console.log("+ car-plate-lookup.ts");
 
-// 4) wire it into the chassis screen
+// ---------- 3) car-vehicle-controls ----------
 const veh = "client/src/lib/car-vehicle-controls.ts";
-must(veh,
-`} from "./car-vehicle-state";`,
-`} from "./car-vehicle-state";
+let s = read(veh);
+
+if (!s.includes("car-plate-lookup")) {
+  s = s.replace(`} from "./car-vehicle-state";`, `} from "./car-vehicle-state";
 import {
   isValidPlateNumber,
   lookupVehicle,
   normalizePlateNumber,
 } from "./car-plate-lookup";`);
+  console.log("+ import");
+} else console.log("= import ok");
 
-must(veh, `  },\n  en: {`, `    looking: "\u062c\u0627\u0631\u064d \u062c\u0644\u0628 \u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0633\u064a\u0627\u0631\u0629 \u0645\u0646 \u0627\u0644\u0646\u0638\u0627\u0645 \u0627\u0644\u0623\u0635\u0644\u064a...",
+if (!s.includes("looking:")) {
+  s = s.replace("  },\n  en: {", `    looking: "\u062c\u0627\u0631\u064d \u062c\u0644\u0628 \u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0633\u064a\u0627\u0631\u0629 \u0645\u0646 \u0627\u0644\u0646\u0637\u0627\u0645 \u0627\u0644\u0623\u0635\u0644\u064a...",
     notFound: "\u0644\u0645 \u0646\u062a\u0645\u0643\u0646 \u0645\u0646 \u0627\u0644\u062a\u0639\u0631\u0641 \u0639\u0644\u0649 \u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0633\u064a\u0627\u0631\u0629. \u0623\u0643\u0645\u0644 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u064a\u062f\u0648\u064a\u064b\u0627.",
     lookupFailed: "\u062a\u0639\u0630\u0631 \u0627\u0644\u0627\u062a\u0635\u0627\u0644 \u0628\u062e\u062f\u0645\u0629 \u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0633\u064a\u0627\u0631\u0627\u062a. \u062d\u0627\u0648\u0644 \u0645\u0631\u0629 \u0623\u062e\u0631\u0649 \u0623\u0648 \u0623\u0643\u0645\u0644 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u064a\u062f\u0648\u064a\u064b\u0627.",
     invalidPlate: "\u0623\u062f\u062e\u0644 \u0631\u0642\u0645 \u0644\u0648\u062d\u0629 \u0635\u062d\u064a\u062d (\u0623\u062d\u0631\u0641 \u0648\u0623\u0631\u0642\u0627\u0645 \u0641\u0642\u0637\u060c \u062d\u062a\u0649 8 \u062e\u0627\u0646\u0627\u062a).",
   },
   en: {`);
-
-must(veh, `  },\n} as const;`, `    looking: "Fetching the vehicle details from the original system...",
+  s = s.replace("  },\n} as const;", `    looking: "Fetching the vehicle details from the original system...",
     notFound: "The vehicle details could not be resolved. Complete them manually.",
     lookupFailed: "The vehicle data service could not be reached. Retry or complete the details manually.",
     invalidPlate: "Enter a valid plate number (letters and digits only, up to 8 characters).",
   },
 } as const;`);
+  console.log("+ copy");
+} else console.log("= copy ok");
 
-must(veh,
-`  const restoreRememberedSelection = async (): Promise<void> => {
+if (!s.includes("const rememberedSelection = getCarPublicVehicleSelection();\n    if (!rememberedSelection.make) return;")) {
+  s = s.replace(`  const restoreRememberedSelection = async (): Promise<void> => {
     const version = selectionVersion;
     const isCurrent = () => !cleaned && version === selectionVersion;
     if (!rememberedSelection.make) return;`,
@@ -138,25 +139,14 @@ must(veh,
     const isCurrent = () => !cleaned && version === selectionVersion;
     const rememberedSelection = getCarPublicVehicleSelection();
     if (!rememberedSelection.make) return;`);
+  console.log("+ fresh restore");
+} else console.log("= restore ok");
 
-must(veh,
-`  const handleAutomaticContinue = () => {
-    const input = vinInput(scope);
-    if (!input) {
-      notice(copy[context.locale].vinNoLookup);
-      return;
-    }
-    const validation = validateVin(input.value);
-    input.value = validation.normalized;
-    if (!validation.valid) {
-      localVinMessage(input, context.locale);
-      return;
-    }
-    input.setCustomValidity("");
-    input.removeAttribute("aria-invalid");
-    notice(copy[context.locale].vinNoLookup);
-  };`,
-`  let plateLookupRunning = false;
+const REGION_START = "  // #region plate-lookup";
+const REGION_END = "  // #endregion\n";
+
+const region = `  // #region plate-lookup
+  let plateLookupRunning = false;
 
   const lookupStatus = (
     message: string | null,
@@ -250,6 +240,38 @@ must(veh,
       const current = lookupButton();
       if (current) current.disabled = false;
     }
-  };`);
+  };
+  // #endregion
+`;
 
-console.log("done");
+const startAt = s.indexOf(REGION_START);
+if (startAt !== -1) {
+  const endAt = s.indexOf(REGION_END, startAt);
+  s = s.slice(0, startAt) + region + s.slice(endAt + REGION_END.length);
+  console.log("~ region replaced");
+} else {
+  const old = s.match(/  const handleAutomaticContinue = \(\) => \{[\s\S]*?\n  \};\n/);
+  if (!old) throw new Error("ANCHOR MISSING: handleAutomaticContinue");
+  s = s.replace(old[0], region);
+  console.log("+ region inserted");
+}
+
+if (!s.includes("statusHideObserver")) {
+  s = s.replace(`  root.addEventListener("click", onClick, true);`,
+`  const statusHideObserver = new MutationObserver(() => {
+    scope.ownerDocument
+      .querySelectorAll<HTMLElement>(".qic-original-flow-status")
+      .forEach(node => node.style.setProperty("display", "none", "important"));
+  });
+  statusHideObserver.observe(scope.ownerDocument.body, {
+    childList: true,
+    subtree: true,
+  });
+  root.addEventListener("click", onClick, true);`);
+  s = s.replace("    listeners.forEach(remove => remove());",
+    "    statusHideObserver.disconnect();\n    listeners.forEach(remove => remove());");
+  console.log("+ toast hidden");
+} else console.log("= toast ok");
+
+write(veh, s);
+console.log("patched", veh, "hasLookup:", s.includes("lookupVehicle("));
