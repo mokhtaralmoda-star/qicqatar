@@ -38,21 +38,10 @@ const copy = {
   },
 } as const;
 
-function mockCard(label: string): SVGSVGElement {
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("viewBox", "0 0 260 130");
-  svg.style.cssText = "width:100%;height:100%;display:block";
-  svg.innerHTML =
-    '<rect width="260" height="130" rx="10" fill="#fff" stroke="#D9D5EC"/>' +
-    '<text x="14" y="24" font-size="9" fill="#7C7C8A">' + label + "</text>" +
-    '<rect x="14" y="34" width="120" height="7" rx="3" fill="#E7E4F3"/>' +
-    '<rect x="14" y="48" width="90" height="7" rx="3" fill="#EFEDF8"/>' +
-    '<rect x="14" y="62" width="150" height="7" rx="3" fill="#EFEDF8"/>' +
-    '<rect x="14" y="76" width="110" height="7" rx="3" fill="#EFEDF8"/>' +
-    '<rect x="14" y="98" width="150" height="18" rx="4" fill="#F5F4FB"/>' +
-    '<rect x="196" y="16" width="50" height="26" rx="4" fill="#F1EEF9"/>';
-  return svg;
-}
+const FRONT_IMG =
+  "https://static.qic.online/apps/motor-qatar-car/d87c5cb9/assets/FrontSide-CAe3fRvr.png";
+const BACK_IMG =
+  "https://static.qic.online/apps/motor-qatar-car/d87c5cb9/assets/BackSide-D6S4-9SJ.png";
 
 export function openCarIstimaraModal(options: Options): void {
   const t = copy[options.locale];
@@ -123,7 +112,12 @@ export function openCarIstimaraModal(options: Options): void {
   field("regYear", t.regYear);
   field("qid", t.qid);
 
-  const uploadCard = (label: string, sub: string, side: "front" | "back") => {
+  const uploadCard = (
+    label: string,
+    sub: string,
+    side: "front" | "back",
+    preview: string
+  ) => {
     const card = document.createElement("div");
     card.style.cssText =
       "display:flex;align-items:center;gap:14px;background:#F5F4FB;border-radius:16px;padding:12px;margin-bottom:14px";
@@ -131,7 +125,11 @@ export function openCarIstimaraModal(options: Options): void {
     const thumb = document.createElement("div");
     thumb.style.cssText =
       "flex:0 0 152px;height:84px;border-radius:10px;overflow:hidden;background:#fff";
-    thumb.appendChild(mockCard(label));
+    const previewImage = document.createElement("img");
+    previewImage.src = preview;
+    previewImage.alt = label;
+    previewImage.style.cssText = "width:100%;height:100%;object-fit:cover";
+    thumb.appendChild(previewImage);
 
     const right = document.createElement("div");
     right.style.cssText = "flex:1;text-align:start";
@@ -187,8 +185,8 @@ export function openCarIstimaraModal(options: Options): void {
     panel.appendChild(card);
   };
 
-  uploadCard(t.front, t.frontHint, "front");
-  uploadCard(t.back, t.backHint, "back");
+  uploadCard(t.front, t.frontHint, "front", FRONT_IMG);
+  uploadCard(t.back, t.backHint, "back", BACK_IMG);
   panel.appendChild(fields);
 
   const next = document.createElement("button");
