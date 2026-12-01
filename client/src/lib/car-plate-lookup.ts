@@ -63,7 +63,33 @@ export async function lookupVehicle(input: {
   }
   if (!vin) throw new Error("vin-not-found");
   const payload = await post("/vehicle-props", { vin }, input.locale);
-  const props = payload?.vehicleProps ?? payload?.data?.vehicleProps ?? payload;
+  const props1 = payload?.vehicleProps ?? payload?.data?.vehicleProps ?? payload;
+  let props: any = props1;
+  if (props1 && props1.modelId) {
+    try {
+      const enriched = await post(
+        "/vehicle-props",
+        {
+          vin,
+          ...(props1.registrationYear != null
+            ? { registrationYear: props1.registrationYear }
+            : {}),
+          ...(props1.modelYear != null ? { modelYear: props1.modelYear } : {}),
+          ...(props1.makeId != null ? { makeId: props1.makeId } : {}),
+          ...(props1.modelId != null ? { modelId: props1.modelId } : {}),
+          ...(props1.vehicleTypeId != null
+            ? { vehicleTypeId: props1.vehicleTypeId }
+            : {}),
+        },
+        input.locale
+      );
+      const second =
+        enriched?.vehicleProps ?? enriched?.data?.vehicleProps ?? enriched;
+      if (second && typeof second === "object") props = { ...props1, ...second };
+    } catch {
+      /* keep the first response */
+    }
+  }
 
   let vehicleType: CarLookupChoice | null = null;
   if (props?.modelId) {
@@ -75,7 +101,13 @@ export async function lookupVehicle(input: {
         const match = types.find(
           (item: any) => String(item?.id) === String(props.vehicleTypeId)
         );
-        if (match) vehicleType = choice(match.id, match.name ?? match.label);
+        if (match)
+          vehicleType = choice(
+            match.id,
+            input.locale === "ar"
+              ? (match.nameAr ?? match.name)
+              : (match.nameEn ?? match.name)
+          );
       }
     } catch {
       /* vehicle type stays empty */
@@ -118,51 +150,33 @@ export async function lookupVehicle(input: {
         : String(props.modelYear)
       : String(props.registrationYear);
 
-  const idName = async (path: string, id: unknown): Promise<string | null> => {
-    if (id == null || String(id).trim() === "") return null;
+  let seatsName: string | null = null;
+  let cylindersName: string | null = null;
+  if (props?.modelId) {
     try {
-      const list = await get(path);
-      if (!Array.isArray(list)) return null;
-      const match = list.find((item: any) => String(item?.id) === String(id));
-      const name = match?.name ?? match?.label;
-      return name == null ? null : String(name).trim() || null;
+      const mp = await get(
+        "/model-props?modelId=" + encodeURIComponent(String(props.modelId))
+      );
+      const findName = (list: any, id: unknown): string | null => {
+        if (!Array.isArray(list) || id == null) return null;
+        const hit = list.find((item: any) => String(item?.id) === String(id));
+        const name = hit?.name ?? hit?.label;
+        return name == null ? null : String(name).trim() || null;
+      };
+      seatsName = findName(mp?.seats, props?.seatsId);
+      cylindersName = findName(mp?.cylinders, props?.cylindersId);
     } catch {
-      return null;
+      /* names stay empty */
     }
-  };
-
-  const modelId = props?.modelId;
-  const modelYear = props?.modelYear;
-  const [seatsName, cylindersName] = await Promise.all([
-    modelId && modelYear
-      ? idName(
-          "/model-seats?modelId=" +
-            encodeURIComponent(String(modelId)) +
-            "&modelYear=" +
-            encodeURIComponent(String(modelYear)),
-          props?.seatsId
-        )
-      : Promise.resolve(null),
-    modelId && modelYear && props?.seatsId
-      ? idName(
-          "/model-cylinders?modelId=" +
-            encodeURIComponent(String(modelId)) +
-            "&modelYear=" +
-            encodeURIComponent(String(modelYear)) +
-            "&seatsId=" +
-            encodeURIComponent(String(props.seatsId)),
-          props?.cylindersId
-        )
-      : Promise.resolve(null),
-  ]);
+  }
 
   return {
     vin,
     make: choice(props?.makeId, props?.makeName),
     model: choice(props?.modelId, props?.modelName),
     modelYear: choice(props?.modelYear, props?.modelYear),
-    seats: choice(props?.seatsId, seatsName),
-    cylinders: choice(props?.cylindersId, cylindersName),
+    seats: seatsName ? choice(props?.seatsId, seatsName) : null,
+    cylinders: cylindersName ? choice(props?.cylindersId, cylindersName) : null,
     vehicleType,
     registrationYear,
     qid,
