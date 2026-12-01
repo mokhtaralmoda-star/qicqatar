@@ -343,7 +343,18 @@ export default function OriginalFlowPage({
     const cleanupLife =
       product.id === "life-health"
         ? capture.route === "life-classic/flow/check-out"
-          ? (fillLifeCheckout(main), () => {})
+          ? (() => {
+              fillLifeCheckout(main);
+              const first = window.setTimeout(() => fillLifeCheckout(main), 60);
+              const second = window.setTimeout(() => fillLifeCheckout(main), 400);
+              const refill = () => window.setTimeout(() => fillLifeCheckout(main), 0);
+              main.addEventListener("click", refill, true);
+              return () => {
+                window.clearTimeout(first);
+                window.clearTimeout(second);
+                main.removeEventListener("click", refill, true);
+              };
+            })()
           : captureLifeFields(main)
         : () => {};
 
