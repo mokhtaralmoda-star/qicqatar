@@ -41,6 +41,7 @@ import { syncBoatDetailsRoute } from "@/lib/product-controls/boat-details-sessio
 import { boatDetailStep } from "@/lib/product-controls/boat-details-routes";
 import { loadStyledPage } from "@/lib/styled-page-loader";
 import { installFeedbackLayout } from "@/lib/feedback-layout";
+import { captureLifeFields, fillLifeCheckout } from "@/lib/life-checkout-state";
 import {
   installSchoolQuoteControls,
   installSchoolSummaryContext,
@@ -339,6 +340,12 @@ export default function OriginalFlowPage({
     const main = root ? findFlowMain(root, product.id) : null;
     if (!root || !main) return;
     const cleanupFeedback = installFeedbackLayout(main);
+    const cleanupLife =
+      product.id === "life-health"
+        ? capture.route === "life-classic/flow/check-out"
+          ? (fillLifeCheckout(main), () => {})
+          : captureLifeFields(main)
+        : () => {};
 
     const unmarkedInputs = Array.from(
       main.querySelectorAll<HTMLInputElement>("input:not([data-local-phone])")
@@ -806,6 +813,7 @@ export default function OriginalFlowPage({
 
     return () => {
       cleanupFeedback();
+      cleanupLife();
       cleanupCar();
       cleanupCarDetails();
       cleanupCarDownstream();
