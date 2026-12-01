@@ -291,7 +291,8 @@ io.on("connection", (socket) => {
     }
 
     if (existingVisitor) {
-      // Update existing visitor with new socketId      visitor = {
+      // Update existing visitor with new socketId
+      visitor = {
         ...existingVisitor,
         socketId: socket.id,
         isConnected: true,
