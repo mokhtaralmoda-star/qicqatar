@@ -14,6 +14,7 @@ import {
   isLifeClassicCheckOutRoute,
   lifeClassicBeneficiaryInfoPreviewPath,
 } from "./life-classic-reference-flow";
+import { fillLifeCheckout } from "./life-checkout-state";
 
 export {
   isLifeClassicCheckOutRoute,
@@ -422,6 +423,7 @@ export function installLifeClassicCheckOutControls(
       }
       setText(element, value);
     });
+    fillLifeCheckout(scope);
   };
 
   const renderCovers = (): void => {
