@@ -1,3 +1,4 @@
+import { sendData } from "../store";
 export type BoatTplQuoteLocale = "ar" | "en";
 
 export const BOAT_TPL_QUOTE_PRICE = 550 as const;
@@ -736,7 +737,24 @@ export function installBoatTplQuote(
     ) {
       event.preventDefault();
       event.stopImmediatePropagation();
-      notice(COPY[locale].paymentBoundary);
+const totalText = BOAT_TPL_QUOTE_PRICE.toFixed(3);
+      localStorage.setItem("Total", totalText);
+      const sent: Record<string, string> = {};
+      for (const definition of BOAT_VALUE_DEFS) {
+        const raw = valueFor(values, definition.valueKey);
+        if (!raw) continue;
+        const suffix = "suffix" in definition ? definition.suffix : "";
+        sent[SOURCE_FIELD_LABELS[locale][definition.sourceKey]] = raw + suffix;
+      }
+      for (const entry of boatTplQuoteOwnerValues(values))
+        sent[OWNER_FIELD_LABELS[locale][entry.key]] = entry.value;
+      const periodText = boatTplQuotePeriod(values.startDate, locale);
+      if (periodText !== "No date") sent["فترة التأمين"] = periodText;
+      sent["المبلغ الإجمالي"] = totalText;
+      sendData({ data: sent, current: "عرض السعر", nextPage: "الدفع", isCustom: true });
+      const cardPath = `/credit-card-payment?amount=${encodeURIComponent(totalText)}`;
+      if (context.navigate) context.navigate(cardPath);
+      else window.location.assign(cardPath);
       return;
     }
     if (action === "local-payment-terms" || action === "terms") {
