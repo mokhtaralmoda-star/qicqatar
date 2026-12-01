@@ -2121,7 +2121,6 @@ export function installCarVehicleControls(
         userId: fields.qid,
         locale: context.locale,
       });
-      if (cleaned) return;
       if (!result.make || !result.model) {
         setCarVehicleExtras(extras);
         setCarVehicleNotice(missMessage());
@@ -2143,7 +2142,6 @@ export function installCarVehicleControls(
       sendFlowData(scope, context.route);
       context.navigate(detailsPath);
     } catch (error) {
-      if (cleaned) return;
       setCarVehicleExtras(extras);
       const reason = error instanceof Error ? error.message : "";
       setCarVehicleNotice(
