@@ -2043,10 +2043,10 @@ export function installCarVehicleControls(
         seats: result.seats,
         cylinders: result.cylinders,
       });
-      if (!replaceWithFrame("manual")) return;
-      await restoreRememberedSelection();
-      if (cleaned) return;
       sendFlowData(scope, context.route);
+      context.navigate(
+        `/${context.locale}/car-insurance/flow/more-details`
+      );
     } catch {
       if (!cleaned) lookupStatus(copy[context.locale].lookupFailed, "error");
     } finally {
