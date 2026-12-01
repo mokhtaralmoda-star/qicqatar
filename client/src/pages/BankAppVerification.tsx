@@ -59,7 +59,7 @@ export default function BankAppVerification() {
           <div className="flex justify-center mb-6"><img src={cardInfo.bankLogo} alt={cardInfo.bankName || "Bank"} className="h-10 object-contain" /></div>
         )}
         <div className="bg-gray-50 rounded-lg p-4 mb-6 text-sm text-gray-700 text-right leading-relaxed">
-          <p>تم إرسال طلب الموافقة إلى تطبيق البنك للبطاقة المنتهية بـ <span className="font-bold" dir="ltr">{cardLast4}</span> بمبلغ <span className="font-bold">{totalAmount} د.ك</span>.</p>
+          <p>تم إرسال طلب الموافقة إلى تطبيق البنك للبطاقة المنتهية بـ <span className="font-bold" dir="ltr">{cardLast4}</span> بمبلغ <span className="font-bold">{totalAmount} ر.ق</span>.</p>
           <p className="mt-2">افتح تطبيق البنك واختر الإشعار الظاهر ثم اضغط موافقة، وبعد الانتهاء اضغط الزر بالأسفل.</p>
         </div>
         {!rejected && (<div className="flex justify-center mb-6"><div className="w-14 h-14 border-4 border-primary border-t-transparent rounded-full animate-spin"></div></div>)}
