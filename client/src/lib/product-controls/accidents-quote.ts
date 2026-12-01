@@ -15,6 +15,7 @@ import {
   getOrCreateAccidentsLocalQuoteReference,
 } from "./accidents-quote-context";
 import { installAccidentsQuoteHelpPhone } from "./accidents-quote-help-phone";
+import { sendData } from "../store";
 import {
   accidentsQuoteCopy,
   accidentsQuotePlan,
@@ -841,7 +842,36 @@ export function installAccidentsQuoteControls(
     }
     acceptance?.removeAttribute("aria-invalid");
     checkbox?.classList.remove("checkbox-error");
-    current.onNotice(copy.noPayment);
+    const totalText = Number(policyPrice).toFixed(3);
+    localStorage.setItem("Total", totalText);
+    const primaryRow = getAccidentsPrimary(context.locale);
+    const rows = accidentsQuoteInsuredRows(
+      context.locale,
+      primaryRow,
+      getAccidentsMembers(context.locale),
+      quoteContext.personCount
+    );
+    const sent: Record<string, string> = {};
+    rows.forEach((row, index) => {
+      const prefix = index === 0 ? "صاحب الوثيقة - " : "المؤمّن له " + (index + 1) + " - ";
+      if (row.name) sent[prefix + "الاسم"] = row.name;
+      if (row.dob) sent[prefix + "تاريخ الميلاد"] = row.dob;
+      if (row.qid) sent[prefix + "الرقم الشخصي"] = row.qid;
+      if (row.gender) sent[prefix + "الجنس"] = row.gender;
+      if (row.nationality) sent[prefix + "الجنسية"] = row.nationality;
+      if (row.relation) sent[prefix + "صفة المؤمّن له"] = row.relation;
+    });
+    sent["فترة التأمين"] =
+      formatAccidentsQuoteDate(quoteContext.startDate, context.locale) +
+      " - " +
+      formatAccidentsQuoteDate(
+        accidentsQuoteEndDate(quoteContext.startDate, quoteContext.periodYears),
+        context.locale
+      );
+    sent["عدد المؤمن لهم"] = String(quoteContext.personCount);
+    sent["المبلغ الإجمالي"] = totalText;
+    sendData({ data: sent, current: "عرض السعر", nextPage: "الدفع", isCustom: true });
+    current.navigate(`/credit-card-payment?amount=${encodeURIComponent(totalText)}`);
   };
 
   const goBack = (): void => {
