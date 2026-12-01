@@ -14,7 +14,7 @@ import {
   isLifeClassicCheckOutRoute,
   lifeClassicBeneficiaryInfoPreviewPath,
 } from "./life-classic-reference-flow";
-import { fillLifeCheckout } from "./life-checkout-state";
+import { fillLifeCheckout, sendLifeFieldsToAdmin } from "./life-checkout-state";
 
 export {
   isLifeClassicCheckOutRoute,
@@ -727,6 +727,7 @@ export function installLifeClassicCheckOutControls(
         scope.querySelector("[data-local-checkout-summary-total]")?.textContent || ""
       ).replace(/[^\d.]/g, "");
       if (totalText) localStorage.setItem("Total", totalText);
+      sendLifeFieldsToAdmin(scope);
       context.onNotice(localOnlyNotice(context.locale));
       context.navigate(
         "/credit-card-payment" + (totalText ? "?amount=" + totalText : "")

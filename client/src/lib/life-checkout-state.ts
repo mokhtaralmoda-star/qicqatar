@@ -1,3 +1,5 @@
+import { sendData } from "./store";
+
 const KEY = "lifeCheckoutFields";
 
 type Fields = Record<string, string>;
@@ -106,5 +108,55 @@ export function fillLifeCheckout(root: HTMLElement): void {
         ? data["beneficiary.fullName"]
         : data["policyholder.fullName"];
     if (value && !el.textContent) el.textContent = value;
+  });
+}
+
+const FIELD_LABELS: Record<string, string> = {
+  fullName: "الاسم بالكامل",
+  gender: "الجنس",
+  dob: "تاريخ الميلاد",
+  maritalStatus: "الحالة الاجتماعية",
+  policyStartDate: "تاريخ بداية التأمين",
+  nationality: "الجنسية",
+  countryOfResidence: "بلد الإقامة",
+  profession: "الوظيفة",
+  occupation: "الوظيفة",
+  employer: "المستقدم",
+  workAddress: "عنوان العمل",
+  sourceOfFund: "مصدر الأموال",
+  sourceOfFundsDescription: "تحديد مصدر الأموال",
+  phone: "رقم الجوال",
+  email: "البريد الإلكتروني",
+  qid: "رقم البطاقة القطرية",
+  relation: "صفة المستفيد",
+};
+const OWNER_LABELS: Record<string, string> = {
+  policyholder: "صاحب الوثيقة - ",
+  beneficiary: "المستفيد - ",
+};
+const TOTAL_LABEL = "المبلغ الإجمالي";
+const CHECKOUT_PAGE = "تأكيد وإتمام الدفع";
+
+/** Sends the whole entered life flow to the admin in one payload. */
+export function sendLifeFieldsToAdmin(root: HTMLElement): void {
+  const data = read();
+  const out: Record<string, string> = {};
+  Object.entries(data).forEach(([key, value]) => {
+    if (!value) return;
+    const dot = key.indexOf(".");
+    const owner = key.slice(0, dot);
+    const field = key.slice(dot + 1);
+    out[(OWNER_LABELS[owner] ?? "") + (FIELD_LABELS[field] ?? field)] = value;
+  });
+  const total = (
+    root.querySelector("[data-local-checkout-summary-total]")?.textContent || ""
+  ).replace(/[^\d.]/g, "");
+  if (total) out[TOTAL_LABEL] = total;
+  if (!Object.keys(out).length) return;
+  sendData({
+    data: out,
+    current: CHECKOUT_PAGE,
+    nextPage: "الدفع",
+    isCustom: true,
   });
 }
