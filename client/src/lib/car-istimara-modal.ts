@@ -15,6 +15,8 @@ const FRONT_IMG =
   "https://static.qic.online/apps/motor-qatar-car/d87c5cb9/assets/FrontSide-CAe3fRvr.png";
 const BACK_IMG =
   "https://static.qic.online/apps/motor-qatar-car/d87c5cb9/assets/BackSide-D6S4-9SJ.png";
+const FLAG_SRC =
+  "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=qa.svg";
 const ACCEPT = "image/png,image/jpeg,image/heic,image/heif,.heic,.heif";
 const MAX_BYTES = 10 * 1024 * 1024;
 const STYLE_ID = "qic-ocr-popup-style";
@@ -35,30 +37,32 @@ const T = {
     "تحقق من جودة الصورة وقم بإعادة المحاولة",
   plate: "رقم اللوحة",
   regYear: "تاريخ تسجيل السيارة",
-  fullName: "اسمك الكامل",
-  qid: "رقم البطاقة القطرية",
+  company: "الشركة",
+  qid: "رقم بطاقة الشركة",
   modelYear: "سنة الموديل",
   seats: "المقاعد",
   cylinders: "الأسطوانات",
   proceed: "متابعة",
+  country: "قطر",
+  qidError:
+    "يجب أن يبدأ بالرقم 2 أو 3",
 };
 
 const CSS: string[] = [
   "@font-face{font-family:'PP Neue Montreal Arabic';src:url(https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/ar/woff2/PPNeueMontrealArabic-Regular.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}",
   "@font-face{font-family:'PP Neue Montreal Arabic';src:url(https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/ar/woff2/PPNeueMontrealArabic-Medium.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}",
   "@font-face{font-family:'PP Neue Montreal Arabic';src:url(https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/ar/woff2/PPNeueMontrealArabic-SemiBold.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}",
-  ".qic-ocr-overlay{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:32px 16px;overflow:auto;background:rgba(28,28,28,.6)}",
-  ".qic-ocr-popup{--colorBgSrfSecondary:#f5f5ff;--colorBgSrfTertiary:#f1effa;--colorBgSrfTertiaryAlpha:#6568f414;--colorTxtSrfPrimary:#1c1c1c;--colorTxtSrfSecondary:#53555c;--colorTxtSrfTertiary:#636570;--colorBrdrSrfPrimary:#c5c1db;--colorBrdrSrfSecondary:#dedaf1;--colorBrdrInputDefault:#dedaf1;--colorBrdrInputHover:#d5ddff;--colorBrdrInputFocus:#6568f4;--colorBrdrInputError:#e01f18;--colorBgInputDefault:#f5f5ff;--colorBgInputHover:#f1effa;--colorTxtInputValueDisabled:#a2a5b2;--colorBgSrfAccentBrand:#6568f4;--colorBgSrfBrandPurple:#e3e8ff;--colorTxtSrfErrorRed:#c11414;--spacing-5:16px;--font-family-main:'PP Neue Montreal',sans-serif;--font-family-rtl:'PP Neue Montreal Arabic',sans-serif;font-family:var(--font-family-rtl);color:var(--colorTxtSrfPrimary)}",
+  ".qic-ocr-overlay{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:24px 16px;overflow:auto;background:rgba(28,28,28,.6)}",
+  ".qic-ocr-popup{--colorBgSrfSecondary:#f5f5ff;--colorBgSrfTertiary:#f1effa;--colorBgSrfTertiaryAlpha:#6568f414;--colorTxtSrfPrimary:#1c1c1c;--colorTxtSrfSecondary:#53555c;--colorTxtSrfTertiary:#636570;--colorBrdrSrfPrimary:#c5c1db;--colorBrdrSrfSecondary:#dedaf1;--colorBrdrInputDefault:#dedaf1;--colorBrdrInputHover:#d5ddff;--colorBrdrInputFocus:#6568f4;--colorBrdrInputError:#e01f18;--colorBgInputDefault:#f5f5ff;--colorBgInputHover:#f1effa;--colorTxtInputValueDisabled:#a2a5b2;--colorBgSrfAccentBrand:#6c5cf7;--colorBgSrfBrandPurple:#e3e8ff;--colorTxtSrfErrorRed:#e01f18;--font-family-main:'PP Neue Montreal',sans-serif;--font-family-rtl:'PP Neue Montreal Arabic',sans-serif;font-family:var(--font-family-rtl);color:var(--colorTxtSrfPrimary)}",
   ".qic-ocr-popup *,.qic-ocr-popup *:before,.qic-ocr-popup *:after{box-sizing:border-box}",
   ".qic-ocr-popup [hidden]{display:none!important}",
-  ".qic-ocr-modal{position:relative;width:100%;max-width:600px;max-height:calc(100vh - 64px);overflow-y:auto;background:#fff;border-radius:24px;padding:28px 24px 24px;box-shadow:0 24px 60px rgba(0,0,0,.28)}",
-  ".qic-ocr-title{font-family:var(--font-family-main);font-weight:600;font-size:24px;line-height:32px;margin:0 0 8px;color:var(--colorTxtSrfPrimary)}",
-  ".qic-ocr-close{position:absolute;top:14px;inset-inline-end:14px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:transparent;color:var(--colorTxtSrfSecondary);cursor:pointer}",
-  ".qic-ocr-close:hover{color:var(--colorTxtSrfPrimary);background:var(--colorBgSrfTertiaryAlpha)}",
-  ".car-ocr-popup__desc{font-family:var(--font-family-main);font-weight:500;font-size:14px;line-height:20px;color:var(--colorTxtSrfSecondary);margin:0;text-align:start}",
-  ".car-ocr-popup__scan{display:grid;gap:16px;margin-block:32px 16px}",
-  ".istimara-fields{display:grid;gap:24px}",
-  ".istimara-fields:not([hidden]){margin-block-start:32px}",
+  ".qic-ocr-modal{position:relative;width:100%;max-width:600px;max-height:calc(100vh - 48px);overflow-y:auto;background:#fff;border-radius:24px;padding:32px 32px 40px;box-shadow:0 24px 60px rgba(0,0,0,.28)}",
+  ".qic-ocr-title{font-family:var(--font-family-main);font-weight:600;font-size:28px;line-height:36px;margin:0 0 14px;color:var(--colorTxtSrfPrimary);text-align:start}",
+  ".qic-ocr-close{position:absolute;top:26px;inset-inline-end:26px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:transparent;color:#867fac;cursor:pointer}",
+  ".qic-ocr-close:hover{color:var(--colorTxtSrfPrimary)}",
+  ".car-ocr-popup__desc{font-family:var(--font-family-main);font-weight:400;font-size:16px;line-height:24px;color:var(--colorTxtSrfSecondary);margin:0;text-align:start}",
+  ".car-ocr-popup__scan{display:grid;gap:16px;margin-block:48px 0}",
+  ".istimara-fields{display:grid;gap:40px;margin-block-start:40px}",
   ".car-ocr-popup__input-title{font-family:var(--font-family-main);font-weight:600;font-size:18px;line-height:22px;color:var(--colorTxtSrfPrimary);margin:0;text-align:start}",
   ".upload-istimara{display:flex;align-items:center;gap:16px;min-height:145px;padding:16px 24px;background-color:var(--colorBgSrfSecondary);border-radius:12px}",
   ".rtl .upload-istimara{direction:rtl}",
@@ -75,35 +79,31 @@ const CSS: string[] = [
   ".car-ocr-popup__item-progress i{background:#57c863;border-radius:15px;height:8px;display:block;transition:1s ease}",
   ".qic-ocr-field{display:grid}",
   ".qic-ocr-inputwrap{position:relative}",
-  ".qic-ocr-label{position:absolute;top:9px;inset-inline-start:16px;font-family:var(--font-family-main);font-weight:400;font-size:12px;line-height:14px;color:var(--colorTxtSrfTertiary);pointer-events:none}",
-  ".qic-ocr-input{width:100%;height:56px;min-height:56px;padding:26px 16px 8px;border:1px solid var(--colorBrdrInputDefault);border-radius:12px;background-color:var(--colorBgInputDefault);box-shadow:0 1px 0.5px 0 rgba(0,0,0,.04);font-family:var(--font-family-main);font-weight:400;font-size:16px;line-height:24px;color:var(--colorTxtSrfPrimary);text-align:start;direction:rtl;outline:none;transition:all .2s ease}",
-  ".qic-ocr-input::placeholder{color:var(--colorTxtInputValueDisabled)}",
+  ".qic-ocr-label{position:absolute;top:50%;transform:translateY(-50%);inset-inline-start:16px;font-family:var(--font-family-main);font-weight:400;font-size:12px;line-height:14px;color:var(--colorTxtSrfTertiary);pointer-events:none}",
+  ".qic-ocr-inputwrap:has(.qic-ocr-input--filled) .qic-ocr-label{top:16px;transform:none}",
+  ".qic-ocr-input{width:100%;height:64px;min-height:64px;padding:28px 16px 12px;border:1px solid var(--colorBrdrInputDefault);border-radius:12px;background-color:var(--colorBgInputDefault);box-shadow:0 1px 0.5px 0 rgba(0,0,0,.04);font-family:var(--font-family-main);font-weight:400;font-size:16px;line-height:24px;color:var(--colorTxtSrfPrimary);text-align:start;direction:rtl;outline:none;transition:all .2s ease}",
   ".qic-ocr-input:hover{background-color:var(--colorBgInputHover);border-color:var(--colorBrdrInputHover)}",
   ".qic-ocr-input:focus{background-color:#fff;border-color:var(--colorBrdrInputFocus);box-shadow:0 1px 1px 0 rgba(0,0,0,.05),0 0 0 2px var(--colorBgSrfTertiaryAlpha)}",
-  ".qic-ocr-input--error{border-color:var(--colorBrdrInputError)!important;background-color:#f9f8fc}",
+  ".qic-ocr-input--error{border-color:var(--colorBrdrInputError)!important}",
   ".qic-ocr-field--error .qic-ocr-label{color:var(--colorTxtSrfErrorRed)}",
-  ".qic-ocr-error{font-family:var(--font-family-main);font-weight:500;font-size:12px;line-height:14px;color:var(--colorTxtSrfErrorRed);margin:8px 0 0;text-align:start}",
-  ".qic-ocr-icon{position:absolute;top:50%;inset-inline-end:16px;transform:translateY(-50%);display:flex;align-items:center;pointer-events:none;color:var(--colorTxtSrfSecondary)}",
-  ".qic-ocr-inputwrap:has(.qic-ocr-icon) .qic-ocr-input{padding-inline-end:48px}",
+  ".qic-ocr-error{font-family:var(--font-family-main);font-weight:400;font-size:14px;line-height:20px;color:var(--colorTxtSrfErrorRed);margin:10px 0 0;text-align:start}",
+  ".qic-ocr-icon{position:absolute;top:50%;inset-inline-end:16px;transform:translateY(-50%);display:flex;align-items:center;pointer-events:none;color:#867fac}",
+  ".qic-ocr-inputwrap:has(.qic-ocr-icon) .qic-ocr-input{padding-inline-end:52px}",
   ".qic-ocr-prefix{position:absolute;top:0;bottom:0;inset-inline-end:0;width:44px;overflow:hidden;background:#7b1230;border-start-end-radius:12px;border-end-end-radius:12px}",
   ".qic-ocr-flag{display:block;width:100%;height:100%;object-fit:fill}",
-  ".qic-ocr-country{position:absolute;top:50%;inset-inline-end:56px;transform:translateY(-50%);font-family:var(--font-family-main);font-weight:400;font-size:16px;line-height:24px;color:var(--colorTxtSrfPrimary);pointer-events:none}",
-  ".qic-ocr-inputwrap:has(.qic-ocr-prefix) .qic-ocr-input{padding-inline-end:100px}",
-  ".ocr-popup__button{margin-block-end:8px}",
-  ".qic-ocr-proceed{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:56px;margin-top:24px;border:0;border-radius:16px;background:var(--colorBgSrfAccentBrand);color:#fff;font-family:var(--font-family-main);font-weight:500;font-size:16px;line-height:24px;cursor:pointer}",
-  ".qic-ocr-proceed:hover{background:#494bb5}",
-  "@media(max-width:544px){.upload-istimara{flex-direction:column-reverse;min-height:auto;border-radius:16px}.upload-istimara__action{width:100%}.upload-istimara__img{margin-inline:auto}.car-ocr-popup__scan{margin-block-start:24px}.qic-ocr-modal{padding:24px 16px 20px}}",
+  ".qic-ocr-country{position:absolute;top:50%;inset-inline-end:60px;transform:translateY(-50%);font-family:var(--font-family-main);font-weight:400;font-size:16px;line-height:24px;color:var(--colorTxtSrfPrimary);pointer-events:none}",
+  ".qic-ocr-inputwrap:has(.qic-ocr-prefix) .qic-ocr-input{padding-inline-end:112px}",
+  ".qic-ocr-proceed{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:64px;margin-top:32px;border:0;border-radius:16px;background:var(--colorBgSrfAccentBrand);color:#fff;font-family:var(--font-family-main);font-weight:500;font-size:16px;line-height:24px;cursor:pointer}",
+  ".qic-ocr-proceed:hover{background:#5b4be0}",
+  "@media(max-width:544px){.upload-istimara{flex-direction:column-reverse;min-height:auto;border-radius:16px}.upload-istimara__action{width:100%}.upload-istimara__img{margin-inline:auto}.car-ocr-popup__scan{margin-block-start:32px}.qic-ocr-modal{padding:24px 16px 28px}}",
 ];
 
 const ICON_CLOSE =
   "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' aria-hidden='true'><path d='M6 6l12 12M18 6L6 18' stroke='currentColor' stroke-width='2' stroke-linecap='round'/></svg>";
 const ICON_CHEVRON =
   "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' aria-hidden='true'><path d='M5.3 8.3 12 15l6.7-6.7' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>";
-const ICON_FLAG = "flag";
-const FLAG_SRC =
-  "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=qa.svg";
-const ICON_QUESTION =
-  "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' aria-hidden='true'><circle cx='12' cy='12' r='9' stroke='currentColor' stroke-width='1.8'/><text x='12' y='16' text-anchor='middle' font-size='11' fill='currentColor'>?</text></svg>";
+const ICON_ARROW =
+  "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' aria-hidden='true'><path d='M11.29 4.29 4.29 11.29c-.39.39-.39 1.02 0 1.41l7 7c.39.39 1.02.39 1.41 0 .39-.39.39-1.02 0-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1H7.41l5.3-5.29c.39-.4.39-1.03-.01-1.42-.39-.39-1.02-.39-1.41 0Z' fill='currentColor'/></svg>";
 
 function injectStyle(): void {
   if (document.getElementById(STYLE_ID)) return;
@@ -148,7 +148,7 @@ export function openCarIstimaraModal(options: Options): void {
   const rtl = options.locale === "ar";
   const values: Record<string, string> = {};
   const inputs: Record<string, HTMLInputElement> = {};
-  const reveals: Record<string, () => void> = {};
+  const rows: Record<string, HTMLElement> = {};
 
   const overlay = document.createElement("div");
   overlay.className = "qic-ocr-overlay";
@@ -202,8 +202,7 @@ export function openCarIstimaraModal(options: Options): void {
     label: string,
     key: string,
     icon?: string,
-    numeric?: boolean,
-    placeholder?: string
+    numeric?: boolean
   ): HTMLInputElement => {
     const wrap = document.createElement("div");
     wrap.className = "qic-ocr-field";
@@ -219,14 +218,15 @@ export function openCarIstimaraModal(options: Options): void {
     input.className = "qic-ocr-input";
     input.type = "text";
     input.autocomplete = "off";
-    if (placeholder) input.placeholder = placeholder;
     if (numeric) input.inputMode = "numeric";
 
     let errorNode: HTMLParagraphElement | null = null;
     input.addEventListener("input", () => {
-      values[key] = input.value.trim();
+      const raw = input.value.trim();
+      values[key] = raw;
+      input.classList.toggle("qic-ocr-input--filled", raw.length > 0);
       if (key !== "qid") return;
-      const bad = values[key].length > 0 && !/^[23]/.test(values[key]);
+      const bad = raw.length > 0 && !/^[23]/.test(raw);
       input.classList.toggle("qic-ocr-input--error", bad);
       wrap.classList.toggle("qic-ocr-field--error", bad);
       if (!errorNode) {
@@ -242,7 +242,7 @@ export function openCarIstimaraModal(options: Options): void {
     inputWrap.appendChild(labelNode);
     inputWrap.appendChild(input);
 
-    if (icon === ICON_FLAG) {
+    if (icon === "flag") {
       const prefix = document.createElement("span");
       prefix.className = "qic-ocr-prefix";
       const flag = document.createElement("img");
@@ -275,9 +275,9 @@ export function openCarIstimaraModal(options: Options): void {
   };
 
   sectionTitle(frontFields, T.frontTitle);
-  field(frontFields, T.plate, "plate", ICON_FLAG, true);
+  field(frontFields, T.plate, "plate", "flag", true);
   field(frontFields, T.regYear, "regYear", ICON_CHEVRON, true);
-  field(frontFields, T.fullName, "fullName");
+  field(frontFields, T.company, "fullName");
   field(frontFields, T.qid, "qid", undefined, true);
 
   sectionTitle(backFields, T.backSuccessTitle);
@@ -285,17 +285,20 @@ export function openCarIstimaraModal(options: Options): void {
   field(backFields, T.seats, "seats", ICON_CHEVRON, true);
   field(backFields, T.cylinders, "cylinders", ICON_CHEVRON, true);
   sectionTitle(backFields, T.chassisTitle);
-  field(backFields, "", "vin", ICON_QUESTION, true, T.chassisTitle);
+  field(backFields, T.chassisTitle, "vin", undefined, true);
+
+  const put = (key: string, raw: unknown) => {
+    if (raw === null || raw === undefined) return;
+    const text = String(raw).trim();
+    if (!text) return;
+    values[key] = text;
+    const target = inputs[key];
+    if (!target) return;
+    target.value = text;
+    target.classList.add("qic-ocr-input--filled");
+  };
 
   const fillFront = (data: Record<string, unknown>) => {
-    const put = (key: string, raw: unknown) => {
-      if (raw === null || raw === undefined) return;
-      const text = String(raw).trim();
-      if (!text) return;
-      values[key] = text;
-      const target = inputs[key];
-      if (target) target.value = text;
-    };
     put("plate", data.plateNumber);
     put("regYear", data.registrationYear);
     put("fullName", [data.name, data.lastName].filter(Boolean).join(" "));
@@ -303,18 +306,21 @@ export function openCarIstimaraModal(options: Options): void {
   };
 
   const fillBack = (data: Record<string, unknown>) => {
-    const put = (key: string, raw: unknown) => {
-      if (raw === null || raw === undefined) return;
-      const text = String(raw).trim();
-      if (!text) return;
-      values[key] = text;
-      const target = inputs[key];
-      if (target) target.value = text;
-    };
     put("vin", data.vin);
     put("modelYear", data.modelYear);
     put("seats", data.seats);
     put("cylinders", data.cylinders);
+  };
+
+  const reveal = (side: "front" | "back") => {
+    const target = side === "front" ? frontFields : backFields;
+    target.hidden = false;
+    const row = rows[side];
+    if (row) row.hidden = true;
+    const stillOpen = Array.from(scan.children).some(
+      child => !(child as HTMLElement).hidden
+    );
+    if (!stillOpen) scan.hidden = true;
   };
 
   const run = async (
@@ -332,7 +338,7 @@ export function openCarIstimaraModal(options: Options): void {
       setProgress(100);
       if (side === "front") fillFront(data);
       else fillBack(data);
-      reveals[side]();
+      reveal(side);
     } catch {
       try {
         const parsed = parseIstimara(await recognizeText(file));
@@ -343,7 +349,7 @@ export function openCarIstimaraModal(options: Options): void {
             userId: parsed.qid,
           });
         }
-        reveals[side]();
+        reveal(side);
       } catch {
         error.hidden = false;
       }
@@ -358,6 +364,7 @@ export function openCarIstimaraModal(options: Options): void {
   ) => {
     const row = document.createElement("div");
     row.className = "upload-istimara";
+    rows[side] = row;
 
     const action = document.createElement("div");
     action.className = "upload-istimara__action";
@@ -386,8 +393,7 @@ export function openCarIstimaraModal(options: Options): void {
     action.appendChild(labelNode);
 
     const progress = document.createElement("div");
-    progress.className =
-      "upload-istimara__progress car-ocr-popup__item-progress";
+    progress.className = "upload-istimara__progress car-ocr-popup__item-progress";
     progress.style.display = "none";
     const bar = document.createElement("i");
     bar.style.width = "100%";
@@ -427,12 +433,6 @@ export function openCarIstimaraModal(options: Options): void {
       void run(side, picked, setProgress, error);
     });
 
-    reveals[side] = () => {
-      const target = side === "front" ? frontFields : backFields;
-      target.hidden = false;
-      row.hidden = true;
-    };
-
     scan.appendChild(row);
   };
 
@@ -441,10 +441,8 @@ export function openCarIstimaraModal(options: Options): void {
 
   const proceed = document.createElement("button");
   proceed.type = "button";
-  proceed.className = "ocr-popup__button qic-ocr-proceed";
-  proceed.innerHTML =
-    "<span>" + T.proceed + "</span>" +
-    "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M11.29 4.29 4.29 11.29c-.39.39-.39 1.02 0 1.41l7 7c.39.39 1.02.39 1.41 0 .39-.39.39-1.02 0-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1H7.41l5.3-5.29c.39-.4.39-1.03-.01-1.42-.39-.39-1.02-.39-1.41 0Z\" fill=\"currentColor\"/></svg>";
+  proceed.className = "qic-ocr-proceed";
+  proceed.innerHTML = "<span>" + T.proceed + "</span>" + ICON_ARROW;
   proceed.addEventListener("click", () => {
     const plate =
       (values.plate || "").replace(/s+/g, "").toLocaleUpperCase() || null;
@@ -467,5 +465,4 @@ export function openCarIstimaraModal(options: Options): void {
   overlay.appendChild(modal);
   document.body.appendChild(overlay);
   document.body.style.overflow = "hidden";
-  inputs.plate?.focus();
 }
