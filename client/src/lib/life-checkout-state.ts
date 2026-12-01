@@ -83,11 +83,20 @@ export function captureLifeFields(root: HTMLElement): () => void {
 }
 
 /** Fills the check-out summary from the saved life-classic fields. */
+const ALIASES: Record<string, string> = {
+  "policyholder.profession": "policyholder.occupation",
+  "policyholder.phone": "beneficiary.phone",
+  "policyholder.dob": "beneficiary.dob",
+  "policyholder.countryOfResidence": "beneficiary.countryOfResidence",
+  "beneficiary.gender": "policyholder.gender",
+};
+
 export function fillLifeCheckout(root: HTMLElement): void {
   const data = read();
   root.querySelectorAll<HTMLElement>("[data-local-checkout-value]").forEach(el => {
     const key = el.getAttribute("data-local-checkout-value") || "";
-    const value = data[key];
+    const alias = ALIASES[key];
+    const value = data[key] || (alias ? data[alias] : "");
     if (value) el.textContent = value;
   });
   root.querySelectorAll<HTMLElement>("[data-local-checkout-name]").forEach(el => {
