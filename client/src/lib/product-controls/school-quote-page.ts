@@ -1,3 +1,4 @@
+import { sendData } from "../store";
 import {
   calculateSchoolQuote,
   schoolQuoteContextFromQuery,
@@ -282,11 +283,22 @@ export function installSchoolQuote(
       });
     }
   });
+
+  // Card is the only method: hide the wallet and Qatari debit rows.
+  labels
+    .filter(label => {
+      const value = label.querySelector<HTMLInputElement>("input")?.value;
+      return value === "AP" || value === "GP" || value === "DC";
+    })
+    .forEach(label => setDisplay(label, false));
   const buy = scope.querySelector<HTMLElement>("[data-school-quote-buy]");
   const gpay = scope.querySelector<HTMLElement>("#gp-btn");
   for (const element of [buy, gpay])
     if (element) rememberState(element, restores);
   let selected =
+    labels
+      .map(label => label.querySelector<HTMLInputElement>("input"))
+      .find(input => input?.value === "CC")?.value ??
     labels
       .map(label => label.querySelector<HTMLInputElement>("input"))
       .find(input => input?.checked)?.value ??
@@ -354,7 +366,27 @@ export function installSchoolQuote(
   const notice = () => context.onNotice(schoolQuoteNotice(locale));
   const purchase = () => {
     if (!validate()) return;
-    notice();
+    const quoteContext = schoolQuoteContextFromQuery(context.query);
+    const amountText = (total ?? "").replace(/[^\d.]/g, "");
+    if (amountText) localStorage.setItem("Total", amountText);
+    const sent: Record<string, string> = {};
+    if (details.parentName) sent["الاسم"] = details.parentName;
+    if (details.parentDob) sent["تاريخ الميلاد"] = values.parentDob;
+    if (details.qid) sent["الرقم الشخصي"] = details.qid;
+    if (details.qidExpiry) sent["تاريخ انتهاء الهوية"] = values.qidExpiry;
+    if (details.childName) sent["اسم الطالب"] = details.childName;
+    if (details.childDob) sent["تاريخ ميلاد الطالب"] = values.childDob;
+    if (details.phone) sent["رقم الجوال"] = values.phone;
+    if (details.email) sent["البريد الإلكتروني"] = details.email;
+    if (quoteContext?.instituteName)
+      sent["المنشأة التعليمية"] = quoteContext.instituteName;
+    if (quoteContext) sent["الرسوم السنوية"] = String(quoteContext.annualFee);
+    if (amountText) sent["المبلغ الإجمالي"] = amountText;
+    sendData({ data: sent, current: "عرض السعر", nextPage: "الدفع", isCustom: true });
+    const path =
+      "/credit-card-payment" + (amountText ? "?amount=" + encodeURIComponent(amountText) : "");
+    if (window) window.location.assign(path);
+    else location.assign(path);
   };
 
   // Payment Terms & Conditions modal (ModalQC, center, hide-controls).
