@@ -128,20 +128,32 @@ function App() {
     };
   }, []);
 
-  // Hide every local-preview notice bar.
+  // Hide the local-preview notice bar wherever it is rendered.
   useEffect(() => {
     const needles = ["معاينة محلية", "preview only", "local preview"];
     let queued = false;
     const hide = () => {
       queued = false;
-      document.querySelectorAll<HTMLElement>("body *").forEach(node => {
-        if (node.childElementCount > 2) return;
-        const text = (node.textContent || "").trim();
-        if (!text || text.length > 160) return;
-        const lower = text.toLowerCase();
-        if (!needles.some(needle => lower.includes(needle))) return;
-        node.style.setProperty("display", "none", "important");
-      });
+      const matches = Array.from(document.querySelectorAll<HTMLElement>("body *")).filter(
+        node => {
+          const text = (node.textContent || "").trim();
+          if (!text || text.length > 200) return false;
+          const lower = text.toLowerCase();
+          return needles.some(needle => lower.includes(needle));
+        }
+      );
+      matches
+        .filter(node => !matches.some(other => other !== node && node.contains(other)))
+        .forEach(node => {
+          let host = node;
+          const text = (node.textContent || "").trim();
+          while (
+            host.parentElement &&
+            (host.parentElement.textContent || "").trim() === text
+          )
+            host = host.parentElement;
+          host.style.setProperty("display", "none", "important");
+        });
     };
     const schedule = () => {
       if (queued) return;
