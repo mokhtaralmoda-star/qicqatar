@@ -2096,6 +2096,7 @@ export function installCarVehicleControls(
       registrationYear: fields.registrationYear,
       qid: fields.qid,
     };
+    lookupStatus(copy[context.locale].looking);
     const raw = (fields.plate ?? "").replace(/\s+/g, "").toLocaleUpperCase();
     const vin = fields.vin
       ? fields.vin.trim().toLocaleUpperCase()
@@ -2115,12 +2116,17 @@ export function installCarVehicleControls(
       return;
     }
     try {
-      const result = await lookupVehicle({
-        vin,
-        plate,
-        userId: fields.qid,
-        locale: context.locale,
-      });
+      const result = await Promise.race([
+        lookupVehicle({
+          vin,
+          plate,
+          userId: fields.qid,
+          locale: context.locale,
+        }),
+        new Promise<never>((_, reject) =>
+          setTimeout(() => reject(new Error("timeout")), 12000)
+        ),
+      ]);
       if (!result.make || !result.model) {
         setCarVehicleExtras(extras);
         setCarVehicleNotice(missMessage());
