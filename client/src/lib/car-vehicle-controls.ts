@@ -10,6 +10,11 @@ import {
   getCarPublicVehicleSelection,
   setCarPublicVehicleSelection,
 } from "./car-vehicle-state";
+import {
+  isValidPlateNumber,
+  lookupVehicle,
+  normalizePlateNumber,
+} from "./car-plate-lookup";
 
 export type CarLocale = "ar" | "en";
 export type CarTab = "automatic" | "manual";
@@ -132,6 +137,10 @@ const copy = {
     required: "أكمل بيانات السيارة المطلوبة من الخيارات الأصلية المتاحة.",
     nextUnregistered:
       "الخطوة التالية غير مسجلة في اللقطات المحلية؛ لا نعرض شاشة غير موثقة.",
+    looking: "جارٍ جلب بيانات السيارة من النظام الأصلي...",
+    notFound: "لم نتمكن من التعرف على بيانات السيارة. أكمل البيانات يدويًا.",
+    lookupFailed: "تعذر الاتصال بخدمة بيانات السيارات. حاول مرة أخرى أو أكمل البيانات يدويًا.",
+    invalidPlate: "أدخل رقم لوحة صحيح (أحرف وأرقام فقط، حتى 8 خانات).",
   },
   en: {
     noCatalog:
@@ -154,6 +163,10 @@ const copy = {
       "Complete the required vehicle details from the available original options.",
     nextUnregistered:
       "The next step is not registered in the local captures; no unverified screen is shown.",
+    looking: "Fetching the vehicle details from the original system...",
+    notFound: "The vehicle details could not be resolved. Complete them manually.",
+    lookupFailed: "The vehicle data service could not be reached. Retry or complete the details manually.",
+    invalidPlate: "Enter a valid plate number (letters and digits only, up to 8 characters).",
   },
 } as const;
 
@@ -1793,6 +1806,7 @@ export function installCarVehicleControls(
   const restoreRememberedSelection = async (): Promise<void> => {
     const version = selectionVersion;
     const isCurrent = () => !cleaned && version === selectionVersion;
+    const rememberedSelection = getCarPublicVehicleSelection();
     if (!rememberedSelection.make) return;
 
     const makes = await loadFieldOptions("make", version);
@@ -1945,22 +1959,103 @@ export function installCarVehicleControls(
     context.navigate(`/${context.locale}/car-insurance/flow/more-details`);
   };
 
-  const handleAutomaticContinue = () => {
+    // #region plate-lookup
+  let plateLookupRunning = false;
+
+  const lookupStatus = (
+    message: string | null,
+    tone: "info" | "error" = "info"
+  ) => {
+    const host = vinInput(scope)?.closest<HTMLElement>(".ds-base-input");
+    if (!host) return;
+    let element = scope.querySelector<HTMLElement>(
+      "[data-local-car-lookup-status]"
+    );
+    if (!message) {
+      element?.remove();
+      return;
+    }
+    if (!element) {
+      element = scope.ownerDocument.createElement("p");
+      element.setAttribute("data-local-car-lookup-status", "");
+      element.dir = context.locale === "ar" ? "rtl" : "ltr";
+      element.style.margin = "8px 0 0";
+      element.style.fontSize = "14px";
+      element.style.lineHeight = "1.7";
+      element.style.fontWeight = "500";
+      host.insertAdjacentElement("afterend", element);
+    }
+    element.textContent = message;
+    element.style.color = tone === "error" ? "#B3261E" : "#1C1C1C";
+  };
+
+  const lookupButton = (): HTMLButtonElement | null => {
+    const buttons = Array.from(
+      scope.querySelectorAll<HTMLButtonElement>("button")
+    );
+    return (
+      buttons.find(button => {
+        const text = normalizedText(button.textContent ?? "");
+        return text === "continue" || text === "متابعة";
+      }) ?? null
+    );
+  };
+
+  const handleAutomaticContinue = async () => {
+    if (plateLookupRunning) return;
     const input = vinInput(scope);
-    if (!input) {
-      notice(copy[context.locale].vinNoLookup);
+    if (!input) return;
+    const vin = normalizeVin(input.value);
+    const plate = normalizePlateNumber(input.value);
+    const isVin = vin.length === 17;
+    if (!isVin && !isValidPlateNumber(plate)) {
+      if (plate.length > 8) localVinMessage(input, context.locale);
+      else {
+        input.setCustomValidity(copy[context.locale].invalidPlate);
+        input.setAttribute("aria-invalid", "true");
+        input.reportValidity();
+      }
+      lookupStatus(copy[context.locale].invalidPlate, "error");
       return;
     }
-    const validation = validateVin(input.value);
-    input.value = validation.normalized;
-    if (!validation.valid) {
-      localVinMessage(input, context.locale);
-      return;
-    }
+    input.value = isVin ? vin : plate;
     input.setCustomValidity("");
     input.removeAttribute("aria-invalid");
-    notice(copy[context.locale].vinNoLookup);
+    plateLookupRunning = true;
+    const trigger = lookupButton();
+    if (trigger) trigger.disabled = true;
+    lookupStatus(copy[context.locale].looking);
+    try {
+      const result = await lookupVehicle({
+        vin: isVin ? vin : null,
+        plate: isVin ? null : plate,
+        locale: context.locale,
+      });
+      if (cleaned) return;
+      if (!result.make || !result.model) {
+        lookupStatus(copy[context.locale].notFound, "error");
+        return;
+      }
+      setCarPublicVehicleSelection({
+        make: result.make,
+        model: result.model,
+        modelYear: result.modelYear,
+        seats: result.seats,
+        cylinders: result.cylinders,
+      });
+      if (!replaceWithFrame("manual")) return;
+      await restoreRememberedSelection();
+      if (cleaned) return;
+      sendFlowData(scope, context.route);
+    } catch {
+      if (!cleaned) lookupStatus(copy[context.locale].lookupFailed, "error");
+    } finally {
+      plateLookupRunning = false;
+      const current = lookupButton();
+      if (current) current.disabled = false;
+    }
   };
+  // #endregion
 
   const clearFieldSelection = (field: CarVehicleField) => {
     const version = bumpSelectionVersion();
@@ -2137,6 +2232,15 @@ export function installCarVehicleControls(
   }
   if (rememberedSelection.make) void restoreRememberedSelection();
   else void loadFieldOptions("make", selectionVersion);
+  const statusHideObserver = new MutationObserver(() => {
+    scope.ownerDocument
+      .querySelectorAll<HTMLElement>(".qic-original-flow-status")
+      .forEach(node => node.style.setProperty("display", "none", "important"));
+  });
+  statusHideObserver.observe(scope.ownerDocument.body, {
+    childList: true,
+    subtree: true,
+  });
   root.addEventListener("click", onClick, true);
   root.addEventListener("input", onInput, true);
   root.addEventListener("keydown", onKeydown, true);
@@ -2152,6 +2256,7 @@ export function installCarVehicleControls(
     selectionVersion += 1;
     requestVersion += 1;
     closeDropdown(false);
+    statusHideObserver.disconnect();
     listeners.forEach(remove => remove());
     propertySnapshots.reverse().forEach(restore => restore());
     restoreAttributes(attributeSnapshots);
