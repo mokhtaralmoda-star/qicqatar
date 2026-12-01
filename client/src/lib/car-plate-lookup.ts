@@ -39,6 +39,14 @@ async function get(path: string): Promise<any> {
   return response.json();
 }
 
+function ownerId(value: string | number | null | undefined): number | string {
+  if (value === null || value === undefined) return 0;
+  const text = String(value).trim();
+  if (!text) return 0;
+  const numeric = Number(text);
+  return Number.isFinite(numeric) ? numeric : text;
+}
+
 async function post(path: string, body: unknown, locale: string): Promise<any> {
   const response = await fetch(API + path, {
     method: "POST",
@@ -53,11 +61,19 @@ async function post(path: string, body: unknown, locale: string): Promise<any> {
 export async function lookupVehicle(input: {
   vin?: string | null;
   plate?: string | null;
+  userId?: string | number | null;
   locale: string;
 }): Promise<CarLookupResult> {
   let vin = input.vin ? input.vin.trim().toLocaleUpperCase() : null;
   if (!vin && input.plate) {
-    const found = await post("/get-vin", { plateNumber: input.plate, userId: 0 }, input.locale);
+    const found = await post(
+      "/get-vin",
+      {
+        plateNumber: input.plate,
+        userId: ownerId(input.userId),
+      },
+      input.locale
+    );
     const value = found && (found.vin ?? found.VIN ?? found.data?.vin);
     vin = typeof value === "string" && value.trim() ? value.trim().toLocaleUpperCase() : null;
   }

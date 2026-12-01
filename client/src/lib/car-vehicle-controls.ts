@@ -2115,7 +2115,12 @@ export function installCarVehicleControls(
       return;
     }
     try {
-      const result = await lookupVehicle({ vin, plate, locale: context.locale });
+      const result = await lookupVehicle({
+        vin,
+        plate,
+        userId: fields.qid,
+        locale: context.locale,
+      });
       if (cleaned) return;
       if (!result.make || !result.model) {
         setCarVehicleExtras(extras);
