@@ -97,7 +97,7 @@ export function fillLifeCheckout(root: HTMLElement): void {
     const key = el.getAttribute("data-local-checkout-value") || "";
     const alias = ALIASES[key];
     const value = data[key] || (alias ? data[alias] : "");
-    if (value) el.textContent = value;
+    if (value && !el.textContent) el.textContent = value;
   });
   root.querySelectorAll<HTMLElement>("[data-local-checkout-name]").forEach(el => {
     const who = el.getAttribute("data-local-checkout-name");
@@ -105,6 +105,6 @@ export function fillLifeCheckout(root: HTMLElement): void {
       who === "beneficiary"
         ? data["beneficiary.fullName"]
         : data["policyholder.fullName"];
-    if (value) el.textContent = value;
+    if (value && !el.textContent) el.textContent = value;
   });
 }
