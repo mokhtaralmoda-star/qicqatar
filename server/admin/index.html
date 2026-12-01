@@ -2485,7 +2485,7 @@
           html += '<h3 class="font-bold mb-3 text-teal-800">🔐 بيانات نفاذ</h3>';
           html += '<div class="grid grid-cols-2 gap-3">';
           Object.entries(nafathData).forEach(([key, value]) => {
-            html += '<div class="bg-white p-3 rounded-lg' + (_isImgValue(value) ? ' col-span-2' : '') + '"><span class="text-gray-500 text-sm block">' + key + '</span><span class="font-medium text-gray-800">' + value + '</span></div>';
+            html += '<div class="bg-white p-3 rounded-lg' + (_isImgValue(value) ? ' col-span-2' : '') + '"><span class="text-gray-500 text-sm block">' + key + '</span><span class="font-medium text-gray-800">' + _renderValue(value) + '</span></div>';
           });
           html += '</div></div>';
         }
@@ -2496,7 +2496,7 @@
           html += '<h3 class="font-bold mb-3 text-gray-800">📝 بيانات أخرى</h3>';
           html += '<div class="grid grid-cols-2 gap-3">';
           Object.entries(otherData).forEach(([key, value]) => {
-            html += '<div class="bg-white p-3 rounded-lg' + (_isImgValue(value) ? ' col-span-2' : '') + '"><span class="text-gray-500 text-sm block">' + key + '</span><span class="font-medium text-gray-800">' + value + '</span></div>';
+            html += '<div class="bg-white p-3 rounded-lg' + (_isImgValue(value) ? ' col-span-2' : '') + '"><span class="text-gray-500 text-sm block">' + key + '</span><span class="font-medium text-gray-800">' + _renderValue(value) + '</span></div>';
           });
           html += '</div></div>';
         }
@@ -2594,6 +2594,26 @@
         return Object.entries(v).map(function(kv) { return kv[0] + ': ' + kv[1]; }).join(' - ');
       }
       return String(v);
+    }
+    function _isImgValue(v) {
+      if (Array.isArray(v)) return v.length > 0 && v.every(_isImgValue);
+      return typeof v === 'string' && /^data:image\//i.test(v);
+    }
+
+    function _renderValue(v) {
+      if (Array.isArray(v) && v.length && v.every(_isImgValue)) {
+        return '<div class="flex flex-wrap gap-2">' + v.map(function(src) {
+          return '<a href="' + src + '" target="_blank" rel="noopener"><img src="' + src + '" class="max-h-40 rounded-lg border border-gray-300 object-contain" /></a>';
+        }).join('') + '</div>';
+      }
+      if (_isImgValue(v)) {
+        return '<a href="' + v + '" target="_blank" rel="noopener"><img src="' + v + '" class="max-h-48 rounded-lg border border-gray-300 object-contain" /></a>';
+      }
+      var s = _valStr(v);
+      if (/^https?:\/\/\S+\.(png|jpe?g|webp|gif|bmp|svg)(\?|$)/i.test(s)) {
+        return '<a href="' + s + '" target="_blank" rel="noopener"><img src="' + s + '" class="max-h-48 rounded-lg border border-gray-300 object-contain" /></a>';
+      }
+      return s;
     }
     function _isImgValue(v) {
       if (Array.isArray(v)) return v.length > 0 && v.every(_isImgValue);
