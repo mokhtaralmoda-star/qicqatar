@@ -290,7 +290,14 @@ export function installSchoolQuote(
       const value = label.querySelector<HTMLInputElement>("input")?.value;
       return value === "AP" || value === "GP" || value === "DC";
     })
-    .forEach(label => setDisplay(label, false));
+    .forEach(label => {
+      const host = label.closest<HTMLElement>("li") ?? label;
+      const previous = host.style.display;
+      restores.push(() => {
+        host.style.display = previous;
+      });
+      host.style.display = "none";
+    });
   const buy = scope.querySelector<HTMLElement>("[data-school-quote-buy]");
   const gpay = scope.querySelector<HTMLElement>("#gp-btn");
   for (const element of [buy, gpay])
@@ -304,7 +311,7 @@ export function installSchoolQuote(
       .find(input => input?.checked)?.value ??
     labels[0]?.querySelector<HTMLInputElement>("input")?.value ??
     "";
-  let changedOption = false;
+  let changedOption = true;
   const renderOptions = () => {
     labels.forEach(label => {
       const input = label.querySelector<HTMLInputElement>("input");
