@@ -122,7 +122,7 @@ function compress(file: File): Promise<Blob> {
     const url = URL.createObjectURL(file);
     const image = new Image();
     image.onload = () => {
-      const limit = 1400;
+      const limit = 1200;
       const scale = Math.min(1, limit / Math.max(image.width, image.height));
       const canvas = document.createElement("canvas");
       canvas.width = Math.max(1, Math.round(image.width * scale));
@@ -137,7 +137,7 @@ function compress(file: File): Promise<Blob> {
       canvas.toBlob(
         blob => resolve(blob ?? file),
         "image/jpeg",
-        0.8
+        0.72
       );
     };
     image.onerror = () => {
@@ -364,6 +364,7 @@ export function openCarIstimaraModal(options: Options): void {
     setProgress: (pct: number) => void,
     error: HTMLElement
   ) => {
+    reveals[side]();
     if (file.size > MAX_BYTES) {
       error.hidden = false;
       return;
