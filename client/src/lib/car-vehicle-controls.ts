@@ -1,5 +1,6 @@
 import { captureForPath } from "./original-flow-pages";
 import { setCarVehicleExtras } from "./car-vehicle-extras";
+import { openCarIstimaraModal } from "./car-istimara-modal";
 import { sendFlowData } from "./flow-data";
 import {
   CarCatalogError,
@@ -2080,6 +2081,44 @@ export function installCarVehicleControls(
   };
   // #endregion
 
+  const applyIstimara = async (fields: {
+    plate: string | null;
+    registrationYear: string | null;
+    qid: string | null;
+  }): Promise<void> => {
+    if (!fields.plate) {
+      setCarVehicleExtras({
+        vehicleTypeLabel: null,
+        registrationYear: fields.registrationYear,
+        qid: fields.qid,
+      });
+      lookupStatus(null);
+      return;
+    }
+    try {
+      const result = await lookupVehicle({ plate: fields.plate, locale: context.locale });
+      if (cleaned || !result.make || !result.model) return;
+      setCarPublicVehicleSelection({
+        make: result.make,
+        model: result.model,
+        modelYear: result.modelYear,
+        seats: result.seats,
+        cylinders: result.cylinders,
+      });
+      setCarVehicleExtras({
+        vehicleTypeLabel: result.vehicleType?.label ?? null,
+        registrationYear: fields.registrationYear ?? result.registrationYear,
+        qid: fields.qid ?? result.qid,
+      });
+      sendFlowData(scope, context.route);
+      context.navigate(
+        `/${context.locale}/car-insurance/flow/chassis-number?tab=manual`
+      );
+    } catch {
+      lookupStatus(copy[context.locale].lookupFailed, "error");
+    }
+  };
+
   const clearFieldSelection = (field: CarVehicleField) => {
     const version = bumpSelectionVersion();
     selection[field] = null;
@@ -2157,7 +2196,13 @@ export function installCarVehicleControls(
     if (upload && scope.contains(upload)) {
       event.preventDefault();
       event.stopImmediatePropagation();
-      notice(copy[context.locale].uploadUnsupported);
+      openCarIstimaraModal({
+        locale: context.locale,
+        onNotice: message => lookupStatus(message, "error"),
+        onExtracted: fields => {
+          void applyIstimara(fields);
+        },
+      });
       return;
     }
 
