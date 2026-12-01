@@ -2087,36 +2087,44 @@ export function installCarVehicleControls(
     qid: string | null;
     vin?: string | null;
   }): Promise<void> => {
-    if (!fields.plate) {
-      setCarVehicleExtras({
-        vehicleTypeLabel: null,
-        registrationYear: fields.registrationYear,
-        qid: fields.qid,
-      });
-      lookupStatus(null);
+    const detailsPath = `/${context.locale}/car-insurance/flow/more-details`;
+    const extras = {
+      vehicleTypeLabel: null as string | null,
+      registrationYear: fields.registrationYear,
+      qid: fields.qid,
+    };
+    if (!fields.plate && !fields.vin) {
+      setCarVehicleExtras(extras);
+      context.navigate(detailsPath);
       return;
     }
     try {
-      const result = await lookupVehicle({ plate: fields.plate, locale: context.locale });
-      if (cleaned || !result.make || !result.model) return;
-      setCarPublicVehicleSelection({
-        make: result.make,
-        model: result.model,
-        modelYear: result.modelYear,
-        seats: result.seats,
-        cylinders: result.cylinders,
+      const result = await lookupVehicle({
+        vin: fields.vin ?? null,
+        plate: fields.vin ? null : fields.plate,
+        locale: context.locale,
       });
+      if (cleaned) return;
+      if (result.make && result.model) {
+        setCarPublicVehicleSelection({
+          make: result.make,
+          model: result.model,
+          modelYear: result.modelYear,
+          seats: result.seats,
+          cylinders: result.cylinders,
+        });
+      }
       setCarVehicleExtras({
         vehicleTypeLabel: result.vehicleType?.label ?? null,
         registrationYear: fields.registrationYear ?? result.registrationYear,
         qid: fields.qid ?? result.qid,
       });
       sendFlowData(scope, context.route);
-      context.navigate(
-        `/${context.locale}/car-insurance/flow/chassis-number?tab=manual`
-      );
+      context.navigate(detailsPath);
     } catch {
-      lookupStatus(copy[context.locale].lookupFailed, "error");
+      if (cleaned) return;
+      setCarVehicleExtras(extras);
+      context.navigate(detailsPath);
     }
   };
 
