@@ -57,7 +57,7 @@ export async function lookupVehicle(input: {
 }): Promise<CarLookupResult> {
   let vin = input.vin ? input.vin.trim().toLocaleUpperCase() : null;
   if (!vin && input.plate) {
-    const found = await post("/get-vin", { plateNumber: input.plate }, input.locale);
+    const found = await post("/get-vin", { plateNumber: input.plate, userId: 0 }, input.locale);
     const value = found && (found.vin ?? found.VIN ?? found.data?.vin);
     vin = typeof value === "string" && value.trim() ? value.trim().toLocaleUpperCase() : null;
   }

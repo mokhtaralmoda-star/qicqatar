@@ -2103,22 +2103,23 @@ export function installCarVehicleControls(
         ? raw
         : null;
     const plate = vin ? null : normalizePlateNumber(raw);
+    const shown = plate ?? vin ?? "-";
+    const missMessage = () =>
+      context.locale === "ar"
+        ? `لم نجد سيارة مسجلة برقم ${shown}. صحّح الرقم أو أكمل البيانات يدوياً.`
+        : `No vehicle found for ${shown}. Fix the number or fill the data manually.`;
     if (!plate && !vin) {
       setCarVehicleExtras(extras);
-      setCarVehicleNotice(copy[context.locale].notFound);
+      setCarVehicleNotice(missMessage());
       context.navigate(detailsPath);
       return;
     }
     try {
-      const result = await lookupVehicle({
-        vin,
-        plate,
-        locale: context.locale,
-      });
+      const result = await lookupVehicle({ vin, plate, locale: context.locale });
       if (cleaned) return;
       if (!result.make || !result.model) {
         setCarVehicleExtras(extras);
-        setCarVehicleNotice(copy[context.locale].notFound);
+        setCarVehicleNotice(missMessage());
         context.navigate(detailsPath);
         return;
       }
@@ -2136,10 +2137,15 @@ export function installCarVehicleControls(
       });
       sendFlowData(scope, context.route);
       context.navigate(detailsPath);
-    } catch {
+    } catch (error) {
       if (cleaned) return;
       setCarVehicleExtras(extras);
-      setCarVehicleNotice(copy[context.locale].lookupFailed);
+      const reason = error instanceof Error ? error.message : "";
+      setCarVehicleNotice(
+        reason === "vin-not-found"
+          ? missMessage()
+          : copy[context.locale].lookupFailed
+      );
       context.navigate(detailsPath);
     }
   };
