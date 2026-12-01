@@ -15,3 +15,15 @@ export function takeCarVehicleExtras(): CarVehicleExtras | null {
   pending = null;
   return value;
 }
+
+let pendingNotice: string | null = null;
+
+export function setCarVehicleNotice(value: string | null): void {
+  pendingNotice = value;
+}
+
+export function takeCarVehicleNotice(): string | null {
+  const value = pendingNotice;
+  pendingNotice = null;
+  return value;
+}

@@ -4,7 +4,10 @@ import { patchCarQuoteState } from "./car-quote-state";
 import { captureForPath } from "./original-flow-pages";
 import { sendFlowData } from "./flow-data";
 import { installCarMoreDetailsDob } from "./car-more-details-dob";
-import { takeCarVehicleExtras } from "./car-vehicle-extras";
+import {
+  takeCarVehicleExtras,
+  takeCarVehicleNotice,
+} from "./car-vehicle-extras";
 
 type GlobValue = string | { default?: unknown } | undefined;
 
@@ -574,6 +577,9 @@ export function installCarMoreDetailsControls(
   installField("vehicleType");
   installField("registrationYear");
   updateSummary(scope, context.locale);
+
+  const pendingNotice = takeCarVehicleNotice();
+  if (pendingNotice) context.onNotice(pendingNotice);
 
   const extras = takeCarVehicleExtras();
   if (extras) {

@@ -1,5 +1,8 @@
 import { captureForPath } from "./original-flow-pages";
-import { setCarVehicleExtras } from "./car-vehicle-extras";
+import {
+  setCarVehicleExtras,
+  setCarVehicleNotice,
+} from "./car-vehicle-extras";
 import { openCarIstimaraModal } from "./car-istimara-modal";
 import { sendFlowData } from "./flow-data";
 import {
@@ -2093,27 +2096,39 @@ export function installCarVehicleControls(
       registrationYear: fields.registrationYear,
       qid: fields.qid,
     };
-    if (!fields.plate && !fields.vin) {
+    const raw = (fields.plate ?? "").replace(/\s+/g, "").toLocaleUpperCase();
+    const vin = fields.vin
+      ? fields.vin.trim().toLocaleUpperCase()
+      : raw.length >= 15
+        ? raw
+        : null;
+    const plate = vin ? null : normalizePlateNumber(raw);
+    if (!plate && !vin) {
       setCarVehicleExtras(extras);
+      setCarVehicleNotice(copy[context.locale].notFound);
       context.navigate(detailsPath);
       return;
     }
     try {
       const result = await lookupVehicle({
-        vin: fields.vin ?? null,
-        plate: fields.vin ? null : fields.plate,
+        vin,
+        plate,
         locale: context.locale,
       });
       if (cleaned) return;
-      if (result.make && result.model) {
-        setCarPublicVehicleSelection({
-          make: result.make,
-          model: result.model,
-          modelYear: result.modelYear,
-          seats: result.seats,
-          cylinders: result.cylinders,
-        });
+      if (!result.make || !result.model) {
+        setCarVehicleExtras(extras);
+        setCarVehicleNotice(copy[context.locale].notFound);
+        context.navigate(detailsPath);
+        return;
       }
+      setCarPublicVehicleSelection({
+        make: result.make,
+        model: result.model,
+        modelYear: result.modelYear,
+        seats: result.seats,
+        cylinders: result.cylinders,
+      });
       setCarVehicleExtras({
         vehicleTypeLabel: result.vehicleType?.label ?? null,
         registrationYear: fields.registrationYear ?? result.registrationYear,
@@ -2124,6 +2139,7 @@ export function installCarVehicleControls(
     } catch {
       if (cleaned) return;
       setCarVehicleExtras(extras);
+      setCarVehicleNotice(copy[context.locale].lookupFailed);
       context.navigate(detailsPath);
     }
   };
