@@ -1966,8 +1966,12 @@ export function installCarVehicleControls(
     message: string | null,
     tone: "info" | "error" = "info"
   ) => {
-    const host = vinInput(scope)?.closest<HTMLElement>(".ds-base-input");
-    if (!host) return;
+    const input = vinInput(scope);
+    const host =
+      input?.closest<HTMLElement>(".ds-base-input") ??
+      input?.parentElement ??
+      scope.querySelector<HTMLElement>("[data-original-flow-form], form") ??
+      scope;
     let element = scope.querySelector<HTMLElement>(
       "[data-local-car-lookup-status]"
     );
@@ -1983,7 +1987,8 @@ export function installCarVehicleControls(
       element.style.fontSize = "14px";
       element.style.lineHeight = "1.7";
       element.style.fontWeight = "500";
-      host.insertAdjacentElement("afterend", element);
+      if (host === scope) scope.appendChild(element);
+      else host.insertAdjacentElement("afterend", element);
     }
     element.textContent = message;
     element.style.color = tone === "error" ? "#B3261E" : "#1C1C1C";
@@ -1999,6 +2004,13 @@ export function installCarVehicleControls(
         return text === "continue" || text === "متابعة";
       }) ?? null
     );
+  };
+
+  const isContinueButton = (button: Element): boolean => {
+    if (button.matches('[data-test$="-chevron"], [data-test$="-clear"]'))
+      return false;
+    const text = normalizedText(button.textContent ?? "");
+    return text === "continue" || text === "متابعة";
   };
 
   const handleAutomaticContinue = async () => {
@@ -2140,7 +2152,9 @@ export function installCarVehicleControls(
 
     const button = target.closest("button");
     if (button && scope.contains(button)) {
-      const continueTrigger = continueButton(scope, button);
+      const continueTrigger =
+        continueButton(scope, button) ??
+        (tab === "automatic" && isContinueButton(button) ? button : null);
       if (continueTrigger) {
         event.preventDefault();
         event.stopImmediatePropagation();
