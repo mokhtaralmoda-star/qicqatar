@@ -546,6 +546,9 @@ export function installLifeClassicCheckOutControls(
     setAriaExpanded(button, false);
   });
   renderCovers();
+  // The local checkout starts with card payment and the agreement accepted.
+  paymentType = "CC";
+  termsAccepted = true;
   renderPayment();
 
   const stop = (event: Event): void => {
