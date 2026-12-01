@@ -7,6 +7,9 @@ import { installCarMoreDetailsDob } from "./car-more-details-dob";
 import {
   takeCarVehicleExtras,
   takeCarVehicleNotice,
+  subscribeCarVehicleExtras,
+  subscribeCarVehicleNotice,
+  type CarVehicleExtras,
 } from "./car-vehicle-extras";
 
 type GlobValue = string | { default?: unknown } | undefined;
@@ -580,9 +583,12 @@ export function installCarMoreDetailsControls(
 
   const pendingNotice = takeCarVehicleNotice();
   if (pendingNotice) context.onNotice(pendingNotice);
+  listeners.push(
+    subscribeCarVehicleNotice(text => context.onNotice(text))
+  );
 
   const extras = takeCarVehicleExtras();
-  if (extras) {
+  const applyExtras = (extras: CarVehicleExtras) => {
     const typeInput = fieldInput(scope, "vehicleType");
     if (typeInput && extras.vehicleTypeLabel) {
       const html = sourceFile(context.locale, FIELD_STEMS.vehicleType);
@@ -610,7 +616,9 @@ export function installCarMoreDetailsControls(
       yearInput.value = extras.registrationYear;
     const qidInput = scope.querySelector<HTMLInputElement>('[data-test="qid-input"]');
     if (qidInput && extras.qid) qidInput.value = extras.qid;
-  }
+    };
+  if (extras) applyExtras(extras);
+  listeners.push(subscribeCarVehicleExtras(applyExtras));
 
   const promoRoot = scope.querySelector<HTMLElement>(
     '[data-test="car-promo-code"]'

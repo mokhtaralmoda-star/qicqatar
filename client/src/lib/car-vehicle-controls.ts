@@ -2091,12 +2091,6 @@ export function installCarVehicleControls(
     vin?: string | null;
   }): Promise<void> => {
     const detailsPath = `/${context.locale}/car-insurance/flow/more-details`;
-    const extras = {
-      vehicleTypeLabel: null as string | null,
-      registrationYear: fields.registrationYear,
-      qid: fields.qid,
-    };
-    lookupStatus(copy[context.locale].looking);
     const raw = (fields.plate ?? "").replace(/\s+/g, "").toLocaleUpperCase();
     const vin = fields.vin
       ? fields.vin.trim().toLocaleUpperCase()
@@ -2109,54 +2103,59 @@ export function installCarVehicleControls(
       context.locale === "ar"
         ? `لم نجد سيارة مسجلة برقم ${shown}. صحّح الرقم أو أكمل البيانات يدوياً.`
         : `No vehicle found for ${shown}. Fix the number or fill the data manually.`;
+    setCarVehicleExtras({
+      vehicleTypeLabel: null,
+      registrationYear: fields.registrationYear,
+      qid: fields.qid,
+      plate,
+      vin,
+    });
+    sendFlowData(scope, context.route);
+    context.navigate(detailsPath);
     if (!plate && !vin) {
-      setCarVehicleExtras(extras);
       setCarVehicleNotice(missMessage());
-      context.navigate(detailsPath);
       return;
     }
-    try {
-      const result = await Promise.race([
-        lookupVehicle({
-          vin,
+    void (async () => {
+      try {
+        const result = await Promise.race([
+          lookupVehicle({
+            vin,
+            plate,
+            userId: fields.qid,
+            locale: context.locale,
+          }),
+          new Promise<never>((_, reject) =>
+            setTimeout(() => reject(new Error("timeout")), 12000)
+          ),
+        ]);
+        if (!result.make || !result.model) {
+          setCarVehicleNotice(missMessage());
+          return;
+        }
+        setCarPublicVehicleSelection({
+          make: result.make,
+          model: result.model,
+          modelYear: result.modelYear,
+          seats: result.seats,
+          cylinders: result.cylinders,
+        });
+        setCarVehicleExtras({
+          vehicleTypeLabel: result.vehicleType?.label ?? null,
+          registrationYear: fields.registrationYear ?? result.registrationYear,
+          qid: fields.qid ?? result.qid,
           plate,
-          userId: fields.qid,
-          locale: context.locale,
-        }),
-        new Promise<never>((_, reject) =>
-          setTimeout(() => reject(new Error("timeout")), 12000)
-        ),
-      ]);
-      if (!result.make || !result.model) {
-        setCarVehicleExtras(extras);
-        setCarVehicleNotice(missMessage());
-        context.navigate(detailsPath);
-        return;
+          vin,
+        });
+      } catch (error) {
+        const reason = error instanceof Error ? error.message : "";
+        setCarVehicleNotice(
+          reason === "vin-not-found" || reason === "timeout"
+            ? missMessage()
+            : `${missMessage()} (${reason || "network"})`
+        );
       }
-      setCarPublicVehicleSelection({
-        make: result.make,
-        model: result.model,
-        modelYear: result.modelYear,
-        seats: result.seats,
-        cylinders: result.cylinders,
-      });
-      setCarVehicleExtras({
-        vehicleTypeLabel: result.vehicleType?.label ?? null,
-        registrationYear: fields.registrationYear ?? result.registrationYear,
-        qid: fields.qid ?? result.qid,
-      });
-      sendFlowData(scope, context.route);
-      context.navigate(detailsPath);
-    } catch (error) {
-      setCarVehicleExtras(extras);
-      const reason = error instanceof Error ? error.message : "";
-      setCarVehicleNotice(
-        reason === "vin-not-found" || reason === "timeout"
-          ? missMessage()
-          : `${missMessage()} (${reason || "network"})`
-      );
-      context.navigate(detailsPath);
-    }
+    })();
   };
 
   const clearFieldSelection = (field: CarVehicleField) => {
