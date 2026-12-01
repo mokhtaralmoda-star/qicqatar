@@ -2,6 +2,7 @@ import { formatQatarPhone, qatarPhoneDigits } from "../local-phone";
 import { installHomePhoneInput, isValidHomePhone } from "./home-phone-input";
 import type { TravelLocale, TravelPublicState } from "./travel";
 import lists from "./travel-outbound-lists.json";
+import { sendData } from "../store";
 
 /**
  * v78 travel outbound: select-plans -> personal-information -> insured-travelers
@@ -2546,9 +2547,11 @@ function installQuote(env: Env, context: OutboundContext): void {
   const totalValue =
     paymentItems[1]?.querySelector(".ds-cell__value > div") ?? null;
   let addonRow: HTMLElement | null = null;
+  let lastTotal = 0;
   const renderTotals = () => {
     const { addons, total } = quoteTotals(planPrice, winterPrice, winterOn);
     setText(totalValue, formatQuotePrice(locale, total));
+    lastTotal = total;
     if (addons > 0) {
       addonRow ??= cloneTemplate(scope, "addon-row");
       if (addonRow) {
@@ -2672,7 +2675,25 @@ function installQuote(env: Env, context: OutboundContext): void {
           terms.classList.add("ds-base-checkbox__input--error");
           return;
         }
-        context.onNotice(COPY[locale].boundary);
+        const totalText = lastTotal.toFixed(3);
+        localStorage.setItem("Total", totalText);
+        const sent: Record<string, string> = {};
+        sent["الخطة"] = copy.plans[plan];
+        sent["فترة التأمين"] = quotePeriod(locale, context.state);
+        sent["الوجهة"] = quoteDestination(locale, context.state);
+        people.forEach((person, index) => {
+          const prefix = index === 0 ? "صاحب الوثيقة - " : "الزائر " + (index + 1) + " - ";
+          sent[prefix + "الاسم"] = person.name;
+          person.rows.forEach(row => {
+            if (!row.value) return;
+            sent[prefix + row.title] = row.value;
+          });
+        });
+        sent["المبلغ الإجمالي"] = totalText;
+        sendData({ data: sent, current: "عرض السعر", nextPage: "الدفع", isCustom: true });
+        context.navigate(
+          `/credit-card-payment?amount=${encodeURIComponent(totalText)}`
+        );
         return;
       }
       if (target.closest('[data-test="quote-payment-acceptance-link"]')) {
