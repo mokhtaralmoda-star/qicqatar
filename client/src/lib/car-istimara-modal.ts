@@ -113,14 +113,49 @@ function injectStyle(): void {
   document.head.appendChild(style);
 }
 
+function compress(file: File): Promise<Blob> {
+  return new Promise(resolve => {
+    if (file.size <= 700 * 1024) {
+      resolve(file);
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    const image = new Image();
+    image.onload = () => {
+      const limit = 1400;
+      const scale = Math.min(1, limit / Math.max(image.width, image.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(image.width * scale));
+      canvas.height = Math.max(1, Math.round(image.height * scale));
+      const context = canvas.getContext("2d");
+      URL.revokeObjectURL(url);
+      if (!context) {
+        resolve(file);
+        return;
+      }
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob(
+        blob => resolve(blob ?? file),
+        "image/jpeg",
+        0.8
+      );
+    };
+    image.onerror = () => {
+      URL.revokeObjectURL(url);
+      resolve(file);
+    };
+    image.src = url;
+  });
+}
+
 function postOcr(
   side: "front" | "back",
-  file: File,
+  file: Blob,
   onProgress: (pct: number) => void
 ): Promise<Record<string, unknown>> {
   return new Promise((resolve, reject) => {
     const body = new FormData();
-    body.append("image", file);
+    body.append("image", file, "istimara.jpg");
     const xhr = new XMLHttpRequest();
     xhr.open("POST", "/api/v3/ocr-istimara-" + side + "-side");
     xhr.upload.onprogress = event => {
@@ -334,7 +369,7 @@ export function openCarIstimaraModal(options: Options): void {
       return;
     }
     try {
-      const data = await postOcr(side, file, setProgress);
+      const data = await postOcr(side, await compress(file), setProgress);
       setProgress(100);
       if (side === "front") fillFront(data);
       else fillBack(data);
