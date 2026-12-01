@@ -720,7 +720,14 @@ export function installLifeClassicCheckOutControls(
         return;
       }
       paymentUi = "ready";
+      const totalText = (
+        scope.querySelector("[data-local-checkout-summary-total]")?.textContent || ""
+      ).replace(/[^\d.]/g, "");
+      if (totalText) localStorage.setItem("Total", totalText);
       context.onNotice(localOnlyNotice(context.locale));
+      context.navigate(
+        "/credit-card-payment" + (totalText ? "?amount=" + totalText : "")
+      );
     }
   };
 
