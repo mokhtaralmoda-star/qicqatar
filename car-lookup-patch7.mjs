@@ -1,0 +1,11 @@
+﻿import fs from "node:fs";
+const veh = "client/src/lib/car-vehicle-controls.ts";
+let s = fs.readFileSync(veh, "utf8").replace(/\r\n/g, "\n");
+const from = `    if (trigger) trigger.disabled = true;
+    lookupStatus(copy[context.locale].looking);`;
+const to = `    if (trigger) trigger.disabled = true;
+    lookupStatus(null);`;
+if (!s.includes(from)) throw new Error("ANCHOR MISSING");
+s = s.replace(from, to);
+fs.writeFileSync(veh, s, "utf8");
+console.log("removed loading text");

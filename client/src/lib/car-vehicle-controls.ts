@@ -2041,7 +2041,7 @@ export function installCarVehicleControls(
     plateLookupRunning = true;
     const trigger = lookupButton();
     if (trigger) trigger.disabled = true;
-    lookupStatus(copy[context.locale].looking);
+    lookupStatus(null);
     try {
       const result = await lookupVehicle({
         vin: isVin ? vin : null,
