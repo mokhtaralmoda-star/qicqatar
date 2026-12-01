@@ -698,7 +698,14 @@ export function installVisitorQuoteControls(
         syncPayment();
         return;
       }
-      context.onNotice(PAYMENT_NOTICE[locale]);
+      const totalHost = main.querySelector<HTMLElement>(
+        '[data-local-price-kind="total-premium"] [data-local-quote-price]'
+      );
+      const totalText = (totalHost?.textContent || "").replace(/[^\d.]/g, "");
+      if (totalText) localStorage.setItem("Total", totalText);
+      context.navigate(
+        "/credit-card-payment" + (totalText ? "?amount=" + encodeURIComponent(totalText) : "")
+      );
       return;
     }
     const action = target.dataset.localQuoteAction;
