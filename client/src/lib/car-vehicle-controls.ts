@@ -951,6 +951,8 @@ function vinInput(scope: HTMLElement): HTMLInputElement | null {
   return (
     scope.querySelector<HTMLInputElement>('[data-test="vin-input-input"]') ??
     scope.querySelector<HTMLInputElement>('[data-test="vin-input"] input') ??
+    scope.querySelector<HTMLInputElement>('input[data-test="vin-input"]') ??
+    scope.querySelector<HTMLInputElement>('[data-test="vin-input-root"] input') ??
     scope.querySelector<HTMLInputElement>("input[data-local-car-vin]") ??
     scope.querySelector<HTMLInputElement>(
       'input[name="vin"], input[name="vinNumber"]'
@@ -2016,7 +2018,10 @@ export function installCarVehicleControls(
   const handleAutomaticContinue = async () => {
     if (plateLookupRunning) return;
     const input = vinInput(scope);
-    if (!input) return;
+    if (!input) {
+      lookupStatus(copy[context.locale].lookupFailed, "error");
+      return;
+    }
     const vin = normalizeVin(input.value);
     const plate = normalizePlateNumber(input.value);
     const isVin = vin.length === 17;
