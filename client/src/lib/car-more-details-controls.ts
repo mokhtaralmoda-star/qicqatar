@@ -616,7 +616,8 @@ export function installCarMoreDetailsControls(
       yearInput.value = extras.registrationYear;
     const qidInput = scope.querySelector<HTMLInputElement>('[data-test="qid-input"]');
     if (qidInput && extras.qid) qidInput.value = extras.qid;
-    };
+      updateSummary(scope, context.locale);
+  };
   if (extras) applyExtras(extras);
   listeners.push(subscribeCarVehicleExtras(applyExtras));
 
