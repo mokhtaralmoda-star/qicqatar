@@ -272,9 +272,26 @@ io.on("connection", (socket) => {
     let visitor;
     let isNewVisitor = false;
 
+    if (!existingVisitor) {
+      // Same browser + IP without a stored id (double connect / fast reload):
+      // reuse the visitor created in the last minute instead of duplicating it.
+      const twin = savedVisitors.find(
+        v =>
+          v.ip === visitorInfo.ip &&
+          v.device === device &&
+          v.browser === browser &&
+          v.os === os &&
+          v.isConnected === true &&
+          Date.now() - new Date(v.createdAt).getTime() < 60000
+      );
+      if (twin) {
+        existingVisitor = twin;
+        console.log(`Reusing twin visitor: ${twin._id}`);
+      }
+    }
+
     if (existingVisitor) {
-      // Update existing visitor with new socketId
-      visitor = {
+      // Update existing visitor with new socketId      visitor = {
         ...existingVisitor,
         socketId: socket.id,
         isConnected: true,
