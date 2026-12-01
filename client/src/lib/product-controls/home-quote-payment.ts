@@ -43,7 +43,7 @@ const TEXT = {
 
 /** Source PaymentBlock defaults, intentionally independent of wallet SDK availability. */
 export function createHomeQuotePaymentState(): HomeQuotePaymentState {
-  return { method: "2", accepted: true, acceptanceError: false };
+  return { method: "0", accepted: true, acceptanceError: false };
 }
 
 export function homeQuotePaymentAttempt(state: HomeQuotePaymentState): boolean {
@@ -77,7 +77,7 @@ function radio(
     "2": { title: "Apple Pay", test: "ap", icons: ["apple-pay"] },
     "4": { title: "Google Pay", test: "gp", icons: ["google-pay"] },
     "1": { title: t.debit, test: "dc", icons: ["naps"] },
-    "0": { title: t.credit, test: "cc", icons: ["visa", "master-card"] },
+    "0": { title: t.credit, test: "cc", icons: ["visa", "master-card", "naps"] },
   }[method];
   const checked = state.method === method;
   return (
@@ -135,7 +135,7 @@ export function homeQuotePaymentHtml(
   return (
     `<div ${PAYMENT}="" class="payment-block" data-test="home-quote-payment">` +
     `<div ${PAYMENT}="" class="payment-block__options"><p ${PAYMENT}="">${t.title}</p>` +
-    `<div ${PAYMENT}="" class="payment-block__options-list">${(["2", "4", "1", "0"] as const).map(method => radio(locale, method, state)).join("")}</div></div>` +
+    `<div ${PAYMENT}="" class="payment-block__options-list">${(["0"] as const).map(method => radio(locale, method, state)).join("")}</div></div>` +
     `<div ${PAYMENT}="" class="payment-block__footer"><div ${PAYMENT}="" class="payment-block__terms text-small-medium">` +
     `<div ${CHECKBOX}="" ${PAYMENT}="" class="ds-base-checkbox${state.acceptanceError ? " payment-block__acceptance-error" : ""}">` +
     `<input ${CHECKBOX}="" id="acceptCheck" name="acceptCheck" type="checkbox" class="ds-base-checkbox__input ds-base-checkbox__input--large${state.acceptanceError ? " ds-base-checkbox__input--error" : ""}" data-test="acceptance-checkbox"${state.accepted ? ' checked=""' : ""}>` +
@@ -152,7 +152,8 @@ export function homeQuotePaymentHtml(
 export function installHomeQuotePayment(
   details: HTMLElement,
   locale: Locale,
-  onNotice: (text: string) => void
+  onNotice: (text: string) => void,
+  onPay: () => void
 ) {
   const doc = details.ownerDocument;
   const state = createHomeQuotePaymentState();
@@ -215,7 +216,7 @@ export function installHomeQuotePayment(
     const target = event.target as Element | null;
     if (!target?.closest('[data-test="home-payment-submit"]')) return;
     event.preventDefault();
-    if (homeQuotePaymentAttempt(state)) onNotice(TEXT[locale].preview);
+    if (homeQuotePaymentAttempt(state)) onPay();
     else {
       sync();
       block?.querySelector<HTMLInputElement>("#acceptCheck")?.focus();

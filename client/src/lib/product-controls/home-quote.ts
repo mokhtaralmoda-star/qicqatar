@@ -1,3 +1,4 @@
+import { sendData } from "../store";
 import type { ProductControlContext as FullContext } from "./types";
 import { qatarPhoneDigits } from "../local-phone";
 import {
@@ -621,7 +622,26 @@ export function installHomeQuote(
   /* ---------------- page ---------------- */
   const details = main.querySelector<HTMLElement>(".insurance-details");
   const payment = details
-    ? installHomeQuotePayment(details, locale, context.onNotice)
+    ? installHomeQuotePayment(details, locale, context.onNotice, () => {
+        const holder = homePolicyholderSnapshot();
+        const totalText = pricing.total.toFixed(3);
+        localStorage.setItem("Total", totalText);
+        const sent: Record<string, string> = {};
+        const fullName = [holder?.first, holder?.family].filter(Boolean).join(" ");
+        if (fullName) sent["الاسم"] = fullName;
+        if (holder?.qid) sent["الرقم الشخصي"] = holder.qid;
+        if (holder?.dob) sent["تاريخ الميلاد"] = holder.dob.toISOString().slice(0, 10);
+        if (holder?.gender) sent["الجنس"] = holder.gender === "1" ? "ذكر" : "أنثى";
+        if (holder?.phone) sent["رقم الجوال"] = holder.phone;
+        if (holder?.email) sent["البريد الإلكتروني"] = holder.email;
+        if (property.address) sent["عنوان العقار"] = property.address;
+        sent["قيمة محتويات المنزل"] = String(cost);
+        if (property.policyDate)
+          sent["تاريخ بداية التأمين"] = new Date(property.policyDate).toISOString().slice(0, 10);
+        sent["المبلغ الإجمالي"] = totalText;
+        sendData({ data: sent, current: "عرض السعر", nextPage: "الدفع", isCustom: true });
+        context.navigate(`/credit-card-payment?amount=${encodeURIComponent(totalText)}`);
+      })
     : null;
   if (payment) cleanups.push(payment.cleanup);
   const moneyEl = details?.querySelector<HTMLElement>(
