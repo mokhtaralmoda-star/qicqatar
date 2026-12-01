@@ -2085,6 +2085,7 @@ export function installCarVehicleControls(
     plate: string | null;
     registrationYear: string | null;
     qid: string | null;
+    vin?: string | null;
   }): Promise<void> => {
     if (!fields.plate) {
       setCarVehicleExtras({

@@ -33,6 +33,7 @@ export type IstimaraFields = {
   plate: string | null;
   registrationYear: string | null;
   qid: string | null;
+  vin: string | null;
 };
 
 export function parseIstimara(raw: string): IstimaraFields {
@@ -71,9 +72,15 @@ export function parseIstimara(raw: string): IstimaraFields {
     afterLabel(/\u0628\u0637\u0627\u0642\u0629/, /\d{8,11}/) ??
     (text.match(/\b\d{8,11}\b/)?.[0] ?? null);
 
+  const vin =
+    afterLabel(/\u0631\u0642\u0645\s*\u0627\u0644\u0642\u0627\u0639\u062f\u0629/, /[A-Z0-9]{11,17}/i) ??
+    text.match(/\b[A-HJ-NPR-Z0-9]{17}\b/i)?.[0] ??
+    null;
+
   return {
     plate: plate ? plate.toLocaleUpperCase() : null,
     registrationYear,
     qid,
+    vin: vin ? vin.toLocaleUpperCase() : null,
   };
 }
