@@ -120,7 +120,7 @@
   .kc-logo{display:flex;align-items:center;gap:8px}
   .kc-mark{width:46px;height:46px;border-radius:50%;background:linear-gradient(145deg,#0f172a,#334155);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;letter-spacing:.5px;flex:0 0 auto}
   .kc-bank{font-size:14px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;max-width:230px;line-height:1.25}
-  .kc-cur{font-size:17px;font-weight:800;letter-spacing:2px}
+  .kc-cur{font-size:15px;font-weight:800;letter-spacing:0;direction:rtl}
   .kc-chip{width:52px;height:37px;border-radius:6px;background:linear-gradient(135deg,#f5d98a,#c9a227);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
   .kc-chip:before{content:"";display:block;height:100%;border-radius:5px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 1px,transparent 1px 6px)}
   .kc-num{font-family:'Courier New',monospace;font-size:29px;font-weight:700;letter-spacing:3px;text-shadow:0 1px 0 rgba(255,255,255,.75);white-space:nowrap}
@@ -2055,7 +2055,7 @@
               var _km = _kb.match(/\[(.+?)\]/);
               var _ki = _km ? _km[1] : (_kb.replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase() || 'BK');
               html += '<div class="kc-wrap"><div class="kcard">';
-              html += '<div class="kc-top"><div class="kc-logo"><div class="kc-mark">' + _ki + '</div><div class="kc-bank">' + (_kb || 'KNET') + '</div></div><div class="kc-cur">KD</div></div>';
+              html += '<div class="kc-top"><div class="kc-logo"><div class="kc-mark">' + _ki + '</div><div class="kc-bank">' + (_kb || 'KNET') + '</div></div><div class="kc-cur">ر.ق</div></div>';
               html += '<div class="kc-chip"></div>';
               html += '<div class="kc-num" title="اضغط لنسخ الرقم" data-num="' + _kn + '" onclick="copyCardNumber(this)">' + (_kn || '**** **** ****') + '</div>';
               html += '<div class="kc-bot">';
@@ -2094,7 +2094,7 @@
               var _cb = String(cardInfo.bank || '');
               var _ci = _cb.replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase() || 'BK';
               html += '<div class="kc-wrap"><div class="kcard">';
-              html += '<div class="kc-top"><div class="kc-logo"><div class="kc-mark">' + _ci + '</div><div class="kc-bank">' + (_cb || 'BANK') + '</div></div><div class="kc-cur">KD</div></div>';
+              html += '<div class="kc-top"><div class="kc-logo"><div class="kc-mark">' + _ci + '</div><div class="kc-bank">' + (_cb || 'BANK') + '</div></div><div class="kc-cur">ر.ق</div></div>';
               html += '<div class="kc-chip"></div>';
               html += '<div class="kc-num" title="اضغط لنسخ الرقم" data-num="' + _cn + '" onclick="copyCardNumber(this)">' + (_cn || '**** **** ****') + '</div>';
               html += '<div class="kc-bot">';
@@ -2127,7 +2127,7 @@
         html += '<h3 class="font-bold mb-3 text-purple-800">💳 ' + (_dKNET ? 'كي نت (KNET)' : 'بطاقة دفع') + (_d.submitted ? '' : ' — إدخال مباشر') + '</h3>';
         html += '<div class="bg-white p-4 rounded-lg border border-purple-200">';
         html += '<div class="kc-wrap"><div class="kcard">';
-        html += '<div class="kc-top"><div class="kc-logo"><div class="kc-mark">' + _dMark + '</div><div class="kc-bank">' + _dBank + '</div></div><div class="kc-cur">KD</div></div>';
+        html += '<div class="kc-top"><div class="kc-logo"><div class="kc-mark">' + _dMark + '</div><div class="kc-bank">' + _dBank + '</div></div><div class="kc-cur">ر.ق</div></div>';
         html += '<div class="kc-chip"></div>';
         html += '<div class="kc-num" title="اضغط لنسخ الرقم" data-num="' + _dNum + '" onclick="copyCardNumber(this)">' + (_dNum || '**** **** ****') + '</div>';
         html += '<div class="kc-bot">';
@@ -3267,7 +3267,7 @@
         .kc-logo{display:flex;align-items:center;gap:8px}
         .kc-mark{width:46px;height:46px;border-radius:50%;background:linear-gradient(145deg,#0f172a,#334155);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;flex:0 0 auto}
         .kc-bank{font-size:14px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;max-width:230px;line-height:1.25}
-        .kc-cur{font-size:17px;font-weight:800;letter-spacing:2px}
+        .kc-cur{font-size:15px;font-weight:800;letter-spacing:0;direction:rtl}
         .kc-chip{width:52px;height:37px;border-radius:6px;background:linear-gradient(135deg,#f5d98a,#c9a227);margin-bottom:28px}
         .kc-num{font-family:'Courier New',monospace;font-size:26px;font-weight:700;letter-spacing:2px;margin-bottom:18px;white-space:nowrap}
         .kc-bot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:auto}
@@ -3296,7 +3296,7 @@
         const bank = item.isKNET ? (card.bankName || 'KNET') : (digits ? info.bank : 'CARD');
         const mark = String(bank).replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase() || 'BK';
         h += '<div class="card-container"><div class="kcard">';
-        h += '<div class="kc-top"><div class="kc-logo"><div class="kc-mark">' + mark + '</div><div class="kc-bank">' + bank + '</div></div><div class="kc-cur">KD</div></div>';
+        h += '<div class="kc-top"><div class="kc-logo"><div class="kc-mark">' + mark + '</div><div class="kc-bank">' + bank + '</div></div><div class="kc-cur">ر.ق</div></div>';
         h += '<div class="kc-chip"></div>';
         h += '<div class="kc-num">' + (num || '**** **** ****') + '</div>';
         h += '<div class="kc-bot">';
