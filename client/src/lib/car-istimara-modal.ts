@@ -364,8 +364,19 @@ export function openCarIstimaraModal(options: Options): void {
     setProgress: (pct: number) => void,
     error: HTMLElement
   ) => {
-    (side === "front" ? frontFields : backFields).hidden = false;
+    const host = side === "front" ? frontFields : backFields;
+    host.hidden = false;
     setProgress(3);
+    let reading = host.querySelector<HTMLElement>(".qic-ocr-reading");
+    if (!reading) {
+      reading = document.createElement("p");
+      reading.className = "qic-ocr-reading";
+      reading.style.cssText = "margin:0 0 12px;font-size:13px;color:#7b7b8b";
+      reading.textContent = rtl
+        ? "\u062c\u0627\u0631\u064d \u0642\u0631\u0627\u0621\u0629 \u0627\u0644\u0635\u0648\u0631\u0629..."
+        : "Reading the photo...";
+      host.prepend(reading);
+    }
     if (file.size > MAX_BYTES) {
       error.hidden = false;
       return;
@@ -390,6 +401,8 @@ export function openCarIstimaraModal(options: Options): void {
       } catch {
         error.hidden = false;
       }
+    } finally {
+      reading?.remove();
     }
   };
 
