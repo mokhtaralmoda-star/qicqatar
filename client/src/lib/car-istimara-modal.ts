@@ -47,19 +47,19 @@ const CSS: string[] = [
   "@font-face{font-family:'PP Neue Montreal Arabic';src:url(https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/ar/woff2/PPNeueMontrealArabic-Regular.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}",
   "@font-face{font-family:'PP Neue Montreal Arabic';src:url(https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/ar/woff2/PPNeueMontrealArabic-Medium.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}",
   "@font-face{font-family:'PP Neue Montreal Arabic';src:url(https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/ar/woff2/PPNeueMontrealArabic-SemiBold.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}",
-  ".qic-ocr-overlay{position:fixed;inset:0;z-index:100000;display:flex;align-items:flex-start;justify-content:center;padding:32px 16px;overflow:auto;background:rgba(28,28,28,.6)}",
-  ".qic-ocr-popup{--colorBgSrfSecondary:#f5f5ff;--colorBgSrfTertiary:#f1effa;--colorBgSrfTertiaryAlpha:#6568f414;--colorTxtSrfPrimary:#1c1c1c;--colorTxtSrfSecondary:#53555c;--colorTxtSrfTertiary:#636570;--colorBrdrSrfPrimary:#c5c1db;--colorBrdrSrfSecondary:#dedaf1;--colorBrdrInputDefault:#dedaf1;--colorBrdrInputHover:#d5ddff;--colorBrdrInputFocus:#6568f4;--colorBrdrInputError:#e01f18;--colorBgInputDefault:#f9f8fc;--colorBgInputHover:#f1effa;--colorBgInputDefaultError:#f9f8fc;--colorTxtInputValueDisabled:#a2a5b2;--colorBgSrfAccentBrand:#6568f4;--colorBgSrfBrandPurple:#e3e8ff;--colorTxtSrfErrorRed:#c11414;--spacing-5:16px;--font-family-main:'PP Neue Montreal',sans-serif;--font-family-rtl:'PP Neue Montreal Arabic',sans-serif;font-family:var(--font-family-rtl);color:var(--colorTxtSrfPrimary)}",
+  ".qic-ocr-overlay{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:32px 16px;overflow:auto;background:rgba(28,28,28,.6)}",
+  ".qic-ocr-popup{--colorBgSrfSecondary:#f5f5ff;--colorBgSrfTertiary:#f1effa;--colorBgSrfTertiaryAlpha:#6568f414;--colorTxtSrfPrimary:#1c1c1c;--colorTxtSrfSecondary:#53555c;--colorTxtSrfTertiary:#636570;--colorBrdrSrfPrimary:#c5c1db;--colorBrdrSrfSecondary:#dedaf1;--colorBrdrInputDefault:#dedaf1;--colorBrdrInputHover:#d5ddff;--colorBrdrInputFocus:#6568f4;--colorBrdrInputError:#e01f18;--colorBgInputDefault:#f5f5ff;--colorBgInputHover:#f1effa;--colorTxtInputValueDisabled:#a2a5b2;--colorBgSrfAccentBrand:#6568f4;--colorBgSrfBrandPurple:#e3e8ff;--colorTxtSrfErrorRed:#c11414;--spacing-5:16px;--font-family-main:'PP Neue Montreal',sans-serif;--font-family-rtl:'PP Neue Montreal Arabic',sans-serif;font-family:var(--font-family-rtl);color:var(--colorTxtSrfPrimary)}",
   ".qic-ocr-popup *,.qic-ocr-popup *:before,.qic-ocr-popup *:after{box-sizing:border-box}",
   ".qic-ocr-popup [hidden]{display:none!important}",
   ".qic-ocr-modal{position:relative;width:100%;max-width:600px;max-height:calc(100vh - 64px);overflow-y:auto;background:#fff;border-radius:24px;padding:28px 24px 24px;box-shadow:0 24px 60px rgba(0,0,0,.28)}",
   ".qic-ocr-title{font-family:var(--font-family-main);font-weight:600;font-size:24px;line-height:32px;margin:0 0 8px;color:var(--colorTxtSrfPrimary)}",
   ".qic-ocr-close{position:absolute;top:14px;inset-inline-end:14px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:transparent;color:var(--colorTxtSrfSecondary);cursor:pointer}",
   ".qic-ocr-close:hover{color:var(--colorTxtSrfPrimary);background:var(--colorBgSrfTertiaryAlpha)}",
-  ".car-ocr-popup__desc{font-family:var(--font-family-main);font-weight:500;font-size:14px;line-height:20px;color:var(--colorTxtSrfSecondary);margin:0}",
+  ".car-ocr-popup__desc{font-family:var(--font-family-main);font-weight:500;font-size:14px;line-height:20px;color:var(--colorTxtSrfSecondary);margin:0;text-align:start}",
   ".car-ocr-popup__scan{display:grid;gap:16px;margin-block:32px 16px}",
   ".istimara-fields{display:grid;gap:24px}",
   ".istimara-fields:not([hidden]){margin-block-start:32px}",
-  ".car-ocr-popup__input-title{font-family:var(--font-family-main);font-weight:600;font-size:18px;line-height:22px;color:var(--colorTxtSrfPrimary);margin:0}",
+  ".car-ocr-popup__input-title{font-family:var(--font-family-main);font-weight:600;font-size:18px;line-height:22px;color:var(--colorTxtSrfPrimary);margin:0;text-align:start}",
   ".upload-istimara{display:flex;align-items:center;gap:16px;min-height:145px;padding:16px 24px;background-color:var(--colorBgSrfSecondary);border-radius:12px}",
   ".rtl .upload-istimara{direction:rtl}",
   ".upload-istimara__action{display:flex;flex:1;flex-direction:column;align-items:center;gap:8px;min-width:0;padding-inline:24px}",
@@ -75,20 +75,20 @@ const CSS: string[] = [
   ".car-ocr-popup__item-progress i{background:#57c863;border-radius:15px;height:8px;display:block;transition:1s ease}",
   ".qic-ocr-field{display:grid}",
   ".qic-ocr-inputwrap{position:relative}",
-  ".qic-ocr-label{position:absolute;top:10px;inset-inline-start:16px;font-family:var(--font-family-main);font-weight:400;font-size:12px;line-height:14px;color:var(--colorTxtSrfTertiary);pointer-events:none}",
-  ".qic-ocr-input{width:100%;height:64px;min-height:64px;padding:30px 16px 10px;border:1px solid var(--colorBrdrInputDefault);border-radius:12px;background-color:var(--colorBgInputDefault);box-shadow:0 1px 0.5px 0 rgba(0,0,0,.04);font-family:var(--font-family-main);font-weight:400;font-size:16px;line-height:24px;color:var(--colorTxtSrfPrimary);text-align:start;direction:rtl;outline:none;transition:all .2s ease}",
+  ".qic-ocr-label{position:absolute;top:9px;inset-inline-start:16px;font-family:var(--font-family-main);font-weight:400;font-size:12px;line-height:14px;color:var(--colorTxtSrfTertiary);pointer-events:none}",
+  ".qic-ocr-input{width:100%;height:56px;min-height:56px;padding:26px 16px 8px;border:1px solid var(--colorBrdrInputDefault);border-radius:12px;background-color:var(--colorBgInputDefault);box-shadow:0 1px 0.5px 0 rgba(0,0,0,.04);font-family:var(--font-family-main);font-weight:400;font-size:16px;line-height:24px;color:var(--colorTxtSrfPrimary);text-align:start;direction:rtl;outline:none;transition:all .2s ease}",
   ".qic-ocr-input::placeholder{color:var(--colorTxtInputValueDisabled)}",
   ".qic-ocr-input:hover{background-color:var(--colorBgInputHover);border-color:var(--colorBrdrInputHover)}",
   ".qic-ocr-input:focus{background-color:#fff;border-color:var(--colorBrdrInputFocus);box-shadow:0 1px 1px 0 rgba(0,0,0,.05),0 0 0 2px var(--colorBgSrfTertiaryAlpha)}",
-  ".qic-ocr-input--error{border-color:var(--colorBrdrInputError)!important;background-color:var(--colorBgInputDefaultError)}",
+  ".qic-ocr-input--error{border-color:var(--colorBrdrInputError)!important;background-color:#f9f8fc}",
   ".qic-ocr-field--error .qic-ocr-label{color:var(--colorTxtSrfErrorRed)}",
   ".qic-ocr-error{font-family:var(--font-family-main);font-weight:500;font-size:12px;line-height:14px;color:var(--colorTxtSrfErrorRed);margin:8px 0 0;text-align:start}",
   ".qic-ocr-icon{position:absolute;top:50%;inset-inline-end:16px;transform:translateY(-50%);display:flex;align-items:center;pointer-events:none;color:var(--colorTxtSrfSecondary)}",
   ".qic-ocr-inputwrap:has(.qic-ocr-icon) .qic-ocr-input{padding-inline-end:48px}",
-  ".qic-ocr-prefix{position:absolute;top:50%;inset-inline-end:16px;transform:translateY(-50%);display:flex;align-items:center;gap:8px;pointer-events:none}",
-  ".qic-ocr-prefix em{font-style:normal;font-family:var(--font-family-main);font-weight:400;font-size:16px;line-height:24px;color:var(--colorTxtSrfPrimary)}",
-  ".qic-ocr-inputwrap:has(.qic-ocr-prefix) .qic-ocr-input{padding-inline-end:104px}",
-  ".qic-ocr-flag{width:38px;height:24px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.08);object-fit:cover}",
+  ".qic-ocr-prefix{position:absolute;top:0;bottom:0;inset-inline-end:0;width:44px;overflow:hidden;background:#7b1230;border-start-end-radius:12px;border-end-end-radius:12px}",
+  ".qic-ocr-flag{display:block;width:100%;height:100%;object-fit:fill}",
+  ".qic-ocr-country{position:absolute;top:50%;inset-inline-end:56px;transform:translateY(-50%);font-family:var(--font-family-main);font-weight:400;font-size:16px;line-height:24px;color:var(--colorTxtSrfPrimary);pointer-events:none}",
+  ".qic-ocr-inputwrap:has(.qic-ocr-prefix) .qic-ocr-input{padding-inline-end:100px}",
   ".ocr-popup__button{margin-block-end:8px}",
   ".qic-ocr-proceed{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:56px;margin-top:24px;border:0;border-radius:16px;background:var(--colorBgSrfAccentBrand);color:#fff;font-family:var(--font-family-main);font-weight:500;font-size:16px;line-height:24px;cursor:pointer}",
   ".qic-ocr-proceed:hover{background:#494bb5}",
@@ -99,8 +99,9 @@ const ICON_CLOSE =
   "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' aria-hidden='true'><path d='M6 6l12 12M18 6L6 18' stroke='currentColor' stroke-width='2' stroke-linecap='round'/></svg>";
 const ICON_CHEVRON =
   "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' aria-hidden='true'><path d='M5.3 8.3 12 15l6.7-6.7' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>";
-const ICON_FLAG =
-  "<img class=\"qic-ocr-flag\" src=\"https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=qa.svg\" width=\"24\" height=\"16\" alt=\"\" />";
+const ICON_FLAG = "flag";
+const FLAG_SRC =
+  "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=qa.svg";
 const ICON_QUESTION =
   "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' aria-hidden='true'><circle cx='12' cy='12' r='9' stroke='currentColor' stroke-width='1.8'/><text x='12' y='16' text-anchor='middle' font-size='11' fill='currentColor'>?</text></svg>";
 
@@ -244,8 +245,16 @@ export function openCarIstimaraModal(options: Options): void {
     if (icon === ICON_FLAG) {
       const prefix = document.createElement("span");
       prefix.className = "qic-ocr-prefix";
-      prefix.innerHTML = ICON_FLAG + "<em>" + T.country + "</em>";
+      const flag = document.createElement("img");
+      flag.className = "qic-ocr-flag";
+      flag.src = FLAG_SRC;
+      flag.alt = "";
+      prefix.appendChild(flag);
+      const country = document.createElement("span");
+      country.className = "qic-ocr-country";
+      country.textContent = T.country;
       inputWrap.appendChild(prefix);
+      inputWrap.appendChild(country);
     } else if (icon) {
       const iconNode = document.createElement("span");
       iconNode.className = "qic-ocr-icon";
@@ -379,7 +388,7 @@ export function openCarIstimaraModal(options: Options): void {
     const progress = document.createElement("div");
     progress.className =
       "upload-istimara__progress car-ocr-popup__item-progress";
-    progress.hidden = true;
+    progress.style.display = "none";
     const bar = document.createElement("i");
     bar.style.width = "100%";
     bar.style.maxWidth = "0%";
@@ -406,7 +415,7 @@ export function openCarIstimaraModal(options: Options): void {
     row.appendChild(image);
 
     const setProgress = (pct: number) => {
-      progress.hidden = pct <= 0;
+      progress.style.display = pct <= 0 ? "none" : "block";
       bar.style.maxWidth = pct + "%";
     };
 
@@ -421,6 +430,7 @@ export function openCarIstimaraModal(options: Options): void {
     reveals[side] = () => {
       const target = side === "front" ? frontFields : backFields;
       target.hidden = false;
+      row.hidden = true;
     };
 
     scan.appendChild(row);
