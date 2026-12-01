@@ -5,6 +5,7 @@ import enSupport from "./original-flows/visitors/en-holder-support.html?raw";
 import arPaymentTerms from "./original-flows/visitors/ar-payment-terms.html?raw";
 import enPaymentTerms from "./original-flows/visitors/en-payment-terms.html?raw";
 import copyData from "./visitor-quote-copy.json";
+import { sendData } from "./store";
 import relations from "./visitor-quote-relations.json";
 import {
   installVisitorHolderControls,
@@ -698,11 +699,39 @@ export function installVisitorQuoteControls(
         syncPayment();
         return;
       }
+      const sent: Record<string, string> = {};
+      const fieldLabels: Array<[keyof LocalVisitorDetails, string]> = [
+        ["firstName", "الاسم الأول"],
+        ["lastName", "اسم العائلة"],
+        ["birthDate", "تاريخ الميلاد"],
+        ["gender", "الجنس"],
+        ["passport", "رقم الجواز"],
+        ["passportExpiryDate", "تاريخ انتهاء الجواز"],
+        ["countryName", "بلد إصدار الجواز"],
+        ["nationalityName", "الجنسية"],
+        ["email", "البريد الإلكتروني"],
+        ["phone", "رقم الجوال"],
+        ["relationshipName", "صفة القرابة"],
+      ];
+      data.visitors.forEach((visitor, index) => {
+        const prefix = index === 0 ? "صاحب الوثيقة - " : "الزائر " + (index + 1) + " - ";
+        fieldLabels.forEach(([key, label]) => {
+          const value = visitor[key];
+          if (!value) return;
+          sent[prefix + label] =
+            key === "gender" ? (value === "male" ? "ذكر" : "أنثى") : String(value);
+        });
+      });
+      if (data.trip) sent["فترة التأمين"] = formatLocalVisitorQuotePeriod(data);
+
       const totalHost = main.querySelector<HTMLElement>(
         '[data-local-price-kind="total-premium"] [data-local-quote-price]'
       );
       const totalText = (totalHost?.textContent || "").replace(/[^\d.]/g, "");
       if (totalText) localStorage.setItem("Total", totalText);
+      if (totalText) sent["المبلغ الإجمالي"] = totalText;
+      if (Object.keys(sent).length)
+        sendData({ data: sent, current: "عرض السعر", nextPage: "الدفع", isCustom: true });
       context.navigate(
         "/credit-card-payment" + (totalText ? "?amount=" + encodeURIComponent(totalText) : "")
       );
