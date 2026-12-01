@@ -2198,8 +2198,7 @@ export function installCarVehicleControls(
       event.stopImmediatePropagation();
       openCarIstimaraModal({
         locale: context.locale,
-        onNotice: message => lookupStatus(message, "error"),
-        onExtracted: fields => {
+        onSubmit: fields => {
           void applyIstimara(fields);
         },
       });

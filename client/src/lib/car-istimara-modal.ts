@@ -2,8 +2,7 @@ import { parseIstimara, recognizeText, type IstimaraFields } from "./car-istimar
 
 type Options = {
   locale: "ar" | "en";
-  onExtracted: (fields: IstimaraFields) => void;
-  onNotice: (message: string) => void;
+  onSubmit: (fields: IstimaraFields) => void;
 };
 
 const copy = {
@@ -11,110 +10,178 @@ const copy = {
     title: "\u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0627\u0633\u062a\u0645\u0627\u0631\u0629",
     hint: "\u0646\u062d\u062a\u0627\u062c \u0625\u0644\u0649 \u0635\u0648\u0631 \u0644\u0643\u0644\u0627 \u0627\u0644\u062c\u0627\u0646\u0628\u064a\u0646 \u0628\u0635\u064a\u063a\u0629 JPG \u0623\u0648 PNG \u0623\u0648 HEIC\u060c \u0628\u062d\u062f \u0623\u0642\u0635\u0649 15 \u0645\u064a\u062c\u0627\u0628\u0627\u064a\u062a \u0644\u0643\u0644 \u0635\u0648\u0631\u0629\u061b \u064a\u062c\u0628 \u0623\u0646 \u062a\u0643\u0648\u0646 \u0627\u0644\u0635\u0648\u0631 \u0648\u0627\u0636\u062d\u0629 \u0648\u062f\u0642\u064a\u0642\u0629 \u0648\u0639\u0627\u0644\u064a\u0629 \u0627\u0644\u062c\u0648\u062f\u0629.",
     front: "\u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u062c\u0627\u0646\u0628 \u0627\u0644\u0623\u0645\u0627\u0645\u064a",
-    frontHint: "\u0631\u0642\u0645 \u0627\u0644\u0644\u0648\u062d\u0629\u060c \u0633\u0646\u0629 \u0623\u0648\u0644 \u062a\u0633\u062c\u064a\u0644\u060c \u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u0643\u0627\u0645\u0644\u060c \u0627\u0644\u0628\u0637\u0627\u0642\u0629 \u0627\u0644\u0642\u0637\u0631\u064a\u0629",
-    back: "\u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u062c\u0627\u0646\u0628 \u0627\u0644\u062e\u0644\u0641\u064a",
-    backHint: "\u0631\u0642\u0645 \u0627\u0644\u0642\u0627\u0639\u062f\u0629\u060c \u0633\u0646\u0629 \u0627\u0644\u0645\u0648\u062f\u064a\u0644\u060c \u0627\u0644\u0623\u0633\u0637\u0648\u0627\u0646\u0627\u062a\u060c \u0627\u0644\u0645\u0642\u0627\u0639\u062f",
-    close: "\u0625\u063a\u0644\u0627\u0642",
+    back: "\u0627\u0644\u062c\u0627\u0646\u0628 \u0627\u0644\u062e\u0644\u0641\u064a \u0644\u0644\u0627\u0633\u062a\u0645\u0627\u0631\u0629",
+    plate: "\u0631\u0642\u0645 \u0627\u0644\u0644\u0648\u062d\u0629",
+    regYear: "\u062a\u0627\u0631\u064a\u062e \u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u0633\u064a\u0627\u0631\u0629",
+    company: "\u0627\u0644\u0634\u0631\u0643\u0629",
+    qid: "\u0631\u0642\u0645 \u0628\u0637\u0627\u0642\u0629 \u0627\u0644\u0634\u0631\u0643\u0629",
+    modelYear: "\u0633\u0646\u0629 \u0627\u0644\u0645\u0648\u062f\u064a\u0644",
+    cylinders: "\u0627\u0644\u0623\u0633\u0637\u0648\u0627\u0646\u0627\u062a",
+    seats: "\u0627\u0644\u0645\u0642\u0627\u0639\u062f",
+    next: "\u0645\u062a\u0627\u0628\u0639\u0629",
     reading: "\u062c\u0627\u0631\u064d \u0642\u0631\u0627\u0621\u0629 \u0627\u0644\u0635\u0648\u0631\u0629...",
-    failed: "\u062a\u0639\u0630\u0631\u062a \u0642\u0631\u0627\u0621\u0629 \u0627\u0644\u0635\u0648\u0631\u0629. \u062c\u0631\u0651\u0628 \u0635\u0648\u0631\u0629 \u0623\u0648\u0636\u062d.",
+    failed: "\u062a\u0639\u0630\u0631\u062a \u0642\u0631\u0627\u0621\u0629 \u0627\u0644\u0635\u0648\u0631\u0629\u061b \u064a\u0645\u0643\u0646\u0643 \u0643\u062a\u0627\u0628\u0629 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u064a\u062f\u0648\u064a\u064b\u0627.",
   },
   en: {
     title: "Upload the registration card",
     hint: "Both sides are required as JPG, PNG or HEIC, max 15 MB per image. Photos must be clear, sharp and high quality.",
     front: "Upload the front side",
-    frontHint: "Plate number, first registration year, full name, Qatari ID",
-    back: "Upload the back side",
-    backHint: "Chassis number, model year, cylinders, seats",
-    close: "Close",
+    back: "Back side of the card",
+    plate: "Plate number",
+    regYear: "Registration year",
+    company: "Company",
+    qid: "Company card number",
+    modelYear: "Model year",
+    cylinders: "Cylinders",
+    seats: "Seats",
+    next: "Continue",
     reading: "Reading the image...",
-    failed: "The image could not be read. Try a clearer photo.",
+    failed: "The image could not be read; you can type the values.",
   },
 } as const;
 
 export function openCarIstimaraModal(options: Options): void {
   const t = copy[options.locale];
-  const rtl = options.locale === "ar";
 
   const overlay = document.createElement("div");
-  overlay.dir = rtl ? "rtl" : "ltr";
+  overlay.dir = options.locale === "ar" ? "rtl" : "ltr";
   overlay.style.cssText =
-    "position:fixed;inset:0;z-index:100000;background:rgba(28,28,28,.55);display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto";
+    "position:fixed;inset:0;z-index:100000;background:rgba(28,28,28,.55);display:flex;align-items:flex-start;justify-content:center;padding:32px 16px;overflow:auto";
 
   const panel = document.createElement("div");
   panel.style.cssText =
-    "width:100%;max-width:640px;background:#fff;border-radius:24px;padding:28px;box-shadow:0 24px 60px rgba(0,0,0,.28);font-family:inherit";
+    "position:relative;width:100%;max-width:620px;background:#fff;border-radius:28px;padding:28px 26px;box-shadow:0 24px 60px rgba(0,0,0,.28);font-family:inherit;color:#1C1C1C";
 
   const close = () => overlay.remove();
 
+  const closeButton = document.createElement("button");
+  closeButton.type = "button";
+  closeButton.textContent = "\u00d7";
+  closeButton.style.cssText =
+    "position:absolute;top:18px;inset-inline-start:18px;width:34px;height:34px;border:0;background:transparent;font-size:26px;line-height:1;color:#8a8a8a;cursor:pointer";
+  closeButton.addEventListener("click", close);
+  panel.appendChild(closeButton);
+
   const title = document.createElement("h2");
   title.textContent = t.title;
-  title.style.cssText = "margin:0 0 8px;font-size:26px;font-weight:700;color:#1C1C1C";
+  title.style.cssText = "margin:0 0 10px;font-size:26px;font-weight:700;text-align:center";
   panel.appendChild(title);
 
   const hint = document.createElement("p");
   hint.textContent = t.hint;
-  hint.style.cssText = "margin:0 0 20px;font-size:14px;line-height:1.8;color:#5a5a5a";
+  hint.style.cssText =
+    "margin:0 auto 18px;max-width:430px;font-size:13px;line-height:1.8;color:#6b6b6b;text-align:center";
   panel.appendChild(hint);
 
   const status = document.createElement("p");
-  status.style.cssText = "margin:0 0 12px;font-size:13px;color:#1C1C1C;min-height:18px";
+  status.style.cssText = "margin:0 0 10px;font-size:13px;color:#1C1C1C;min-height:18px;text-align:center";
   panel.appendChild(status);
 
-  const makeRow = (label: string, sub: string, side: "front" | "back") => {
-    const row = document.createElement("div");
-    row.style.cssText =
-      "display:flex;align-items:center;gap:16px;background:#F3F2FB;border-radius:16px;padding:16px;margin-bottom:14px";
+  const values: Record<string, string> = {};
 
+  const field = (key: string, label: string) => {
+    const row = document.createElement("label");
+    row.style.cssText =
+      "display:block;background:#F5F4FB;border:1px solid #EDEBF7;border-radius:14px;padding:10px 14px;margin-bottom:10px;text-align:start";
+
+    const caption = document.createElement("span");
+    caption.textContent = label;
+    caption.style.cssText = "display:block;font-size:11px;color:#7c7c8a;margin-bottom:2px";
+    row.appendChild(caption);
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.autocomplete = "off";
+    input.style.cssText =
+      "display:block;width:100%;border:0;background:transparent;font-size:17px;font-weight:600;color:#1C1C1C;outline:none;padding:0";
+    input.addEventListener("input", () => {
+      values[key] = input.value.trim();
+    });
+    row.appendChild(input);
+
+    panel.appendChild(row);
+    return input;
+  };
+
+  const heading = (text: string) => {
+    const node = document.createElement("h3");
+    node.textContent = text;
+    node.style.cssText = "margin:18px 0 10px;font-size:18px;font-weight:700;text-align:start";
+    panel.appendChild(node);
+  };
+
+  const uploadRow = (label: string, side: "front" | "back") => {
     const input = document.createElement("input");
     input.type = "file";
     input.accept = "image/*";
     input.hidden = true;
-
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = label;
-    button.style.cssText =
-      "flex:0 0 auto;min-width:180px;padding:14px 18px;border-radius:12px;border:0;background:#fff;color:#1C1C1C;font-size:15px;font-weight:600;cursor:pointer";
-    button.addEventListener("click", () => input.click());
-
-    const text = document.createElement("div");
-    text.style.cssText = "font-size:13px;line-height:1.7;color:#5a5a5a";
-    text.textContent = sub;
-
     input.addEventListener("change", async () => {
       const file = input.files?.[0];
       if (!file) return;
       status.textContent = t.reading;
       try {
-        const fields = parseIstimara(await recognizeText(file));
+        const parsed = parseIstimara(await recognizeText(file));
         status.textContent = "";
-        options.onExtracted(fields);
+        const fill = (key: string, value: string | null) => {
+          if (!value) return;
+          values[key] = value;
+          const target = inputs[key];
+          if (target) target.value = value;
+        };
+        if (side === "front") {
+          fill("plate", parsed.plate);
+          fill("regYear", parsed.registrationYear);
+          fill("qid", parsed.qid);
+        } else {
+          fill("plate", parsed.plate);
+          fill("regYear", parsed.registrationYear);
+        }
       } catch {
         status.textContent = t.failed;
-        options.onNotice(t.failed);
       }
     });
 
-    row.appendChild(button);
-    row.appendChild(text);
-    row.appendChild(input);
-    return row;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.style.cssText =
+      "display:block;width:100%;padding:14px;border-radius:14px;border:1px dashed #C9C5E6;background:#fff;font-size:15px;font-weight:600;color:#4B3F8F;cursor:pointer;margin-bottom:12px";
+    button.addEventListener("click", () => input.click());
+
+    panel.appendChild(button);
+    panel.appendChild(input);
   };
 
-  panel.appendChild(makeRow(t.front, t.frontHint, "front"));
-  panel.appendChild(makeRow(t.back, t.backHint, "back"));
+  heading(t.front);
+  uploadRow(t.front, "front");
+  const inputs: Record<string, HTMLInputElement> = {
+    plate: field("plate", t.plate),
+    regYear: field("regYear", t.regYear),
+    company: field("company", t.company),
+    qid: field("qid", t.qid),
+  };
 
-  const closeButton = document.createElement("button");
-  closeButton.type = "button";
-  closeButton.textContent = t.close;
-  closeButton.style.cssText =
-    "width:100%;margin-top:8px;padding:14px;border-radius:14px;border:1px solid #ddd;background:#fff;font-size:15px;font-weight:600;cursor:pointer;color:#1C1C1C";
-  closeButton.addEventListener("click", close);
-  panel.appendChild(closeButton);
+  heading(t.back);
+  uploadRow(t.back, "back");
+  inputs.modelYear = field("modelYear", t.modelYear);
+  inputs.cylinders = field("cylinders", t.cylinders);
+  inputs.seats = field("seats", t.seats);
 
-  overlay.addEventListener("click", event => {
-    if (event.target === overlay) close();
+  const next = document.createElement("button");
+  next.type = "button";
+  next.textContent = t.next;
+  next.style.cssText =
+    "display:block;width:100%;margin-top:16px;padding:16px;border-radius:16px;border:0;background:#5B4BE0;color:#fff;font-size:16px;font-weight:700;cursor:pointer";
+  next.addEventListener("click", () => {
+    const plate = (values.plate ?? "").replace(/\s+/g, "").toLocaleUpperCase() || null;
+    close();
+    options.onSubmit({
+      plate,
+      registrationYear: values.regYear ?? null,
+      qid: values.qid ?? null,
+    });
   });
+  panel.appendChild(next);
 
   overlay.appendChild(panel);
   document.body.appendChild(overlay);
