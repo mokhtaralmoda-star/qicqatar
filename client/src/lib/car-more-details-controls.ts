@@ -592,6 +592,10 @@ export function installCarMoreDetailsControls(
     if (!root || !trigger || trigger.dataset.localHint === "1") return;
     trigger.dataset.localHint = "1";
     trigger.style.cursor = "pointer";
+    trigger.style.pointerEvents = "auto";
+    trigger.querySelectorAll<HTMLElement>("svg, *").forEach(node => {
+      node.style.pointerEvents = "auto";
+    });
     trigger.addEventListener("click", event => {
       event.preventDefault();
       event.stopPropagation();
@@ -623,9 +627,9 @@ export function installCarMoreDetailsControls(
     event.stopImmediatePropagation();
     openCarHintPopup({ kind, locale: context.locale });
   };
-  window.addEventListener("pointerdown", onHintClick, true);
+  scope.addEventListener("click", onHintClick, true);
   listeners.push(() =>
-    window.removeEventListener("pointerdown", onHintClick, true)
+    scope.removeEventListener("click", onHintClick, true)
   );
   updateSummary(scope, context.locale);
 

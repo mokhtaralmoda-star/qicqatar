@@ -2201,6 +2201,10 @@ export function installCarVehicleControls(
     if (!host || !trigger || trigger.dataset.localHint === "1") return;
     trigger.dataset.localHint = "1";
     trigger.style.cursor = "pointer";
+    trigger.style.pointerEvents = "auto";
+    trigger.querySelectorAll<HTMLElement>("svg, *").forEach(node => {
+      node.style.pointerEvents = "auto";
+    });
     trigger.addEventListener("click", event => {
       event.preventDefault();
       event.stopPropagation();
@@ -2429,7 +2433,7 @@ export function installCarVehicleControls(
     }
     openCarHintPopup({ kind, locale: context.locale });
   };
-  window.addEventListener("pointerdown", onHintClick, true);
+  root.addEventListener("click", onHintClick, true);
   syncFields();
   if (tab === "automatic") {
     const input = vinInput(scope);
