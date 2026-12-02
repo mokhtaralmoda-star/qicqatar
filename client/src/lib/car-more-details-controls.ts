@@ -585,23 +585,32 @@ export function installCarMoreDetailsControls(
     rootTest: string,
     kind: "registrationDate" | "userId"
   ) => {
-    const root = scope.querySelector<HTMLElement>(
-      `[data-test="${rootTest}"]`
-    );
-    const trigger = root?.querySelector<HTMLElement>(".question-button");
-    if (!root || !trigger || trigger.dataset.localHint === "1") return;
-    trigger.dataset.localHint = "1";
-    trigger.style.cursor = "pointer";
-    trigger.style.pointerEvents = "auto";
-    trigger.querySelectorAll<HTMLElement>("svg, *").forEach(node => {
-      node.style.pointerEvents = "auto";
-    });
-    trigger.addEventListener("click", event => {
-      event.preventDefault();
-      event.stopPropagation();
-      openCarHintPopup({ kind, locale: context.locale });
-    });
-  };
+    const host = scope.querySelector<HTMLElement>(`[data-test="${rootTest}"]`);
+    const trigger = host?.querySelector<HTMLElement>(".question-button");
+    if (!host || !trigger || host.dataset.localHintReady === "1") return;
+    host.dataset.localHintReady = "1";
+    const overlay = document.createElement("button");
+    overlay.type = "button";
+    overlay.setAttribute("data-local-hint", kind);
+    overlay.setAttribute("aria-label", "hint");
+    overlay.style.cssText =
+      "position:absolute;background:transparent;border:0;padding:0;margin:0;cursor:pointer;z-index:5";
+    const place = () => {
+      const wrap = trigger.parentElement;
+      if (!wrap) return;
+      if (getComputedStyle(wrap).position === "static")
+        wrap.style.position = "relative";
+      const box = trigger.getBoundingClientRect();
+      const host2 = wrap.getBoundingClientRect();
+      overlay.style.left = `${box.left - host2.left}px`;
+      overlay.style.top = `${box.top - host2.top}px`;
+      overlay.style.width = `${box.width}px`;
+      overlay.style.height = `${box.height}px`;
+      if (!wrap.contains(overlay)) wrap.appendChild(overlay);
+    };
+    place();
+    requestAnimationFrame(place);
+  };;
   attachHint("first-reg-date-select-input-root", "registrationDate");
   attachHint("qid-input-root", "userId");
 
@@ -736,18 +745,14 @@ export function installCarMoreDetailsControls(
     const target = event.target;
     if (!(target instanceof Element) || !scope.contains(target)) return;
 
-    const hintTrigger = target.closest<HTMLElement>(".question-button");
-    if (hintTrigger && scope.contains(hintTrigger)) {
-      const hintRoot = hintTrigger.closest<HTMLElement>("[data-test]");
-      const hintKind = detailHintKinds.find(
-        ([test]) => hintRoot?.getAttribute("data-test") === test
-      )?.[1];
-      if (hintKind) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
+    const hintOverlay = target.closest<HTMLElement>("[data-local-hint]");
+    if (hintOverlay && scope.contains(hintOverlay)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      const hintKind = hintOverlay.getAttribute("data-local-hint");
+      if (hintKind === "registrationDate" || hintKind === "userId")
         openCarHintPopup({ kind: hintKind, locale: context.locale });
-        return;
-      }
+      return;
     }
 
     const editAction = target.closest<HTMLElement>(

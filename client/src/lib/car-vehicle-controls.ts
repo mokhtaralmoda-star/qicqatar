@@ -2195,27 +2195,36 @@ export function installCarVehicleControls(
     });
   };;
 
-  const attachHint = (rootTest: string, kind: "vin" | "seats" | "cylinders") => {
+  const attachHint = (
+    rootTest: string,
+    kind: "vin" | "seats" | "cylinders"
+  ) => {
     const host = scope.querySelector<HTMLElement>(`[data-test="${rootTest}"]`);
     const trigger = host?.querySelector<HTMLElement>(".question-button");
-    if (!host || !trigger || trigger.dataset.localHint === "1") return;
-    trigger.dataset.localHint = "1";
-    trigger.style.cursor = "pointer";
-    trigger.style.pointerEvents = "auto";
-    trigger.querySelectorAll<HTMLElement>("svg, *").forEach(node => {
-      node.style.pointerEvents = "auto";
-    });
-    trigger.addEventListener("click", event => {
-      event.preventDefault();
-      event.stopPropagation();
-      if (kind === "vin") {
-        const input = vinInput(scope);
-        if (input) openChassisHint(input);
-        return;
-      }
-      openCarHintPopup({ kind, locale: context.locale });
-    });
-  };;
+    if (!host || !trigger || host.dataset.localHintReady === "1") return;
+    host.dataset.localHintReady = "1";
+    const overlay = document.createElement("button");
+    overlay.type = "button";
+    overlay.setAttribute("data-local-hint", kind);
+    overlay.setAttribute("aria-label", "hint");
+    overlay.style.cssText =
+      "position:absolute;background:transparent;border:0;padding:0;margin:0;cursor:pointer;z-index:5";
+    const place = () => {
+      const wrap = trigger.parentElement;
+      if (!wrap) return;
+      if (getComputedStyle(wrap).position === "static")
+        wrap.style.position = "relative";
+      const box = trigger.getBoundingClientRect();
+      const host2 = wrap.getBoundingClientRect();
+      overlay.style.left = `${box.left - host2.left}px`;
+      overlay.style.top = `${box.top - host2.top}px`;
+      overlay.style.width = `${box.width}px`;
+      overlay.style.height = `${box.height}px`;
+      if (!wrap.contains(overlay)) wrap.appendChild(overlay);
+    };
+    place();
+    requestAnimationFrame(place);
+  };;;
 
   const clearFieldSelection = (field: CarVehicleField) => {
     const version = bumpSelectionVersion();
@@ -2235,23 +2244,18 @@ export function installCarVehicleControls(
     const target = event.target;
     if (!(target instanceof Element) || !root.contains(target)) return;
 
-    const hintTrigger = target.closest<HTMLElement>(".question-button");
-    if (hintTrigger && scope.contains(hintTrigger)) {
-      const hintRoot = hintTrigger.closest<HTMLElement>("[data-test]");
-      const hintKind = hintKinds.find(
-        ([test]) => hintRoot?.getAttribute("data-test") === test
-      )?.[1];
-      if (hintKind) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        if (hintKind === "vin") {
-          const hintInput = vinInput(scope);
-          if (hintInput) openChassisHint(hintInput);
-        } else {
-          openCarHintPopup({ kind: hintKind, locale: context.locale });
-        }
-        return;
+    const hintOverlay = target.closest<HTMLElement>("[data-local-hint]");
+    if (hintOverlay && scope.contains(hintOverlay)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      const hintKind = hintOverlay.getAttribute("data-local-hint");
+      if (hintKind === "vin") {
+        const hintInput = vinInput(scope);
+        if (hintInput) openChassisHint(hintInput);
+      } else if (hintKind === "seats" || hintKind === "cylinders") {
+        openCarHintPopup({ kind: hintKind, locale: context.locale });
       }
+      return;
     }
 
     const automaticTab = target.closest<HTMLElement>('[data-test="tabs-0"]');
