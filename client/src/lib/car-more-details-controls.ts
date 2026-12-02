@@ -4,6 +4,7 @@ import { patchCarQuoteState } from "./car-quote-state";
 import { captureForPath } from "./original-flow-pages";
 import { sendFlowData } from "./flow-data";
 import { installCarMoreDetailsDob } from "./car-more-details-dob";
+import { openCarHintPopup } from "./car-hint-popup";
 import {
   takeCarVehicleExtras,
   takeCarVehicleNotice,
@@ -579,6 +580,26 @@ export function installCarMoreDetailsControls(
   listeners.push(dob.cleanup);
   installField("vehicleType");
   installField("registrationYear");
+
+  const attachHint = (
+    rootTest: string,
+    kind: "registrationDate" | "userId"
+  ) => {
+    const root = scope.querySelector<HTMLElement>(
+      `[data-test="${rootTest}"]`
+    );
+    const trigger = root?.querySelector<HTMLElement>(".question-button");
+    if (!root || !trigger || trigger.dataset.localHint === "1") return;
+    trigger.dataset.localHint = "1";
+    trigger.style.cursor = "pointer";
+    trigger.addEventListener("click", event => {
+      event.preventDefault();
+      event.stopPropagation();
+      openCarHintPopup({ kind, locale: context.locale });
+    });
+  };
+  attachHint("first-reg-date-select-input-root", "registrationDate");
+  attachHint("qid-input-root", "userId");
   updateSummary(scope, context.locale);
 
   const pendingNotice = takeCarVehicleNotice();
