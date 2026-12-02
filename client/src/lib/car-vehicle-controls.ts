@@ -2090,6 +2090,8 @@ export function installCarVehicleControls(
     registrationYear: string | null;
     qid: string | null;
     vin?: string | null;
+    seats?: string | null;
+    cylinders?: string | null;
   }): Promise<void> => {
     const detailsPath = `/${context.locale}/car-insurance/flow/more-details`;
     const raw = (fields.plate ?? "").replace(/\s+/g, "").toLocaleUpperCase();
@@ -2110,6 +2112,8 @@ export function installCarVehicleControls(
       qid: fields.qid,
       plate,
       vin,
+      seats: fields.seats ?? null,
+      cylinders: fields.cylinders ?? null,
     });
     sendFlowData(scope, context.route);
     context.navigate(detailsPath);

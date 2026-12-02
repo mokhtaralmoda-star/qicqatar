@@ -4,6 +4,9 @@ type IstimaraSubmit = {
   plate: string | null;
   registrationYear: string | null;
   qid: string | null;
+  vin?: string | null;
+  seats?: string | null;
+  cylinders?: string | null;
 };
 
 type Options = {
@@ -512,6 +515,8 @@ export function openCarIstimaraModal(options: Options): void {
       registrationYear: values.regYear || null,
       qid: values.qid || null,
       vin: (values.vin ?? "").replace(/\s+/g, "").toLocaleUpperCase() || null,
+      seats: values.seats || null,
+      cylinders: values.cylinders || null,
     });
   });
   modal.appendChild(proceed);

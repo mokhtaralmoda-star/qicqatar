@@ -4,6 +4,8 @@ export type CarVehicleExtras = {
   qid: string | null;
   plate?: string | null;
   vin?: string | null;
+  seats?: string | null;
+  cylinders?: string | null;
 };
 
 let pending: CarVehicleExtras | null = null;

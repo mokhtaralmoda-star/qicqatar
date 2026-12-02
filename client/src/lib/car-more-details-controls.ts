@@ -60,6 +60,8 @@ const copy = {
 } as const;
 
 let currentVin: string | null = null;
+let currentSeats: string | null = null;
+let currentCylinders: string | null = null;
 
 const installedRoots = new WeakMap<HTMLElement, () => void>();
 
@@ -309,8 +311,11 @@ function updateSummary(scope: HTMLElement, locale: CarLocale): void {
     description.appendChild(labelNode);
     description.appendChild(valueNode);
   };
-  addRow("\u0627\u0644\u0623\u0633\u0637\u0648\u0627\u0646\u0627\u062a", summary.cylinders);
-  addRow("\u0627\u0644\u0645\u0642\u0627\u0639\u062f", summary.seats);
+  addRow(
+    "\u0627\u0644\u0623\u0633\u0637\u0648\u0627\u0646\u0627\u062a",
+    summary.cylinders ?? currentCylinders
+  );
+  addRow("\u0627\u0644\u0645\u0642\u0627\u0639\u062f", summary.seats ?? currentSeats);
 
   const content = description.parentElement;
   let chassis = content?.querySelector<HTMLElement>("[data-local-car-chassis]");
@@ -671,6 +676,8 @@ export function installCarMoreDetailsControls(
   const extras = takeCarVehicleExtras();
   const applyExtras = (extras: CarVehicleExtras) => {
     currentVin = extras.vin ?? null;
+    currentSeats = extras.seats ?? null;
+    currentCylinders = extras.cylinders ?? null;
     const typeInput = fieldInput(scope, "vehicleType");
     if (typeInput && extras.vehicleTypeLabel) {
       const html = sourceFile(context.locale, FIELD_STEMS.vehicleType);
