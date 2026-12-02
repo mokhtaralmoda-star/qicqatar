@@ -2394,6 +2394,12 @@ export function installCarVehicleControls(
   attachHint("vin-input-root", "vin");
   attachHint("seats-input-input-root", "seats");
   attachHint("cylinders-input-input-root", "cylinders");
+  const hintObserver = new MutationObserver(() => {
+    attachHint("vin-input-root", "vin");
+    attachHint("seats-input-input-root", "seats");
+    attachHint("cylinders-input-input-root", "cylinders");
+  });
+  hintObserver.observe(scope, { childList: true, subtree: true });
   syncFields();
   if (tab === "automatic") {
     const input = vinInput(scope);
