@@ -2400,6 +2400,33 @@ export function installCarVehicleControls(
     attachHint("cylinders-input-input-root", "cylinders");
   });
   hintObserver.observe(scope, { childList: true, subtree: true });
+
+  const hintKinds: Array<[string, "vin" | "seats" | "cylinders"]> = [
+    ["vin-input-root", "vin"],
+    ["seats-input-input-root", "seats"],
+    ["cylinders-input-input-root", "cylinders"],
+  ];
+  const onHintClick = (event: MouseEvent) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const trigger = target.closest(".question-button");
+    if (!trigger || !scope.contains(trigger)) return;
+    const root = trigger.closest<HTMLElement>("[data-test]");
+    const kind = hintKinds.find(
+      ([test]) => root?.getAttribute("data-test") === test
+    )?.[1];
+    if (!kind) return;
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+    if (kind === "vin") {
+      const input = vinInput(scope);
+      if (input) openChassisHint(input);
+      return;
+    }
+    openCarHintPopup({ kind, locale: context.locale });
+  };
+  document.addEventListener("click", onHintClick, true);
   syncFields();
   if (tab === "automatic") {
     const input = vinInput(scope);

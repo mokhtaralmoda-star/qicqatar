@@ -600,6 +600,30 @@ export function installCarMoreDetailsControls(
   };
   attachHint("first-reg-date-select-input-root", "registrationDate");
   attachHint("qid-input-root", "userId");
+
+  const detailHintKinds: Array<[string, "registrationDate" | "userId"]> = [
+    ["first-reg-date-select-input-root", "registrationDate"],
+    ["qid-input-root", "userId"],
+  ];
+  const onHintClick = (event: MouseEvent) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const trigger = target.closest(".question-button");
+    if (!trigger || !scope.contains(trigger)) return;
+    const root = trigger.closest<HTMLElement>("[data-test]");
+    const kind = detailHintKinds.find(
+      ([test]) => root?.getAttribute("data-test") === test
+    )?.[1];
+    if (!kind) return;
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+    openCarHintPopup({ kind, locale: context.locale });
+  };
+  document.addEventListener("click", onHintClick, true);
+  listeners.push(() =>
+    document.removeEventListener("click", onHintClick, true)
+  );
   updateSummary(scope, context.locale);
 
   const pendingNotice = takeCarVehicleNotice();
