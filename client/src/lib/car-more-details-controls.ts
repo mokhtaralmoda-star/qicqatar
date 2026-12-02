@@ -741,17 +741,39 @@ export function installCarMoreDetailsControls(
     promoRoot.appendChild(promoContent);
   };
 
+  const hintAtPoint = (event: MouseEvent): string | null => {
+    const icons = Array.from(
+      scope.querySelectorAll<HTMLElement>(".question-button")
+    );
+    for (const icon of icons) {
+      const box = icon.getBoundingClientRect();
+      if (box.width === 0 && box.height === 0) continue;
+      if (
+        event.clientX < box.left ||
+        event.clientX > box.right ||
+        event.clientY < box.top ||
+        event.clientY > box.bottom
+      )
+        continue;
+      const root = icon.closest<HTMLElement>("[data-test]");
+      const kind = detailHintKinds.find(
+        ([test]) => root?.getAttribute("data-test") === test
+      )?.[1];
+      if (kind) return kind;
+    }
+    return null;
+  };
+
   const onClick = (event: MouseEvent) => {
     const target = event.target;
     if (!(target instanceof Element) || !scope.contains(target)) return;
 
-    const hintOverlay = target.closest<HTMLElement>("[data-local-hint]");
-    if (hintOverlay && scope.contains(hintOverlay)) {
+    const pointKind = hintAtPoint(event);
+    if (pointKind) {
       event.preventDefault();
       event.stopImmediatePropagation();
-      const hintKind = hintOverlay.getAttribute("data-local-hint");
-      if (hintKind === "registrationDate" || hintKind === "userId")
-        openCarHintPopup({ kind: hintKind, locale: context.locale });
+      if (pointKind === "registrationDate" || pointKind === "userId")
+        openCarHintPopup({ kind: pointKind, locale: context.locale });
       return;
     }
 
