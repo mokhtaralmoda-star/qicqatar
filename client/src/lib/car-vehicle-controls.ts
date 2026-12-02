@@ -2070,6 +2070,9 @@ export function installCarVehicleControls(
         vehicleTypeLabel: result.vehicleType?.label ?? null,
         registrationYear: result.registrationYear,
         qid: result.qid,
+        vin: result.vin ?? (isVin ? vin : null),
+        seats: result.seats?.label ?? null,
+        cylinders: result.cylinders?.label ?? null,
       });
       sendFlowData(scope, context.route);
       context.navigate(
