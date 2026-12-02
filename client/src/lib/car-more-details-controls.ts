@@ -299,19 +299,18 @@ function updateSummary(scope: HTMLElement, locale: CarLocale): void {
     title.dataset.localCarSummary = "title";
   }
   if (!description) return;
-  const values = Array.from(description.querySelectorAll<HTMLElement>("span"));
-  if (values[0]) {
-    values[0].textContent = summary.cylinders
-      ? `\u0627\u0644\u0623\u0633\u0637\u0648\u0627\u0646\u0627\u062a ${summary.cylinders}`
-      : "";
-    values[0].dataset.localCarSummary = "cylinders";
-  }
-  if (values[1]) {
-    values[1].textContent = summary.seats
-      ? `\u0627\u0644\u0645\u0642\u0627\u0639\u062f ${summary.seats}`
-      : "";
-    values[1].dataset.localCarSummary = "seats";
-  }
+  description.replaceChildren();
+  const addRow = (label: string, value: string | null) => {
+    if (!value) return;
+    const labelNode = description.ownerDocument.createElement("span");
+    labelNode.textContent = label;
+    const valueNode = description.ownerDocument.createElement("span");
+    valueNode.textContent = value;
+    description.appendChild(labelNode);
+    description.appendChild(valueNode);
+  };
+  addRow("\u0627\u0644\u0623\u0633\u0637\u0648\u0627\u0646\u0627\u062a", summary.cylinders);
+  addRow("\u0627\u0644\u0645\u0642\u0627\u0639\u062f", summary.seats);
 
   const content = description.parentElement;
   let chassis = content?.querySelector<HTMLElement>("[data-local-car-chassis]");
