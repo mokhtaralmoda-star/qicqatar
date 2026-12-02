@@ -2235,6 +2235,25 @@ export function installCarVehicleControls(
     const target = event.target;
     if (!(target instanceof Element) || !root.contains(target)) return;
 
+    const hintTrigger = target.closest<HTMLElement>(".question-button");
+    if (hintTrigger && scope.contains(hintTrigger)) {
+      const hintRoot = hintTrigger.closest<HTMLElement>("[data-test]");
+      const hintKind = hintKinds.find(
+        ([test]) => hintRoot?.getAttribute("data-test") === test
+      )?.[1];
+      if (hintKind) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (hintKind === "vin") {
+          const hintInput = vinInput(scope);
+          if (hintInput) openChassisHint(hintInput);
+        } else {
+          openCarHintPopup({ kind: hintKind, locale: context.locale });
+        }
+        return;
+      }
+    }
+
     const automaticTab = target.closest<HTMLElement>('[data-test="tabs-0"]');
     const manualTab = target.closest<HTMLElement>('[data-test="tabs-1"]');
     if (automaticTab || manualTab) {

@@ -736,6 +736,20 @@ export function installCarMoreDetailsControls(
     const target = event.target;
     if (!(target instanceof Element) || !scope.contains(target)) return;
 
+    const hintTrigger = target.closest<HTMLElement>(".question-button");
+    if (hintTrigger && scope.contains(hintTrigger)) {
+      const hintRoot = hintTrigger.closest<HTMLElement>("[data-test]");
+      const hintKind = detailHintKinds.find(
+        ([test]) => hintRoot?.getAttribute("data-test") === test
+      )?.[1];
+      if (hintKind) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        openCarHintPopup({ kind: hintKind, locale: context.locale });
+        return;
+      }
+    }
+
     const editAction = target.closest<HTMLElement>(
       ".details-car__action-button"
     );
