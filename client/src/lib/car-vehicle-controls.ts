@@ -3,6 +3,7 @@ import {
   setCarVehicleExtras,
   setCarVehicleNotice,
 } from "./car-vehicle-extras";
+import { openCarHintPopup } from "./car-hint-popup";
 import { openCarIstimaraModal } from "./car-istimara-modal";
 import { sendFlowData } from "./flow-data";
 import {
