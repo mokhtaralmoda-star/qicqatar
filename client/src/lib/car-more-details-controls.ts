@@ -605,9 +605,11 @@ export function installCarMoreDetailsControls(
     ["first-reg-date-select-input-root", "registrationDate"],
     ["qid-input-root", "userId"],
   ];
+  let hintAt = 0;
   const onHintClick = (event: MouseEvent) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
+    if (Date.now() - hintAt < 400) return;
     const trigger = target.closest(".question-button");
     if (!trigger || !scope.contains(trigger)) return;
     const root = trigger.closest<HTMLElement>("[data-test]");
@@ -615,14 +617,15 @@ export function installCarMoreDetailsControls(
       ([test]) => root?.getAttribute("data-test") === test
     )?.[1];
     if (!kind) return;
+    hintAt = Date.now();
     event.preventDefault();
     event.stopPropagation();
     event.stopImmediatePropagation();
     openCarHintPopup({ kind, locale: context.locale });
   };
-  window.addEventListener("click", onHintClick, true);
+  window.addEventListener("pointerdown", onHintClick, true);
   listeners.push(() =>
-    window.removeEventListener("click", onHintClick, true)
+    window.removeEventListener("pointerdown", onHintClick, true)
   );
   updateSummary(scope, context.locale);
 

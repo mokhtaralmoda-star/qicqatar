@@ -2406,9 +2406,11 @@ export function installCarVehicleControls(
     ["seats-input-input-root", "seats"],
     ["cylinders-input-input-root", "cylinders"],
   ];
+  let hintAt = 0;
   const onHintClick = (event: MouseEvent) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
+    if (Date.now() - hintAt < 400) return;
     const trigger = target.closest(".question-button");
     if (!trigger || !scope.contains(trigger)) return;
     const root = trigger.closest<HTMLElement>("[data-test]");
@@ -2416,6 +2418,7 @@ export function installCarVehicleControls(
       ([test]) => root?.getAttribute("data-test") === test
     )?.[1];
     if (!kind) return;
+    hintAt = Date.now();
     event.preventDefault();
     event.stopPropagation();
     event.stopImmediatePropagation();
@@ -2426,7 +2429,7 @@ export function installCarVehicleControls(
     }
     openCarHintPopup({ kind, locale: context.locale });
   };
-  window.addEventListener("click", onHintClick, true);
+  window.addEventListener("pointerdown", onHintClick, true);
   syncFields();
   if (tab === "automatic") {
     const input = vinInput(scope);
