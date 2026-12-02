@@ -610,6 +610,26 @@ export function installCarMoreDetailsControls(
   listeners.push(dob.cleanup);
   installField("vehicleType");
   installField("registrationYear");
+  const VIN_KEY = "qic-car-vin";
+  const rememberVin = (value: string | null) => {
+    try {
+      const clean = (value ?? "").trim();
+      if (clean) window.sessionStorage.setItem(VIN_KEY, clean);
+      else window.sessionStorage.removeItem(VIN_KEY);
+    } catch {
+      /* ignore */
+    }
+  };
+  const vinField = scope.querySelector<HTMLInputElement>(
+    '[data-local-field="vin"]'
+  );
+  if (vinField) {
+    const onVinInput = () => rememberVin(vinField.value);
+    vinField.addEventListener("input", onVinInput);
+    onVinInput();
+    listeners.push(() => vinField.removeEventListener("input", onVinInput));
+  }
+
 
   const LABELS: Array<[RegExp, string]> = [
     [/\u062a\u0627\u0631\u064a\u062e \u062a\u0633\u062c\u064a\u0644/, "registrationDate"],
@@ -680,6 +700,7 @@ export function installCarMoreDetailsControls(
   const extras = takeCarVehicleExtras();
   const applyExtras = (extras: CarVehicleExtras) => {
     currentVin = extras.vin ?? null;
+    rememberVin(extras.vin ?? null);
     currentSeats = extras.seats ?? currentSeats;
     currentCylinders = extras.cylinders ?? currentCylinders;
     const typeInput = fieldInput(scope, "vehicleType");
