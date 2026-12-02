@@ -2195,8 +2195,8 @@ export function installCarVehicleControls(
     });
   };;
 
-  const attachChassisHint = (input: HTMLInputElement) => {
-    const host = input.closest<HTMLElement>('[data-test="vin-input-root"]');
+  const attachHint = (rootTest: string, kind: "vin" | "seats" | "cylinders") => {
+    const host = scope.querySelector<HTMLElement>(`[data-test="${rootTest}"]`);
     const trigger = host?.querySelector<HTMLElement>(".question-button");
     if (!host || !trigger || trigger.dataset.localHint === "1") return;
     trigger.dataset.localHint = "1";
@@ -2204,9 +2204,14 @@ export function installCarVehicleControls(
     trigger.addEventListener("click", event => {
       event.preventDefault();
       event.stopPropagation();
-      openChassisHint(input);
+      if (kind === "vin") {
+        const input = vinInput(scope);
+        if (input) openChassisHint(input);
+        return;
+      }
+      openCarHintPopup({ kind, locale: context.locale });
     });
-  };
+  };;
 
   const clearFieldSelection = (field: CarVehicleField) => {
     const version = bumpSelectionVersion();
@@ -2383,11 +2388,12 @@ export function installCarVehicleControls(
     else handleManualContinue();
   };
 
-  const hintInput = vinInput(scope);
-  if (hintInput) attachChassisHint(hintInput);
   if (new URLSearchParams(window.location.search).get("tab") === "manual") {
     if (tab !== "manual") replaceWithFrame("manual");
   }
+  attachHint("vin-input-root", "vin");
+  attachHint("seats-input-input-root", "seats");
+  attachHint("cylinders-input-input-root", "cylinders");
   syncFields();
   if (tab === "automatic") {
     const input = vinInput(scope);
