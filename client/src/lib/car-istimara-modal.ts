@@ -103,6 +103,9 @@ const CSS: string[] = [
   ".qic-ocr-prefix{top:0!important;inset-inline-end:0!important;transform:none!important;height:100%!important;min-height:100%!important;padding-inline-start:16px!important;background:#7b1230!important;gap:0!important;clip-path:polygon(0 0,72% 0,100% 12.5%,72% 25%,100% 37.5%,72% 50%,100% 62.5%,72% 75%,100% 87.5%,72% 100%,0 100%)!important}",
   ".qic-ocr-prefix em{color:#fff!important;font-weight:500!important;margin-inline-start:10px!important}",
   ".qic-ocr-inputwrap:has(.qic-ocr-prefix) .qic-ocr-input{padding-inline-end:100px!important}",
+  ".qic-ocr-prefix{width:48px!important;min-width:48px!important;padding-inline-start:0!important;justify-content:flex-start!important;background:none!important;clip-path:none!important}",
+  ".qic-ocr-prefix::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:#7b1230;clip-path:polygon(0 0,62% 0,100% 10%,62% 20%,100% 30%,62% 40%,100% 50%,62% 60%,100% 70%,62% 80%,100% 90%,62% 100%,0 100%)}",
+  ".qic-ocr-country{inset-inline-end:62px!important;color:#1C1C1C!important}",
 ];
 
 const ICON_CLOSE =
