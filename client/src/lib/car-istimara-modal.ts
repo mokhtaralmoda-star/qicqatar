@@ -98,6 +98,11 @@ const CSS: string[] = [
   ".qic-ocr-proceed{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:64px;margin-top:32px;border:0;border-radius:16px;background:var(--colorBgSrfAccentBrand);color:#fff;font-family:var(--font-family-main);font-weight:500;font-size:16px;line-height:24px;cursor:pointer}",
   ".qic-ocr-proceed:hover{background:#5b4be0}",
   "@media(max-width:544px){.upload-istimara{flex-direction:column-reverse;min-height:auto;border-radius:16px}.upload-istimara__action{width:100%}.upload-istimara__img{margin-inline:auto}.car-ocr-popup__scan{margin-block-start:32px}.qic-ocr-modal{padding:24px 16px 28px}}",
+  ".qic-ocr-flag{display:none!important}",
+  ".qic-ocr-inputwrap{overflow:hidden!important;border-radius:12px!important}",
+  ".qic-ocr-prefix{top:0!important;inset-inline-end:0!important;transform:none!important;height:100%!important;min-height:100%!important;padding-inline-start:16px!important;background:#7b1230!important;gap:0!important;clip-path:polygon(0 0,72% 0,100% 12.5%,72% 25%,100% 37.5%,72% 50%,100% 62.5%,72% 75%,100% 87.5%,72% 100%,0 100%)!important}",
+  ".qic-ocr-prefix em{color:#fff!important;font-weight:500!important;margin-inline-start:10px!important}",
+  ".qic-ocr-inputwrap:has(.qic-ocr-prefix) .qic-ocr-input{padding-inline-end:100px!important}",
 ];
 
 const ICON_CLOSE =
