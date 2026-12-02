@@ -2426,7 +2426,7 @@ export function installCarVehicleControls(
     }
     openCarHintPopup({ kind, locale: context.locale });
   };
-  document.addEventListener("click", onHintClick, true);
+  window.addEventListener("click", onHintClick, true);
   syncFields();
   if (tab === "automatic") {
     const input = vinInput(scope);

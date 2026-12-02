@@ -620,9 +620,9 @@ export function installCarMoreDetailsControls(
     event.stopImmediatePropagation();
     openCarHintPopup({ kind, locale: context.locale });
   };
-  document.addEventListener("click", onHintClick, true);
+  window.addEventListener("click", onHintClick, true);
   listeners.push(() =>
-    document.removeEventListener("click", onHintClick, true)
+    window.removeEventListener("click", onHintClick, true)
   );
   updateSummary(scope, context.locale);
 
