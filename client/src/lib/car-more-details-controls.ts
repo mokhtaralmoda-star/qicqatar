@@ -59,6 +59,8 @@ const copy = {
   },
 } as const;
 
+let currentVin: string | null = null;
+
 const installedRoots = new WeakMap<HTMLElement, () => void>();
 
 function globText(value: GlobValue): string | null {
@@ -299,12 +301,32 @@ function updateSummary(scope: HTMLElement, locale: CarLocale): void {
   if (!description) return;
   const values = Array.from(description.querySelectorAll<HTMLElement>("span"));
   if (values[0]) {
-    values[0].textContent = summary.cylinders;
+    values[0].textContent = summary.cylinders
+      ? `\u0627\u0644\u0623\u0633\u0637\u0648\u0627\u0646\u0627\u062a ${summary.cylinders}`
+      : "";
     values[0].dataset.localCarSummary = "cylinders";
   }
   if (values[1]) {
-    values[1].textContent = summary.seats;
+    values[1].textContent = summary.seats
+      ? `\u0627\u0644\u0645\u0642\u0627\u0639\u062f ${summary.seats}`
+      : "";
     values[1].dataset.localCarSummary = "seats";
+  }
+
+  const content = description.parentElement;
+  let chassis = content?.querySelector<HTMLElement>("[data-local-car-chassis]");
+  if (currentVin) {
+    if (!chassis && content) {
+      chassis = content.ownerDocument.createElement("div");
+      chassis.className = "details-car__content-desc";
+      chassis.setAttribute("data-local-car-chassis", "");
+      chassis.style.cssText = "margin-top:4px;color:#8b8b99";
+      content.appendChild(chassis);
+    }
+    if (chassis)
+      chassis.textContent = `\u0631\u0642\u0645 \u0627\u0644\u0642\u0627\u0639\u062f\u0629: ${currentVin}`;
+  } else {
+    chassis?.remove();
   }
 }
 
@@ -649,6 +671,7 @@ export function installCarMoreDetailsControls(
 
   const extras = takeCarVehicleExtras();
   const applyExtras = (extras: CarVehicleExtras) => {
+    currentVin = extras.vin ?? null;
     const typeInput = fieldInput(scope, "vehicleType");
     if (typeInput && extras.vehicleTypeLabel) {
       const html = sourceFile(context.locale, FIELD_STEMS.vehicleType);
