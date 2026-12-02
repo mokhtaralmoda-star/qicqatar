@@ -601,36 +601,7 @@ export function installCarMoreDetailsControls(
       icon.style.pointerEvents = "auto";
       icon.style.cursor = "pointer";
     });
-  };;
-    rootTest: string,
-    kind: "registrationDate" | "userId"
-  ) => {
-    const host = scope.querySelector<HTMLElement>(`[data-test="${rootTest}"]`);
-    const trigger = host?.querySelector<HTMLElement>(".question-button");
-    if (!host || !trigger || host.dataset.localHintReady === "1") return;
-    host.dataset.localHintReady = "1";
-    const overlay = document.createElement("button");
-    overlay.type = "button";
-    overlay.setAttribute("data-local-hint", kind);
-    overlay.setAttribute("aria-label", "hint");
-    overlay.style.cssText =
-      "position:absolute;background:transparent;border:0;padding:0;margin:0;cursor:pointer;z-index:5";
-    const place = () => {
-      const wrap = trigger.parentElement;
-      if (!wrap) return;
-      if (getComputedStyle(wrap).position === "static")
-        wrap.style.position = "relative";
-      const box = trigger.getBoundingClientRect();
-      const host2 = wrap.getBoundingClientRect();
-      overlay.style.left = `${box.left - host2.left}px`;
-      overlay.style.top = `${box.top - host2.top}px`;
-      overlay.style.width = `${box.width}px`;
-      overlay.style.height = `${box.height}px`;
-      if (!wrap.contains(overlay)) wrap.appendChild(overlay);
-    };
-    place();
-    requestAnimationFrame(place);
-  };;
+  };;;
   attachHint("first-reg-date-select-input-root", "registrationDate");
   attachHint("qid-input-root", "userId");
 
