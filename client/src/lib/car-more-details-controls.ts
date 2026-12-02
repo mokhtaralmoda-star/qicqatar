@@ -628,6 +628,14 @@ export function installCarMoreDetailsControls(
     openCarHintPopup({ kind, locale: context.locale });
   };
   scope.addEventListener("click", onHintClick, true);
+  window.addEventListener("click", onHintClick, true);
+  window.addEventListener("pointerdown", onHintClick, true);
+  listeners.push(() =>
+    window.removeEventListener("click", onHintClick, true)
+  );
+  listeners.push(() =>
+    window.removeEventListener("pointerdown", onHintClick, true)
+  );
   listeners.push(() =>
     scope.removeEventListener("click", onHintClick, true)
   );

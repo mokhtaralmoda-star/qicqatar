@@ -2434,6 +2434,14 @@ export function installCarVehicleControls(
     openCarHintPopup({ kind, locale: context.locale });
   };
   root.addEventListener("click", onHintClick, true);
+  window.addEventListener("click", onHintClick, true);
+  window.addEventListener("pointerdown", onHintClick, true);
+  listeners.push(() =>
+    window.removeEventListener("click", onHintClick, true)
+  );
+  listeners.push(() =>
+    window.removeEventListener("pointerdown", onHintClick, true)
+  );
   syncFields();
   if (tab === "automatic") {
     const input = vinInput(scope);
