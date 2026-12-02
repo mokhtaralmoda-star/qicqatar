@@ -2195,7 +2195,27 @@ export function installCarVehicleControls(
     });
   };;
 
+  const LABELS: Array<[RegExp, string]> = [
+    [/\u0627\u0644\u0645\u0642\u0627\u0639\u062f/, "seats"],
+    [/\u0627\u0644\u0623\u0633\u0637\u0648\u0627\u0646\u0627\u062a/, "cylinders"],
+  ];
   const attachHint = (
+    _rootTest?: string,
+    _kind?: string
+  ) => {
+    scope.querySelectorAll<HTMLElement>(".question-button").forEach(icon => {
+      if (icon.dataset.localHint) return;
+      const fieldRoot = icon.closest<HTMLElement>(".ds-base-input");
+      const label =
+        fieldRoot?.querySelector<HTMLElement>(".ds-base-input__label")
+          ?.textContent ?? "";
+      const kind = LABELS.find(([pattern]) => pattern.test(label))?.[1];
+      if (!kind) return;
+      icon.dataset.localHint = kind;
+      icon.style.pointerEvents = "auto";
+      icon.style.cursor = "pointer";
+    });
+  };;
     rootTest: string,
     kind: "vin" | "seats" | "cylinders"
   ) => {
@@ -2254,10 +2274,7 @@ export function installCarVehicleControls(
         event.clientY > box.bottom
       )
         continue;
-      const root = icon.closest<HTMLElement>("[data-test]");
-      const kind = hintKinds.find(
-        ([test]) => root?.getAttribute("data-test") === test
-      )?.[1];
+      const kind = icon.getAttribute("data-local-hint");
       if (kind) return kind;
     }
     return null;

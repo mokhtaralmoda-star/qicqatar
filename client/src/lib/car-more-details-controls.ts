@@ -581,7 +581,27 @@ export function installCarMoreDetailsControls(
   installField("vehicleType");
   installField("registrationYear");
 
+  const LABELS: Array<[RegExp, string]> = [
+    [/\u062a\u0627\u0631\u064a\u062e \u062a\u0633\u062c\u064a\u0644/, "registrationDate"],
+    [/\u0627\u0644\u0628\u0637\u0627\u0642\u0629/, "userId"],
+  ];
   const attachHint = (
+    _rootTest?: string,
+    _kind?: string
+  ) => {
+    scope.querySelectorAll<HTMLElement>(".question-button").forEach(icon => {
+      if (icon.dataset.localHint) return;
+      const fieldRoot = icon.closest<HTMLElement>(".ds-base-input");
+      const label =
+        fieldRoot?.querySelector<HTMLElement>(".ds-base-input__label")
+          ?.textContent ?? "";
+      const kind = LABELS.find(([pattern]) => pattern.test(label))?.[1];
+      if (!kind) return;
+      icon.dataset.localHint = kind;
+      icon.style.pointerEvents = "auto";
+      icon.style.cursor = "pointer";
+    });
+  };;
     rootTest: string,
     kind: "registrationDate" | "userId"
   ) => {
@@ -755,10 +775,7 @@ export function installCarMoreDetailsControls(
         event.clientY > box.bottom
       )
         continue;
-      const root = icon.closest<HTMLElement>("[data-test]");
-      const kind = detailHintKinds.find(
-        ([test]) => root?.getAttribute("data-test") === test
-      )?.[1];
+      const kind = icon.getAttribute("data-local-hint");
       if (kind) return kind;
     }
     return null;
