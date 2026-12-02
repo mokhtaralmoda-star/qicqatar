@@ -680,8 +680,8 @@ export function installCarMoreDetailsControls(
   const extras = takeCarVehicleExtras();
   const applyExtras = (extras: CarVehicleExtras) => {
     currentVin = extras.vin ?? null;
-    currentSeats = extras.seats ?? null;
-    currentCylinders = extras.cylinders ?? null;
+    currentSeats = extras.seats ?? currentSeats;
+    currentCylinders = extras.cylinders ?? currentCylinders;
     const typeInput = fieldInput(scope, "vehicleType");
     if (typeInput && extras.vehicleTypeLabel) {
       const html = sourceFile(context.locale, FIELD_STEMS.vehicleType);

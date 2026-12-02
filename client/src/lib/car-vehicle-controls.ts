@@ -2151,6 +2151,8 @@ export function installCarVehicleControls(
           qid: fields.qid ?? result.qid,
           plate,
           vin,
+          seats: fields.seats ?? result.seats?.label ?? null,
+          cylinders: fields.cylinders ?? result.cylinders?.label ?? null,
         });
       } catch (error) {
         const reason = error instanceof Error ? error.message : "";
