@@ -56,6 +56,7 @@ import {
 import { localHref, type LocalProduct, type Locale } from "@/lib/local-pages";
 import { sendData } from "@/lib/store";
 import "./original-flow-page.css";
+import { installCarHintPopup, openCarHintPopup } from '../lib/car-hint-popup';
 
 const originalFlowHtml = import.meta.glob<string>(
   "../lib/original-flows/*/*.html",
@@ -423,6 +424,7 @@ export default function OriginalFlowPage({
       navigate,
       onNotice: setStatusNote,
     });
+    installCarHintPopup({ root: main });
     const cleanupCarInsured = installObservedCarInsuredCompanyControls(main, {
       locale,
       route: capture.route,

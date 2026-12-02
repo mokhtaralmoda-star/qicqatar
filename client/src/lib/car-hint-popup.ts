@@ -109,3 +109,178 @@ export function openCarHintPopup(input: {
   document.body.appendChild(overlay);
   return dispose;
 }
+
+const KIND_BY_FIELD: Record<string, Kind> = {
+  vin: "vin",
+  chassis: "vin",
+  chassisnumber: "vin",
+  chassisno: "vin",
+  registrationdate: "registrationDate",
+  regdate: "registrationDate",
+  firstregistration: "registrationDate",
+  year: "registrationDate",
+  userid: "userId",
+  qid: "userId",
+  nationalid: "userId",
+  seats: "seats",
+  seatsnumber: "seats",
+  cylinders: "cylinders",
+  cylindersnumber: "cylinders",
+};
+
+const KIND_ORDER: Kind[] = ["vin", "registrationDate", "userId", "seats", "cylinders"];
+
+const HINT_WORDS = /question|hint|tooltip|help|istimara/;
+
+function fieldKey(el: Element): string {
+  const raw =
+    el.getAttribute("data-local-field") ||
+    el.getAttribute("name") ||
+    el.getAttribute("id") ||
+    "";
+  return raw.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+function isHint(el: Element): boolean {
+  if (el.closest(".qic-hint-overlay")) return false;
+  const text = (el.textContent || "").trim();
+  if (text === "?" || text === "؟") return true;
+  const alt = (el.getAttribute("alt") || "").trim();
+  if (alt === "?" || alt === "؟") return true;
+  if (HINT_WORDS.test((el.getAttribute("aria-label") || "").toLowerCase())) return true;
+  const cls = typeof el.className === "string" ? el.className : "";
+  if (HINT_WORDS.test((cls + " " + (el.id || "")).toLowerCase())) return true;
+  if (el.tagName === "IMG") {
+    const src = (el.getAttribute("src") || "").toLowerCase();
+    if (HINT_WORDS.test(src)) return true;
+  }
+  return false;
+}
+
+function triggerOf(target: Element): Element | null {
+  let node: Element | null = target;
+  for (let depth = 0; node && depth < 6; depth += 1, node = node.parentElement) {
+    if (isHint(node)) return node;
+  }
+  return null;
+}
+
+const CLASS_KINDS: Array<[RegExp, Kind]> = [
+  [/date-hint|registration|regdate/i, "registrationDate"],
+  [/seat/i, "seats"],
+  [/cylind/i, "cylinders"],
+  [/qid|user-?id|national/i, "userId"],
+  [/vin|chassis/i, "vin"],
+];
+
+function kindOfField(trigger: Element): Kind | null {
+  let labelNode: Element | null = trigger;
+  for (let depth = 0; labelNode && depth < 4; depth += 1, labelNode = labelNode.parentElement) {
+    const cls = typeof labelNode.className === "string" ? labelNode.className : "";
+    const label = (cls + " " + (labelNode.id || "")).toLowerCase();
+    for (let i = 0; i < CLASS_KINDS.length; i += 1) {
+      if (CLASS_KINDS[i][0].test(label)) return CLASS_KINDS[i][1];
+    }
+  }
+  const box = trigger.getBoundingClientRect();
+  let node: Element | null = trigger;
+  for (let depth = 0; node && depth < 8; depth += 1, node = node.parentElement) {
+    const controls = node.querySelectorAll("[data-local-field], [name], input, select, textarea");
+    let best: Kind | null = null;
+    let bestDist = Infinity;
+    for (let i = 0; i < controls.length; i += 1) {
+      const kind = KIND_BY_FIELD[fieldKey(controls[i])];
+      if (!kind) continue;
+      const r = controls[i].getBoundingClientRect();
+      const dist = Math.abs(r.top + r.height / 2 - (box.top + box.height / 2));
+      if (dist < bestDist) { bestDist = dist; best = kind; }
+    }
+    if (best) return best;
+  }
+  return null;
+}
+
+function allTriggers(root: ParentNode): Element[] {
+  const out: Element[] = [];
+  const nodes = root.querySelectorAll("img, button, span, i, a, div, svg");
+  for (let i = 0; i < nodes.length; i += 1) {
+    if (isHint(nodes[i])) out.push(nodes[i]);
+  }
+  return out;
+}
+
+let uninstallHints: (() => void) | null = null;
+
+export function installCarHintPopup(options?: {
+  root?: ParentNode;
+  locale?: "ar" | "en";
+}): () => void {
+  if (uninstallHints) uninstallHints();
+  inject();
+
+  if (!document.getElementById("qic-hint-trigger-style")) {
+    const extra = document.createElement("style");
+    extra.id = "qic-hint-trigger-style";
+    extra.textContent = ".qic-hint-trigger{cursor:pointer}";
+    document.head.appendChild(extra);
+  }
+
+  const root: ParentNode = options?.root || document;
+  const locale: "ar" | "en" =
+    options?.locale || ((document.documentElement.lang || "").toLowerCase().indexOf("en") === 0 ? "en" : "ar");
+  const stats = { installs: 0, clicks: 0, matched: 0, last: null as string | null };
+  (window as any).__carHint = stats;
+  stats.installs += 1;
+
+  let lastAt = 0;
+
+  const handler = (event: Event): void => {
+    const target = event.target as Element | null;
+    if (!target || !target.closest) return;
+    if (target.closest(".qic-hint-overlay")) return;
+
+    stats.clicks += 1;
+
+    const trigger = triggerOf(target);
+    if (!trigger) return;
+
+    let kind = kindOfField(trigger);
+    if (!kind) {
+      const list = allTriggers(root);
+      const index = list.indexOf(trigger);
+      if (index >= 0 && index < KIND_ORDER.length) kind = KIND_ORDER[index];
+    }
+    if (!kind) return;
+
+    const now = Date.now();
+    if (now - lastAt < 350) return;
+    lastAt = now;
+
+    stats.matched += 1;
+    stats.last = kind;
+    trigger.classList.add("qic-hint-trigger");
+    event.preventDefault();
+    event.stopPropagation();
+    openCarHintPopup({ kind, locale });
+  };
+
+  document.addEventListener("pointerdown", handler, true);
+  document.addEventListener("click", handler, true);
+
+  (window as any).__carHintScan = () =>
+    allTriggers(root).map(el => ({
+      tag: el.tagName,
+      cls: typeof el.className === "string" ? el.className : "",
+      src: el.getAttribute("src") || "",
+      text: (el.textContent || "").trim().slice(0, 20),
+      kind: kindOfField(el),
+    }));
+
+  const uninstall = (): void => {
+    document.removeEventListener("pointerdown", handler, true);
+    document.removeEventListener("click", handler, true);
+    uninstallHints = null;
+  };
+  uninstallHints = uninstall;
+  return uninstall;
+}
