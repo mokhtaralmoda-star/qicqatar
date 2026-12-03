@@ -7,7 +7,6 @@ import { getCarQuoteState } from "./car-quote-state";
 import { sendData } from "./store";
 import { TPL_PLUS_EXTRA } from "./car-market-price";
 import {
-import { getCarVehicleExtras } from "./car-vehicle-extras";
   addonPrices,
   formatAddonMoney,
   formatQuoteMoney,
@@ -20,6 +19,7 @@ import { getCarVehicleExtras } from "./car-vehicle-extras";
   type QuoteLocale,
   type QuotePlan,
 } from "./car-quote-model";
+import { getCarVehicleExtras } from "./car-vehicle-extras";
 
 export type CarQuoteControlsContext = {
   locale: QuoteLocale;
