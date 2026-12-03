@@ -239,14 +239,12 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
     const d = data;
     if (!d) return "";
     const t = checkoutTotals(roomIndex);
-    const nights = Math.max(
-      1,
-      Math.round(
-        (new Date(stay.checkout).getTime() -
-          new Date(stay.checkin).getTime()) /
-          86400000
-      ) || 1
+    const inRaw = qs.get("checkin_date") ?? "";
+    const outRaw = qs.get("checkout_date") ?? "";
+    const span = Math.round(
+      (new Date(outRaw).getTime() - new Date(inRaw).getTime()) / 86400000
     );
+    const nights = span > 0 ? span : 1;
     const money = (n: number) =>
       `QAR ${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     const day = (v: string) => {
@@ -267,8 +265,8 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
             <span style="display:inline-flex;width:22px;height:22px;border-radius:50%;background:#e9e8f6;color:#5a5cf0;align-items:center;justify-content:center;font-size:13px;font-weight:700">!</span>
           </div>
           <div style="margin-top:16px;display:grid;gap:12px;color:#3a3a4a;font-size:15px">
-            <div style="display:flex;justify-content:space-between;gap:12px"><span>تسجيل الوصول من</span><span>ظهراً، ${day(stay.checkin)}</span></div>
-            <div style="display:flex;justify-content:space-between;gap:12px"><span>تسجيل المغادرة حتى</span><span>ظهراً، ${day(stay.checkout)}</span></div>
+            <div style="display:flex;justify-content:space-between;gap:12px"><span>تسجيل الوصول من</span><span>ظهراً، ${day(inRaw)}</span></div>
+            <div style="display:flex;justify-content:space-between;gap:12px"><span>تسجيل المغادرة حتى</span><span>ظهراً، ${day(outRaw)}</span></div>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;font-weight:700;font-size:15px"><span>غير قابل للاسترداد</span><span style="width:15px;height:15px;border-radius:4px;background:#c9c8dc;display:inline-block"></span></div>
         </div>
@@ -320,7 +318,12 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
         History.prototype.pushState.call(window.history, window.history.state, "", `/${context.locale}/travel/hotels/checkout?${q.toString()}`);
       } catch { /* ignore */ }
     }
-    pageEl.innerHTML = checkoutView(roomIndex);
+    try {
+      pageEl.innerHTML = checkoutView(roomIndex);
+    } catch (err) {
+      console.error("checkout render failed", err);
+      return;
+    }
     window.scrollTo({ top: 0 });
   }
 
@@ -589,6 +592,7 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
     root.querySelectorAll<HTMLElement>("[data-local-carousel-root]").forEach(el => syncCarousel(el, el.closest(".image-mosaic") ? heroIndex : 0));
     markExpandable(root);
     installStayForm(root);
+    if (isCheckout) openCheckout(Number(qs.get("room_index") ?? 0), true);
   }
   function rerenderRoom(index: number) {
     const card = section()?.querySelector<HTMLElement>(`[data-local-room="${index}"]`);
@@ -1048,7 +1052,7 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
       rooms = expired ? [] : adaptRooms(source, details.nights, details.checkin, stay);
       roomStates = rooms.map(room => ({ refundable: refundableDefault(room), rate: 0, bed: 0 }));
       render();
-      if (isCheckout) openCheckout(Number(query.get("room_index") ?? 0), true);
+      if (isCheckout) openCheckout(Number(qs.get("room_index") ?? 0), true);
       if (scrollToRoomsAfterLoad) {
         scrollToRoomsAfterLoad = false;
         requestAnimationFrame(() => scrollToId(rooms.length ? "hotel-rooms" : "hotel-overview", false));
