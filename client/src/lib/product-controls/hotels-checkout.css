@@ -71,3 +71,10 @@
 @media (min-width:1024px){.checkout-price-summary__terms{padding-block:var(--spacing-3,12px)}}
 .checkout-price-summary__terms-link{color:var(--colorTxtSrfPrimary,#1c1c28);text-decoration:underline}
 .guest-details-form__field::placeholder,.guest-details-form__phone input::placeholder{color:#a9a9bd;opacity:1}
+
+/* === match-original === */
+.checkout-booking__cell{padding-block:6px!important}
+.guest-details-form__phone{justify-content:flex-start!important}
+.guest-details-form__phone>span:nth-of-type(2){width:26px!important;height:26px!important;border-radius:6px!important;flex:none!important;display:inline-block!important}
+.guest-details-form__field::placeholder,.guest-details-form__phone input::placeholder{color:#a9a9bd!important;opacity:1!important}
+/* === end === */
