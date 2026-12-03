@@ -301,10 +301,15 @@ export function settleCapturedImages(scope: HTMLElement): void {
 // ---------- controller ----------
 
 const SNAPSHOTS = import.meta.glob("./hotels-results-*.json");
+import DEST_INDEX from "./hotels-results-index.json";
+const INDEX = DEST_INDEX as any;
 
 const dataPromises = new Map();
-function loadData(destId = "") {
-  const key = `./hotels-results-${destId}.json`;
+function loadData(destName = "", destId = "") {
+  const mapped = destName ? INDEX[String(destName).trim()] : "";
+  const id =
+    mapped || (destId && SNAPSHOTS[`./hotels-results-${destId}.json`] ? destId : "");
+  const key = id ? `./hotels-results-${id}.json` : "./hotels-results-doha.json";
   const loader = SNAPSHOTS[key] ?? SNAPSHOTS["./hotels-results-doha.json"];
   let promise = dataPromises.get(key);
   if (!promise) {
@@ -845,7 +850,7 @@ export function installHotelsResults(
   });
 
   const occupancy = occupancyKey(stay);
-  loadData(destId)
+  loadData(destCity, destId)
     .then(async value => {
       if (occupancy === BASE_OCCUPANCY) return value;
       const rows = await loadOccupancy(occupancy);
