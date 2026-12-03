@@ -227,8 +227,8 @@ function starsLabel(stars: number): string {
   return `فندق ${n} نجوم`;
 }
 
-export function totalHeading(count: number): string {
-  return count > 0 ? `${count} فندق في الدوحة` : "فنادق في الدوحة";
+export function totalHeading(count: number, city = "الدوحة"): string {
+  return count > 0 ? `${count} فندق في ${city}` : `فنادق في ${city}`;
 }
 
 // ---------- markup ----------
@@ -366,6 +366,14 @@ export function installHotelsResults(
 
   const routeQuery = context.route.match(/\?([^#]*)/)?.[1] ?? "";
   const base = new URLSearchParams(routeQuery);
+  const destCity = base.get("destination") || "الدوحة";
+  const destCountry = base.get("country") || "";
+  const destInput = scope.querySelector<HTMLInputElement>(
+    '[data-test="hotels-search-form-destination-input"]'
+  );
+  if (destInput && base.get("destination")) {
+    destInput.value = [base.get("destination"), destCountry].filter(Boolean).join(", ");
+  }
   const stay = new URLSearchParams();
   STAY_KEYS.forEach(key => {
     const value = base.get(key);
@@ -754,7 +762,7 @@ export function installHotelsResults(
   function render() {
     if (!data || disposed) return;
     list = filterHotels(data.hotels, state, nights);
-    heading.textContent = totalHeading(list.length);
+    heading.textContent = totalHeading(list.length, destCity);
     listing.querySelector("[data-local-hotels-empty]")?.remove();
     cards.innerHTML = "";
     shown = 0;

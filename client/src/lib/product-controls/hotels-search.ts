@@ -839,6 +839,8 @@ export function installHotelsSearch(
       qty_adults: String(adults),
       qty_children: String(children),
     });
+    params.set("destination", destination.name);
+    params.set("country", destination.country);
     const path = `/${locale}/travel/hotels/qatar/doha?${params.toString()}`;
     if (captureForPath(path)?.productId === "hotels") context.navigate(path);
     else context.onNotice(t.unavailable);
