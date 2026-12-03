@@ -130,7 +130,6 @@ const KIND_BY_FIELD: Record<string, Kind> = {
 
 const KIND_ORDER: Kind[] = ["vin", "registrationDate", "userId", "seats", "cylinders"];
 
-const HINT_WORDS = /question|hint|tooltip|help|istimara/;
 
 function fieldKey(el: Element): string {
   const raw =
@@ -143,16 +142,17 @@ function fieldKey(el: Element): string {
 
 function isHint(el: Element): boolean {
   if (el.closest(".qic-hint-overlay")) return false;
+  const cls = typeof el.className === "string" ? el.className : "";
+  if (cls.indexOf("question-button") !== -1) return true;
   const text = (el.textContent || "").trim();
   if (text === "?" || text === "؟") return true;
   const alt = (el.getAttribute("alt") || "").trim();
   if (alt === "?" || alt === "؟") return true;
-  if (HINT_WORDS.test((el.getAttribute("aria-label") || "").toLowerCase())) return true;
-  const cls = typeof el.className === "string" ? el.className : "";
-  if (HINT_WORDS.test((cls + " " + (el.id || "")).toLowerCase())) return true;
+  const aria = (el.getAttribute("aria-label") || "").toLowerCase();
+  if (/hint|help|question/.test(aria)) return true;
   if (el.tagName === "IMG") {
     const src = (el.getAttribute("src") || "").toLowerCase();
-    if (HINT_WORDS.test(src)) return true;
+    if (/hint|question|qm/.test(src)) return true;
   }
   return false;
 }
