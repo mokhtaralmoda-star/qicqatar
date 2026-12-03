@@ -42,70 +42,57 @@
     <div id="root"></div>
 
     <script type="module" src="/src/main.tsx"></script>
-  <!-- QICPHONE-START -->
+  
+<!-- QICPHONE-START -->
 <script>
+/* QICPHONE-START */
 (function(){
-var L=[["QA","+974","\u0642\u0637\u0631"],["SA","+966","\u0627\u0644\u0633\u0639\u0648\u062f\u064a\u0629"],["AE","+971","\u0627\u0644\u0625\u0645\u0627\u0631\u0627\u062a"],["KW","+965","\u0627\u0644\u0643\u0648\u064a\u062a"],["BH","+973","\u0627\u0644\u0628\u062d\u0631\u064a\u0646"],["OM","+968","\u0639\u064f\u0645\u0627\u0646"],["EG","+20","\u0645\u0635\u0631"],["JO","+962","\u0627\u0644\u0623\u0631\u062f\u0646"],["LB","+961","\u0644\u0628\u0646\u0627\u0646"],["IN","+91","\u0627\u0644\u0647\u0646\u062f"],["PK","+92","\u0628\u0627\u0643\u0633\u062a\u0627\u0646"],["PH","+63","\u0627\u0644\u0641\u0644\u0628\u064a\u0646"],["GB","+44","\u0627\u0644\u0645\u0645\u0644\u0643\u0629 \u0627\u0644\u0645\u062a\u062d\u062f\u0629"],["US","+1","\u0627\u0644\u0648\u0644\u0627\u064a\u0627\u062a \u0627\u0644\u0645\u062a\u062d\u062f\u0629"]];
-function closeAll(){ var a=document.querySelectorAll('.guest-details-form__country[aria-expanded="true"]'); for(var i=0;i<a.length;i++){ a[i].setAttribute('aria-expanded','false'); } }
-document.addEventListener('click',function(e){ if(!e.target.closest('.guest-details-form__country')) closeAll(); });
-document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeAll(); });
+var COUNTRIES=[["qa","+974","قطر"],["sa","+966","السعودية"],["ae","+971","الإمارات"],["kw","+965","الكويت"],["bh","+973","البحرين"],["om","+968","عمان"],["eg","+20","مصر"],["jo","+962","الأردن"],["lb","+961","لبنان"],["in","+91","الهند"],["pk","+92","باكستان"],["ph","+63","الفلبين"],["gb","+44","بريطانيا"],["us","+1","أمريكا"]];
+var open=null;
+function close(){ if(open){ var d=open.querySelector('.guest-details-form__dropdown'); if(d)d.setAttribute('data-open','0'); open.querySelector('.guest-details-form__country').setAttribute('aria-expanded','false'); open=null; } }
 function pick(row,cc,code){
+  var img=row.querySelector('.guest-details-form__flag');
+  if(img){ img.setAttribute('src','https://flagcdn.com/w40/'+cc+'.png'); img.setAttribute('alt',cc.toUpperCase()); }
   var c=row.querySelector('.guest-details-form__code');
-  if(c) c.textContent=code;
-  var f=row.querySelector('.guest-details-form__flag');
-  if(f) f.innerHTML='<img src="https://flagcdn.com/w40/'+cc.toLowerCase()+'.png" alt="" style="width:100%;height:100%;display:block;object-fit:cover;border-radius:3px">';
-  var s=row.querySelector('.guest-details-form__country');
-  if(s) s.setAttribute('aria-expanded','false');
+  if(c){ c.textContent=code; }
+  var d=row.querySelector('.guest-details-form__dropdown');
+  if(d){ [].forEach.call(d.children,function(b){ b.setAttribute('aria-selected', b.getAttribute('data-cc')===cc?'true':'false'); }); }
+  close();
 }
-function init(){
-  var rows=document.querySelectorAll('.guest-details-form__phone');
-  for(var r=0;r<rows.length;r++){
-    var row=rows[r];
-    if(row.getAttribute('data-qp')) continue;
-    row.setAttribute('data-qp','1');
-    var flag=row.querySelector('.guest-details-form__flag');
-    if(flag){ var sv=flag.querySelector('svg'); if(sv) sv.setAttribute('preserveAspectRatio','none'); }
-    var country=row.querySelector('.guest-details-form__country');
-    if(!country) continue;
-    country.setAttribute('role','button');
-    country.setAttribute('tabindex','0');
-    country.setAttribute('aria-haspopup','listbox');
-    country.setAttribute('aria-expanded','false');
-    if(country.querySelector('.guest-details-form__dropdown')) continue;
-    var box=document.createElement('div');
-    box.className='guest-details-form__dropdown';
-    box.setAttribute('role','listbox');
-    var curEl=row.querySelector('.guest-details-form__code');
-    var cur=curEl?curEl.textContent:'+974';
-    for(var i=0;i<L.length;i++){
-      (function(it){
-        var b=document.createElement('button');
-        b.type='button';
-        b.className='guest-details-form__country-item';
-        b.setAttribute('role','option');
-        if(it[1]===cur) b.setAttribute('aria-selected','true');
-        b.innerHTML='<img src="https://flagcdn.com/w40/'+it[0].toLowerCase()+'.png" alt=""><span style="margin-inline-start:0;color:#2e2c3a">'+it[2]+'</span><span>'+it[1]+'</span>';
-        b.addEventListener('click',function(ev){ ev.stopPropagation(); pick(row,it[0],it[1]); });
-        box.appendChild(b);
-      })(L[i]);
-    }
-    country.appendChild(box);
-    country.addEventListener('click',function(ev){
-      ev.stopPropagation();
-      var open=this.getAttribute('aria-expanded')==='true';
-      this.setAttribute('aria-expanded', open?'false':'true');
-    });
-    country.addEventListener('keydown',function(ev){
-      if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); this.click(); }
-    });
+function build(row){
+  if(row.getAttribute('data-qp')==='1') return;
+  row.setAttribute('data-qp','1');
+  row.style.position='relative';
+  var flag=row.querySelector('.guest-details-form__flag');
+  if(flag){ flag.setAttribute('preserveAspectRatio','none'); flag.setAttribute('overflow','visible'); }
+  var key=row.querySelector('.guest-details-form__country');
+  if(key){
+    key.setAttribute('role','button'); key.setAttribute('tabindex','0'); key.setAttribute('aria-haspopup','listbox'); key.setAttribute('aria-expanded','false');
+  }
+  var d=document.createElement('div');
+  d.className='guest-details-form__dropdown'; d.setAttribute('role','listbox'); d.setAttribute('data-open','0');
+  COUNTRIES.forEach(function(t){
+    var b=document.createElement('button');
+    b.type='button'; b.className='guest-details-form__country-item'; b.setAttribute('role','option');
+    b.setAttribute('data-cc',t[0]); b.setAttribute('aria-selected','false');
+    b.innerHTML='<img src="https://flagcdn.com/w40/'+t[0]+'.png" alt="'+t[0].toUpperCase()+'" loading="lazy"><span>'+t[2]+'</span><span dir="ltr" style="margin-inline-start:auto;color:var(--colorTxtSrfSecondary)">'+t[1]+'</span>';
+    b.addEventListener('click',function(e){ e.stopPropagation(); pick(row,t[0],t[1]); });
+    d.appendChild(b);
+  });
+  row.appendChild(d);
+  if(key){
+    key.addEventListener('click',function(e){ e.stopPropagation(); if(open===row){ close(); return; } close(); open=row; d.setAttribute('data-open','1'); key.setAttribute('aria-expanded','true'); });
+    key.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); key.click(); } });
   }
 }
-var t=null;
-new MutationObserver(function(){ clearTimeout(t); t=setTimeout(init,60); }).observe(document.documentElement,{childList:true,subtree:true});
-document.addEventListener('DOMContentLoaded',init);
-if(document.readyState!=='loading') init();
-setTimeout(init,400); setTimeout(init,1500); setTimeout(init,3000);
+function scan(){ var r=document.querySelectorAll('.guest-details-form__phone'); for(var i=0;i<r.length;i++){ build(r[i]); } }
+document.addEventListener('click',function(e){ if(open && !open.contains(e.target)) close(); });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+scan();
+new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});
+var n=0,t=setInterval(function(){ scan(); if(++n>40) clearInterval(t); },250);
 })();
+/* QICPHONE-END */
 </script>
 <!-- QICPHONE-END -->
 </body>
