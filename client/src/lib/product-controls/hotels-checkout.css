@@ -72,8 +72,12 @@
 .checkout-price-summary__terms-link{color:var(--colorTxtSrfPrimary,#1c1c28);text-decoration:underline}
 .guest-details-form__field::placeholder,.guest-details-form__phone input::placeholder{color:#a9a9bd;opacity:1}
 
+
 /* === match-original === */
-.checkout-booking__cell{padding-block:6px!important}
+.checkout-booking__cell{justify-content:space-between!important;gap:var(--spacing-5,20px)!important;padding-block:var(--spacing-2,8px)!important;font-weight:500!important;line-height:24px!important;display:flex!important}
+.checkout-booking__cell+.checkout-booking__cell{border-block-start:1px solid var(--colorBrdrSrfPrimary,#e4e3ef)!important}
+.checkout-booking__cell-value{color:var(--colorTxtSrfTertiary,#8b8ba0)!important;white-space:nowrap!important;flex-shrink:0!important}
+.checkout-booking__block-title{padding-block:var(--spacing-2-5,10px)!important;display:flex!important;align-items:center!important;gap:var(--spacing-3,12px)!important}
 .guest-details-form__phone{justify-content:flex-start!important}
 .guest-details-form__phone>span:nth-of-type(2){width:26px!important;height:26px!important;border-radius:6px!important;flex:none!important;display:inline-block!important}
 .guest-details-form__field::placeholder,.guest-details-form__phone input::placeholder{color:#a9a9bd!important;opacity:1!important}
