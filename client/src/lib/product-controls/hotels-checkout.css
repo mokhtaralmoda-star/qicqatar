@@ -81,7 +81,9 @@
 .guest-details-form__field::placeholder,.guest-details-form__phone input::placeholder{color:#a2a5b2!important;opacity:1!important}
 .guest-details-form__phone{height:56px!important;border:1px solid #dedaf1!important;background:#f9f8fc!important;border-radius:12px!important;padding:0 16px!important;gap:8px!important;justify-content:flex-start!important;margin-block-end:20px!important;box-shadow:0 1px 4px rgba(0,0,0,.04)!important}
 .guest-details-form__phone input{text-align:right!important;height:100%!important;padding:0!important;color:#1c1c28!important}
-.guest-details-form__phone>span{direction:ltr!important;unicode-bidi:isolate!important;font-size:16px!important;line-height:1!important;color:#3a3a4a!important}
+.guest-details-form__phone>span,.guest-details-form__phone span{direction:ltr!important;unicode-bidi:isolate!important}
+.guest-details-form__country{display:flex!important;align-items:center!important;gap:8px!important;flex:none!important}
+.guest-details-form__code{font-size:16px!important;line-height:1!important;color:#3a3a4a!important}
 .guest-details-form__phone>span:nth-of-type(2){width:24px!important;height:24px!important;border-radius:4px!important;flex:none!important;display:inline-block!important;background:#8a1538!important}
 .guest-details-form__radios{grid-template-columns:repeat(3,140px)!important;gap:16px!important}
 .guest-details-form__radio{gap:12px!important}
