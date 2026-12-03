@@ -300,12 +300,20 @@ export function settleCapturedImages(scope: HTMLElement): void {
 
 // ---------- controller ----------
 
-let dataPromise: Promise<ResultsData> | null = null;
-function loadData(): Promise<ResultsData> {
-  dataPromise ??= import("./hotels-results-doha.json").then(
-    module => (module.default ?? module) as unknown as ResultsData
-  );
-  return dataPromise;
+const SNAPSHOTS = import.meta.glob("./hotels-results-*.json");
+
+const dataPromises = new Map();
+function loadData(destId = "") {
+  const key = `./hotels-results-${destId}.json`;
+  const loader = SNAPSHOTS[key] ?? SNAPSHOTS["./hotels-results-doha.json"];
+  let promise = dataPromises.get(key);
+  if (!promise) {
+    promise = loader().then(
+      module => ((module as any).default ?? module) as ResultsData
+    );
+    dataPromises.set(key, promise);
+  }
+  return promise;
 }
 
 function replaceUrl(search: string): void {
@@ -367,6 +375,7 @@ export function installHotelsResults(
   const routeQuery = context.route.match(/\?([^#]*)/)?.[1] ?? "";
   const base = new URLSearchParams(routeQuery);
   const destCity = base.get("destination") || "الدوحة";
+  const destId = base.get("destid") || "";
   const destCountry = base.get("country") || "";
   const destInput = scope.querySelector<HTMLInputElement>(
     '[data-test="hotels-search-form-destination-input"]'
@@ -836,7 +845,7 @@ export function installHotelsResults(
   });
 
   const occupancy = occupancyKey(stay);
-  loadData()
+  loadData(destId)
     .then(async value => {
       if (occupancy === BASE_OCCUPANCY) return value;
       const rows = await loadOccupancy(occupancy);
