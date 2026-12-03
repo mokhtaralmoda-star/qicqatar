@@ -1,4 +1,4 @@
-﻿.hotel-checkout{width:100%;box-sizing:border-box;margin-inline:auto;background:var(--colorBgSrfSecondary,#f4f3ff);min-block-size:100vh;padding:var(--spacing-7,28px) 0 0}
+.hotel-checkout{width:100%;box-sizing:border-box;margin-inline:auto;background:var(--colorBgSrfSecondary,#f4f3ff);min-block-size:100vh;padding:var(--spacing-7,28px) 0 0}
 @media (min-width:1024px){.hotel-checkout{padding:var(--spacing-7,28px) var(--spacing-8,32px)}}
 @media (min-width:1440px){.hotel-checkout{max-inline-size:1440px;padding-inline:var(--spacing-11,56px)}}
 .hotel-checkout__content{display:flex;flex-direction:column;gap:var(--spacing-5,20px)}
@@ -84,7 +84,8 @@
 .guest-details-form__phone>span,.guest-details-form__phone span{direction:ltr!important;unicode-bidi:isolate!important}
 .guest-details-form__country{display:flex!important;align-items:center!important;gap:8px!important;flex:none!important}
 .guest-details-form__code{font-size:16px!important;line-height:1!important;color:#3a3a4a!important}
-.guest-details-form__phone>span:nth-of-type(2){width:24px!important;height:24px!important;border-radius:4px!important;flex:none!important;display:inline-block!important;background:#8a1538!important}
+.guest-details-form__flag{inline-size:24px!important;block-size:24px!important;width:24px!important;height:24px!important;min-width:24px!important;flex:0 0 24px!important;border-radius:4px!important;overflow:hidden!important;display:block!important;background:#8a1538!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)!important;margin:0!important;padding:0!important}
+.guest-details-form__flag svg{display:block!important;width:100%!important;height:100%!important}
 .guest-details-form__radios{grid-template-columns:repeat(3,140px)!important;gap:16px!important}
 .guest-details-form__radio{gap:12px!important}
 .guest-details-form__radio input{width:24px!important;height:24px!important;border:1px solid #dedaf1!important;background:#fff!important}
