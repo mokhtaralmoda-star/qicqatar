@@ -225,6 +225,7 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
     return text ? `?${text}` : "";
   };
 
+  // ---------- markup ----------
   function checkoutTotals(roomIndex: number) {
     const room = rooms[roomIndex];
     const state = roomStates[roomIndex];
@@ -327,7 +328,6 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
     window.scrollTo({ top: 0 });
   }
 
-  // ---------- markup ----------
   function breadcrumbs(d: HotelDetails): string {
     const q = stayQuery();
     const crumb = (href: string, label: string) =>
