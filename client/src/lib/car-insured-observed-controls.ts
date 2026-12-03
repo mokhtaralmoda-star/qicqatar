@@ -742,7 +742,17 @@ export function installObservedCarInsuredCompanyControls(
     event.stopImmediatePropagation();
     if (!validateAll(main, context.locale)) return;
     patchCarQuoteState({
-      vin: field(main, "vin")?.value || getCarQuoteState().vin || null,
+      vin:
+        field(main, "vin")?.value ||
+        getCarQuoteState().vin ||
+        (() => {
+          try {
+            return window.sessionStorage.getItem("qic-car-vin");
+          } catch {
+            return null;
+          }
+        })() ||
+        null,
       email: field(main, "email")?.value ?? null,
       fullName:
         (branch === "personal"

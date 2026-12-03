@@ -130,7 +130,16 @@ export function installCarQuoteControls(
   const rows: Record<string, string> = {
     plate: state.plate ?? "",
     "plate-type": "Private Vehicle",
-    chassis: state.vin ?? "",
+    chassis:
+      state.vin ??
+      (() => {
+        try {
+          return window.sessionStorage.getItem("qic-car-vin");
+        } catch {
+          return "";
+        }
+      })() ??
+      "",
     shape: vehicle.shape,
     usage: vehicle.usage,
     seats: String(input.seats ?? selection.seats?.label ?? extras?.seats ?? ""),

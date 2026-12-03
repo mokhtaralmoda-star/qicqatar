@@ -2105,6 +2105,11 @@ export function installCarVehicleControls(
         : null;
     const plate = vin ? null : normalizePlateNumber(raw);
     const shown = plate ?? vin ?? "-";
+    try {
+      if (vin) window.sessionStorage.setItem("qic-car-vin", vin);
+    } catch {
+      /* ignore */
+    }
     const missMessage = () =>
       context.locale === "ar"
         ? `لم نجد سيارة مسجلة برقم ${shown}. صحّح الرقم أو أكمل البيانات يدوياً.`
