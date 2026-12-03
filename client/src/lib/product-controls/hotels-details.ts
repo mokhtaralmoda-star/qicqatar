@@ -246,6 +246,7 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
       (new Date(outRaw).getTime() - new Date(inRaw).getTime()) / 86400000
     );
     const nights = span > 0 ? span : 1;
+    const checkoutNightly = nights ? t.total / nights : t.total;
     const money = (n: number) =>
       `QAR ${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     const day = (v: string) => {
@@ -295,7 +296,7 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
         <div style="background:#fff;border-radius:20px;padding:24px;position:sticky;top:16px;box-shadow:0 1px 2px rgba(20,20,60,.04)">
           <h2 style="margin:0 0 16px;font-size:20px;font-weight:700">تفاصيل السعر</h2>
           <div style="background:#f4f3fb;border-radius:14px;padding:16px;font-size:15px;color:#2b2b3a">
-            ${row(`${nights} ليلة`, `${money(perNight)} لكل ليلة`)}
+            ${row(`${nights} ليلة`, `${money(checkoutNightly)} لكل ليلة`)}
             ${row("المجموع الفرعي", money(t.base))}
             ${row("الضرائب والرسوم", money(t.tax), "color:#8b8ba0")}
             <div style="height:1px;background:#e2e1ee;margin:10px 0"></div>
