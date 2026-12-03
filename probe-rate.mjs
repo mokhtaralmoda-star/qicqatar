@@ -1,0 +1,13 @@
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
+const jar = new Map();
+const keep = r => { const sc = r.headers.getSetCookie ? r.headers.getSetCookie() : []; for (const c of sc) { const q = c.split(';')[0]; const i = q.indexOf('='); if (i > 0) jar.set(q.slice(0, i), q.slice(i + 1)); } };
+await fetch('https://qic.online/ar/travel/hotels/jordan/amman', { headers: { 'user-agent': UA, accept: 'text/html' } }).then(keep);
+const H = { 'user-agent': UA, accept: 'application/json', 'content-type': 'application/json', origin: 'https://qic.online', language: 'ar', 'qic-product-code': 'hotels', 'source-id': '1', cookie: [...jar].map(([k, v]) => k + '=' + v).join('; ') };
+const base = 'https://api-ni.qic.online/travel/api/v1/web/hotels/XNMLWLXkF8fG';
+const S = v => String(JSON.stringify(v)).slice(0, 350);
+const body = JSON.stringify({ checkin_date: '2026-12-10', checkout_date: '2026-12-12', occupancy: [{ adults: 2, childs: 0 }] });
+const rr = await (await fetch(base + '/availableRooms', { method: 'POST', headers: H, body })).json();
+const rate = rr.response.rooms[0].refundable_rates[0];
+console.log('RATE_KEYS', JSON.stringify(Object.keys(rate)));
+for (const k of Object.keys(rate)) { if (k === 'amenities' || k === 'beds') continue; console.log('## ' + k + ' = ' + S(rate[k])); }
+console.log('BED0', S(rate.beds[0]));

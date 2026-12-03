@@ -1,0 +1,18 @@
+const UA = 'Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Edg/158.0.0.0 Mobile Safari/537.36';
+const jar = new Map();
+const keep = r => { const sc = r.headers.getSetCookie ? r.headers.getSetCookie() : []; for (const c of sc) { const p = c.split(';')[0]; const i = p.indexOf('='); if (i > 0) jar.set(p.slice(0, i), p.slice(i + 1)); } };
+const cookie = () => [...jar].map(([k, v]) => k + '=' + v).join('; ');
+await fetch('https://qic.online/ar/travel/hotels/jordan/amman', { headers: { 'user-agent': UA, accept: 'text/html' } }).then(keep);
+const H = { 'user-agent': UA, accept: 'application/json', 'content-type': 'application/json', origin: 'https://qic.online', language: 'ar', 'qic-product-code': 'hotels', 'source-id': '1', cookie: cookie() };
+const body = JSON.stringify({ checkin_date: '2026-12-10', checkout_date: '2026-12-12', lat: 31.945363, long: 35.928379, occupancy: [{ adults: 2, childs: 0 }], radius: 20, sort: [{ key: 'best', order: 'asc' }] });
+const r = await fetch('https://api-ni.qic.online/travel/api/v1/web/hotels/list?page=1&limit=2', { method: 'POST', headers: H, body });
+const j = await r.json();
+console.log('RESP_KEYS', JSON.stringify(Object.keys(j.response || {})));
+console.log('TOTAL', j.response.total, 'PAGES', j.response.total_pages);
+const h = j.response.hotels[0];
+console.log('HOTEL_KEYS', JSON.stringify(Object.keys(h)));
+console.log('AMEN', JSON.stringify(h.amenities).slice(0, 600));
+console.log('BRAND', JSON.stringify(h.brand), 'CHAIN', JSON.stringify(h.chain));
+console.log('ADDR', JSON.stringify(h.address));
+console.log('IMGS', JSON.stringify(h.image).length);
+console.log('PHOTOS', JSON.stringify(h.total_photos ?? h.photos_count ?? h.photo_count));

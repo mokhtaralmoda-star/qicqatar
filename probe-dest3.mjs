@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+const p = 'client/src/lib/product-controls/hotels-destinations.json';
+const d = JSON.parse(fs.readFileSync(p, 'utf8'));
+const all = [...(d.ar.entries || []), ...(d.en.entries || [])];
+const byType = {};
+for (const e of all) byType[e[4]] = (byType[e[4]] || 0) + 1;
+console.log('BY_TYPE', JSON.stringify(byType));
+const idx = new Set();
+for (const loc of ['ar', 'en']) for (const list of Object.values(d[loc].keys || {})) for (const i of list) idx.add(i);
+console.log('KEY_INDICES', idx.size);
+const rows = [...idx].map(i => d.ar.entries[i]).filter(Boolean);
+console.log('ROWS', rows.length);
+console.log('ROWS_WITH_LL', rows.filter(r => r[5] && r[6]).length);
+console.log('ROW_TYPES', JSON.stringify([...new Set(rows.map(r => r[4]))]));
+console.log('SAMPLE', JSON.stringify(rows.slice(0, 5)));

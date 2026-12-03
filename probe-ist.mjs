@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+const p = 'client/src/lib/product-controls/hotels-destinations.json';
+const d = JSON.parse(fs.readFileSync(p, 'utf8'));
+const keys = Object.keys(d.ar.keys);
+const e = d.ar.entries;
+console.log('KEY_COUNT', keys.length);
+console.log('ALL_KEYS', JSON.stringify(keys));
+console.log('IST_KEYS', JSON.stringify(keys.filter(k => k.includes('اسطنبول') || k.includes('سفير'))));
+console.log('E238506', JSON.stringify(e.find(x => x && x[0] === '238506')));
+const hit = e.filter(x => x && (x[1] || '').includes('اسطنبول')).slice(0, 6);
+console.log('IST_ENTRIES', JSON.stringify(hit));
+console.log('KEYS_WITH_238506', JSON.stringify(keys.filter(k => (d.ar.keys[k] || []).some(i => e[i] && e[i][0] === '238506'))));

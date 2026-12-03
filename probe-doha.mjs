@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+const p = 'client/src/lib/product-controls/hotels-results-doha.json';
+const d = JSON.parse(fs.readFileSync(p, 'utf8'));
+console.log('TOP', Object.keys(d));
+console.log('HOTELS', (d.hotels || []).length, 'NIGHTS', d.nights);
+console.log('HOTEL_KEYS', JSON.stringify(Object.keys(d.hotels[0])));
+console.log('AMS0', JSON.stringify(d.hotels[0].ams));
+console.log('AMS1', JSON.stringify(d.hotels[1].ams));
+console.log('IMGS0', JSON.stringify(d.hotels[0].imgs).slice(0, 200));
+console.log('ICON_KEYS', JSON.stringify(Object.keys(d.icons || {})));
+console.log('SVG_KEYS', JSON.stringify(Object.keys(d.svg || {})));
+console.log('CHAINS', JSON.stringify(d.chains).slice(0, 200));
+console.log('H0', JSON.stringify(d.hotels[0]).slice(0, 700));

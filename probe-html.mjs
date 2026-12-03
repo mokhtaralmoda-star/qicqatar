@@ -1,0 +1,9 @@
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36';
+const res = await fetch('https://qic.online/ar/travel/hotels/jordan/amman', { headers: { 'user-agent': UA, accept: 'text/html' } });
+const html = await res.text();
+console.log('LEN =', html.length);
+console.log('RADISSON =', (html.match(/Radisson/gi) || []).length);
+console.log('HOTEL_CARD =', (html.match(/hotel-card/g) || []).length);
+console.log('HEADING =', (html.match(/فندق في/g) || []).length);
+console.log('API_HOTELS =', (html.match(/api\.hotels|web\/hotels/g) || []).length);
+console.log('TRAVELAPI =', (html.match(/travelapi/gi) || []).length);

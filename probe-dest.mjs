@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+const p = 'client/src/lib/product-controls/hotels-destinations.json';
+const d = JSON.parse(fs.readFileSync(p, 'utf8'));
+console.log('TOP', Object.keys(d));
+console.log('ENTRIES', (d.entries || []).length);
+console.log('ENTRY0', JSON.stringify((d.entries || [])[0]));
+console.log('TYPES', JSON.stringify([...new Set((d.entries || []).map(x => x && x.type))]));
+const ll = (d.entries || []).filter(x => x && x.lat && x.long);
+console.log('WITH_LATLONG', ll.length);
+console.log('CITY_LL', ll.filter(x => x.type === 'city').length);
+console.log('AR_KEYS', Object.keys((d.ar || {}).keys || {}).length);
