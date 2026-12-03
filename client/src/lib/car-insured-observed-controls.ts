@@ -471,7 +471,7 @@ function validateAll(
   const nameValid =
     extraShown && fullName ? validateRequired(fullName, locale) : true;
   const emailValid = validateEmail(email, locale);
-  const vinValid = validateVin(vin, locale);
+  const vinValid = !vin.value ? true : validateVin(vin, locale);
   const valid =
     firstValid && genderValid && nameValid && emailValid && vinValid;
   if (valid && personal && !extraShown && gender && fullName) {
@@ -661,6 +661,21 @@ export function installObservedCarInsuredCompanyControls(
   root: HTMLElement,
   context: ObservedInsuredCompanyControlsContext
 ): () => void {
+  if (!document.getElementById("qic-vin-hidden-style")) {
+    const st = document.createElement("style");
+    st.id = "qic-vin-hidden-style";
+    st.textContent = ".qic-vin-hidden{display:none !important}";
+    document.head.appendChild(st);
+  }
+  const hideVinBlock = () => {
+    const root = document.querySelector(
+      '[data-product-id="car-flow-insured-info"] [data-test="vin-input-root"]'
+    );
+    const section = root ? root.closest("section.rythm-wrap") : null;
+    if (section) section.classList.add("qic-vin-hidden");
+  };
+  hideVinBlock();
+
   installedRoots.get(root)?.();
   if (!isObservedRoute(context.route)) return () => {};
   const main = mainFor(root);
