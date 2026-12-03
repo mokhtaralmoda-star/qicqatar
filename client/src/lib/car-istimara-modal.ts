@@ -100,6 +100,8 @@ const CSS: string[] = [
   ".qic-ocr-inputwrap:has(.qic-ocr-prefix) .qic-ocr-input{padding-inline-end:112px}",
   ".qic-ocr-proceed{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:64px;margin-top:32px;border:0;border-radius:16px;background:var(--colorBgSrfAccentBrand);color:#fff;font-family:var(--font-family-main);font-weight:500;font-size:16px;line-height:24px;cursor:pointer}",
   ".qic-ocr-proceed:hover{background:#5b4be0}",
+  ".qic-ocr-proceed:disabled{background:#c5c1db;cursor:not-allowed}",
+  ".qic-ocr-proceed:disabled:hover{background:#c5c1db}",
   "@media(max-width:544px){.upload-istimara{flex-direction:column-reverse;min-height:auto;border-radius:16px}.upload-istimara__action{width:100%}.upload-istimara__img{margin-inline:auto}.car-ocr-popup__scan{margin-block-start:32px}.qic-ocr-modal{padding:24px 16px 28px}}",
   ".qic-ocr-flag{display:none!important}",
   ".qic-ocr-inputwrap{overflow:hidden!important;border-radius:12px!important}",
@@ -197,6 +199,7 @@ export function openCarIstimaraModal(options: Options): void {
   const values: Record<string, string> = {};
   const inputs: Record<string, HTMLInputElement> = {};
   const rows: Record<string, HTMLElement> = {};
+  const done = { front: false, back: false };
 
   const overlay = document.createElement("div");
   overlay.className = "qic-ocr-overlay";
@@ -363,6 +366,8 @@ export function openCarIstimaraModal(options: Options): void {
   const reveal = (side: "front" | "back") => {
     const target = side === "front" ? frontFields : backFields;
     target.hidden = false;
+    done[side] = true;
+    if (done.front && done.back) proceed.disabled = false;
     const row = rows[side];
     if (row) row.hidden = true;
     const stillOpen = Array.from(scan.children).some(
@@ -503,6 +508,7 @@ export function openCarIstimaraModal(options: Options): void {
   proceed.type = "button";
   proceed.className = "qic-ocr-proceed";
   proceed.innerHTML = "<span>" + T.proceed + "</span>" + ICON_ARROW;
+  proceed.disabled = true;
   proceed.addEventListener("click", () => {
     const plate =
       (values.plate || "").replace(/s+/g, "").toLocaleUpperCase() || null;
