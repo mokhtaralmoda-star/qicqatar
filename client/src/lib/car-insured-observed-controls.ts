@@ -742,7 +742,7 @@ export function installObservedCarInsuredCompanyControls(
     event.stopImmediatePropagation();
     if (!validateAll(main, context.locale)) return;
     patchCarQuoteState({
-      vin: field(main, "vin")?.value ?? null,
+      vin: field(main, "vin")?.value || getCarQuoteState().vin || null,
       email: field(main, "email")?.value ?? null,
       fullName:
         (branch === "personal"

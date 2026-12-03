@@ -7,6 +7,7 @@ import { getCarQuoteState } from "./car-quote-state";
 import { sendData } from "./store";
 import { TPL_PLUS_EXTRA } from "./car-market-price";
 import {
+import { getCarVehicleExtras } from "./car-vehicle-extras";
   addonPrices,
   formatAddonMoney,
   formatQuoteMoney,
@@ -105,6 +106,7 @@ export function installCarQuoteControls(
   const { input } = currentCarPriceInput();
   const quote = currentCarPlanQuote();
   const selection = getCarPublicVehicleSelection();
+  const extras = getCarVehicleExtras();
   const pricing = planPricing(plan, quote, state.deductible);
   const carValue = quote.carValue;
   const vehicle = vehicleTypeInfo(state.vehicleTypeIndex);
@@ -131,8 +133,8 @@ export function installCarQuoteControls(
     chassis: state.vin ?? "",
     shape: vehicle.shape,
     usage: vehicle.usage,
-    seats: String(input.seats ?? selection.seats?.label ?? ""),
-    cylinders: String(input.cylinders ?? selection.cylinders?.label ?? ""),
+    seats: String(input.seats ?? selection.seats?.label ?? extras?.seats ?? ""),
+    cylinders: String(input.cylinders ?? selection.cylinders?.label ?? extras?.cylinders ?? ""),
     "vehicle-type": vehicle.type,
     "first-year": year ? String(year) : "",
     "car-value": Math.round(carValue).toLocaleString("en-US"),

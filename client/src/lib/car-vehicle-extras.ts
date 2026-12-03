@@ -29,6 +29,10 @@ export function takeCarVehicleExtras(): CarVehicleExtras | null {
   return value;
 }
 
+export function getCarVehicleExtras(): CarVehicleExtras | null {
+  return pending;
+}
+
 let pendingNotice: string | null = null;
 
 const noticeListeners = new Set<(value: string) => void>();
