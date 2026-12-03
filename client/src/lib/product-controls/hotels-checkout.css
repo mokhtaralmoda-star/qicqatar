@@ -126,23 +126,10 @@
 /* PHONEDROP-END */
 
 /* GUESTCSS-START */
-.guest-details-form{gap:var(--spacing-5);flex-direction:column;display:flex}
-.guest-details-form__head{gap:var(--spacing-3);flex-direction:column;margin-block-end:var(--spacing-2);display:flex}
-.guest-details-form__title{color:var(--colorTxtSrfPrimary);font-family:var(--font-family-main);margin:0;font-size:18px;font-weight:600;line-height:22px}
-.guest-details-form__subtitle{color:var(--colorTxtSrfSecondary);font-family:var(--font-family-main);margin:0;font-size:14px;font-weight:400;line-height:20px}
-.guest-details-form__title-error{margin-block-start:calc(-1 * var(--spacing-5))}
-.guest-details-form__radios{gap:var(--spacing-5);padding-block:var(--spacing-3);grid-template-columns:repeat(3,minmax(0,1fr));display:grid}
-@media screen and (width >= 1024px){
-  .guest-details-form__subtitle{color:var(--colorTxtSrfPrimary);font-family:var(--font-family-main);font-size:16px;font-weight:400;line-height:24px}
-  .guest-details-form__radios{grid-template-columns:repeat(3,140px)}
-  .guest-details-form__phone{padding-block-end:var(--spacing-6)}
-}
-.guest-details-form__phone{position:relative}
-.guest-details-form__flag,.guest-details-form__flag img,.guest-details-form__flag svg{inline-size:20px;block-size:24px;flex-shrink:0;object-fit:fill}
+[data-qp="1"]{position:relative}
 .guest-details-form__dropdown{z-index:40;position:absolute;inset-block-start:calc(100% + var(--spacing-2));inset-inline-start:0;inline-size:280px;max-block-size:280px;overflow:auto;padding:var(--spacing-2);border:1px solid var(--colorBrdrSrfSecondary);border-radius:var(--radius-4);background:var(--colorBgSrfPrimary);box-shadow:var(--shadowXl);display:none}
 .guest-details-form__dropdown[data-open="1"]{display:block}
 .guest-details-form__country-item{align-items:center;gap:var(--spacing-3);inline-size:100%;min-block-size:40px;padding:var(--spacing-2) var(--spacing-3);border:0;border-radius:var(--radius-3);background:0 0;font-family:var(--font-family-main);font-size:14px;font-weight:500;line-height:20px;color:var(--colorTxtSrfPrimary);cursor:pointer;display:flex;text-align:start}
 .guest-details-form__country-item:hover{background:var(--colorBgSrfSecondary)}
 .guest-details-form__country-item img{inline-size:20px;block-size:24px;object-fit:fill;flex-shrink:0}
-.guest-details-form__country-item[aria-selected="true"]{background:var(--colorBgSrfSecondary)}
 /* GUESTCSS-END */
