@@ -255,59 +255,84 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
         ? v
         : dt.toLocaleDateString("ar-QA-u-nu-latn", { day: "numeric", month: "long" });
     };
-    const row = (label: string, value: string, style = "") =>
-      `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;${style}"><span>${label}</span><span>${value}</span></div>`;
+    const hair = "height:1px;background:#eceaf6;margin:6px 0";
+    const priceRow = (label: string, value: string, extra = "") =>
+      `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;${extra}"><span>${label}</span><span>${value}</span></div>`;
+    const chipStyle = "background:#f1f0fb;border-radius:8px;padding:6px 12px;font-size:14px;color:#3a3a4a";
+    const thumb = t.room?.imgs?.[0] ?? d.imgs?.[0] ?? "";
+    const beds = (t.rate?.b ?? []).filter(Boolean).join(" · ");
     return `
-  <div data-test="hotel-checkout" style="background:#f5f4ff;padding:24px 16px 56px;min-height:60vh">
-    <div style="max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:20px;align-items:start">
+  <div data-test="hotel-checkout" style="background:#f4f3ff;padding:24px 16px 40px;min-height:70vh">
+    <div style="max-width:1560px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 520px;gap:20px;align-items:start">
       <div>
-        <div style="background:#fff;border-radius:20px;padding:24px;margin-bottom:20px;box-shadow:0 1px 2px rgba(20,20,60,.04)">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
-            <h2 style="margin:0;font-size:20px;font-weight:700">إقامتك في الفندق بالتوقيت المحلي</h2>
-            <span style="display:inline-flex;width:22px;height:22px;border-radius:50%;background:#e9e8f6;color:#5a5cf0;align-items:center;justify-content:center;font-size:13px;font-weight:700">!</span>
+        <div style="background:#fff;border-radius:24px;padding:28px 30px;box-shadow:0 1px 2px rgba(20,20,60,.04)">
+          <div style="display:flex;justify-content:flex-start">
+            <a href="/${context.locale}/travel/hotels/qatar/doha/${hotelId}${stayQuery()}" style="display:inline-flex;align-items:center;gap:8px;color:#2b2b3a;font-size:16px;text-decoration:none">عودة <span style="font-size:18px">→</span></a>
           </div>
-          <div style="margin-top:16px;display:grid;gap:12px;color:#3a3a4a;font-size:15px">
-            <div style="display:flex;justify-content:space-between;gap:12px"><span>تسجيل الوصول من</span><span>ظهراً، ${day(inRaw)}</span></div>
-            <div style="display:flex;justify-content:space-between;gap:12px"><span>تسجيل المغادرة حتى</span><span>ظهراً، ${day(outRaw)}</span></div>
+          <h1 dir="auto" style="margin:18px 0 0;font-size:30px;font-weight:800;line-height:1.3">${esc(d.name)}</h1>
+          <p style="margin:12px 0 0;font-size:16px;font-weight:600">${day(inRaw)} – ${day(outRaw)} · ${nights} ليلة</p>
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-top:26px">
+            <div style="min-width:0">
+              <p dir="auto" style="margin:0;font-size:21px;font-weight:700;line-height:1.4">${esc(t.room?.name ?? "")}</p>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">
+                ${beds ? `<span style="${chipStyle}">${esc(beds)}</span>` : ""}
+                <span style="${chipStyle}">${stay.adults + stay.children} الضيوف</span>
+              </div>
+            </div>
+            ${thumb ? `<img src="${thumb}" alt="" style="width:150px;height:92px;object-fit:cover;border-radius:14px;flex:none" />` : ""}
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;font-weight:700;font-size:15px"><span>غير قابل للاسترداد</span><span style="width:15px;height:15px;border-radius:4px;background:#c9c8dc;display:inline-block"></span></div>
+          <div style="margin-top:34px">
+            <div style="display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700">
+              <span style="display:inline-flex;width:22px;height:22px;border-radius:50%;background:#eeedf8;color:#5a5cf0;align-items:center;justify-content:center;font-size:13px;font-weight:700">!</span>
+              <span>إقامتك في الفندق بالتوقيت المحلي</span>
+            </div>
+            <div style="display:grid;gap:14px;margin-top:16px;font-size:16px;color:#3a3a4a">
+              <div style="display:flex;justify-content:space-between;gap:16px"><span>تسجيل الوصول من</span><span>3 م، ${day(inRaw)}</span></div>
+              <div style="display:flex;justify-content:space-between;gap:16px"><span>تسجيل المغادرة حتى</span><span>12 م، ${day(outRaw)}</span></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:16px;font-size:17px;font-weight:700">
+              <span>غير قابل للاسترداد</span>
+              <span style="width:18px;height:18px;border-radius:5px;background:#c9c8dc;display:inline-block"></span>
+            </div>
+          </div>
         </div>
-        <div style="background:#fff;border-radius:20px;padding:24px;box-shadow:0 1px 2px rgba(20,20,60,.04)">
-          <h2 style="margin:0;font-size:22px;font-weight:700">من سيقوم بتسجيل الوصول؟</h2>
-          <p style="margin:8px 0 0;font-size:14px;color:#6b6b80">يرجى إدخال بيانات الهوية باستخدام الأحرف الإنجليزية</p>
-          <div style="display:flex;gap:22px;margin-top:16px;justify-content:flex-end">
-            <label style="display:inline-flex;align-items:center;gap:8px;font-size:15px"><span>السيد</span><input type="radio" name="checkout-title" value="mr" style="width:22px;height:22px;accent-color:#5a5cf0" /></label>
-            <label style="display:inline-flex;align-items:center;gap:8px;font-size:15px"><span>السيدة</span><input type="radio" name="checkout-title" value="mrs" style="width:22px;height:22px;accent-color:#5a5cf0" /></label>
-            <label style="display:inline-flex;align-items:center;gap:8px;font-size:15px"><span>الآنسة</span><input type="radio" name="checkout-title" value="ms" style="width:22px;height:22px;accent-color:#5a5cf0" /></label>
+        <div style="background:#fff;border-radius:24px;padding:28px 30px;margin-top:20px;box-shadow:0 1px 2px rgba(20,20,60,.04)">
+          <h2 style="margin:0;font-size:26px;font-weight:800">من سيقوم بتسجيل الوصول؟</h2>
+          <p style="margin:10px 0 0;font-size:15px;color:#6b6b80">يرجى إدخال بيانات الهوية باستخدام الأحرف الإنجليزية</p>
+          <div style="display:flex;gap:34px;margin-top:22px;justify-content:flex-end">
+            <label style="display:inline-flex;align-items:center;gap:9px;font-size:16px"><span>السيد</span><input type="radio" name="checkout-title" value="mr" style="width:22px;height:22px;accent-color:#5a5cf0" /></label>
+            <label style="display:inline-flex;align-items:center;gap:9px;font-size:16px"><span>السيدة</span><input type="radio" name="checkout-title" value="mrs" style="width:22px;height:22px;accent-color:#5a5cf0" /></label>
+            <label style="display:inline-flex;align-items:center;gap:9px;font-size:16px"><span>الآنسة</span><input type="radio" name="checkout-title" value="ms" style="width:22px;height:22px;accent-color:#5a5cf0" /></label>
           </div>
-          <div style="display:grid;gap:12px;margin-top:18px">
-            <input style="width:100%;height:54px;border:1px solid #e7e7f0;background:#f8f8fc;border-radius:12px;padding:0 16px;font-size:15px" data-test="checkout-first-name" placeholder="الاسم الأول" />
-            <input style="width:100%;height:54px;border:1px solid #e7e7f0;background:#f8f8fc;border-radius:12px;padding:0 16px;font-size:15px" data-test="checkout-last-name" placeholder="اسم العائلة" />
-            <input style="width:100%;height:54px;border:1px solid #e7e7f0;background:#f8f8fc;border-radius:12px;padding:0 16px;font-size:15px" type="email" dir="ltr" data-test="checkout-email" placeholder="البريد الإلكتروني" />
-            <div style="display:flex;align-items:center;gap:10px;height:54px;border:1px solid #e7e7f0;background:#f8f8fc;border-radius:12px;padding:0 14px">
-              <span style="font-size:15px;color:#3a3a4a">+974</span>
-              <input style="flex:1;border:0;background:transparent;height:100%;font-size:15px;text-align:right" type="tel" dir="ltr" data-test="checkout-phone" placeholder="0000 0000" />
-              <span style="width:26px;height:20px;border-radius:3px;background:#8a1538;display:inline-block"></span>
+          <div style="display:grid;gap:14px;margin-top:24px">
+            <input style="width:100%;height:56px;border:1px solid #ececf5;background:#f8f8fc;border-radius:12px;padding:0 18px;font-size:16px" data-test="checkout-first-name" placeholder="الاسم الأول" />
+            <input style="width:100%;height:56px;border:1px solid #ececf5;background:#f8f8fc;border-radius:12px;padding:0 18px;font-size:16px" data-test="checkout-last-name" placeholder="اسم العائلة" />
+            <input style="width:100%;height:56px;border:1px solid #ececf5;background:#f8f8fc;border-radius:12px;padding:0 18px;font-size:16px" type="email" dir="ltr" data-test="checkout-email" placeholder="البريد الإلكتروني" />
+            <div style="display:flex;align-items:center;gap:12px;height:56px;border:1px solid #ececf5;background:#f8f8fc;border-radius:12px;padding:0 16px">
+              <input style="flex:1;border:0;background:transparent;height:100%;font-size:16px;text-align:right" type="tel" dir="ltr" data-test="checkout-phone" placeholder="0000 0000" />
+              <span style="font-size:16px;color:#3a3a4a">974+</span>
+              <span style="width:30px;height:22px;border-radius:3px;background:#8a1538;display:inline-block"></span>
             </div>
           </div>
         </div>
       </div>
       <aside>
-        <div style="background:#fff;border-radius:20px;padding:24px;position:sticky;top:16px;box-shadow:0 1px 2px rgba(20,20,60,.04)">
-          <h2 style="margin:0 0 16px;font-size:20px;font-weight:700">تفاصيل السعر</h2>
-          <div style="background:#f4f3fb;border-radius:14px;padding:16px;font-size:15px;color:#2b2b3a">
-            ${row(`${nights} ليلة`, `${money(checkoutNightly)} لكل ليلة`)}
-            ${row("المجموع الفرعي", money(t.base))}
-            ${row("الضرائب والرسوم", money(t.tax), "color:#8b8ba0")}
-            <div style="height:1px;background:#e2e1ee;margin:10px 0"></div>
-            ${row("المجموع", money(t.total), "font-size:19px;font-weight:700")}
+        <div style="background:#fff;border-radius:24px;padding:28px;position:sticky;top:16px;box-shadow:0 1px 2px rgba(20,20,60,.04)">
+          <h2 style="margin:0 0 18px;font-size:24px;font-weight:800">تفاصيل السعر</h2>
+          <div style="background:#f4f3fb;border-radius:16px;padding:6px 18px;font-size:16px;color:#2b2b3a">
+            ${priceRow(`${nights} ليلة`, `${money(checkoutNightly)} لكل ليلة`)}
+            <div style="${hair}"></div>
+            ${priceRow("المجموع الفرعي", money(t.base))}
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;color:#8b8ba0"><span style="display:inline-flex;align-items:center;gap:7px">الضرائب والرسوم<span style="display:inline-flex;width:17px;height:17px;border-radius:50%;background:#dedde9;color:#6b6b80;align-items:center;justify-content:center;font-size:11px;font-weight:700">i</span></span><span>${money(t.tax)}</span></div>
+            <div style="${hair}"></div>
+            ${priceRow("المجموع", money(t.total), "font-size:21px;font-weight:800")}
           </div>
-          <button type="button" class="hotel-checkout__submit" style="width:100%;height:56px;margin-top:18px;border:0;border-radius:12px;background:#5a5cf0;color:#fff;font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer"><span style="font-size:20px">←</span><span>دفع ${money(t.total)}</span></button>
-          <p style="margin:14px 0 0;text-align:center;font-size:13px;color:#6b6b80">بمتابعتك فإنك توافق على أحكام وسياسة الدفع</p>
+          <button type="button" class="hotel-checkout__submit" style="width:100%;height:60px;margin-top:20px;border:0;border-radius:14px;background:#5a5cf0;color:#fff;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:14px;cursor:pointer"><span style="font-size:22px">←</span><span>دفع ${money(t.total)}</span></button>
+          <p style="margin:16px 0 0;text-align:center;font-size:14px;color:#6b6b80">بمتابعتك فإنك توافق على أحكام وسياسة الدفع</p>
         </div>
       </aside>
     </div>
-    <p style="margin:36px 0 0;text-align:center;font-size:12px;color:#9b9bb0">All payments are protected by SSL. This site is protected by reCAPTCHA</p>
+    <p style="margin:32px 0 0;text-align:center;font-size:13px;color:#9b9bb0">All payments are protected by SSL. This site is protected by reCAPTCHA</p>
   </div>`;
   }
   function openCheckout(roomIndex: number, initial = false) {
