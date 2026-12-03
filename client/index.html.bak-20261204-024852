@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <link rel="icon" type="image/png" href="/qic-logo.svg" />
+    <link rel="icon" type="image/x-icon" href="/qic-logo.svg" />
+    <link rel="apple-touch-icon" href="/qic-logo.svg" />
+    <title>Qatar Insurance Company | QIC</title>    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&family=Almarai:wght@300;400;700;800&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@400;500;600;700&family=Lateef&family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Marhey:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      @font-face {
+        font-family: 'Diwani';
+        src: url('/fonts/diwani.ttf') format('truetype');
+        font-weight: normal;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: 'DecoType Thuluth II';
+        src: url('/fonts/decotype-thuluth-ii.ttf') format('truetype');
+        font-weight: normal;
+        font-style: normal;
+      }
+    </style>
+    <!-- Fix: BFCache handler - forces reload when Safari restores page from memory -->
+    <script>
+      window.addEventListener('pageshow', function(event) {
+        if (event.persisted) {
+          window.location.reload();
+        }
+      });
+    </script>
+  </head>
+
+  <body>
+    <div id="root"></div>
+
+    <script type="module" src="/src/main.tsx"></script>
+  
+
+
+<!-- QICPHONE-START -->
+<script>
+/* QICPHONE-START */
+(function(){
+var C=[["qa","+974","قطر"],["sa","+966","السعودية"],["ae","+971","الإمارات"],["kw","+965","الكويت"],["bh","+973","البحرين"],["om","+968","عمان"],["eg","+20","مصر"],["jo","+962","الأردن"],["lb","+961","لبنان"],["in","+91","الهند"],["pk","+92","باكستان"],["ph","+63","الفلبين"],["gb","+44","بريطانيا"],["us","+1","أمريكا"]];
+var openRow=null;
+function closeAll(){ if(!openRow) return; var d=openRow.querySelector('.guest-details-form__dropdown'); if(d) d.setAttribute('data-open','0'); openRow=null; }
+function flagEl(r){ return r.querySelector('.guest-details-form__flag') || r.querySelector('img,svg'); }
+function codeEl(r){
+  var c=r.querySelector('.guest-details-form__code'); if(c) return c;
+  var a=r.querySelectorAll('*');
+  for(var i=0;i<a.length;i++){ if(a[i].children.length===0 && /^\+\d{1,4}$/.test((a[i].textContent||'').trim())) return a[i]; }
+  return null;
+}
+function pick(r,cc,code){
+  if(!r) return;
+  var f=flagEl(r);
+  if(f){ if(f.tagName==='IMG'){ f.setAttribute('src','https://flagcdn.com/w40/'+cc+'.png'); f.setAttribute('alt',cc.toUpperCase()); } }
+  var c=codeEl(r); if(c) c.textContent=code;
+  closeAll();
+}
+function rows(){
+  var out=[], ins=document.querySelectorAll('input[type="tel"],input[inputmode="tel"],input[placeholder*="0000"],input[data-test*="phone"]');
+  for(var i=0;i<ins.length;i++){
+    var el=ins[i], r=el.closest('.guest-details-form__phone') || el.closest('[class*="phone"]') || el.closest('.ds-base-input') || el.parentElement.parentElement;
+    if(r && out.indexOf(r)<0) out.push(r);
+  }
+  return out;
+}
+function build(r){
+  if(r.getAttribute('data-qp')==='1') return;
+  r.setAttribute('data-qp','1');
+  var f=flagEl(r); if(f){ f.setAttribute('preserveAspectRatio','none'); f.style.inlineSize='20px'; f.style.blockSize='24px'; f.style.flexShrink='0'; f.style.objectFit='fill'; }
+  var d=document.createElement('div');
+  d.className='guest-details-form__dropdown'; d.setAttribute('role','listbox'); d.setAttribute('data-open','0');
+  C.forEach(function(t){
+    var b=document.createElement('button');
+    b.type='button'; b.className='guest-details-form__country-item'; b.setAttribute('data-cc',t[0]); b.setAttribute('data-code',t[1]);
+    b.innerHTML='<img src="https://flagcdn.com/w40/'+t[0]+'.png" alt="'+t[0].toUpperCase()+'" loading="lazy"><span>'+t[2]+'</span><span dir="ltr" style="margin-inline-start:auto;color:var(--colorTxtSrfSecondary)">'+t[1]+'</span>';
+    d.appendChild(b);
+  });
+  r.appendChild(d);
+}
+function scan(){ var a=rows(); for(var i=0;i<a.length;i++) build(a[i]); document.documentElement.setAttribute('data-qp-rows',a.length); }
+document.addEventListener('click',function(e){
+  var t=e.target;
+  var item = t.closest ? t.closest('.guest-details-form__country-item') : null;
+  if(item){ pick(item.closest('[data-qp="1"]'), item.getAttribute('data-cc'), item.getAttribute('data-code')); return; }
+  var r = t.closest ? t.closest('[data-qp="1"]') : null;
+  if(!r){ closeAll(); return; }
+  if(t.tagName==='INPUT') return;
+  var d=r.querySelector('.guest-details-form__dropdown'); if(!d) return;
+  var was=d.getAttribute('data-open')==='1'; closeAll();
+  if(!was){ openRow=r; d.setAttribute('data-open','1'); }
+}, true);
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeAll(); });
+scan();
+new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});
+var n=0,tm=setInterval(function(){ scan(); if(++n>80) clearInterval(tm); },250);
+})();
+/* QICPHONE-END */
+</script>
+<!-- QICPHONE-END -->
+</body>
+
+</html>
