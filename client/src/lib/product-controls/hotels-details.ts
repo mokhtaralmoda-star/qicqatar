@@ -314,8 +314,8 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
             <input class="guest-details-form__field" type="email" dir="ltr" data-test="checkout-email" placeholder="البريد الإلكتروني" />
             <div class="guest-details-form__phone">
               <input type="tel" dir="ltr" data-test="checkout-phone" placeholder="0000 0000" />
-              <span style="font-size:16px;color:#3a3a4a">974+</span>
-              <span style="width:30px;height:22px;border-radius:3px;background:#8a1538;display:inline-block"></span>
+              <span style="font-size:16px;color:#3a3a4a">+974</span>
+              <span style="width:26px;height:26px;border-radius:6px;background:#8a1538;display:inline-block;flex:none"></span>
             </div>
           </div>
         </div>
