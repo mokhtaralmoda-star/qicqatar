@@ -312,10 +312,14 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
             <input class="guest-details-form__field" data-test="checkout-first-name" placeholder="الاسم الأول" />
             <input class="guest-details-form__field" data-test="checkout-last-name" placeholder="اسم العائلة" />
             <input class="guest-details-form__field" type="email" dir="ltr" data-test="checkout-email" placeholder="البريد الإلكتروني" />
-            <div class="guest-details-form__phone">
+                        <div class="guest-details-form__phone">
+              <span class="guest-details-form__country">
+                <svg class="guest-details-form__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#2E2C3A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="guest-details-form__flag" aria-hidden="true"><svg viewBox="0 0 24 24" preserveAspectRatio="none"><rect width="24" height="24" fill="#8a1538"/><path d="M0 0h12v24H0z" fill="#fff"/><path d="M12 0l4 1.33-4 1.34 4 1.33-4 1.34 4 1.33-4 1.33 4 1.34-4 1.33 4 1.33-4 1.34 4 1.33-4 1.34 4 1.33-4 1.33 4 1.33-4 1.33z" fill="#fff"/></svg></span>
+              </span>
+              <span class="guest-details-form__divider" aria-hidden="true"></span>
+              <span class="guest-details-form__code" dir="ltr">+974</span>
               <input type="tel" dir="ltr" data-test="checkout-phone" placeholder="0000 0000" />
-              <span class="guest-details-form__country"><span class="guest-details-form__flag" aria-hidden="true"><svg viewBox="0 0 24 24" preserveAspectRatio="none"><rect width="24" height="24" fill="#8a1538"/><path d="M0 0h12v24H0z" fill="#fff"/><path d="M12 0l4 1.33-4 1.34 4 1.33-4 1.34 4 1.33-4 1.33 4 1.34-4 1.33 4 1.33-4 1.34 4 1.33-4 1.34 4 1.33-4 1.33 4 1.33-4 1.33z" fill="#fff"/></svg></span>
-              <span class="guest-details-form__code" dir="ltr">+974</span></span>
             </div>
           </div>
         </div>
