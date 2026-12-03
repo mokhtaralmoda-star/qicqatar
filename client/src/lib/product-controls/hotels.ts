@@ -348,7 +348,8 @@ export function installHotelsControls(
   }
   if (
     context.locale === "ar" &&
-    dohaHotelIdFromRoute(hotelRouteFromContext(context.route))
+    (dohaHotelIdFromRoute(hotelRouteFromContext(context.route)) ||
+      hotelRouteFromContext(context.route) === "travel/hotels/checkout")
   )
     restores.push(installHotelsDetails(scope, context));
   const boundary = eventBoundary(root);

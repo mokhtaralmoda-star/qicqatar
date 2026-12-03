@@ -175,7 +175,9 @@ function chip(text: string, kind: string, dataTest: string): string {
 
 export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsContext): Cleanup {
   const routePath = context.route.split(/[?#]/, 1)[0].replace(/^\/+|\/+$/g, "").replace(/^(?:ar|en)\//, "");
-  const id = dohaHotelIdFromRoute(routePath);
+  const qs = new URLSearchParams(context.route.match(/\?([^#]*)/)?.[1] ?? "");
+  const isCheckout = /travel\/hotels\/checkout$/.test(routePath);
+  const id = isCheckout ? qs.get("property_id") : dohaHotelIdFromRoute(routePath);
   const page = scope.querySelector<HTMLElement>(".hotel-page");
   if (!id || !page || context.locale !== "ar") return () => {};
   const hotelId = id;
@@ -206,6 +208,9 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
     listeners.push(() => target.removeEventListener(type, handler, capture));
   };
   const section = () => pageEl.querySelector<HTMLElement>("section.hotel-overview");
+  on(pageEl, "click", event => {
+    if ((event.target as Element).closest(".hotel-checkout__submit")) context.onNotice(BOUNDARY);
+  });
   const ico = (key: string) => svg[key] ?? "";
   const amenityIcon = (type: string | null) => ico(AMENITY_ICONS[type ?? ""] ?? "am_check");
   const stayQuery = (params?: URLSearchParams) => {
@@ -219,6 +224,62 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
     const text = q.toString();
     return text ? `?${text}` : "";
   };
+
+  function checkoutTotals(roomIndex: number) {
+    const room = rooms[roomIndex];
+    const state = roomStates[roomIndex];
+    const rate = room && state ? ratesFor(room, state.refundable)[state.rate] : undefined;
+    return { room, rate, base: rate ? (rate.base ?? rate.tot - rate.tax) : 0, tax: rate ? rate.tax : 0, total: rate ? rate.tot : 0 };
+  }
+
+  function checkoutView(roomIndex: number): string {
+    const d = data;
+    if (!d) return "";
+    const t = checkoutTotals(roomIndex);
+    const line = (label: string, value: string, style = "") => `<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;${style}"><span class="text-small-regular">${label}</span><span class="text-medium">${value}</span></div>`;
+    return `
+  <div class="hotel-page__container">
+    <nav class="breadcrumb-nav"><a class="breadcrumb-nav__link" href="/${context.locale}/travel/hotels/qatar/doha/${hotelId}${stayQuery()}">العودة إلى الفندق</a></nav>
+    <section class="hotel-overview" data-test="hotel-checkout">
+      <h1 class="heading-3" style="margin:8px 0 16px">إتمام الحجز</h1>
+      <div style="display:grid;gap:16px;grid-template-columns:minmax(0,1fr) 320px;align-items:start">
+        <div class="hotel-overview__card" style="padding:16px">
+          <h2 class="heading-5" dir="auto">${esc(d.name)}</h2>
+          <p class="text-small-regular">${esc(d.address)}</p>
+          <p class="text-medium" style="margin:10px 0 2px" dir="auto">${esc(t.room?.name ?? "")}</p>
+          <p class="text-small-regular">${dateRange(stay.checkin, stay.checkout)} · ${guestsLabel("ar", stay.adults + stay.children)}</p>
+          <div style="display:grid;gap:10px;margin-top:14px">
+            <label class="ds-base-input"><span class="ds-base-input__label text-small-medium">الاسم الأول</span><input class="ds-base-input__field" data-test="checkout-first-name" /></label>
+            <label class="ds-base-input"><span class="ds-base-input__label text-small-medium">الكنية</span><input class="ds-base-input__field" data-test="checkout-last-name" /></label>
+            <label class="ds-base-input"><span class="ds-base-input__label text-small-medium">البريد الإلكتروني</span><input class="ds-base-input__field" type="email" dir="ltr" data-test="checkout-email" /></label>
+            <label class="ds-base-input"><span class="ds-base-input__label text-small-medium">رقم الهاتف</span><input class="ds-base-input__field" type="tel" dir="ltr" data-test="checkout-phone" /></label>
+          </div>
+        </div>
+        <aside class="hotel-overview__card" style="padding:16px;position:sticky;top:16px">
+          <h2 class="heading-6" style="margin-bottom:8px">ملخص السعر</h2>
+          ${line("سعر الغرفة", currency(Math.round(t.base)))}
+          ${line("الضرائب والرسوم", currency(Math.round(t.tax)))}
+          ${line("الإجمالي", currency(Math.round(t.total)), "border-top:1px solid #e5e7eb;margin-top:6px;padding-top:8px;font-weight:600")}
+          <button type="button" class="ds-base-button ds-base-button--primary hotel-checkout__submit" style="width:100%;margin-top:12px"><div class="ds-base-button__content"><span class="ds-base-button__content-inner">تأكيد الحجز</span></div></button>
+        </aside>
+      </div>
+    </section>
+  </div>`;
+  }
+
+  function openCheckout(roomIndex: number, initial = false) {
+    if (!rooms[roomIndex]) return;
+    if (!initial) {
+      const q = new URLSearchParams(query);
+      q.set("property_id", hotelId);
+      q.set("room_index", String(roomIndex));
+      try {
+        History.prototype.pushState.call(window.history, window.history.state, "", `/${context.locale}/travel/hotels/checkout?${q.toString()}`);
+      } catch { /* ignore */ }
+    }
+    pageEl.innerHTML = checkoutView(roomIndex);
+    window.scrollTo({ top: 0 });
+  }
 
   // ---------- markup ----------
   function breadcrumbs(d: HotelDetails): string {
@@ -811,7 +872,9 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
     }
     if (target.closest("[data-local-room-select]")) {
       stop();
-      context.onNotice(BOUNDARY);
+      const selBtn = target.closest("[data-local-room-select]") as HTMLElement;
+      const cardEl = selBtn.closest("[data-local-room]") as HTMLElement | null;
+      openCheckout(Number(cardEl?.dataset.localRoom ?? 0));
       return;
     }
     const dot = target.closest<HTMLElement>("[data-local-room-dot]");
@@ -942,6 +1005,7 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
       rooms = expired ? [] : adaptRooms(source, details.nights, details.checkin, stay);
       roomStates = rooms.map(room => ({ refundable: refundableDefault(room), rate: 0, bed: 0 }));
       render();
+      if (isCheckout) openCheckout(Number(query.get("room_index") ?? 0), true);
       if (scrollToRoomsAfterLoad) {
         scrollToRoomsAfterLoad = false;
         requestAnimationFrame(() => scrollToId(rooms.length ? "hotel-rooms" : "hotel-overview", false));

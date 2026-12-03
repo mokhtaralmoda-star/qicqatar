@@ -86,6 +86,24 @@ export function captureForPath(path: string): OriginalFlowCapture | null {
           (capture.entry && capture.entryRoute === route))
     ) ?? null;
   if (exact || (locale && locale !== "ar")) return exact;
+  if (route === "travel/hotels/checkout") {
+    const cachedCheckout = fallbackCaptures.get(route);
+    if (cachedCheckout) return cachedCheckout;
+    const checkoutTemplate = captures.find(
+      capture =>
+        capture.locale === "ar" &&
+        capture.htmlKey === "hotels/ar-saraya-details.html"
+    );
+    if (!checkoutTemplate) return null;
+    const checkoutCapture: OriginalFlowCapture = {
+      ...checkoutTemplate,
+      route,
+      previousRoute: "",
+      title: "إتمام الحجز | قطر للتأمين",
+    };
+    fallbackCaptures.set(route, checkoutCapture);
+    return checkoutCapture;
+  }
   const id = dohaHotelIdFromRoute(route);
   if (!id) return null;
   const cached = fallbackCaptures.get(route);
