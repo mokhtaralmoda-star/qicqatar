@@ -315,7 +315,7 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
                         <div class="guest-details-form__phone">
               <span class="guest-details-form__country">
                 <svg class="guest-details-form__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="#2E2C3A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span class="guest-details-form__flag" aria-hidden="true"><svg viewBox="0 0 24 24" preserveAspectRatio="none"><rect width="24" height="24" fill="#8a1538"/><path d="M0 0h12v24H0z" fill="#fff"/><path d="M12 0l4 1.33-4 1.34 4 1.33-4 1.34 4 1.33-4 1.33 4 1.34-4 1.33 4 1.33-4 1.34 4 1.33-4 1.34 4 1.33-4 1.33 4 1.33-4 1.33z" fill="#fff"/></svg></span>
+                <span class="guest-details-form__flag" aria-hidden="true"><svg viewBox="0 0 33 11" preserveAspectRatio="none"><rect width="33" height="11" fill="#8a1538"/><path d="M0 0h11v11H0z" fill="#fff"/><path d="M11 0l3 .611-3 .611l3 .611-3 .611l3 .611-3 .611l3 .611-3 .611l3 .611-3 .611l3 .611-3 .611l3 .611-3 .611l3 .611-3 .611z" fill="#fff"/></svg></span>
               </span>
               <span class="guest-details-form__divider" aria-hidden="true"></span>
               <span class="guest-details-form__code" dir="ltr">+974</span>
