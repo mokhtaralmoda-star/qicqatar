@@ -839,12 +839,8 @@ export function installHotelsSearch(
       qty_adults: String(adults),
       qty_children: String(children),
     });
-    const isDoha =
-      ["QA", "Qatar", "قطر"].includes(destination.country) &&
-      /^(الدوحة|Doha)/.test(destination.name) &&
-      destination.type !== "property";
     const path = `/${locale}/travel/hotels/qatar/doha?${params.toString()}`;
-    if (isDoha && captureForPath(path)?.productId === "hotels") context.navigate(path);
+    if (captureForPath(path)?.productId === "hotels") context.navigate(path);
     else context.onNotice(t.unavailable);
   };
   if (!stayForm) on(form, "submit", submit, true);
