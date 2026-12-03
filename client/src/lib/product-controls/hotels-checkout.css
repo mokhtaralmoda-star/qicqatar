@@ -91,4 +91,9 @@
 .checkout-booking__cell+.checkout-booking__cell{border-block-start:1px solid var(--colorBrdrSrfPrimary,#e4e3ef)!important}
 .checkout-booking__cell-value{color:var(--colorTxtSrfTertiary,#8b8ba0)!important;white-space:nowrap!important;flex-shrink:0!important}
 .checkout-booking__block-title{padding-block:var(--spacing-2-5,10px)!important;display:flex!important;align-items:center!important;gap:var(--spacing-3,12px)!important}
+/* --- focus / hover states (copy of the original input component) --- */
+.guest-details-form__field:hover:not(:focus),.guest-details-form__phone:hover:not(:focus-within){background:#f1effa!important;border-color:#d5ddff!important}
+.guest-details-form__field:focus,.guest-details-form__field:focus-visible{background:#fff!important;border-color:#6568f4!important;box-shadow:0 1px 4px rgba(0,0,0,.05),0 0 0 2px rgba(101,104,244,.10)!important;outline:none!important}
+.guest-details-form__phone:focus-within{background:#fff!important;border-color:#6568f4!important;box-shadow:0 1px 4px rgba(0,0,0,.05),0 0 0 2px rgba(101,104,244,.10)!important}
+.guest-details-form__field:focus::placeholder,.guest-details-form__phone input:focus::placeholder{opacity:0!important}
 /* === end === */
