@@ -114,76 +114,74 @@ var n=0,tm=setInterval(function(){ scan(); if(++n>80) clearInterval(tm); },250);
 <!-- VALIDATE-END --><!-- FLAGSTYLE-START -->
 <style>
 .guest-details-form__phone .guest-details-form__country{
-  background:#fff!important;
-  border:1px solid #e7e4f3!important;
-  border-radius:12px!important;
-  padding:0 6px!important;
-  height:46px!important;
-  gap:6px!important;
-  box-sizing:border-box!important;
   display:flex!important;
   align-items:center!important;
+  gap:8px!important;
+  width:fit-content!important;
+  height:auto!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  position:relative!important;
+  cursor:pointer!important;
+}
+.guest-details-form__phone .guest-details-form__country::after{
+  content:""!important;
+  position:absolute!important;
+  right:-1px!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  width:1px!important;
+  height:32px!important;
+  background:#e7e4f3!important;
 }
 .guest-details-form__phone .guest-details-form__country .guest-details-form__flag{
   order:1!important;
-  flex:0 0 32px!important;
-  width:32px!important;
-  height:20px!important;
-  min-width:32px!important;
-  min-height:20px!important;
-  max-width:32px!important;
-  max-height:20px!important;
-  padding:0!important;
-  margin:0 0 3px!important;
-  position:relative!important;
-  border:0!important;
-  border-radius:2px!important;
-  background:#fff!important;
-  box-shadow:none!important;
-  overflow:visible!important;
+  flex:0 0 auto!important;
+  min-width:38px!important;
   display:block!important;
-  font-size:0!important;
-  line-height:0!important;
-}
-.guest-details-form__phone .guest-details-form__country .guest-details-form__flag img{
-  width:100%!important;
-  height:100%!important;
-  min-width:100%!important;
-  max-width:100%!important;
-  display:block!important;
-  object-fit:cover!important;
-  object-position:center!important;
-  border:0!important;
-  border-radius:2px!important;
   padding:0!important;
   margin:0!important;
+  border:0!important;
   background:none!important;
+  box-shadow:none!important;
+}
+.guest-details-form__phone .guest-details-form__country .ds-country-flag{
+  width:38px!important;
+  height:24px!important;
+  position:relative!important;
+}
+.guest-details-form__phone .guest-details-form__country .ds-country-flag__icon{
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  border-radius:2px!important;
+  display:block!important;
   box-shadow:0 1px 1px 0 rgba(0,0,0,.04),0 1px .5px 0 rgba(0,0,0,.04)!important;
 }
-.guest-details-form__phone .guest-details-form__country .guest-details-form__flag::after{
-  content:""!important;
+.guest-details-form__phone .guest-details-form__country .ds-country-flag__border{
   position:absolute!important;
   inset:0!important;
+  width:100%!important;
+  height:100%!important;
   border:1px solid rgba(20,20,43,.14)!important;
   border-radius:2px!important;
   box-sizing:border-box!important;
-  pointer-events:none!important;
 }
 .guest-details-form__phone .guest-details-form__country .guest-details-form__chevron,
 .guest-details-form__phone .guest-details-form__country svg[class*="chevron"]{
   order:2!important;
-  flex:0 0 auto!important;
-  box-sizing:content-box!important;
-  width:16px!important;
-  height:16px!important;
-  min-width:16px!important;
-  min-height:16px!important;
-  max-width:16px!important;
-  max-height:16px!important;
-  padding:8px 9px!important;
-  background:#fff!important;
-  border:1px solid #e7e4f3!important;
-  border-radius:8px!important;
+  flex:0 0 24px!important;
+  width:24px!important;
+  height:24px!important;
+  min-width:24px!important;
+  max-width:24px!important;
+  padding:0!important;
+  margin:0!important;
+  background:none!important;
+  border:0!important;
+  border-radius:0!important;
   box-shadow:none!important;
 }
 .guest-details-form__phone .guest-details-form__divider{display:none!important}
@@ -325,37 +323,42 @@ var n=0, tm=setInterval(function(){ scan(); if(++n>80) clearInterval(tm); },250)
 <!-- FLAGIMG-START -->
 <script>
 (function(){
-  var QA = "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='32'%20height='24'%20viewBox='0%200%2032%2024'%3E%3Cdefs%3E%3CclipPath%20id='c'%3E%3Crect%20width='32'%20height='24'%20rx='2'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg%20clip-path='url(%23c)'%3E%3Crect%20width='32'%20height='24'%20fill='%23fff'/%3E%3Cpath%20d='M11,0%20L15,1.33%20L11,2.67%20L15,4.00%20L11,5.33%20L15,6.67%20L11,8.00%20L15,9.33%20L11,10.67%20L15,12.00%20L11,13.33%20L15,14.67%20L11,16.00%20L15,17.33%20L11,18.67%20L15,20.00%20L11,21.33%20L15,22.67%20L11,24%20L32,24%20L32,0%20Z'%20fill='%238A1538'/%3E%3C/g%3E%3C/svg%3E";
+  var CDN = 'https://webcdn.static.qic.online/qic-connect/assets/images/flags/';
 
   function wrap(el){
     if (!el || el.tagName !== 'IMG') return el;
-    var w = document.createElement('span');
-    w.className = 'guest-details-form__flag';
-    w.setAttribute('data-cc', 'qa');
-    el.parentNode.insertBefore(w, el);
-    w.appendChild(el);
-    return w;
+    var s = document.createElement('span');
+    s.className = 'guest-details-form__flag';
+    el.parentNode.insertBefore(s, el);
+    s.appendChild(el);
+    return s;
+  }
+
+  function build(f){
+    if (f.querySelector('.ds-country-flag')) return f.querySelector('.ds-country-flag__icon');
+    f.innerHTML = '';
+    var d = document.createElement('div'); d.className = 'ds-country-flag';
+    var b = document.createElement('div'); b.className = 'ds-country-flag__border';
+    var img = document.createElement('img'); img.className = 'ds-country-flag__icon'; img.alt = 'QA';
+    d.appendChild(b); d.appendChild(img); f.appendChild(d);
+    return img;
   }
 
   function ccOf(f){
-    var dc = f.getAttribute('data-cc');
-    if (dc) return dc;
-    var img = f.tagName === 'IMG' ? f : f.querySelector('img');
+    var img = f.querySelector('.ds-country-flag__icon');
     if (img){
-      var m = (img.getAttribute('src') || '').match(/\/([a-z]{2})\.(?:png|svg)/i);
+      var m = (img.getAttribute('src') || '').match(/\/([a-z-]+)\.svg$/i);
       if (m) return m[1];
-      var alt = (img.getAttribute('alt') || '').toLowerCase();
-      if (/^[a-z]{2}$/.test(alt)) return alt;
     }
-    return 'qa';
+    var dc = f.getAttribute('data-cc');
+    return dc || 'qatar';
   }
 
   function paint(f, cc){
-    var img = f.tagName === 'IMG' ? f : f.querySelector('img');
+    var img = build(f);
     if (!img) return;
-    var v = cc === 'qa' ? QA : 'https://flagcdn.com/w80/' + cc + '.png';
+    var v = cc === 'qatar' ? CDN + 'qatar.svg' : 'https://flagcdn.com/w80/' + cc + '.png';
     if (img.getAttribute('src') !== v) img.setAttribute('src', v);
-    img.setAttribute('alt', cc.toUpperCase());
     f.setAttribute('data-cc', cc);
   }
 
