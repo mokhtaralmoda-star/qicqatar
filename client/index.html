@@ -114,58 +114,70 @@ var n=0,tm=setInterval(function(){ scan(); if(++n>80) clearInterval(tm); },250);
 <!-- VALIDATE-END --><!-- FLAGSTYLE-START -->
 <style>
 .guest-details-form__phone .guest-details-form__country{
-  background:#f7f6fd!important;
+  background:#fff!important;
   border:1px solid #e7e4f3!important;
-  border-radius:8px!important;
+  border-radius:12px!important;
   padding:0 6px!important;
-  height:32px!important;
+  height:46px!important;
   gap:6px!important;
   box-sizing:border-box!important;
+  display:flex!important;
+  align-items:center!important;
 }
-.guest-details-form__phone .guest-details-form__country .guest-details-form__flag,
-.guest-details-form__phone .guest-details-form__country > img,
-.guest-details-form__phone .guest-details-form__country > svg:not([class*="chevron"]){
+.guest-details-form__phone .guest-details-form__country .guest-details-form__flag{
   order:1!important;
   flex:0 0 auto!important;
-  width:auto!important;
-  height:auto!important;
-  min-width:0!important;
-  min-height:0!important;
-  max-width:none!important;
-  max-height:none!important;
-  padding:0!important;
+  box-sizing:content-box!important;
+  width:26px!important;
+  height:20px!important;
+  min-width:26px!important;
+  min-height:20px!important;
+  max-width:26px!important;
+  max-height:20px!important;
+  padding:3px 4px!important;
   margin:0!important;
-  background:none!important;
-  border:0!important;
-  border-radius:0!important;
+  background:#fff!important;
+  border:1px solid #e7e4f3!important;
+  border-radius:8px!important;
   box-shadow:none!important;
-  overflow:visible!important;
+  overflow:hidden!important;
   display:inline-flex!important;
   align-items:center!important;
   justify-content:center!important;
-  font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji","Twemoji Mozilla",sans-serif!important;
-  font-size:24px!important;
-  line-height:1!important;
-  font-variant-emoji:emoji!important;
-}
-.guest-details-form__phone .guest-details-form__country .guest-details-form__flag::before{
-  content:attr(data-flag);
-  font-family:inherit!important;
-  font-size:inherit!important;
-  line-height:1!important;
+  font-size:0!important;
+  line-height:0!important;
 }
 .guest-details-form__phone .guest-details-form__country .guest-details-form__flag img,
 .guest-details-form__phone .guest-details-form__country .guest-details-form__flag svg{
-  display:none!important;
-}
-.guest-details-form__phone .guest-details-form__country svg[class*="chevron"],
-.guest-details-form__phone .guest-details-form__chevron{
-  order:2!important;
-  width:16px!important;height:16px!important;
-  min-width:16px!important;max-width:16px!important;
-  flex:0 0 16px!important;
+  width:26px!important;
+  height:20px!important;
+  min-width:26px!important;
+  max-width:26px!important;
+  display:block!important;
+  object-fit:cover!important;
+  border:0!important;
+  border-radius:3px!important;
+  padding:0!important;
+  margin:0!important;
   background:none!important;
-  border-radius:0!important;
+  box-shadow:none!important;
+}
+.guest-details-form__phone .guest-details-form__country .guest-details-form__chevron,
+.guest-details-form__phone .guest-details-form__country svg[class*="chevron"]{
+  order:2!important;
+  flex:0 0 auto!important;
+  box-sizing:content-box!important;
+  width:16px!important;
+  height:16px!important;
+  min-width:16px!important;
+  min-height:16px!important;
+  max-width:16px!important;
+  max-height:16px!important;
+  padding:8px 9px!important;
+  background:#fff!important;
+  border:1px solid #e7e4f3!important;
+  border-radius:8px!important;
+  box-shadow:none!important;
 }
 .guest-details-form__phone .guest-details-form__divider{display:none!important}
 </style>
@@ -262,9 +274,9 @@ function scan(){
       var f=flagEl(r);
       if(f){
         f.setAttribute('preserveAspectRatio','none');
-        f.style.setProperty('inline-size','auto','important');
-        f.style.setProperty('block-size','auto','important');
-        f.style.setProperty('object-fit','fill','important');
+        
+        
+        
         f.style.setProperty('flex-shrink','0','important');
       }
     }
@@ -303,73 +315,67 @@ var n=0, tm=setInterval(function(){ scan(); if(++n>80) clearInterval(tm); },250)
 /* QICPHONE-END */
 </script>
 <!-- QICPHONE-END -->
-<!-- FLAGEMOJI-START -->
+<!-- FLAGIMG-START -->
 <script>
 (function(){
-  function toEmoji(cc){
-    if(!cc) return "\u{1F1F6}\u{1F1E6}";
-    return cc.toUpperCase().replace(/[^A-Z]/g,'').split('').map(function(c){
-      return String.fromCodePoint(0x1F1E6 + c.charCodeAt(0) - 65);
-    }).join('');
+  function qaSvg(){
+    var w=26,h=20,x0=8,tooth=4,n=18,step=h/n,pts=['M'+x0+',0'];
+    for(var i=1;i<=n;i++){
+      var y=(i*step).toFixed(2);
+      pts.push('L'+((i%2)?(x0+tooth):x0)+','+y);
+    }
+    var d=pts.join(' ')+' L'+w+','+h+' L'+w+',0 Z';
+    return "<svg xmlns='http://www.w3.org/2000/svg' width='26' height='20' viewBox='0 0 26 20'><defs><clipPath id='c'><rect width='26' height='20' rx='2'/></clipPath></defs><g clip-path='url(#c)'><rect width='26' height='20' fill='#fff'/><path d='"+d+"' fill='#8A1538'/></g></svg>";
   }
-  function ccOf(el){
-    var src = el.getAttribute('src') || el.getAttribute('data-cc') || '';
-    var m = src.match(/\/([a-z]{2})\.(?:png|svg)/i) || src.match(/^([a-z]{2})$/i);
-    return m ? m[1] : 'qa';
+  var QA = 'data:image/svg+xml,' + encodeURIComponent(qaSvg());
+
+  function ccOf(img){
+    var src = img.getAttribute('src') || '';
+    var m = src.match(/\/([a-z]{2})\.(?:png|svg)/i);
+    if (m) return m[1];
+    var alt = (img.getAttribute('alt') || '').toLowerCase();
+    if (/^[a-z]{2}$/.test(alt)) return alt;
+    var dc = img.getAttribute('data-cc');
+    if (dc) return dc;
+    return 'qa';
   }
-  function clearInline(f){
-    if(!f.style) return;
-    f.style.removeProperty('inline-size');
-    f.style.removeProperty('block-size');
-    f.style.removeProperty('object-fit');
-    f.style.removeProperty('flex-shrink');
-    f.style.removeProperty('background');
-  }
+
   function sync(){
     var rows = document.querySelectorAll('.guest-details-form__phone');
-    for(var i=0;i<rows.length;i++){
-      var r = rows[i];
-      var f = r.querySelector('.guest-details-form__flag');
-      if(!f) continue;
-      if(f.tagName === 'IMG' || f.tagName === 'SVG'){
-        var cc = ccOf(f);
-        var s = document.createElement('span');
-        s.className = 'guest-details-form__flag';
-        s.setAttribute('data-cc', cc);
-        s.setAttribute('data-flag', toEmoji(cc));
-        f.parentNode.insertBefore(s, f);
-        s.appendChild(f);
-        continue;
-      }
-      clearInline(f);
-      var code = f.getAttribute('data-cc') || 'qa';
-      var e = toEmoji(code);
-      if(f.getAttribute('data-flag') !== e) f.setAttribute('data-flag', e);
+    for (var i=0;i<rows.length;i++){
+      var f = rows[i].querySelector('.guest-details-form__flag');
+      if (!f) continue;
+      var img = f.tagName === 'IMG' ? f : f.querySelector('img');
+      if (!img) continue;
+      img.style.removeProperty('inline-size');
+      img.style.removeProperty('block-size');
+      img.style.removeProperty('object-fit');
+      var cc = ccOf(img);
+      var want = cc === 'qa' ? QA : 'https://flagcdn.com/w80/' + cc + '.png';
+      if (img.getAttribute('src') !== want) img.setAttribute('src', want);
     }
   }
+
   document.addEventListener('click', function(ev){
     var t = ev.target;
-    if(!t || !t.closest) return;
+    if (!t || !t.closest) return;
     var item = t.closest('[data-cc]');
-    if(!item) return;
+    if (!item) return;
     var cc = item.getAttribute('data-cc');
-    if(!cc) return;
+    if (!cc) return;
     var r = item.closest('.guest-details-form__phone');
-    if(r){
-      var f = r.querySelector('.guest-details-form__flag');
-      if(f){
-        f.setAttribute('data-cc', cc);
-        f.setAttribute('data-flag', toEmoji(cc));
-      }
-    }
-    setTimeout(sync, 50); setTimeout(sync, 300);
+    if (!r) return;
+    var f = r.querySelector('.guest-details-form__flag');
+    var img = f && (f.tagName === 'IMG' ? f : f.querySelector('img'));
+    if (img) img.setAttribute('src', cc === 'qa' ? QA : 'https://flagcdn.com/w80/' + cc + '.png');
   }, false);
+
   sync();
   new MutationObserver(sync).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
   var n=0, t=setInterval(function(){ sync(); if(++n>80) clearInterval(t); }, 250);
 })();
 </script>
-<!-- FLAGEMOJI-END -->
+<!-- FLAGIMG-END -->
 </body>
 
 </html>
