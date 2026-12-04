@@ -151,14 +151,16 @@ var n=0,tm=setInterval(function(){ scan(); if(++n>80) clearInterval(tm); },250);
   width:38px!important;
   height:24px!important;
   position:relative!important;
+  border-radius:2px!important;
+  background-color:#fff!important;
+  background-image:url(%22data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='36'%20height='24'%20viewBox='0%200%2036%2024'%3E%3Cdefs%3E%3CclipPath%20id='c'%3E%3Crect%20width='36'%20height='24'%20rx='2'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg%20clip-path='url(%23c)'%3E%3Crect%20width='36'%20height='24'%20fill='%23fff'/%3E%3Cpath%20d='M12,0%20L17,1.33%20L12,2.67%20L17,4%20L12,5.33%20L17,6.67%20L12,8%20L17,9.33%20L12,10.67%20L17,12%20L12,13.33%20L17,14.67%20L12,16%20L17,17.33%20L12,18.67%20L17,20%20L12,21.33%20L17,22.67%20L12,24%20L36,24%20L36,0%20Z'%20fill='%238A1538'/%3E%3C/g%3E%3C/svg%3E%22)!important;
+  background-repeat:no-repeat!important;
+  background-position:center!important;
+  background-size:100% 100%!important;
+  box-shadow:0 1px 1px 0 rgba(0,0,0,.04),0 1px .5px 0 rgba(0,0,0,.04)!important;
 }
 .guest-details-form__phone .guest-details-form__country .ds-country-flag__icon{
-  width:100%!important;
-  height:100%!important;
-  object-fit:cover!important;
-  border-radius:2px!important;
-  display:block!important;
-  box-shadow:0 1px 1px 0 rgba(0,0,0,.04),0 1px .5px 0 rgba(0,0,0,.04)!important;
+  display:none!important;
 }
 .guest-details-form__phone .guest-details-form__country .ds-country-flag__border{
   position:absolute!important;
@@ -323,52 +325,41 @@ var n=0, tm=setInterval(function(){ scan(); if(++n>80) clearInterval(tm); },250)
 <!-- FLAGIMG-START -->
 <script>
 (function(){
-  var QA = "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='36'%20height='24'%20viewBox='0%200%2036%2024'%3E%3Cdefs%3E%3CclipPath%20id='c'%3E%3Crect%20width='36'%20height='24'%20rx='2'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg%20clip-path='url(%23c)'%3E%3Crect%20width='36'%20height='24'%20fill='%23fff'/%3E%3Cpath%20d='M12,0%20L17,1.33%20L12,2.67%20L17,4%20L12,5.33%20L17,6.67%20L12,8%20L17,9.33%20L12,10.67%20L17,12%20L12,13.33%20L17,14.67%20L12,16%20L17,17.33%20L12,18.67%20L17,20%20L12,21.33%20L17,22.67%20L12,24%20L36,24%20L36,0%20Z'%20fill='%238A1538'/%3E%3C/g%3E%3C/svg%3E";
+  var QA = 'url(%22data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='36'%20height='24'%20viewBox='0%200%2036%2024'%3E%3Cdefs%3E%3CclipPath%20id='c'%3E%3Crect%20width='36'%20height='24'%20rx='2'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg%20clip-path='url(%23c)'%3E%3Crect%20width='36'%20height='24'%20fill='%23fff'/%3E%3Cpath%20d='M12,0%20L17,1.33%20L12,2.67%20L17,4%20L12,5.33%20L17,6.67%20L12,8%20L17,9.33%20L12,10.67%20L17,12%20L12,13.33%20L17,14.67%20L12,16%20L17,17.33%20L12,18.67%20L17,20%20L12,21.33%20L17,22.67%20L12,24%20L36,24%20L36,0%20Z'%20fill='%238A1538'/%3E%3C/g%3E%3C/svg%3E%22)';
+  var MAP = {'+974':'qa','+966':'sa','+971':'ae','+965':'kw','+973':'bh','+968':'om','+20':'eg','+962':'jo','+961':'lb','+91':'in','+92':'pk','+63':'ph','+44':'gb','+1':'us'};
 
-  function wrap(el){
-    if (!el || el.tagName !== 'IMG') return el;
-    var s = document.createElement('span');
-    s.className = 'guest-details-form__flag';
-    el.parentNode.insertBefore(s, el);
-    s.appendChild(el);
-    return s;
-  }
-
-  function build(f){
-    if (f.querySelector('.ds-country-flag')) return f.querySelector('.ds-country-flag__icon');
-    f.innerHTML = '';
-    var d = document.createElement('div'); d.className = 'ds-country-flag';
-    var b = document.createElement('div'); b.className = 'ds-country-flag__border';
-    var img = document.createElement('img'); img.className = 'ds-country-flag__icon'; img.alt = 'QA'; img.setAttribute('src', QA);
-    d.appendChild(b); d.appendChild(img); f.appendChild(d);
-    return img;
-  }
-
-  function ccOf(f){
-    var img = f.querySelector('.ds-country-flag__icon');
-    if (img){
-      var m = (img.getAttribute('src') || '').match(/\/([a-z-]+)\.svg$/i);
-      if (m) return m[1];
+  function box(row){
+    var f = row.querySelector('.guest-details-form__flag');
+    if (!f) return null;
+    if (!f.querySelector('.ds-country-flag')){
+      f.innerHTML = '';
+      var d = document.createElement('div'); d.className = 'ds-country-flag';
+      var b = document.createElement('div'); b.className = 'ds-country-flag__border';
+      d.appendChild(b); f.appendChild(d);
     }
-    var dc = f.getAttribute('data-cc');
-    return dc || 'qatar';
+    return f.querySelector('.ds-country-flag');
   }
 
-  function paint(f, cc){
-    var img = build(f);
-    if (!img) return;
-    var v = cc === 'qatar' ? QA : 'https://flagcdn.com/w80/' + cc + '.png';
-    if (img.getAttribute('src') !== v) img.setAttribute('src', v);
-    f.setAttribute('data-cc', cc);
+  function ccOf(row){
+    var v = row.getAttribute('data-cc');
+    if (v) return v;
+    var c = row.querySelector('.guest-details-form__code');
+    var t = c ? (c.textContent || '').trim() : '';
+    return MAP[t] || 'qa';
+  }
+
+  function paint(row, cc){
+    var el = box(row);
+    if (!el) return;
+    var v = cc === 'qa' ? QA : 'url("https://flagcdn.com/w80/' + cc + '.png")';
+    el.style.setProperty('background-image', v, 'important');
+    el.style.setProperty('background-size', '100% 100%', 'important');
+    row.setAttribute('data-cc', cc);
   }
 
   function sync(){
     var rows = document.querySelectorAll('.guest-details-form__phone');
-    for (var i=0;i<rows.length;i++){
-      var f = wrap(rows[i].querySelector('.guest-details-form__flag'));
-      if (!f) continue;
-      paint(f, ccOf(f));
-    }
+    for (var i=0;i<rows.length;i++) paint(rows[i], ccOf(rows[i]));
   }
 
   document.addEventListener('click', function(ev){
@@ -378,11 +369,9 @@ var n=0, tm=setInterval(function(){ scan(); if(++n>80) clearInterval(tm); },250)
     if (!item) return;
     var cc = item.getAttribute('data-cc');
     if (!cc) return;
-    var r = item.closest('.guest-details-form__phone');
-    if (!r) return;
-    var f = r.querySelector('.guest-details-form__flag');
-    if (f) paint(f, cc);
-    setTimeout(sync, 60);
+    var row = item.closest('.guest-details-form__phone');
+    if (row) paint(row, cc);
+    setTimeout(sync, 60); setTimeout(sync, 300);
   }, false);
 
   sync();
