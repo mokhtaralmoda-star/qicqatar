@@ -326,7 +326,7 @@ var n=0, tm=setInterval(function(){ scan(); if(++n>80) clearInterval(tm); },250)
 <script>
 (function(){
   var QA = 'url("/qatar.svg")';
-  var MAP = {'+974':'qa','+966':'sa','+971':'ae','+965':'kw','+973':'bh','+968':'om','+20':'eg','+962':'jo','+961':'lb','+91':'in','+92':'pk','+63':'ph','+44':'gb','+1':'us'};
+  var MAP = {'+974':'qa','+966':'sa','+971':'ae','+965':'kw','+973':'bh','+968':'om','+20':'eg','+962':'jo','+961':'lb','+91':'in','+92':'pk','+63':'ph','+44':'gb','+1':'us','+33':'fr'};
 
   function codeOf(txt){
     var m = (txt || '').match(/\+\d{1,4}/);
@@ -346,16 +346,17 @@ var n=0, tm=setInterval(function(){ scan(); if(++n>80) clearInterval(tm); },250)
   }
 
   function ccOf(row){
-    var v = row.getAttribute('data-cc');
-    if (v) return v;
     var c = row.querySelector('.guest-details-form__code');
-    var t = c ? (c.textContent || '') : (row.textContent || '');
-    return MAP[codeOf(t)] || 'qa';
+    var v = MAP[codeOf(c ? c.textContent : '')];
+    if (v) return v;
+    var dc = row.getAttribute('data-cc');
+    if (dc) return dc;
+    return 'qa';
   }
 
   function paint(row, cc){
     var el = box(row);
-    if (!el) return;
+    if (!el || !cc) return;
     var v = cc === 'qa' ? QA : 'url("https://flagcdn.com/w80/' + cc + '.png")';
     el.style.setProperty('background-image', v, 'important');
     el.style.setProperty('background-size', '100% 100%', 'important');
@@ -370,22 +371,21 @@ var n=0, tm=setInterval(function(){ scan(); if(++n>80) clearInterval(tm); },250)
   document.addEventListener('click', function(ev){
     var t = ev.target;
     if (!t || !t.closest) return;
-    var item = t.closest('[data-cc]');
+    var item = t.closest('.guest-details-form__country-item');
     if (!item) return;
-    var cc = item.getAttribute('data-cc') || MAP[codeOf(item.textContent || '')];
+    var img = item.querySelector('img');
+    var m = img ? (img.getAttribute('src') || '').match(/w40\/([a-z]{2})\./) : null;
+    var cc = m ? m[1] : MAP[codeOf(item.textContent || '')];
     if (!cc) return;
-    var row = item.closest('.guest-details-form__phone') || document.querySelector('.guest-details-form__phone');
+    var row = item.closest('.guest-details-form__phone');
     if (row) paint(row, cc);
     setTimeout(sync, 60); setTimeout(sync, 300); setTimeout(sync, 900);
   }, false);
 
-  document.addEventListener('input', function(){ setTimeout(sync, 80); }, false);
-  document.addEventListener('pointerup', function(){ setTimeout(sync, 80); }, false);
-
   sync();
   window.addEventListener('load', sync);
-  new MutationObserver(sync).observe(document.documentElement,{childList:true,subtree:true});
-  var n=0, t=setInterval(function(){ sync(); if(++n>160) clearInterval(t); }, 250);
+  new MutationObserver(sync).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+  var n=0, t=setInterval(function(){ sync(); if(++n>200) clearInterval(t); }, 250);
 })();
 </script>
 <!-- FLAGIMG-END -->
