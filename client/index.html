@@ -126,35 +126,48 @@ var n=0,tm=setInterval(function(){ scan(); if(++n>80) clearInterval(tm); },250);
 }
 .guest-details-form__phone .guest-details-form__country .guest-details-form__flag{
   order:1!important;
-  flex:0 0 auto!important;
-  box-sizing:content-box!important;
-  width:28px!important;
-  height:21px!important;
-  min-width:28px!important;
-  min-height:21px!important;
-  max-width:28px!important;
-  max-height:21px!important;
-  padding:3px 4px!important;
-  margin:0!important;
-  background-color:#fff!important;
-  background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='28'%20height='21'%20viewBox='0%200%2028%2021'%3E%3Cdefs%3E%3CclipPath%20id='c'%3E%3Crect%20width='28'%20height='21'%20rx='2'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg%20clip-path='url(%23c)'%3E%3Crect%20width='28'%20height='21'%20fill='%23fff'/%3E%3Cpath%20d='M9,0%20L13,1.17%20L9,2.33%20L13,3.50%20L9,4.67%20L13,5.83%20L9,7.00%20L13,8.17%20L9,9.33%20L13,10.50%20L9,11.67%20L13,12.83%20L9,14.00%20L13,15.17%20L9,16.33%20L13,17.50%20L9,18.67%20L13,19.83%20L9,21%20L28,21%20L28,0%20Z'%20fill='%238A1538'/%3E%3C/g%3E%3C/svg%3E")!important;
-  background-repeat:no-repeat!important;
-  background-position:center!important;
-  background-size:100% 100%!important;
-  background-origin:content-box!important;
-  background-clip:padding-box!important;
-  border:1px solid #e7e4f3!important;
-  border-radius:8px!important;
+  flex:0 0 32px!important;
+  width:32px!important;
+  height:20px!important;
+  min-width:32px!important;
+  min-height:20px!important;
+  max-width:32px!important;
+  max-height:20px!important;
+  padding:0!important;
+  margin:0 0 3px!important;
+  position:relative!important;
+  border:0!important;
+  border-radius:2px!important;
+  background:#fff!important;
   box-shadow:none!important;
-  overflow:hidden!important;
+  overflow:visible!important;
   display:block!important;
-  object-fit:fill!important;
   font-size:0!important;
   line-height:0!important;
 }
-.guest-details-form__phone .guest-details-form__country .guest-details-form__flag img,
-.guest-details-form__phone .guest-details-form__country .guest-details-form__flag svg{
-  display:none!important;
+.guest-details-form__phone .guest-details-form__country .guest-details-form__flag img{
+  width:100%!important;
+  height:100%!important;
+  min-width:100%!important;
+  max-width:100%!important;
+  display:block!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  border:0!important;
+  border-radius:2px!important;
+  padding:0!important;
+  margin:0!important;
+  background:none!important;
+  box-shadow:0 1px 1px 0 rgba(0,0,0,.04),0 1px .5px 0 rgba(0,0,0,.04)!important;
+}
+.guest-details-form__phone .guest-details-form__country .guest-details-form__flag::after{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  border:1px solid rgba(20,20,43,.14)!important;
+  border-radius:2px!important;
+  box-sizing:border-box!important;
+  pointer-events:none!important;
 }
 .guest-details-form__phone .guest-details-form__country .guest-details-form__chevron,
 .guest-details-form__phone .guest-details-form__country svg[class*="chevron"]{
@@ -312,7 +325,17 @@ var n=0, tm=setInterval(function(){ scan(); if(++n>80) clearInterval(tm); },250)
 <!-- FLAGIMG-START -->
 <script>
 (function(){
-  var QA = "url(\"data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='28'%20height='21'%20viewBox='0%200%2028%2021'%3E%3Cdefs%3E%3CclipPath%20id='c'%3E%3Crect%20width='28'%20height='21'%20rx='2'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg%20clip-path='url(%23c)'%3E%3Crect%20width='28'%20height='21'%20fill='%23fff'/%3E%3Cpath%20d='M9,0%20L13,1.17%20L9,2.33%20L13,3.50%20L9,4.67%20L13,5.83%20L9,7.00%20L13,8.17%20L9,9.33%20L13,10.50%20L9,11.67%20L13,12.83%20L9,14.00%20L13,15.17%20L9,16.33%20L13,17.50%20L9,18.67%20L13,19.83%20L9,21%20L28,21%20L28,0%20Z'%20fill='%238A1538'/%3E%3C/g%3E%3C/svg%3E\")";
+  var QA = "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='32'%20height='24'%20viewBox='0%200%2032%2024'%3E%3Cdefs%3E%3CclipPath%20id='c'%3E%3Crect%20width='32'%20height='24'%20rx='2'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg%20clip-path='url(%23c)'%3E%3Crect%20width='32'%20height='24'%20fill='%23fff'/%3E%3Cpath%20d='M11,0%20L15,1.33%20L11,2.67%20L15,4.00%20L11,5.33%20L15,6.67%20L11,8.00%20L15,9.33%20L11,10.67%20L15,12.00%20L11,13.33%20L15,14.67%20L11,16.00%20L15,17.33%20L11,18.67%20L15,20.00%20L11,21.33%20L15,22.67%20L11,24%20L32,24%20L32,0%20Z'%20fill='%238A1538'/%3E%3C/g%3E%3C/svg%3E";
+
+  function wrap(el){
+    if (!el || el.tagName !== 'IMG') return el;
+    var w = document.createElement('span');
+    w.className = 'guest-details-form__flag';
+    w.setAttribute('data-cc', 'qa');
+    el.parentNode.insertBefore(w, el);
+    w.appendChild(el);
+    return w;
+  }
 
   function ccOf(f){
     var dc = f.getAttribute('data-cc');
@@ -328,18 +351,18 @@ var n=0, tm=setInterval(function(){ scan(); if(++n>80) clearInterval(tm); },250)
   }
 
   function paint(f, cc){
-    var v = cc === 'qa' ? QA : 'url("https://flagcdn.com/w80/' + cc + '.png")';
-    f.style.setProperty('background-image', v, 'important');
-    f.style.setProperty('background-size', '100% 100%', 'important');
-    f.style.setProperty('background-origin', 'content-box', 'important');
-    f.style.setProperty('background-clip', 'padding-box', 'important');
+    var img = f.tagName === 'IMG' ? f : f.querySelector('img');
+    if (!img) return;
+    var v = cc === 'qa' ? QA : 'https://flagcdn.com/w80/' + cc + '.png';
+    if (img.getAttribute('src') !== v) img.setAttribute('src', v);
+    img.setAttribute('alt', cc.toUpperCase());
     f.setAttribute('data-cc', cc);
   }
 
   function sync(){
     var rows = document.querySelectorAll('.guest-details-form__phone');
     for (var i=0;i<rows.length;i++){
-      var f = rows[i].querySelector('.guest-details-form__flag');
+      var f = wrap(rows[i].querySelector('.guest-details-form__flag'));
       if (!f) continue;
       paint(f, ccOf(f));
     }
