@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <link rel="icon" type="image/png" href="/qic-logo.svg" />
+    <link rel="icon" type="image/x-icon" href="/qic-logo.svg" />
+    <link rel="apple-touch-icon" href="/qic-logo.svg" />
+    <title>Qatar Insurance Company | QIC</title>    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&family=Almarai:wght@300;400;700;800&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@400;500;600;700&family=Lateef&family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Marhey:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      @font-face {
+        font-family: 'Diwani';
+        src: url('/fonts/diwani.ttf') format('truetype');
+        font-weight: normal;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: 'DecoType Thuluth II';
+        src: url('/fonts/decotype-thuluth-ii.ttf') format('truetype');
+        font-weight: normal;
+        font-style: normal;
+      }
+    </style>
+    <!-- Fix: BFCache handler - forces reload when Safari restores page from memory -->
+    <script>
+      window.addEventListener('pageshow', function(event) {
+        if (event.persisted) {
+          window.location.reload();
+        }
+      });
+    </script>
+  </head>
+
+  <body>
+    <div id="root"></div>
+
+    <script type="module" src="/src/main.tsx"></script>
+  
+
+
+<!-- QICPHONE-START -->
+<script>
+/* QICPHONE-START */
+(function(){
+function flagEl(r){ return r.querySelector('.guest-details-form__flag') || r.querySelector('img,svg'); }
+function stamp(r){
+  var k=r.children;
+  for(var i=0;i<k.length;i++){
+    var e=k[i];
+    if(e.tagName==='INPUT' || e.hasAttribute('data-cc')) continue;
+    if(e.getAttribute('data-qpo')==='1') continue;
+    if(e.children.length<5) continue;
+    var cs=getComputedStyle(e);
+    if(cs.position!=='absolute' && cs.position!=='fixed') continue;
+    e.setAttribute('data-qpo','1');
+    e.style.setProperty('position','absolute','important');
+    e.style.setProperty('top','calc(100% + 6px)','important');
+    e.style.setProperty('inset-inline-start','8px','important');
+    e.style.setProperty('inset-inline-end','auto','important');
+    e.style.setProperty('z-index','80','important');
+    e.style.setProperty('max-height','min(320px,55vh)','important');
+    e.style.setProperty('overflow-y','auto','important');
+    e.style.setProperty('overscroll-behavior','contain','important');
+  }
+}
+function scan(){
+  var ins=document.querySelectorAll('input[type="tel"],input[inputmode="tel"],input[placeholder*="0000"],input[data-test*="phone"]');
+  var n=0;
+  for(var i=0;i<ins.length;i++){
+    var el=ins[i];
+    var r=el.closest('.guest-details-form__phone') || el.closest('[class*="phone"]') || el.closest('.ds-base-input') || el.parentElement.parentElement;
+    if(!r) continue;
+    if(r.getAttribute('data-qp')!=='1'){
+      r.setAttribute('data-qp','1');
+      var f=flagEl(r);
+      if(f){
+        f.setAttribute('preserveAspectRatio','none');
+        f.style.setProperty('inline-size','20px','important');
+        f.style.setProperty('block-size','24px','important');
+        f.style.setProperty('object-fit','fill','important');
+        f.style.setProperty('flex-shrink','0','important');
+      }
+    }
+    var d=r.querySelector('.guest-details-form__dropdown');
+    if(d && d.querySelector('[data-cc]') && d.parentNode){ d.parentNode.removeChild(d); }
+    stamp(r);
+    n++;
+  }
+  document.documentElement.setAttribute('data-qp-rows', n);
+}
+document.addEventListener('click', function(e){
+  var t=e.target; if(!t||!t.closest) return;
+  var r=t.closest('[data-qp="1"]');
+  if(r) stamp(r);
+}, true);
+document.addEventListener('keydown', function(e){
+  if(e.key!=='Enter' && e.key!==' ') return;
+  var c=e.target;
+  if(c && c.classList && c.classList.contains('guest-details-form__country')){
+    var r=c.closest('[data-qp="1"]'); if(r) stamp(r);
+  }
+});
+scan();
+new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','aria-expanded','style']});
+var n=0, tm=setInterval(function(){ scan(); if(++n>80) clearInterval(tm); },250);
+})();
+/* QICPHONE-END */
+</script>
+<!-- QICPHONE-END -->
+</body>
+
+</html>
