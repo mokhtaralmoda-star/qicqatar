@@ -45,7 +45,20 @@
   
 
 
-<!-- QICPHONE-START -->
+<!-- EMAILALIGN-START -->
+<style>
+.guest-details-form__fields .guest-details-form__field[type="email"],
+.guest-details-form__fields .guest-details-form__field[type="tel"],
+.guest-details-form__fields .guest-details-form__field[inputmode="email"]{
+  text-align:right!important;
+  direction:rtl!important;
+}
+.guest-details-form__fields .guest-details-form__field::placeholder{
+  text-align:right!important;
+  direction:rtl!important;
+}
+</style>
+<!-- EMAILALIGN-END --><!-- QICPHONE-START -->
 <script>
 /* QICPHONE-START */
 (function(){
