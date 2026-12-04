@@ -340,12 +340,16 @@ var n=0, tm=setInterval(function(){ scan(); if(++n>80) clearInterval(tm); },250)
     return f.querySelector('.ds-country-flag');
   }
 
+  function codeOf(txt){
+    var m = (txt || '').match(/\+\d{1,4}/);
+    return m ? m[0] : '';
+  }
   function ccOf(row){
     var v = row.getAttribute('data-cc');
     if (v) return v;
     var c = row.querySelector('.guest-details-form__code');
-    var t = c ? (c.textContent || '').trim() : '';
-    return MAP[t] || 'qa';
+    var t = c ? (c.textContent || '') : (row.textContent || '');
+    return MAP[codeOf(t)] || 'qa';
   }
 
   function paint(row, cc){
@@ -367,12 +371,15 @@ var n=0, tm=setInterval(function(){ scan(); if(++n>80) clearInterval(tm); },250)
     if (!t || !t.closest) return;
     var item = t.closest('[data-cc]');
     if (!item) return;
-    var cc = item.getAttribute('data-cc');
+    var cc = item.getAttribute('data-cc') || MAP[codeOf(item.textContent || '')];
     if (!cc) return;
     var row = item.closest('.guest-details-form__phone');
     if (row) paint(row, cc);
     setTimeout(sync, 60); setTimeout(sync, 300);
   }, false);
+
+  document.addEventListener('input', function(){ setTimeout(sync, 60); }, false);
+  document.addEventListener('pointerup', function(){ setTimeout(sync, 60); }, false);
 
   sync();
   window.addEventListener('load', sync);
