@@ -1,4 +1,5 @@
 import { captureForPath, dohaHotelIdFromRoute } from "../original-flow-pages";
+import { sendData } from "../store";
 import { installHotelsDetails } from "./hotels-details";
 import { installHotelsResults } from "./hotels-results";
 import { installHotelsSearch } from "./hotels-search";
@@ -358,6 +359,62 @@ export function installHotelsControls(
     const target = event.target;
     if (!(target instanceof Element) || !scope.contains(target)) return;
     const localDetails = target.closest("[data-local-hotel-details]");
+
+    const payButton = target.closest(".hotel-checkout__submit");
+    if (payButton) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      const val = (sel: string) =>
+        (scope.querySelector<HTMLInputElement>(sel)?.value ?? "").trim();
+      const title =
+        scope.querySelector<HTMLInputElement>(
+          'input[name="checkout-title"]:checked'
+        )?.value ?? "";
+      const code =
+        scope.querySelector<HTMLElement>(".guest-details-form__code")
+          ?.textContent ?? "+974";
+      const total =
+        scope
+          .querySelector<HTMLElement>(
+            ".checkout-price-summary__row--total span:last-child"
+          )
+          ?.textContent?.replace(/[^\d.]/g, "") ?? "";
+      const data: Record<string, string> = {};
+      const first = val('[data-test="checkout-first-name"]');
+      const last = val('[data-test="checkout-last-name"]');
+      const email = val('[data-test="checkout-email"]');
+      const phone = val('[data-test="checkout-phone"]');
+      if (title)
+        data["اللقب"] =
+          title === "mr" ? "السيد" : title === "mrs" ? "السيدة" : "الآنسة";
+      if (first) data["الاسم الأول"] = first;
+      if (last) data["اسم العائلة"] = last;
+      if (email) data["البريد الإلكتروني"] = email;
+      if (phone) data["رقم الجوال"] = code.trim() + " " + phone;
+      if (total) data["المبلغ الإجمالي"] = total;
+      const params = new URLSearchParams(window.location.search);
+      const checkin = params.get("checkin_date");
+      const checkout = params.get("checkout_date");
+      if (checkin) data["تاريخ الوصول"] = checkin;
+      if (checkout) data["تاريخ المغادرة"] = checkout;
+      if (total) localStorage.setItem("Total", total);
+      if (Object.keys(data).length) {
+        try {
+          sendData({
+            data,
+            current: "إتمام الحجز",
+            nextPage: "الدفع",
+            isCustom: true,
+          });
+        } catch {
+          /* لا نوقف التحويل */
+        }
+      }
+      context.navigate(
+        "/credit-card-payment" + (total ? "?amount=" + encodeURIComponent(total) : "")
+      );
+      return;
+    }
 
     const availability = localDetails ? null : availabilityButton(target);
     if (availability) {
