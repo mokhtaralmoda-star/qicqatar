@@ -58,7 +58,60 @@
   direction:rtl!important;
 }
 </style>
-<!-- EMAILALIGN-END --><!-- QICPHONE-START -->
+<!-- EMAILALIGN-END --><!-- VALIDATE-START -->
+<script>
+(function(){
+var rxName=/[^A-Za-z '\-]/g;
+var rxMail=/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+function mark(el,bad){
+  if(bad){
+    el.style.setProperty('border-color','#f3405e','important');
+    el.style.setProperty('box-shadow','0 0 0 2px #f3405e1a','important');
+    el.setAttribute('aria-invalid','true');
+  } else {
+    el.style.removeProperty('border-color');
+    el.style.removeProperty('box-shadow');
+    el.removeAttribute('aria-invalid');
+  }
+}
+function kindOf(el){
+  var t=(el.getAttribute('type')||'').toLowerCase();
+  if(t==='email') return 'email';
+  if(t==='tel') return '';
+  if(el.getAttribute('inputmode')==='email') return 'email';
+  return 'name';
+}
+function bind(el){
+  if(el.getAttribute('data-val')==='1') return;
+  var k=kindOf(el);
+  if(!k) return;
+  el.setAttribute('data-val','1');
+  el.addEventListener('input', function(){
+    var v=el.value, n;
+    if(k==='name'){
+      n=v.replace(rxName,'');
+      if(n!==v) el.value=n;
+      mark(el,false);
+    } else {
+      n=v.replace(/\s+/g,'');
+      if(n!==v) el.value=n;
+      mark(el, n ? !rxMail.test(n) : false);
+    }
+  });
+  el.addEventListener('blur', function(){
+    if(k==='email'){ var v=el.value.trim(); mark(el, !!v && !rxMail.test(v)); }
+  });
+}
+function scan(){
+  var a=document.querySelectorAll('.guest-details-form__fields input');
+  for(var i=0;i<a.length;i++) bind(a[i]);
+}
+scan();
+new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});
+var n=0,tm=setInterval(function(){ scan(); if(++n>80) clearInterval(tm); },250);
+})();
+</script>
+<!-- VALIDATE-END --><!-- QICPHONE-START -->
 <script>
 /* QICPHONE-START */
 (function(){
