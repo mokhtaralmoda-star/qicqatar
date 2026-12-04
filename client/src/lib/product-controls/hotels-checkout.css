@@ -133,3 +133,15 @@
 .guest-details-form__country-item:hover{background:var(--colorBgSrfSecondary)}
 .guest-details-form__country-item img{inline-size:20px;block-size:24px;object-fit:fill;flex-shrink:0}
 /* GUESTCSS-END */
+
+/*PRICEBREAKDOWN-START*/
+.checkout-price-summary__breakdown{display:flex!important;flex-direction:column!important;gap:0!important;background:#f4f3fb!important;border-radius:16px!important;padding:6px 18px!important;border-end-end-radius:16px!important;border-end-start-radius:16px!important}
+.checkout-price-summary__row{padding-block:12px!important;align-items:center!important;font-size:16px!important}
+.checkout-price-summary__row+.checkout-price-summary__row{border-block-start:1px solid #e4e3ef!important}
+.checkout-price-summary__row--muted{color:#8b8ba0!important}
+.checkout-price-summary__row--total{font-size:20px!important;font-weight:700!important;color:#1c1c28!important}
+.checkout-price-summary__info{display:inline-flex!important;width:17px!important;height:17px!important;border-radius:50%!important;background:#dedde9!important;color:#6b6b80!important;align-items:center!important;justify-content:center!important;font-size:11px!important;font-weight:700!important;border:0!important;flex:0 0 17px!important}
+.checkout-price-summary__actions{margin-block-start:20px!important;gap:12px!important}
+.checkout-price-summary__submit{background:#6568f4!important;border-radius:14px!important;height:56px!important;font-size:17px!important;font-weight:600!important;gap:12px!important}
+.checkout-price-summary__terms{padding-block:12px!important;font-size:14px!important;color:#5b5b70!important}
+/*PRICEBREAKDOWN-END*/
