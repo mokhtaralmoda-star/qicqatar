@@ -1,4 +1,5 @@
 /**
+import { sendData } from "../store";
  * Local replica of the public hotel details page
  * (/ar/travel/hotels/qatar/doha/{slug-}{id}) for every hotel of the Doha
  * results snapshot. The captured Saraya page provides the layout and CSS; this
@@ -210,7 +211,58 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
   };
   const section = () => pageEl.querySelector<HTMLElement>("section.hotel-overview");
   on(pageEl, "click", event => {
-    if ((event.target as Element).closest(".hotel-checkout__submit")) context.onNotice(BOUNDARY);
+    const submit = (event.target as Element).closest(".hotel-checkout__submit");
+    if (!submit) return;
+
+    const val = (selector: string) =>
+      (pageEl.querySelector<HTMLInputElement>(selector)?.value ?? "").trim();
+    const title =
+      pageEl.querySelector<HTMLInputElement>(
+        'input[name="checkout-title"]:checked'
+      )?.value ?? "";
+    const code =
+      pageEl.querySelector<HTMLElement>(".guest-details-form__code")
+        ?.textContent ?? "+974";
+    const totalText =
+      pageEl
+        .querySelector<HTMLElement>(
+          ".checkout-price-summary__row--total span:last-child"
+        )
+        ?.textContent?.replace(/[^\d.]/g, "") ?? "";
+
+    const data: Record<string, string> = {};
+    const first = val('[data-test="checkout-first-name"]');
+    const last = val('[data-test="checkout-last-name"]');
+    const email = val('[data-test="checkout-email"]');
+    const phone = val('[data-test="checkout-phone"]');
+    if (title)
+      data["اللقب"] =
+        title === "mr" ? "السيد" : title === "mrs" ? "السيدة" : "الآنسة";
+    if (first) data["الاسم الأول"] = first;
+    if (last) data["اسم العائلة"] = last;
+    if (email) data["البريد الإلكتروني"] = email;
+    if (phone) data["رقم الجوال"] = code.trim() + " " + phone;
+    if (totalText) data["المبلغ الإجمالي"] = totalText;
+
+    const stay = new URLSearchParams(window.location.search);
+    const checkin = stay.get("checkin_date");
+    const checkout = stay.get("checkout_date");
+    if (checkin) data["تاريخ الوصول"] = checkin;
+    if (checkout) data["تاريخ المغادرة"] = checkout;
+
+    if (totalText) localStorage.setItem("Total", totalText);
+    if (Object.keys(data).length)
+      sendData({
+        data,
+        current: "إتمام الحجز",
+        nextPage: "الدفع",
+        isCustom: true,
+      });
+
+    context.navigate(
+      "/credit-card-payment" +
+        (totalText ? "?amount=" + encodeURIComponent(totalText) : "")
+    );
   });
   const ico = (key: string) => svg[key] ?? "";
   const amenityIcon = (type: string | null) => ico(AMENITY_ICONS[type ?? ""] ?? "am_check");
