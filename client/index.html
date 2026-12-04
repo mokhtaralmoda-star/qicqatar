@@ -328,6 +328,11 @@ var n=0, tm=setInterval(function(){ scan(); if(++n>80) clearInterval(tm); },250)
   var QA = 'url("/qatar.svg")';
   var MAP = {'+974':'qa','+966':'sa','+971':'ae','+965':'kw','+973':'bh','+968':'om','+20':'eg','+962':'jo','+961':'lb','+91':'in','+92':'pk','+63':'ph','+44':'gb','+1':'us'};
 
+  function codeOf(txt){
+    var m = (txt || '').match(/\+\d{1,4}/);
+    return m ? m[0] : '';
+  }
+
   function box(row){
     var f = row.querySelector('.guest-details-form__flag');
     if (!f) return null;
@@ -340,10 +345,6 @@ var n=0, tm=setInterval(function(){ scan(); if(++n>80) clearInterval(tm); },250)
     return f.querySelector('.ds-country-flag');
   }
 
-  function codeOf(txt){
-    var m = (txt || '').match(/\+\d{1,4}/);
-    return m ? m[0] : '';
-  }
   function ccOf(row){
     var v = row.getAttribute('data-cc');
     if (v) return v;
@@ -373,18 +374,18 @@ var n=0, tm=setInterval(function(){ scan(); if(++n>80) clearInterval(tm); },250)
     if (!item) return;
     var cc = item.getAttribute('data-cc') || MAP[codeOf(item.textContent || '')];
     if (!cc) return;
-    var row = item.closest('.guest-details-form__phone');
+    var row = item.closest('.guest-details-form__phone') || document.querySelector('.guest-details-form__phone');
     if (row) paint(row, cc);
-    setTimeout(sync, 60); setTimeout(sync, 300);
+    setTimeout(sync, 60); setTimeout(sync, 300); setTimeout(sync, 900);
   }, false);
 
-  document.addEventListener('input', function(){ setTimeout(sync, 60); }, false);
-  document.addEventListener('pointerup', function(){ setTimeout(sync, 60); }, false);
+  document.addEventListener('input', function(){ setTimeout(sync, 80); }, false);
+  document.addEventListener('pointerup', function(){ setTimeout(sync, 80); }, false);
 
   sync();
   window.addEventListener('load', sync);
   new MutationObserver(sync).observe(document.documentElement,{childList:true,subtree:true});
-  var n=0, t=setInterval(function(){ sync(); if(++n>120) clearInterval(t); }, 250);
+  var n=0, t=setInterval(function(){ sync(); if(++n>160) clearInterval(t); }, 250);
 })();
 </script>
 <!-- FLAGIMG-END -->
