@@ -715,6 +715,13 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
     markExpandable(root);
     installStayForm(root);
     if (isCheckout) openCheckout(Number(qs.get("room_index") ?? 0), true);
+    if (!document.contains(root)) {
+      const host = document.querySelector<HTMLElement>(".hotel-page");
+      if (host) {
+        const container = host.querySelector<HTMLElement>(".hotel-page__container") ?? host;
+        container.replaceChildren(root);
+      }
+    }
   }
   function rerenderRoom(index: number) {
     const card = section()?.querySelector<HTMLElement>(`[data-local-room="${index}"]`);
