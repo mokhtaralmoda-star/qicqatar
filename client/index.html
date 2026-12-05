@@ -413,6 +413,56 @@ setInterval(fix,600); window.addEventListener('load',fix);
 })();
 </script>
 <!-- FIX-STATIC-MAP-END -->
+
+<!-- FIX-STATIC-MAP-V2-START -->
+<script>
+(function(){
+var Z=16;
+function center(){
+  var a=document.querySelector('a[href*="google.com/maps"]');
+  if(!a) return null;
+  var m=a.href.match(/query=(-?[\d.]+),(-?[\d.]+)/);
+  if(!m) return null;
+  return {lat:parseFloat(m[1]), lng:parseFloat(m[2])};
+}
+function tile(lat,lng,z){
+  var n=Math.pow(2,z);
+  var xf=(lng+180)/360*n;
+  var yf=(1-Math.log(Math.tan(lat*Math.PI/180)+1/Math.cos(lat*Math.PI/180))/Math.PI)/2*n;
+  return {x:Math.floor(xf), y:Math.floor(yf)};
+}
+function paint(box,c){
+  if(box.querySelector('.sm-tiles')) return;
+  var old=box.querySelectorAll('img[src*="basemaps.cartocdn.com"]');
+  for(var i=0;i<old.length;i++){ old[i].parentNode.removeChild(old[i]); }
+  var t=tile(c.lat,c.lng,Z);
+  var wrap=document.createElement('div');
+  wrap.className='sm-tiles';
+  wrap.style.cssText='position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);z-index:1';
+  for(var dy=-1;dy<=1;dy++){
+    for(var dx=-1;dx<=1;dx++){
+      var cell=document.createElement('div');
+      cell.style.cssText='background-image:url(https://a.basemaps.cartocdn.com/light_all/'+Z+'/'+(t.x+dx)+'/'+(t.y+dy)+'.png);background-size:300% 300%;background-position:'+((dx+1)*50)+'% '+((dy+1)*50)+'%';
+      wrap.appendChild(cell);
+    }
+  }
+  box.insertBefore(wrap, box.firstChild);
+  var mp=box.querySelector('.mapboxgl-map'); if(mp) mp.style.background='transparent';
+  var cv=box.querySelectorAll('canvas');
+  for(var j=0;j<cv.length;j++){ cv[j].style.opacity='0'; cv[j].style.pointerEvents='none'; }
+  var mk=box.querySelectorAll('.mapboxgl-marker');
+  for(var k=0;k<mk.length;k++){ mk[k].style.zIndex='3'; }
+}
+function fix(){
+  var c=center(); if(!c) return;
+  var boxes=document.querySelectorAll('.hotel-location__canvas,.hotel-map__canvas');
+  for(var i=0;i<boxes.length;i++){ paint(boxes[i],c); }
+}
+setInterval(fix,500);
+window.addEventListener('load',fix);
+})();
+</script>
+<!-- FIX-STATIC-MAP-V2-END -->
 </body>
 
 </html>
