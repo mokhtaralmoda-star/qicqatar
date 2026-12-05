@@ -508,7 +508,7 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
   }
   function overview(d: HotelDetails): string {
     const body = d.highlights.filter(([type, text]) => type !== "headline" && text);
-    const summary = d.highlights.find(([type]) => type === "location")?.[1] || body[0]?.[1] || "";
+    const summary = d.highlights.find(([type]) => type === "location")?.[1] || body[0]?.[1] || `${d.name} في ${d.address || ""}`.trim();
     return `<section id="hotel-overview" class="hotel-overview__section"><div class="hotel-overview-description" data-test="hotel-overview-description"><h2 class="hotel-overview-description__title">نظرة عامة</h2><div class="hotel-overview-description__body"><div class="hotel-overview-description__text hotel-overview-description__html text-regular" dir="auto">${safeHtml(summary)}</div>${body.length ? seeAll("hotel-overview-description__see-all", "hotel-overview-description-see-all") : ""}</div></div></section>`;
   }
   function amenityItems(list: [string, string | null][]): string {
@@ -669,6 +669,7 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
     return `<div class="hotel-reviews-section__list" data-local-reviews-list="">${cards}</div>${footer}`;
   }
   function reviews(d: HotelDetails): string {
+    if (!d.ratings) return "";
     const r = d.ratings;
     let summary = "";
     if (r.user) {
