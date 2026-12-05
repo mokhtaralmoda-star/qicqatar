@@ -1149,9 +1149,11 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
     .then(([icons, details, occRooms]) => {
       if (disposed) return;
       if (!details) {
+        console.log("QICDETAILS null", hotelId);
         pageEl.innerHTML = original;
         return;
       }
+      console.log("QICDETAILS ok", hotelId, details.name, (details.rooms || []).length);
       svg = icons;
       data = details;
       let source: Room[] = details.rooms;
