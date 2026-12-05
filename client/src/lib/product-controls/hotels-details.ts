@@ -180,8 +180,19 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
   const qs = new URLSearchParams(context.route.match(/\?([^#]*)/)?.[1] ?? "");
   const isCheckout = /travel\/hotels\/checkout$/.test(routePath);
   const id = isCheckout ? qs.get("property_id") : dohaHotelIdFromRoute(routePath);
-  const page = scope.querySelector<HTMLElement>(".hotel-page");
-  if (!id || !page || context.locale !== "ar") return () => {};
+  if (!id || context.locale !== "ar") return () => {};
+  let page = scope.querySelector<HTMLElement>(".hotel-page");
+  if (!page) {
+    let tries = 0;
+    const timer = setInterval(() => {
+      const found = scope.querySelector<HTMLElement>(".hotel-page");
+      if (found) {
+        clearInterval(timer);
+        installHotelsDetails(scope, context);
+      } else if (++tries > 40) clearInterval(timer);
+    }, 50);
+    return () => clearInterval(timer);
+  }
   const hotelId = id;
   const pageEl: HTMLElement = page;
   const original = pageEl.innerHTML;
