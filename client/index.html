@@ -425,6 +425,9 @@ function init(){
       el.innerHTML='';
       try{
         var map=new mapboxgl.Map({container:el,style:STYLE,center:c,zoom:14,attributionControl:true,interactive:true});
+        try{ new ResizeObserver(function(){ map.resize(); }).observe(el); }catch(e2){}
+        map.once('load',function(){ map.resize(); });
+        setTimeout(function(){ map.resize(); },600);
         var holder=document.createElement('div'); holder.innerHTML=pinHtml;
         new mapboxgl.Marker({element:holder.firstChild,anchor:'bottom'}).setLngLat(c).addTo(map);
       }catch(e){}
