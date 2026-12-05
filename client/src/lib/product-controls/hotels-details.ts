@@ -718,7 +718,10 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
     const rate = expired ? null : cheapestRate(rooms);
     root.removeAttribute("data-local-hotel-details");
     root.setAttribute("data-local-hotel-details", hotelId);
-    root.innerHTML = `<style>.base-image__img{opacity:1!important}.base-image__img--loading{opacity:1!important}.base-image__loader{display:none!important}.base-image{background:none!important}.qic-map{height:260px!important;min-height:260px!important;display:block!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;position:absolute;inset:0}.hotel-overview__body{display:flex!important;align-items:flex-start!important;gap:24px!important}
+    root.innerHTML = `<style>.base-image__img{opacity:1!important}.base-image__img--loading{opacity:1!important}.base-image__loader{display:none!important}.base-image{background:none!important}.qic-map{height:260px!important;min-height:260px!important;display:block!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;position:absolute;inset:0}.hotel-overview{display:flex!important;flex-direction:column!important;gap:16px!important;width:100%!important;max-width:none!important;grid-template-columns:none!important}
+.hotel-overview__header{display:block!important}
+.hotel-overview__photos{display:block!important;width:100%!important}
+.hotel-overview__body{display:flex!important;align-items:flex-start!important;gap:24px!important}
 .hotel-overview__content{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;gap:20px!important;min-width:0!important}
 .hotel-overview__aside{display:block!important;flex:0 0 360px!important;width:360px!important}
 .hotel-overview__section{display:block!important}
