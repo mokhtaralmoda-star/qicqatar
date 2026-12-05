@@ -1,6 +1,7 @@
 import captureRegistry from "./original-flow-pages.json";
 import dohaHotelIds from "./hotels-doha-ids.json";
 import extraHotelIds from "./product-controls/hotels-details-index.json";
+import allHotelIds from "./product-controls/hotels-details-all.json";
 
 export interface OriginalFlowVariant {
   key: string;
@@ -57,6 +58,7 @@ function routeParts(path: string) {
 
 const dohaHotels = dohaHotelIds as unknown as Record<string, [string, number]>;
 const extraHotels = extraHotelIds as any;
+const allHotels = allHotelIds as any;
 const DOHA_HOTEL_ROUTE =
   /^travel\/hotels\/qatar\/doha\/(?:[a-z0-9-]+-)?(XN[A-Za-z0-9]{10})$/;
 
@@ -65,7 +67,8 @@ export function dohaHotelIdFromRoute(route: string): string | null {
   const id = route.match(DOHA_HOTEL_ROUTE)?.[1];
   if (!id) return null;
   if (Object.prototype.hasOwnProperty.call(dohaHotels, id)) return id;
-  return Object.prototype.hasOwnProperty.call(extraHotels, id) ? id : null;
+  if (Object.prototype.hasOwnProperty.call(extraHotels, id)) return id;
+  return Object.prototype.hasOwnProperty.call(allHotels, id) ? id : null;
 }
 
 function starsTitle(stars: number): string {
@@ -114,7 +117,7 @@ export function captureForPath(path: string): OriginalFlowCapture | null {
       capture.htmlKey === "hotels/ar-saraya-details.html"
   );
   if (!template) return null;
-  const [name, stars, city] = dohaHotels[id] ?? extraHotels[id] ?? [id, 0, ""];
+  const [name, stars, city] = dohaHotels[id] ?? extraHotels[id] ?? allHotels[id] ?? [id, 0, ""];
   const fallback: OriginalFlowCapture = {
     ...template,
     route,
