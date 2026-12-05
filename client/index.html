@@ -389,6 +389,30 @@ var n=0, tm=setInterval(function(){ scan(); if(++n>80) clearInterval(tm); },250)
 })();
 </script>
 <!-- FLAGIMG-END -->
+<!-- FIX-STATIC-MAP-START -->
+<script>
+(function(){
+function fix(){
+  document.querySelectorAll('.hotel-map__canvas,.hotel-location__canvas').forEach(function(box){
+    if(box.dataset.sm==='1') return;
+    var a=document.querySelector('a[href*="google.com/maps"]'); if(!a) return;
+    var m=a.href.match(/query=(-?[\d.]+),(-?[\d.]+)/); if(!m) return;
+    var lat=parseFloat(m[1]), lng=parseFloat(m[2]), z=15, n=Math.pow(2,z);
+    var x=Math.floor((lng+180)/360*n);
+    var y=Math.floor((1-Math.log(Math.tan(lat*Math.PI/180)+1/Math.cos(lat*Math.PI/180))/Math.PI)/2*n);
+    box.dataset.sm='1'; box.style.position='relative';
+    var img=document.createElement('img'); img.alt='';
+    img.src='https://a.basemaps.cartocdn.com/light_all/'+z+'/'+x+'/'+y+'.png';
+    img.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0';
+    box.insertBefore(img, box.firstChild);
+    var cv=box.querySelector('canvas.mapboxgl-canvas'); if(cv) cv.style.opacity='0';
+    var pin=box.querySelector('.hotel-map__pin'); if(pin) pin.style.zIndex='3';
+  });
+}
+setInterval(fix,600); window.addEventListener('load',fix);
+})();
+</script>
+<!-- FIX-STATIC-MAP-END -->
 </body>
 
 </html>

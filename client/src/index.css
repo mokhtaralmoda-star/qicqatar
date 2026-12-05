@@ -425,3 +425,10 @@
 
 
 .qic-local-notice { display: none !important; }
+
+/* FIX-HOTEL-IMAGES-START */
+.base-image__img{opacity:1!important;visibility:visible!important}
+.base-image__img--loading{opacity:1!important}
+.base-image__loader{display:none!important}
+.base-image{background-image:none!important}
+/* FIX-HOTEL-IMAGES-END */
