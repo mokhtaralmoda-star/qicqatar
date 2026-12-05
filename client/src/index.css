@@ -433,10 +433,9 @@
 .base-image{background-image:none!important}
 /* FIX-HOTEL-IMAGES-END */
 
-/* FIX-STATIC-MAP-V2-START */
-.hotel-location__canvas,.hotel-map__canvas{position:absolute!important;inset:0!important;overflow:hidden!important}
-.hotel-location__canvas .mapboxgl-map,.hotel-map__canvas .mapboxgl-map{background:transparent!important}
-.hotel-location__canvas canvas,.hotel-map__canvas canvas{opacity:0!important;pointer-events:none!important}
-.hotel-location__canvas .sm-tiles,.hotel-map__canvas .sm-tiles{z-index:1!important}
-.mapboxgl-marker{z-index:3!important}
-/* FIX-STATIC-MAP-V2-END */
+/* FIX-MAP-V5-START */
+.hotel-location__map{position:relative!important;height:200px!important;overflow:hidden!important;border-radius:8px!important;background:#ede9e0!important}
+.hotel-location__canvas{position:absolute!important;inset:0!important}
+.mapbox-map__canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+.mapboxgl-marker .hotel-map__pin{z-index:3!important}
+/* FIX-MAP-V5-END */
