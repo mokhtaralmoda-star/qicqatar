@@ -185,11 +185,15 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
   if (!page) {
     let tries = 0;
     const timer = setInterval(() => {
-      const found = scope.querySelector<HTMLElement>(".hotel-page");
+      const found = document.querySelector<HTMLElement>(".hotel-page");
       if (found) {
         clearInterval(timer);
-        installHotelsDetails(scope, context);
-      } else if (++tries > 40) clearInterval(timer);
+        const host =
+          found.closest<HTMLElement>('main[data-original-flow-product="hotels"]') ??
+          found.parentElement ??
+          scope;
+        installHotelsDetails(host, context);
+      } else if (++tries > 300) clearInterval(timer);
     }, 50);
     return () => clearInterval(timer);
   }
