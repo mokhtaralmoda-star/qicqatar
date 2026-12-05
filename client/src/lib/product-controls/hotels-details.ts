@@ -510,7 +510,7 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
     const rate: Rate | undefined = rates[state.rate];
     const beds = rate?.b ?? [];
     const bed = beds[state.bed] ?? beds[0];
-    const photos = room.imgs;
+    const photos = room.imgs.length ? room.imgs : (data?.images ?? []);
     let photo: string;
     if (photos.length) {
       const zones = Math.min(5, photos.length);
@@ -578,7 +578,7 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
   function location(d: HotelDetails): string {
     const hasMap = typeof d.lat === "number" && typeof d.lng === "number";
     const map = hasMap
-      ? `<div class="hotel-location__map"><div class="hotel-map hotel-location__canvas" data-test="hotel-map"><div class="hotel-map__canvas"><iframe title="الخريطة" src="https://www.openstreetmap.org/export/embed.html?bbox=${d.lng! - 0.012},${d.lat! - 0.006},${d.lng! + 0.012},${d.lat! + 0.006}&amp;layer=mapnik" style="border: 0; width: 100%; height: 100%; display: block;" loading="lazy" referrerpolicy="no-referrer"></iframe></div><span class="hotel-map__pin" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -100%); pointer-events: none;"><span class="hotel-map__pin-badge">${ico("mapPin")}</span></span></div><div class="hotel-location__view-map"><a href="https://www.google.com/maps/search/?api=1&amp;query=${d.lat},${d.lng}" class="ds-base-button ds-base-button--small ds-base-button--secondary text-small-medium" aria-disabled="false" target="_blank" rel="noopener noreferrer" data-test="hotel-location-view-map"><div class="ds-base-button__content"><span class="ds-base-button__content-inner">الخريطة</span></div></a></div></div>`
+      ? `<div class="hotel-location__map"><div class="hotel-map hotel-location__canvas" data-test="hotel-map"><div class="hotel-map__canvas" style="min-height:260px;height:260px"><iframe title="الخريطة" src="https://www.openstreetmap.org/export/embed.html?bbox=${d.lng! - 0.012},${d.lat! - 0.006},${d.lng! + 0.012},${d.lat! + 0.006}&amp;layer=mapnik" style="border: 0; width: 100%; height: 100%; display: block;" loading="lazy" referrerpolicy="no-referrer"></iframe></div><span class="hotel-map__pin" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -100%); pointer-events: none;"><span class="hotel-map__pin-badge">${ico("mapPin")}</span></span></div><div class="hotel-location__view-map"><a href="https://www.google.com/maps/search/?api=1&amp;query=${d.lat},${d.lng}" class="ds-base-button ds-base-button--small ds-base-button--secondary text-small-medium" aria-disabled="false" target="_blank" rel="noopener noreferrer" data-test="hotel-location-view-map"><div class="ds-base-button__content"><span class="ds-base-button__content-inner">الخريطة</span></div></a></div></div>`
       : "";
     return `<section id="hotel-location" class="hotel-overview__section hotel-overview__card"><div class="hotel-location" data-test="hotel-location"><h2 class="hotel-location__title">الموقع</h2>${d.address ? `<p class="hotel-location__address text-small-regular" data-test="hotel-location-address">${ico("pin")}<span dir="auto">${esc(d.address)}</span></p>` : ""}${map}</div></section>`;
   }
