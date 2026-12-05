@@ -717,7 +717,7 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
     const rate = expired ? null : cheapestRate(rooms);
     root.removeAttribute("data-local-hotel-details");
     root.setAttribute("data-local-hotel-details", hotelId);
-    root.innerHTML = `${breadcrumbs(d)}${header(d)}${mosaic(d, !!rate?.hot)}<div class="hotel-overview__body"><div class="hotel-overview__content"><div class="hotel-overview__card">${tabs()}${overview(d)}</div>${amenities(d)}${expired ? `<section id="hotel-rooms" class="hotel-overview__section hotel-overview__card" data-test="hotel-overview-rooms"></section>` : roomsSection()}${location(d)}${checkInOut(d)}${rules(d)}${reviews(d)}</div>${aside(rate)}</div>${stayBar(rate)}`;
+    root.innerHTML = `<style>.base-image__img{opacity:1!important}.base-image__img--loading{opacity:1!important}.base-image__loader{display:none!important}.base-image{background:none!important}.hotel-map__canvas{background-size:cover!important;background-position:center!important}</style>${breadcrumbs(d)}${header(d)}${mosaic(d, !!rate?.hot)}<div class="hotel-overview__body"><div class="hotel-overview__content"><div class="hotel-overview__card">${tabs()}${overview(d)}</div>${amenities(d)}${expired ? `<section id="hotel-rooms" class="hotel-overview__section hotel-overview__card" data-test="hotel-overview-rooms"></section>` : roomsSection()}${location(d)}${checkInOut(d)}${rules(d)}${reviews(d)}</div>${aside(rate)}</div>${stayBar(rate)}`;
     root.querySelectorAll<HTMLElement>("[data-local-carousel-root]").forEach(el => syncCarousel(el, el.closest(".image-mosaic") ? heroIndex : 0));
     markExpandable(root);
     installStayForm(root);
