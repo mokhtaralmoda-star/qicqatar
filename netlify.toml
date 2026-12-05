@@ -19,3 +19,14 @@
   from = "/*"
   to = "/index.html"
   status = 200
+
+# Long-lived cache for fingerprinted product assets.
+[[headers]]
+  for = "/qic-product-assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
