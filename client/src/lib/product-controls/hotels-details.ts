@@ -224,9 +224,12 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
     target.addEventListener(type, handler, capture);
     listeners.push(() => target.removeEventListener(type, handler, capture));
   };
-  const section = () =>
-    document.querySelector<HTMLElement>(".hotel-page section.hotel-overview") ??
-    pageEl.querySelector<HTMLElement>("section.hotel-overview");
+  const section = () => {
+    const live = [...document.querySelectorAll<HTMLElement>("section.hotel-overview")].filter(
+      el => el.getClientRects().length > 0
+    );
+    return live[live.length - 1] ?? pageEl.querySelector<HTMLElement>("section.hotel-overview");
+  };
   on(pageEl, "click", event => {
     const submit = (event.target as Element).closest(".hotel-checkout__submit");
     if (!submit) return;
