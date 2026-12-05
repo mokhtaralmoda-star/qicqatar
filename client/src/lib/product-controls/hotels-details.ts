@@ -224,7 +224,9 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
     target.addEventListener(type, handler, capture);
     listeners.push(() => target.removeEventListener(type, handler, capture));
   };
-  const section = () => pageEl.querySelector<HTMLElement>("section.hotel-overview");
+  const section = () =>
+    document.querySelector<HTMLElement>(".hotel-page section.hotel-overview") ??
+    pageEl.querySelector<HTMLElement>("section.hotel-overview");
   on(pageEl, "click", event => {
     const submit = (event.target as Element).closest(".hotel-checkout__submit");
     if (!submit) return;
