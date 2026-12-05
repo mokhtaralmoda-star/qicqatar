@@ -391,29 +391,30 @@ var n=0, tm=setInterval(function(){ scan(); if(++n>80) clearInterval(tm); },250)
 
 
 
-<!-- FIX-MAP-V6-START -->
+
+<!-- FIX-MAP-V7-START -->
 <style>
 .hotel-map__canvas,.mapbox-map__canvas{height:200px!important;width:100%!important;border-radius:12px;overflow:hidden}
 .hotel-map__canvas .mapboxgl-canvas,.mapbox-map__canvas .mapboxgl-canvas{height:100%!important;width:100%!important}
 </style>
 <script>
 (function(){
-var T=atob('cGsuZXlKMUlqb2liV0Z3WW05NExYQnliMlF0ZDJWaUxYTjBZV2RsSWl3aVlTSTZJbU50ZERkak1YQnJlVEZrYVRZek1ITmtkVGgyTUdKcGNuY2lmUS5ocEFwLTRQOG1RYzZER0J0Qkxicl9R');
-var STYLE='mapbox://styles/mapbox-prod-web-stage/cmvh1042t000r01qqcryhg91r';
 var CDN='https://api.mapbox.com/mapbox-gl-js/v3.7.0/';
-var swReady=false;
-if('serviceWorker' in navigator){
-  try{ navigator.serviceWorker.register('/mbgl-sw.js',{scope:'/'}); }catch(e){}
-  try{ navigator.serviceWorker.ready.then(function(){ setTimeout(function(){ swReady=true; },300); }); }catch(e){}
-  setTimeout(function(){ swReady=true; },2500);
-}else{ swReady=true; }
+var ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}';
+var OSM='https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+function styleFor(url,attr){
+  return {version:8,
+    sources:{base:{type:'raster',tiles:[url],tileSize:256,attribution:attr}},
+    layers:[{id:'bg',type:'background',paint:{'background-color':'#ede9e0'}},
+            {id:'base',type:'raster',source:'base'}]};
+}
 function load(cb){
-  if(window.mapboxgl){ mapboxgl.accessToken=T; cb(); return; }
+  if(window.mapboxgl){ cb(); return; }
   if(!document.getElementById('mbgl-css')){var l=document.createElement('link');l.id='mbgl-css';l.rel='stylesheet';l.href=CDN+'mapbox-gl.css';document.head.appendChild(l);}
   var s=document.getElementById('mbgl-js');
-  if(s){ if(window.mapboxgl){mapboxgl.accessToken=T;cb();} else { s.addEventListener('load',function(){mapboxgl.accessToken=T;cb();}); } return; }
+  if(s){ if(window.mapboxgl){cb();} else { s.addEventListener('load',cb); } return; }
   s=document.createElement('script'); s.id='mbgl-js'; s.src=CDN+'mapbox-gl.js';
-  s.onload=function(){ mapboxgl.accessToken=T; cb(); };
+  s.onload=cb;
   document.head.appendChild(s);
 }
 function coords(){
@@ -423,7 +424,6 @@ function coords(){
   return m?[parseFloat(m[2]),parseFloat(m[1])]:null;
 }
 function init(){
-  if(!swReady) return;
   var c=coords(); if(!c) return;
   var boxes=document.querySelectorAll('.mapbox-map__canvas');
   if(!boxes.length) return;
@@ -436,11 +436,18 @@ function init(){
       var pinHtml=pin?pin.outerHTML:'<span class="hotel-map__pin"><span class="hotel-map__pin-badge"></span></span>';
       el.innerHTML='';
       try{
-        var map=new mapboxgl.Map({container:el,style:STYLE,center:c,zoom:14,attributionControl:true,interactive:true,logoPosition:'bottom-left'});
+        mapboxgl.accessToken=mapboxgl.accessToken||'pk.eyJ1IjoibWFwYm94LXByb2Qtd2ViLXN0YWdlIiwiYSI6ImNtdDdjMXBreTFkaTYzMHNkdTh2MGJpcncifQ.hpAp-4P8mQc6DGBtBLbr_Q';
+        var map=new mapboxgl.Map({container:el,style:styleFor(ESRI,'© Esri, © OpenStreetMap'),center:c,zoom:14,attributionControl:true,interactive:true,logoPosition:'bottom-left'});
         try{ new ResizeObserver(function(){ map.resize(); }).observe(el); }catch(e2){}
         map.once('load',function(){ map.resize(); map.setCenter(c); });
-        map.on('idle',function(){ map.resize(); });
         setTimeout(function(){ map.resize(); map.setCenter(c); },600);
+        setTimeout(function(){
+          var src=map.getSource('base');
+          if(!src || !map.isSourceLoaded('base')){
+            map.setStyle(styleFor(OSM,'© OpenStreetMap'));
+            map.once('idle',function(){ map.resize(); });
+          }
+        },4000);
         var holder=document.createElement('div'); holder.innerHTML=pinHtml;
         new mapboxgl.Marker({element:holder.firstChild,anchor:'bottom'}).setLngLat(c).addTo(map);
       }catch(e){}
@@ -451,7 +458,7 @@ setTimeout(init,300);
 setInterval(init,1200);
 })();
 </script>
-<!-- FIX-MAP-V6-END -->
+<!-- FIX-MAP-V7-END -->
 </body>
 
 </html>
