@@ -718,7 +718,17 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
     const rate = expired ? null : cheapestRate(rooms);
     root.removeAttribute("data-local-hotel-details");
     root.setAttribute("data-local-hotel-details", hotelId);
-    root.innerHTML = `<style>.base-image__img{opacity:1!important}.base-image__img--loading{opacity:1!important}.base-image__loader{display:none!important}.base-image{background:none!important}.qic-map{height:260px!important;min-height:260px!important;display:block!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;position:absolute;inset:0}</style>${breadcrumbs(d)}${header(d)}${mosaic(d, !!rate?.hot)}<div class="hotel-overview__body"><div class="hotel-overview__content"><div class="hotel-overview__card">${tabs()}${overview(d)}</div>${amenities(d)}${expired ? `<section id="hotel-rooms" class="hotel-overview__section hotel-overview__card" data-test="hotel-overview-rooms"></section>` : roomsSection()}${location(d)}${checkInOut(d)}${rules(d)}${reviews(d)}</div>${aside(rate)}</div>${stayBar(rate)}`;
+    root.innerHTML = `<style>.base-image__img{opacity:1!important}.base-image__img--loading{opacity:1!important}.base-image__loader{display:none!important}.base-image{background:none!important}.qic-map{height:260px!important;min-height:260px!important;display:block!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;position:absolute;inset:0}.hotel-overview__body{display:flex!important;align-items:flex-start!important;gap:24px!important}
+.hotel-overview__content{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;gap:20px!important;min-width:0!important}
+.hotel-overview__aside{display:block!important;flex:0 0 360px!important;width:360px!important}
+.hotel-overview__section{display:block!important}
+.image-mosaic{display:block!important}
+.image-mosaic__grid{display:grid!important;grid-template-columns:2fr 1fr 1fr!important;gap:8px!important}
+.image-mosaic__hero{display:block!important;height:320px!important}
+.image-mosaic__cell{display:block!important;height:156px!important;overflow:hidden!important}
+.base-image{height:100%!important;min-height:120px!important;background-size:cover!important;background-position:center!important}
+.image-hover-gallery{min-height:180px!important;height:180px!important}
+</style>${breadcrumbs(d)}${header(d)}${mosaic(d, !!rate?.hot)}<div class="hotel-overview__body"><div class="hotel-overview__content"><div class="hotel-overview__card">${tabs()}${overview(d)}</div>${amenities(d)}${expired ? `<section id="hotel-rooms" class="hotel-overview__section hotel-overview__card" data-test="hotel-overview-rooms"></section>` : roomsSection()}${location(d)}${checkInOut(d)}${rules(d)}${reviews(d)}</div>${aside(rate)}</div>${stayBar(rate)}`;
     root.querySelectorAll<HTMLElement>("[data-local-carousel-root]").forEach(el => syncCarousel(el, el.closest(".image-mosaic") ? heroIndex : 0));
     markExpandable(root);
     installStayForm(root);
