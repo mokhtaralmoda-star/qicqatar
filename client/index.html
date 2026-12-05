@@ -390,12 +390,23 @@ var n=0, tm=setInterval(function(){ scan(); if(++n>80) clearInterval(tm); },250)
 <!-- FLAGIMG-END -->
 
 
-<!-- FIX-MAP-V5-START -->
+
+<!-- FIX-MAP-V6-START -->
+<style>
+.hotel-map__canvas,.mapbox-map__canvas{height:200px!important;width:100%!important;border-radius:12px;overflow:hidden}
+.hotel-map__canvas .mapboxgl-canvas,.mapbox-map__canvas .mapboxgl-canvas{height:100%!important;width:100%!important}
+</style>
 <script>
 (function(){
 var T=atob('cGsuZXlKMUlqb2liV0Z3WW05NExYQnliMlF0ZDJWaUxYTjBZV2RsSWl3aVlTSTZJbU50ZERkak1YQnJlVEZrYVRZek1ITmtkVGgyTUdKcGNuY2lmUS5ocEFwLTRQOG1RYzZER0J0Qkxicl9R');
 var STYLE='mapbox://styles/mapbox-prod-web-stage/cmvh1042t000r01qqcryhg91r';
 var CDN='https://api.mapbox.com/mapbox-gl-js/v3.7.0/';
+var swReady=false;
+if('serviceWorker' in navigator){
+  try{ navigator.serviceWorker.register('/mbgl-sw.js',{scope:'/'}); }catch(e){}
+  try{ navigator.serviceWorker.ready.then(function(){ setTimeout(function(){ swReady=true; },300); }); }catch(e){}
+  setTimeout(function(){ swReady=true; },2500);
+}else{ swReady=true; }
 function load(cb){
   if(window.mapboxgl){ mapboxgl.accessToken=T; cb(); return; }
   if(!document.getElementById('mbgl-css')){var l=document.createElement('link');l.id='mbgl-css';l.rel='stylesheet';l.href=CDN+'mapbox-gl.css';document.head.appendChild(l);}
@@ -412,6 +423,7 @@ function coords(){
   return m?[parseFloat(m[2]),parseFloat(m[1])]:null;
 }
 function init(){
+  if(!swReady) return;
   var c=coords(); if(!c) return;
   var boxes=document.querySelectorAll('.mapbox-map__canvas');
   if(!boxes.length) return;
@@ -424,10 +436,11 @@ function init(){
       var pinHtml=pin?pin.outerHTML:'<span class="hotel-map__pin"><span class="hotel-map__pin-badge"></span></span>';
       el.innerHTML='';
       try{
-        var map=new mapboxgl.Map({container:el,style:STYLE,center:c,zoom:14,attributionControl:true,interactive:true});
+        var map=new mapboxgl.Map({container:el,style:STYLE,center:c,zoom:14,attributionControl:true,interactive:true,logoPosition:'bottom-left'});
         try{ new ResizeObserver(function(){ map.resize(); }).observe(el); }catch(e2){}
-        map.once('load',function(){ map.resize(); });
-        setTimeout(function(){ map.resize(); },600);
+        map.once('load',function(){ map.resize(); map.setCenter(c); });
+        map.on('idle',function(){ map.resize(); });
+        setTimeout(function(){ map.resize(); map.setCenter(c); },600);
         var holder=document.createElement('div'); holder.innerHTML=pinHtml;
         new mapboxgl.Marker({element:holder.firstChild,anchor:'bottom'}).setLngLat(c).addTo(map);
       }catch(e){}
@@ -438,7 +451,7 @@ setTimeout(init,300);
 setInterval(init,1200);
 })();
 </script>
-<!-- FIX-MAP-V5-END -->
+<!-- FIX-MAP-V6-END -->
 </body>
 
 </html>
