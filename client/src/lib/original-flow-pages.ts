@@ -135,8 +135,9 @@ export function captureForPath(path: string): OriginalFlowCapture | null {
       capture => capture.htmlKey === "hotels/ar-saraya-details.html"
     );
   if (!template) return null;
-  const [name, stars, city] =
+  const meta: [string, number, string?] =
     dohaHotels[id] ?? extraHotels[id] ?? allHotels[id] ?? [id, 0, ""];
+  const [name, stars, city] = meta;
   const title =
     locale === "en"
       ? `${name} — ${stars ? `${stars} star hotel` : "Hotel"} in ${city || "Doha"} | Qatar Insurance`
