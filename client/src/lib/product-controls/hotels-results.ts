@@ -816,9 +816,11 @@ export function installHotelsResults(
 
   // ----- listing -----
   function hrefFor(hotel: ResultsHotel): string {
-    const slug = LOCAL_SLUGS[hotel.id] ?? hotel.id;
+    const id = (hotel.id ?? "").trim();
+    const slug = LOCAL_SLUGS[id] ?? id;
     const q = stay.toString();
-    return `/${context.locale}/travel/hotels/qatar/doha/${slug}${q ? `?${q}` : ""}`;
+    const path = slug ? `/${encodeURIComponent(slug)}` : "";
+    return `/${context.locale}/travel/hotels/qatar/doha${path}${q ? `?${q}` : ""}`;
   }
   function appendPage() {
     if (!data) return;

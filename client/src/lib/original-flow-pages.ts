@@ -59,16 +59,25 @@ function routeParts(path: string) {
 const dohaHotels = dohaHotelIds as unknown as Record<string, [string, number]>;
 const extraHotels = extraHotelIds as any;
 const allHotels = allHotelIds as any;
-const DOHA_HOTEL_ROUTE =
-  /^travel\/hotels\/qatar\/doha\/(?:[a-z0-9-]+-)?(XN[A-Za-z0-9]{10})$/;
+const HOTEL_DETAIL_ROUTE = /^travel\/hotels\/[^/]+\/[^/]+\/(.+)$/;
+const HOTEL_ID_SHAPE = /(XN[A-Za-z0-9]{8,})$/;
 
-/** Doha hotel id from a details route (slugged or bare), if it is in the local snapshot. */
+/**
+ * Hotel id from a details route. The last segment may be "name-id" or a bare
+ * id, and may be URL encoded. An id missing from the local metadata maps is
+ * still returned, so a captured results card never dead-ends on a 404.
+ */
 export function dohaHotelIdFromRoute(route: string): string | null {
-  const id = route.match(DOHA_HOTEL_ROUTE)?.[1];
-  if (!id) return null;
-  if (Object.prototype.hasOwnProperty.call(dohaHotels, id)) return id;
-  if (Object.prototype.hasOwnProperty.call(extraHotels, id)) return id;
-  return Object.prototype.hasOwnProperty.call(allHotels, id) ? id : null;
+  const segment = route.match(HOTEL_DETAIL_ROUTE)?.[1];
+  if (!segment) return null;
+  let decoded = segment;
+  try {
+    decoded = decodeURIComponent(segment);
+  } catch {
+    /* keep the raw segment */
+  }
+  if (!decoded || decoded.includes("/")) return null;
+  return decoded.match(HOTEL_ID_SHAPE)?.[1] ?? decoded;
 }
 
 function starsTitle(stars: number): string {
@@ -88,9 +97,9 @@ export function captureForPath(path: string): OriginalFlowCapture | null {
         (capture.route === route ||
           (capture.entry && capture.entryRoute === route))
     ) ?? null;
-  if (exact || (locale && locale !== "ar")) return exact;
+  if (exact) return exact;
   if (route === "travel/hotels/checkout") {
-    const cachedCheckout = fallbackCaptures.get(route);
+    const cachedCheckout = fallbackCaptures.get(`${locale ?? "ar"}/${route}`);
     if (cachedCheckout) return cachedCheckout;
     const checkoutTemplate = captures.find(
       capture =>
@@ -100,30 +109,45 @@ export function captureForPath(path: string): OriginalFlowCapture | null {
     if (!checkoutTemplate) return null;
     const checkoutCapture: OriginalFlowCapture = {
       ...checkoutTemplate,
+      locale: locale ?? checkoutTemplate.locale,
       route,
       previousRoute: "",
-      title: "إتمام الحجز | قطر للتأمين",
+      title:
+        locale === "en"
+          ? "Checkout | Qatar Insurance"
+          : "إتمام الحجز | قطر للتأمين",
     };
-    fallbackCaptures.set(route, checkoutCapture);
+    fallbackCaptures.set(`${locale ?? "ar"}/${route}`, checkoutCapture);
     return checkoutCapture;
   }
   const id = dohaHotelIdFromRoute(route);
   if (!id) return null;
-  const cached = fallbackCaptures.get(route);
+  const cacheKey = `${locale ?? "ar"}/${route}`;
+  const cached = fallbackCaptures.get(cacheKey);
   if (cached) return cached;
-  const template = captures.find(
-    capture =>
-      capture.locale === "ar" &&
-      capture.htmlKey === "hotels/ar-saraya-details.html"
-  );
+  const template =
+    captures.find(
+      capture =>
+        (!locale || capture.locale === locale) &&
+        /(?:^|\/)saraya-details\.html$/.test(capture.htmlKey)
+    ) ??
+    captures.find(
+      capture => capture.htmlKey === "hotels/ar-saraya-details.html"
+    );
   if (!template) return null;
-  const [name, stars, city] = dohaHotels[id] ?? extraHotels[id] ?? allHotels[id] ?? [id, 0, ""];
+  const [name, stars, city] =
+    dohaHotels[id] ?? extraHotels[id] ?? allHotels[id] ?? [id, 0, ""];
+  const title =
+    locale === "en"
+      ? `${name} — ${stars ? `${stars} star hotel` : "Hotel"} in ${city || "Doha"} | Qatar Insurance`
+      : `${name} — ${starsTitle(stars)} في ${city || "الدوحة"} | قطر للتأمين`;
   const fallback: OriginalFlowCapture = {
     ...template,
+    locale: locale ?? template.locale,
     route,
-    title: `${name} — ${starsTitle(stars)} في ${city || "الدوحة"} | قطر للتأمين`,
+    title,
   };
-  fallbackCaptures.set(route, fallback);
+  fallbackCaptures.set(cacheKey, fallback);
   return fallback;
 }
 
