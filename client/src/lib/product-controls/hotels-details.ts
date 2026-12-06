@@ -1125,7 +1125,39 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
       return;
     }    // Radios/toggle are handled on change; swallow label default double-fire.
   });
-  on(pageEl, "change", event => {
+  // Extras / bed radios: captured on window so no outer guard can swallow the
+  // click, with the option index read from the DOM instead of attributes.
+  on(
+    window,
+    "click",
+    event => {
+      const target = event.target as Element;
+      if (!(target instanceof Element) || !pageEl.contains(target)) return;
+      if (target.closest(".room-option-list__info")) return;
+      const cell = target.closest<HTMLElement>(".room-option-list__cell");
+      const list = cell?.closest<HTMLElement>(".room-option-list");
+      const card = cell?.closest<HTMLElement>("[data-local-room]");
+      if (!cell || !list || !card) return;
+      const ri = Number(card.dataset.localRoom);
+      const state = roomStates[ri];
+      if (!state) return;
+      const index = Array.from(
+        list.querySelectorAll(".room-option-list__cell")
+      ).indexOf(cell);
+      if (index < 0) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (list.querySelector(".room-option-list__info")) {
+        if (state.rate === index) return;
+        roomStates[ri] = { ...state, rate: index, bed: 0 };
+      } else {
+        if (state.bed === index) return;
+        roomStates[ri] = { ...state, bed: index };
+      }
+      rerenderRoom(ri);
+    },
+    true
+  );  on(pageEl, "change", event => {
     const input = event.target as HTMLInputElement;
     if (!(input instanceof HTMLInputElement)) return;
     if (input.dataset.localRoomToggle !== undefined) {
