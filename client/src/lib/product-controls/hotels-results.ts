@@ -124,9 +124,13 @@ export function starBucket(stars: number): number {
   return Math.ceil(stars);
 }
 
-/** One row of a per-occupancy snapshot: [id, total (2 nights), before, discount %, hot deal]. */
+/**
+ * One row of a per-occupancy snapshot:
+ * [id, nightly, before nightly, discount %, hot deal].
+ * Nightly is the source's total_rate_per_night for the captured stay, so the
+ * same row prices a two-night and a three-week stay.
+ */
 export type OccupancyRow = [string, number, number | null, number | null, boolean | null];
-const BASE_OCCUPANCY = "2_0";
 export function occupancyKey(stay: URLSearchParams): string {
   const a = Number(stay.get("qty_adults"));
   const c = Number(stay.get("qty_children"));
@@ -135,42 +139,119 @@ export function occupancyKey(stay: URLSearchParams): string {
   return `${adults}_${children}`;
 }
 /**
+ * Party sizes that were not captured fall back to a smaller one (never to the
+ * unfiltered base list, which is what made larger parties look identical to
+ * the default search). Children are the softer dimension, then adults.
+ */
+export function occupancyFallbacks(key: string): string[] {
+  const [a0, c0] = key.split("_").map(Number);
+  const out: string[] = [];
+  const push = (a: number, c: number) => {
+    if (a < 1 || c < 0) return;
+    const k = `${a}_${c}`;
+    if (!out.includes(k)) out.push(k);
+  };
+  push(a0, c0);
+  for (let c = c0 - 1; c >= 0; c -= 1) push(a0, c);
+  for (let a = a0 - 1; a >= 1; a -= 1) push(a, c0);
+  push(2, 0);
+  return out;
+}
+/**
  * The source re-queries availability for the chosen guests: fewer hotels can
  * host larger parties and prices change. Rows come from the same public
  * listing captured per occupancy; their order is the source "best" order.
  */
 export function applyOccupancy(
   hotels: ResultsHotel[],
-  rows: OccupancyRow[],
-  snapshotNights = 2
+  rows: OccupancyRow[]
 ): ResultsHotel[] {
   const byId = new Map(hotels.map(hotel => [hotel.id, hotel]));
   const out: ResultsHotel[] = [];
-  rows.forEach(([id, total, before, discount]) => {
+  rows.forEach(([id, nightly, before, discount]) => {
     const hotel = byId.get(id);
-    if (!hotel || typeof total !== "number") return;
+    if (!hotel || typeof nightly !== "number") return;
     const disc = discount && discount > 0 ? discount : 0;
     out.push({
       ...hotel,
-      nightly: total / snapshotNights,
-      beforeNightly: disc && before ? before / snapshotNights : null,
+      nightly,
+      beforeNightly: disc && before ? before : null,
       discount: disc,
     });
   });
-  return out.length ? out : hotels;
+  return out;
 }
-const occupancyCache = new Map<string, Promise<OccupancyRow[]>>();
-export function loadOccupancy(key: string): Promise<OccupancyRow[]> {
-  let promise = occupancyCache.get(key);
+type OccupancyFile = { nights?: number; rows?: OccupancyRow[] };
+const occupancyCache = new Map<string, Promise<OccupancyRow[] | null>>();
+function fetchOccupancy(
+  destId: string,
+  key: string
+): Promise<OccupancyRow[] | null> {
+  const cacheKey = `${destId}/${key}`;
+  let promise = occupancyCache.get(cacheKey);
   if (!promise) {
-    promise = fetch(`/qic-product-assets/hotels-doha/occ/${key}.json`)
-      .then(response => (response.ok ? response.json() : []))
-      .then(value => (Array.isArray(value) ? (value as OccupancyRow[]) : []))
-      .catch(() => [] as OccupancyRow[]);
-    occupancyCache.set(key, promise);
+    promise = fetch(`/qic-product-assets/hotels-occ/${destId}/${key}.json`)
+      .then(async response => {
+        if (!response.ok) return null;
+        const value = (await response.json()) as OccupancyFile | OccupancyRow[];
+        if (Array.isArray(value)) return value;
+        return Array.isArray(value.rows) ? value.rows : null;
+      })
+      .catch(() => null);
+    occupancyCache.set(cacheKey, promise);
   }
   return promise;
 }
+/** First captured party size at or below the requested one. */
+export async function loadOccupancy(
+  destId: string,
+  key: string
+): Promise<OccupancyRow[]> {
+  for (const candidate of occupancyFallbacks(key)) {
+    const rows = await fetchOccupancy(destId, candidate);
+    if (rows) return rows;
+  }
+  return [];
+}
+/**
+ * The per-occupancy captures only carry availability + prices. The catalog is
+ * the full hotel metadata for the reference party (2 adults) of the same stay,
+ * so every hotel that is available for the chosen party can be rendered even
+ * when the base snapshot came from another search.
+ */
+type CatalogFile = { nights?: number; chains?: string[]; hotels?: ResultsHotel[] };
+export type Catalog = { hotels: ResultsHotel[]; nights?: number; chains?: string[] };
+const catalogCache = new Map<string, Promise<Catalog | null>>();
+export function loadCatalog(destId: string): Promise<Catalog | null> {
+  if (!destId) return Promise.resolve(null);
+  let promise = catalogCache.get(destId);
+  if (!promise) {
+    promise = fetch(`/qic-product-assets/hotels-occ/${destId}/catalog.json`)
+      .then(async response => {
+        if (!response.ok) return null;
+        const value = (await response.json()) as CatalogFile;
+        return Array.isArray(value.hotels)
+          ? { hotels: value.hotels, nights: value.nights, chains: value.chains }
+          : null;
+      })
+      .catch(() => null);
+    catalogCache.set(destId, promise);
+  }
+  return promise;
+}
+/** Union by id; catalog entries win because they belong to the same stay. */
+export function mergeCatalog(
+  base: ResultsHotel[],
+  catalog: ResultsHotel[] | null
+): ResultsHotel[] {
+  if (!catalog || !catalog.length) return base;
+  const merged = new Map(base.map(hotel => [hotel.id, hotel]));
+  catalog.forEach(hotel => {
+    if (hotel && hotel.id) merged.set(hotel.id, hotel);
+  });
+  return Array.from(merged.values());
+}
+
 export function totalPrice(hotel: ResultsHotel, nights: number): number {
   return Math.round(hotel.nightly * nights);
 }
@@ -304,11 +385,18 @@ const SNAPSHOTS = import.meta.glob("./hotels-results-*.json");
 import DEST_INDEX from "./hotels-results-index.json";
 const INDEX = DEST_INDEX as any;
 
+/** Snapshot id for a destination name (or explicit destid), "" when unknown. */
+export function resolveDestId(destName = "", destId = ""): string {
+  const mapped = destName ? INDEX[String(destName).trim()] : "";
+  return (
+    mapped ||
+    (destId && SNAPSHOTS[`./hotels-results-${destId}.json`] ? destId : "")
+  );
+}
+
 const dataPromises = new Map();
 function loadData(destName = "", destId = "") {
-  const mapped = destName ? INDEX[String(destName).trim()] : "";
-  const id =
-    mapped || (destId && SNAPSHOTS[`./hotels-results-${destId}.json`] ? destId : "");
+  const id = resolveDestId(destName, destId);
   const key = id ? `./hotels-results-${id}.json` : "./hotels-results-doha.json";
   const loader = SNAPSHOTS[key] ?? SNAPSHOTS["./hotels-results-doha.json"];
   let promise = dataPromises.get(key);
@@ -850,53 +938,21 @@ export function installHotelsResults(
   });
 
   const occupancy = occupancyKey(stay);
-loadData(destCity, destId)
-  .then(async value => {
-    if (occupancy === BASE_OCCUPANCY) return value;
-    const rows = await loadOccupancy(occupancy);
-    const _p = occupancy.split("_");
-    const _adults = Number(_p[0]) || 2;
-    const _children = Number(_p[1]) || 0;
-    const _m = Math.ceil(Math.max(1, _adults + _children) / 2);
-    const _slug = (window.location.pathname.split("/").filter(Boolean).pop() ?? "").toLowerCase();
-    const _country = (window.location.pathname.split("/").filter(Boolean).slice(-2)[0] ?? "").toLowerCase();
-    const _nights = stayNights(stay, value.nights);
-    const _scale = (h: ResultsHotel): ResultsHotel => ({
-      ...h,
-      nightly: Math.round(h.nightly * _m),
-      beforeNightly: h.beforeNightly ? Math.round(h.beforeNightly * _m) : null,
-    });
-    const _ssr: { id: string; total: number }[] = [];
-    if (_slug && _country) {
-      try {
-        const _hr = await fetch(
-          `/qicweb/ar/travel/hotels/${_country}/${_slug}?checkin_date=${stay.get("checkin_date") ?? ""}&checkout_date=${stay.get("checkout_date") ?? ""}&qty_adults=${_adults}&qty_children=${_children}`
-        );
-        if (_hr.ok) {
-          const _doc = new DOMParser().parseFromString(await _hr.text(), "text/html");
-          _doc.querySelectorAll<HTMLAnchorElement>("a.hotel-card").forEach(card => {
-            const _tail = (card.getAttribute("href") ?? "").split("?")[0].split("/").filter(Boolean).pop() ?? "";
-            const _id = _tail.includes("-") ? _tail.split("-").pop()! : _tail;
-            const _t = Number((card.querySelector(".hotel-card__total")?.textContent ?? "").replace(/[^\d]/g, ""));
-            if (_id && Number.isFinite(_t) && _t > 0) _ssr.push({ id: _id, total: _t });
-          });
-        }
-      } catch {
-        _ssr.length = 0;
-      }
-    }
-    if (_ssr.length) {
-      const _byId = new Map(value.hotels.map(h => [h.id, h]));
-      const _out: ResultsHotel[] = [];
-      _ssr.forEach(({ id, total }) => {
-        const _h = _byId.get(id);
-        if (!_h) return;
-        _out.push({ ..._h, nightly: total / _nights, beforeNightly: null, discount: 0 });
-      });
-      if (_out.length) return { ...value, hotels: _out };
-    }
-    if (rows.length) return { ...value, hotels: applyOccupancy(value.hotels, rows, value.nights) };    return { ...value, hotels: value.hotels.map(_scale) };
-  })
+  const destKey = resolveDestId(destCity, destId);
+  Promise.all([
+    loadData(destCity, destId),
+    loadOccupancy(destKey, occupancy),
+    loadCatalog(destKey),
+  ])
+    .then(([value, rows, catalog]) => {
+      const hotels = mergeCatalog(value.hotels, catalog?.hotels ?? null);
+      const nights = catalog?.nights ?? value.nights;
+      const chains = catalog?.chains?.length ? catalog.chains : value.chains;
+      // No captured rows means the destination has no occupancy capture yet:
+      // keep the base listing (or the catalog when there is one).
+      if (!rows.length) return { ...value, hotels, nights, chains };
+      return { ...value, hotels: applyOccupancy(hotels, rows), nights, chains };
+    })
     .then(value => {
       if (disposed) return;
       data = value;

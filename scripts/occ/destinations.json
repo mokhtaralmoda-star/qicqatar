@@ -1,0 +1,29 @@
+{
+ "153622": {
+  "name": "لندن",
+  "place_id": "467211",
+  "country": "GB",
+  "type": "city",
+  "score": 0.7,
+  "hit": 211,
+  "live": 300
+ },
+ "237027": {
+  "name": "دبي",
+  "place_id": "237027",
+  "country": "AE",
+  "type": "city",
+  "score": 0.76,
+  "hit": 76,
+  "live": 100
+ },
+ "239450": {
+  "name": "الدوحة",
+  "place_id": "239450",
+  "country": "QA",
+  "type": "city",
+  "score": 0.85,
+  "hit": 85,
+  "live": 100
+ }
+}

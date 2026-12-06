@@ -118,10 +118,10 @@ describe("results occupancy", () => {
       ["A", 500, null, null, null],
     ]);
     expect(out.map(h => h.id)).toEqual(["C", "A"]);
-    expect(out[0].nightly).toBe(450);
-    expect(out[0].beforeNightly).toBe(500);
+    expect(out[0].nightly).toBe(900);
+    expect(out[0].beforeNightly).toBe(1000);
     expect(out[0].discount).toBe(10);
-    expect(out[1].nightly).toBe(250);
+    expect(out[1].nightly).toBe(500);
     expect(out[1].beforeNightly).toBeNull();
   });
 });

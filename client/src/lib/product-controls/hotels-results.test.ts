@@ -1,12 +1,17 @@
 import { describe, expect, it } from "vitest";
 import data from "./hotels-results-doha.json";
 import {
+  applyOccupancy,
   filterHotels,
+  occupancyFallbacks,
+  occupancyKey,
   parseResultsState,
+  resolveDestId,
   resultsQuery,
   starBucket,
   stayNights,
   totalHeading,
+  type OccupancyRow,
   type ResultsData,
 } from "./hotels-results";
 
@@ -58,5 +63,39 @@ describe("hotels results (local Doha listing)", () => {
     expect(stayNights(new URLSearchParams(""), 2)).toBe(2);
     expect(totalHeading(129)).toBe("129 فندق في الدوحة");
     expect(totalHeading(0)).toBe("فنادق في الدوحة");
+  });
+
+  it("keys the party size and falls back to a smaller one", () => {
+    expect(occupancyKey(new URLSearchParams("qty_adults=8&qty_children=0"))).toBe("8_0");
+    expect(occupancyKey(new URLSearchParams("qty_adults=2&qty_children=3"))).toBe("2_3");
+    expect(occupancyKey(new URLSearchParams(""))).toBe("2_0");
+    expect(occupancyFallbacks("8_0")[0]).toBe("8_0");
+    expect(occupancyFallbacks("8_0")).toContain("7_0");
+    expect(occupancyFallbacks("8_0")).toContain("2_0");
+    expect(occupancyFallbacks("8_0").at(-1)).toBe("1_0");
+    expect(occupancyFallbacks("2_3").slice(0, 3)).toEqual(["2_3", "2_2", "2_1"]);
+  });
+
+  it("replaces prices with the captured occupancy and drops hotels that cannot host the party", () => {
+    const [first, second] = dataset.hotels;
+    const rows: OccupancyRow[] = [
+      [first.id, 1234.5, 1500, 18, true],
+      [second.id, 999, null, null, false],
+    ];
+    const out = applyOccupancy(dataset.hotels, rows);
+    expect(out).toHaveLength(2);
+    expect(out[0].nightly).toBe(1234.5);
+    expect(out[0].beforeNightly).toBe(1500);
+    expect(out[0].discount).toBe(18);
+    expect(out[1].beforeNightly).toBeNull();
+    expect(out[0].name).toBe(first.name);
+    expect(applyOccupancy(dataset.hotels, [])).toHaveLength(0);
+  });
+
+  it("resolves a destination name to its snapshot id", () => {
+    expect(resolveDestId("لندن")).toBe("153622");
+    expect(resolveDestId("الدوحة")).toBe("239450");
+    expect(resolveDestId("", "153622")).toBe("153622");
+    expect(resolveDestId(" Atlantis ")).toBe("");
   });
 });
