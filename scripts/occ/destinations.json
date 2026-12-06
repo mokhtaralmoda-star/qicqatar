@@ -25,5 +25,401 @@
   "score": 0.85,
   "hit": 85,
   "live": 100
+ },
+ "106139": {
+  "name": "روما",
+  "place_id": "510451",
+  "country": "IT",
+  "type": "city",
+  "score": 0.68,
+  "hit": 68,
+  "live": 100
+ },
+ "148286": {
+  "name": "فيينا",
+  "place_id": "510549",
+  "country": "AT",
+  "type": "city",
+  "score": 0.77,
+  "hit": 77,
+  "live": 100
+ },
+ "149997": {
+  "name": "جنيف",
+  "place_id": "464902",
+  "country": "CH",
+  "type": "city",
+  "score": 0.8,
+  "hit": 28,
+  "live": 35
+ },
+ "208202": {
+  "name": "برشلونة",
+  "place_id": "651766",
+  "country": "ES",
+  "type": "state",
+  "score": 0.857,
+  "hit": 12,
+  "live": 14
+ },
+ "228830": {
+  "name": "جدة",
+  "place_id": "228830",
+  "country": "SA",
+  "type": "city",
+  "score": 1.0,
+  "hit": 7,
+  "live": 7
+ },
+ "141104": {
+  "name": "القاهرة",
+  "place_id": "410504",
+  "country": "EG",
+  "type": "city",
+  "score": 0.909,
+  "hit": 10,
+  "live": 11
+ },
+ "229584": {
+  "name": "تبليسي",
+  "place_id": "229584",
+  "country": "GE",
+  "type": "city",
+  "score": 0.444,
+  "hit": 4,
+  "live": 9
+ },
+ "229591": {
+  "name": "طرابزون",
+  "place_id": "238342",
+  "country": "TR",
+  "type": "state",
+  "score": 0.81,
+  "hit": 17,
+  "live": 21
+ },
+ "229643": {
+  "name": "أبوظبي",
+  "place_id": "229643",
+  "country": "AE",
+  "type": "city",
+  "score": 0.8,
+  "hit": 4,
+  "live": 5
+ },
+ "229679": {
+  "name": "أنطاليا",
+  "place_id": "229679",
+  "country": "TR",
+  "type": "city",
+  "score": 0.75,
+  "hit": 3,
+  "live": 4
+ },
+ "229682": {
+  "name": "المنامة",
+  "place_id": "229682",
+  "country": "BH",
+  "type": "city",
+  "score": 1.0,
+  "hit": 7,
+  "live": 7
+ },
+ "229683": {
+  "name": "باكو",
+  "place_id": "229683",
+  "country": "AZ",
+  "type": "city",
+  "score": 0.846,
+  "hit": 11,
+  "live": 13
+ },
+ "229744": {
+  "name": "بيروت",
+  "place_id": "229744",
+  "country": "LB",
+  "type": "city",
+  "score": 0.649,
+  "hit": 63,
+  "live": 97
+ },
+ "234858": {
+  "name": "الرياض",
+  "place_id": "229568",
+  "country": "SA",
+  "type": "city",
+  "score": 0.923,
+  "hit": 12,
+  "live": 13
+ },
+ "237100": {
+  "name": "مسقط",
+  "place_id": "237100",
+  "country": "OM",
+  "type": "city",
+  "score": 0.848,
+  "hit": 67,
+  "live": 79
+ },
+ "238182": {
+  "name": "صلالة",
+  "place_id": "238182",
+  "country": "OM",
+  "type": "city",
+  "score": 0.949,
+  "hit": 37,
+  "live": 39
+ },
+ "238345": {
+  "name": "الوكرة",
+  "place_id": "238345",
+  "country": "QA",
+  "type": "city",
+  "score": 0.846,
+  "hit": 11,
+  "live": 13
+ },
+ "239449": {
+  "name": "عمان",
+  "place_id": "239449",
+  "country": "JO",
+  "type": "city",
+  "score": 1.0,
+  "hit": 5,
+  "live": 5
+ },
+ "240": {
+  "name": "البندقية",
+  "place_id": "510542",
+  "country": "IT",
+  "type": "city",
+  "score": 0.59,
+  "hit": 59,
+  "live": 100
+ },
+ "241643": {
+  "name": "الخور",
+  "place_id": "241789",
+  "country": "QA",
+  "type": "state",
+  "score": 0.846,
+  "hit": 11,
+  "live": 13
+ },
+ "241645": {
+  "name": "لوسيل",
+  "place_id": "241645",
+  "country": "QA",
+  "type": "city",
+  "score": 1.0,
+  "hit": 3,
+  "live": 3
+ },
+ "243768": {
+  "name": "الكويت",
+  "place_id": "243768",
+  "country": "KW",
+  "type": "city",
+  "score": 0.896,
+  "hit": 60,
+  "live": 67
+ },
+ "243940": {
+  "name": "سنغافورة",
+  "place_id": "243940",
+  "country": "SG",
+  "type": "city",
+  "score": 0.74,
+  "hit": 74,
+  "live": 100
+ },
+ "244447": {
+  "name": "كوالالمبور",
+  "place_id": "244447",
+  "country": "MY",
+  "type": "city",
+  "score": 1.0,
+  "hit": 10,
+  "live": 10
+ },
+ "262933": {
+  "name": "طوكيو",
+  "place_id": "262933",
+  "country": "JP",
+  "type": "city",
+  "score": 0.43,
+  "hit": 43,
+  "live": 100
+ },
+ "343693": {
+  "name": "بانكوك",
+  "place_id": "343693",
+  "country": "TH",
+  "type": "city",
+  "score": 0.667,
+  "hit": 12,
+  "live": 18
+ },
+ "393352": {
+  "name": "شرم الشيخ",
+  "place_id": "393352",
+  "country": "EG",
+  "type": "city",
+  "score": 0.571,
+  "hit": 4,
+  "live": 7
+ },
+ "406896": {
+  "name": "بالي",
+  "place_id": "343131",
+  "country": "ID",
+  "type": "state",
+  "score": 0.34,
+  "hit": 34,
+  "live": 100
+ },
+ "465040": {
+  "name": "سانتوريني",
+  "place_id": "465040",
+  "country": "GR",
+  "type": "city",
+  "score": 0.727,
+  "hit": 8,
+  "live": 11
+ },
+ "467227": {
+  "name": "مدريد",
+  "place_id": "467227",
+  "country": "ES",
+  "type": "city",
+  "score": 0.667,
+  "hit": 2,
+  "live": 3
+ },
+ "467298": {
+  "name": "براغ",
+  "place_id": "691955",
+  "country": "CZ",
+  "type": "pointofinterest",
+  "score": 0.62,
+  "hit": 62,
+  "live": 100
+ },
+ "469273": {
+  "name": "ميلانو",
+  "place_id": "467235",
+  "country": "IT",
+  "type": "city",
+  "score": 0.75,
+  "hit": 75,
+  "live": 100
+ },
+ "510563": {
+  "name": "أمستردام",
+  "place_id": "510563",
+  "country": "NL",
+  "type": "city",
+  "score": 1.0,
+  "hit": 3,
+  "live": 3
+ },
+ "510747": {
+  "name": "أثينا",
+  "place_id": "510747",
+  "country": "GR",
+  "type": "city",
+  "score": 0.513,
+  "hit": 20,
+  "live": 39
+ },
+ "51125": {
+  "name": "زيورخ",
+  "place_id": "510578",
+  "country": "CH",
+  "type": "city",
+  "score": 0.596,
+  "hit": 34,
+  "live": 57
+ },
+ "65974": {
+  "name": "نيويورك",
+  "place_id": "4341",
+  "country": "US",
+  "type": "city",
+  "score": 0.61,
+  "hit": 61,
+  "live": 100
+ },
+ "66920": {
+  "name": "إنترلاكن",
+  "place_id": "688678",
+  "country": "CH",
+  "type": "city",
+  "score": 0.417,
+  "hit": 5,
+  "live": 12
+ },
+ "762279": {
+  "name": "باريس",
+  "place_id": "467276",
+  "country": "FR",
+  "type": "city",
+  "score": 0.75,
+  "hit": 3,
+  "live": 4
+ },
+ "800550": {
+  "name": "سراييفو",
+  "place_id": "800550",
+  "country": "BA",
+  "type": "city",
+  "score": 0.51,
+  "hit": 26,
+  "live": 51
+ },
+ "52570": {
+  "name": "مكة",
+  "place_id": "228845",
+  "country": "SA",
+  "type": "city",
+  "score": 1.0,
+  "hit": 10,
+  "live": 10
+ },
+ "596218": {
+  "name": "ميونخ",
+  "place_id": "467245",
+  "country": "DE",
+  "type": "city",
+  "score": 0.83,
+  "hit": 83,
+  "live": 100
+ },
+ "250333": {
+  "name": "بوكيت",
+  "place_id": "297055",
+  "country": "TH",
+  "type": "state",
+  "score": 0.531,
+  "hit": 17,
+  "live": 32
+ },
+ "688422": {
+  "name": "المالديف",
+  "place_id": "XNemUP9No7XP",
+  "country": "MV",
+  "type": "property",
+  "score": 0.5,
+  "hit": 2,
+  "live": 12
+ },
+ "235697": {
+  "name": "المدينة",
+  "place_id": "XN8G7V7I00ur",
+  "country": "SA",
+  "type": "property",
+  "score": 0.97,
+  "hit": 130,
+  "live": 149
  }
 }

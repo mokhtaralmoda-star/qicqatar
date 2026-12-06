@@ -239,17 +239,18 @@ export function loadCatalog(destId: string): Promise<Catalog | null> {
   }
   return promise;
 }
-/** Union by id; catalog entries win because they belong to the same stay. */
+/**
+ * The captured catalog is the availability for the stay we support, while the
+ * bundled snapshot was captured for other dates and therefore lists hotels that
+ * are not bookable now. When a catalog exists it replaces the snapshot outright;
+ * the snapshot is only a fallback for destinations without a catalog.
+ */
 export function mergeCatalog(
   base: ResultsHotel[],
   catalog: ResultsHotel[] | null
 ): ResultsHotel[] {
   if (!catalog || !catalog.length) return base;
-  const merged = new Map(base.map(hotel => [hotel.id, hotel]));
-  catalog.forEach(hotel => {
-    if (hotel && hotel.id) merged.set(hotel.id, hotel);
-  });
-  return Array.from(merged.values());
+  return catalog;
 }
 
 export function totalPrice(hotel: ResultsHotel, nights: number): number {

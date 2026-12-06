@@ -68,6 +68,9 @@ class Client:
                 if exc.code in (401, 403):
                     self._mint()
                     continue
+                if exc.code == 429 or exc.code >= 500:
+                    time.sleep(2.0 * (attempt + 1))
+                    continue
                 raise
             except (urllib.error.URLError, TimeoutError):
                 time.sleep(1.5 * (attempt + 1))
