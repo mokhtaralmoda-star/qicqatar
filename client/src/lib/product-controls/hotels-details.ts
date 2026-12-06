@@ -567,7 +567,7 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
             const title = r.x.length ? r.x.join(", ") : "No extras";
             const checked = i === state.rate;
             const diff = Math.round(r.diff);
-            return `<div class="room-option-list__cell"><label class="ds-base-radio-button${checked ? " ds-base-radio-button--checked" : ""} room-option-list__radio" data-test="room-option-v-0-0-4-${index}-${i}"><input class="ds-base-radio-button__input" type="radio"${checked ? ' checked=""' : ""} tabindex="-1" data-test="room-option-v-0-0-4-${index}-${i}" value="${i}" name="local-room-${index}-rate" data-local-room-rate="${index}:${i}"><span class="ds-base-radio-button__checkmark"></span><span class="ds-base-radio-button__content text-medium"><span class="room-option-list__label text-medium" dir="auto">${esc(title)}</span></span></label>${r.x.length && r.diff > 0 ? `<button type="button" class="room-option-list__info" aria-label="${esc(title)}" data-test="room-option-info" data-local-room-extra="${index}:${i}">${ico("info")}</button>` : ""}${r.diff > 0 ? `<span class="room-option-list__detail text-medium">+ ${currency(diff)}</span>` : ""}</div>`;
+            return `<div class="room-option-list__cell"><label class="ds-base-radio-button${checked ? " ds-base-radio-button--checked" : ""} room-option-list__radio" style="cursor:pointer" data-test="room-option-v-0-0-4-${index}-${i}" data-local-room-rate="${index}:${i}"><input class="ds-base-radio-button__input" type="radio"${checked ? ' checked=""' : ""} tabindex="-1" data-test="room-option-v-0-0-4-${index}-${i}" value="${i}" name="local-room-${index}-rate" data-local-room-rate="${index}:${i}"><span class="ds-base-radio-button__checkmark"></span><span class="ds-base-radio-button__content text-medium"><span class="room-option-list__label text-medium" dir="auto">${esc(title)}</span></span></label>${r.x.length && r.diff > 0 ? `<button type="button" class="room-option-list__info" aria-label="${esc(title)}" data-test="room-option-info" data-local-room-extra="${index}:${i}">${ico("info")}</button>` : ""}${r.diff > 0 ? `<span class="room-option-list__detail text-medium">+ ${currency(diff)}</span>` : ""}</div>`;
           })
           .join("")}</section>`
       : "";
@@ -575,7 +575,7 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
       ? `<section class="room-option-list" data-test="hotel-room-card-beds"><p class="room-option-list__title">نوع السرير</p>${beds
           .map((name, i) => {
             const checked = i === state.bed;
-            return `<div class="room-option-list__cell"><label class="ds-base-radio-button${checked ? " ds-base-radio-button--checked" : ""} room-option-list__radio" data-test="room-option-v-0-0-4-${index}-${esc(name)}"><input class="ds-base-radio-button__input" type="radio"${checked ? ' checked=""' : ""} tabindex="-1" data-test="room-option-v-0-0-4-${index}-${esc(name)}" value="${esc(name)}" name="local-room-${index}-bed" data-local-room-bed="${index}:${i}"><span class="ds-base-radio-button__checkmark"></span><span class="ds-base-radio-button__content text-medium"><span class="room-option-list__label text-medium" dir="auto">${esc(name)}</span></span></label></div>`;
+            return `<div class="room-option-list__cell"><label class="ds-base-radio-button${checked ? " ds-base-radio-button--checked" : ""} room-option-list__radio" style="cursor:pointer" data-test="room-option-v-0-0-4-${index}-${esc(name)}" data-local-room-bed="${index}:${i}"><input class="ds-base-radio-button__input" type="radio"${checked ? ' checked=""' : ""} tabindex="-1" data-test="room-option-v-0-0-4-${index}-${esc(name)}" value="${esc(name)}" name="local-room-${index}-bed" data-local-room-bed="${index}:${i}"><span class="ds-base-radio-button__checkmark"></span><span class="ds-base-radio-button__content text-medium"><span class="room-option-list__label text-medium" dir="auto">${esc(name)}</span></span></label></div>`;
           })
           .join("")}</section>`
       : "";
@@ -1104,7 +1104,26 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
       expandBtn.remove();
       return;
     }
-    // Radios/toggle are handled on change; swallow label default double-fire.
+    const rateCell = target.closest<HTMLElement>("[data-local-room-rate]");
+    if (rateCell) {
+      stop();
+      const [ri, xi] = rateCell.dataset.localRoomRate!.split(":").map(Number);
+      if (roomStates[ri] && roomStates[ri].rate !== xi) {
+        roomStates[ri] = { ...roomStates[ri], rate: xi, bed: 0 };
+        rerenderRoom(ri);
+      }
+      return;
+    }
+    const bedCell = target.closest<HTMLElement>("[data-local-room-bed]");
+    if (bedCell) {
+      stop();
+      const [ri, bi] = bedCell.dataset.localRoomBed!.split(":").map(Number);
+      if (roomStates[ri] && roomStates[ri].bed !== bi) {
+        roomStates[ri] = { ...roomStates[ri], bed: bi };
+        rerenderRoom(ri);
+      }
+      return;
+    }    // Radios/toggle are handled on change; swallow label default double-fire.
   });
   on(pageEl, "change", event => {
     const input = event.target as HTMLInputElement;
