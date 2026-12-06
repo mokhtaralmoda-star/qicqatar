@@ -239,20 +239,6 @@ export function loadCatalog(destId: string): Promise<Catalog | null> {
   }
   return promise;
 }
-/**
- * The captured catalog is the availability for the stay we support, while the
- * bundled snapshot was captured for other dates and therefore lists hotels that
- * are not bookable now. When a catalog exists it replaces the snapshot outright;
- * the snapshot is only a fallback for destinations without a catalog.
- */
-export function mergeCatalog(
-  base: ResultsHotel[],
-  catalog: ResultsHotel[] | null
-): ResultsHotel[] {
-  if (!catalog || !catalog.length) return base;
-  return catalog;
-}
-
 export function totalPrice(hotel: ResultsHotel, nights: number): number {
   return Math.round(hotel.nightly * nights);
 }
@@ -946,13 +932,22 @@ export function installHotelsResults(
     loadCatalog(destKey),
   ])
     .then(([value, rows, catalog]) => {
-      const hotels = mergeCatalog(value.hotels, catalog?.hotels ?? null);
+      const base = catalog?.hotels?.length ? catalog.hotels : value.hotels;
       const nights = catalog?.nights ?? value.nights;
       const chains = catalog?.chains?.length ? catalog.chains : value.chains;
       // No captured rows means the destination has no occupancy capture yet:
       // keep the base listing (or the catalog when there is one).
-      if (!rows.length) return { ...value, hotels, nights, chains };
-      return { ...value, hotels: applyOccupancy(hotels, rows), nights, chains };
+      if (!rows.length) return { ...value, hotels: base, nights, chains };
+      // The rows decide the list, so the bundled snapshot can only contribute
+      // metadata: a hotel can be bookable for three guests and not for two.
+      const lookup = new Map(value.hotels.map(hotel => [hotel.id, hotel]));
+      base.forEach(hotel => lookup.set(hotel.id, hotel));
+      return {
+        ...value,
+        hotels: applyOccupancy(Array.from(lookup.values()), rows),
+        nights,
+        chains,
+      };
     })
     .then(value => {
       if (disposed) return;
