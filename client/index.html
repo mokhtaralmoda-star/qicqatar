@@ -459,6 +459,184 @@ setInterval(init,1200);
 })();
 </script>
 <!-- FIX-MAP-V7-END -->
+
+
+<!-- FIX-STAY-V11-START -->
+<style>
+.qic-cal,.qic-guest-pop{position:fixed!important;z-index:99999!important;background:#fff!important;border:1px solid #e7e4f3!important;border-radius:14px!important;padding:12px!important;box-shadow:0 16px 44px rgba(20,20,43,.25)!important;font-family:inherit!important;display:none;box-sizing:border-box!important}
+.qic-cal.qic-open,.qic-guest-pop.qic-open{display:block!important}
+.qic-cal{width:290px!important}
+.qic-cal-h{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin-bottom:8px!important}
+.qic-cal-m{font-size:14px!important;font-weight:700!important;color:#1c1c1c!important}
+.qic-cal-nav{width:30px!important;height:30px!important;border:1px solid #e7e4f3!important;background:#fff!important;border-radius:8px!important;color:#6568f4!important;font-size:16px!important;cursor:pointer!important;padding:0!important;line-height:1!important}
+.qic-cal-g{display:grid!important;grid-template-columns:repeat(7,1fr)!important;gap:4px!important}
+.qic-cal-w{font-size:11px!important;color:#8b8ba0!important;text-align:center!important;padding:2px 0!important}
+.qic-cal-d{height:32px!important;border:0!important;background:#f6f5fb!important;border-radius:8px!important;font-size:13px!important;color:#1c1c1c!important;cursor:pointer!important;padding:0!important}
+.qic-cal-d:disabled{opacity:.35!important;cursor:default!important}
+.qic-cal-d.qic-sel{background:#6568f4!important;color:#fff!important}
+.qic-row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;padding:8px 0!important;font-size:14px!important;font-weight:500!important;color:#1c1c1c!important}
+.qic-num{display:flex!important;align-items:center!important;gap:10px!important}
+.qic-stepper{width:32px!important;height:32px!important;border-radius:50%!important;border:1px solid #d9d5ee!important;background:#fff!important;color:#6568f4!important;font-size:18px!important;cursor:pointer!important;padding:0!important;line-height:1!important}
+.qic-stepper:disabled{opacity:.4!important;cursor:default!important}
+.qic-done{display:block!important;width:100%!important;margin-top:10px!important;padding:10px!important;border:0!important;border-radius:10px!important;background:#6568f4!important;color:#fff!important;font-weight:700!important;font-size:14px!important;cursor:pointer!important}
+.stay-dates-input,.hotel-stay-form{overflow:visible!important}
+.stay-dates-input input:not(.qic-dp){direction:rtl!important;text-align:right!important;unicode-bidi:plaintext!important;white-space:nowrap!important;overflow:hidden!important;font-size:13px!important;line-height:1.7!important;letter-spacing:0!important}
+</style>
+<script>
+(function(){
+if(window.__qicStay2) return; window.__qicStay2=1;
+function ymd(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+function parse(s){ if(!s) return null; var p=String(s).split('-'); if(p.length!==3) return null; var d=new Date(+p[0],+p[1]-1,+p[2]); return isNaN(d.getTime())?null:d; }
+var st={ci:'',co:'',ad:2,ch:0}, _lock=0;
+function readP(){
+  if(_lock) return;
+  var q=new URLSearchParams(location.search);
+  var a=q.get('checkin_date'), b=q.get('checkout_date');
+  if(!a && !b && !q.get('qty_adults')) return;
+  if(a) st.ci=a; if(b) st.co=b;
+  var x=parseInt(q.get('qty_adults')||'',10); if(!isNaN(x)&&x>0) st.ad=x;
+  var y=parseInt(q.get('qty_children')||'',10); if(!isNaN(y)&&y>=0) st.ch=y;
+  _lock=1;
+}
+function norm(){
+  if(!parse(st.ci)) st.ci=ymd(new Date());
+  var ci=parse(st.ci), co=parse(st.co);
+  if(!co || co<=ci){ var n=new Date(ci); n.setDate(n.getDate()+2); st.co=ymd(n); }
+  if(st.ad<1) st.ad=1; if(st.ch<0) st.ch=0;
+}
+function fmt(s){ var d=parse(s); if(!d) return ''; try{ return new Intl.DateTimeFormat('ar-QA-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(d); }catch(e){ return s; } }
+function gTxt(){ if(st.ad===1 && !st.ch) return '\u0636\u064a\u0641'; if(st.ad===2 && !st.ch) return '\u0636\u064a\u0641\u064a\u0646'; var g=st.ad+' \u0636\u064a\u0648\u0641'; if(st.ch>0) g+=' \u0648'+st.ch+' \u0623\u0637\u0641\u0627\u0644'; return g; }
+function pushUrl(){ var u=new URL(location.href); u.searchParams.set('checkin_date',st.ci); u.searchParams.set('checkout_date',st.co); u.searchParams.set('qty_adults',st.ad); u.searchParams.set('qty_children',st.ch); try{history.replaceState(null,'',u.toString());}catch(e){} }
+function setVal(el,v){ if(!el) return; if('value' in el) el.value=v; else el.textContent=v; }
+function sync(){
+  if(!isDet()) return;
+  document.querySelectorAll('.stay-dates-input').forEach(function(box){
+    var vis=box.querySelectorAll('input:not(.qic-dp)');
+    setVal(vis[0],fmt(st.ci)); setVal(vis[1],fmt(st.co));
+  });
+  document.querySelectorAll('.guests-input input').forEach(function(i){ i.value=gTxt(); });
+  document.querySelectorAll('.hotel-rooms-section__subtitle').forEach(function(p){
+    var a=parse(st.ci), b=parse(st.co); if(!a||!b) return;
+    var m=new Intl.DateTimeFormat('ar-QA-u-nu-latn',{month:'long'}).format(b);
+    var t=a.getDate()+' \u2013 '+b.getDate()+' '+m+' \u00b7 '+st.ad+' \u0636\u064a\u0648\u0641';
+    if(p.textContent!==t) p.textContent=t;
+  });
+}
+function place(el,anchor){
+  el.classList.add('qic-open');
+  el.style.setProperty('visibility','hidden','important');
+  var r=anchor.getBoundingClientRect(), hh=el.offsetHeight, ww=el.offsetWidth;
+  var top=r.bottom+6; if(top+hh>window.innerHeight-8) top=Math.max(8,r.top-hh-6);
+  var left=Math.min(Math.max(8,r.left), Math.max(8,window.innerWidth-ww-8));
+  el.style.setProperty('top',top+'px','important');
+  el.style.setProperty('left',left+'px','important');
+  el.style.setProperty('visibility','visible','important');
+}
+var cal=document.createElement('div'); cal.className='qic-cal';
+var view=new Date(), curKind='ci', curBox=null;
+function renderCal(){
+  cal.innerHTML='';
+  var head=document.createElement('div'); head.className='qic-cal-h';
+  var pv=document.createElement('button'); pv.type='button'; pv.className='qic-cal-nav'; pv.textContent='\u2039';
+  var lab=document.createElement('div'); lab.className='qic-cal-m';
+  lab.textContent=new Intl.DateTimeFormat('ar-QA-u-nu-latn',{month:'long',year:'numeric'}).format(view);
+  var nx=document.createElement('button'); nx.type='button'; nx.className='qic-cal-nav'; nx.textContent='\u203A';
+  head.appendChild(pv); head.appendChild(lab); head.appendChild(nx); cal.appendChild(head);
+  pv.addEventListener('click',function(e){ e.stopPropagation(); view=new Date(view.getFullYear(),view.getMonth()-1,1); renderCal(); place(cal,curBox); });
+  nx.addEventListener('click',function(e){ e.stopPropagation(); view=new Date(view.getFullYear(),view.getMonth()+1,1); renderCal(); place(cal,curBox); });
+  var g=document.createElement('div'); g.className='qic-cal-g'; cal.appendChild(g);
+  ['\u062d','\u0646','\u062b','\u0631','\u062e','\u062c','\u0633'].forEach(function(w){
+    var c=document.createElement('div'); c.className='qic-cal-w'; c.textContent=w; g.appendChild(c);
+  });
+  var start=new Date(view.getFullYear(),view.getMonth(),1).getDay();
+  var days=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+  var today=new Date(); today.setHours(0,0,0,0);
+  var ci=parse(st.ci);
+  for(var i=0;i<start;i++){ g.appendChild(document.createElement('div')); }
+  for(var d=1;d<=days;d++){
+    var dt=new Date(view.getFullYear(),view.getMonth(),d);
+    var val=ymd(dt);
+    var b=document.createElement('button'); b.type='button'; b.className='qic-cal-d'; b.textContent=d;
+    if(curKind==='ci'){ if(dt<today) b.disabled=true; } else if(ci && dt<=ci) b.disabled=true;
+    if(val===st[curKind]) b.classList.add('qic-sel');
+    b.setAttribute('data-v',val);
+    b.addEventListener('click',function(e){ e.stopPropagation(); st[curKind]=this.getAttribute('data-v'); _lock=1; norm(); sync(); pushUrl(); cal.classList.remove('qic-open'); });
+    g.appendChild(b);
+  }
+}
+function isDet(){ var p=location.pathname.split('/').filter(Boolean); var i=p.indexOf('hotels'); if(i<0) return false; var l=p[p.length-1]; return i+1<p.length && /^[A-Za-z0-9_-]{8,}$/.test(l); }
+function openCal(kind,box){ if(!isDet()) return;
+  curKind=kind; curBox=box; _lock=1;
+  var base=parse(st[kind])||new Date();
+  view=new Date(base.getFullYear(),base.getMonth(),1);
+  renderCal(); document.body.appendChild(cal); place(cal,box);
+}
+var pop=null;
+function paint(){
+  if(!pop) return;
+  pop.querySelector('[data-v="ad"]').textContent=st.ad;
+  pop.querySelector('[data-v="ch"]').textContent=st.ch;
+  pop.querySelectorAll('.qic-stepper').forEach(function(b){
+    var k=b.getAttribute('data-k'), d=parseInt(b.getAttribute('data-d'),10);
+    b.disabled=(k==='ad' && st.ad+d<1) || (k==='ch' && st.ch+d<0);
+  });
+  sync(); pushUrl();
+}
+function openGuests(box){ if(!isDet()) return;
+  if(!pop){
+    pop=document.createElement('div'); pop.className='qic-guest-pop';
+    pop.innerHTML='<div class="qic-row"><span>\u0628\u0627\u0644\u063a\u064a\u0646</span><span class="qic-num"><button type="button" class="qic-stepper" data-k="ad" data-d="-1">\u2212</button><b data-v="ad">2</b><button type="button" class="qic-stepper" data-k="ad" data-d="1">+</button></span></div><div class="qic-row"><span>\u0623\u0637\u0641\u0627\u0644</span><span class="qic-num"><button type="button" class="qic-stepper" data-k="ch" data-d="-1">\u2212</button><b data-v="ch">0</b><button type="button" class="qic-stepper" data-k="ch" data-d="1">+</button></span></div><button type="button" class="qic-done">\u062a\u0645</button>';
+    pop.addEventListener('click',function(e){
+      e.stopPropagation();
+      var b=e.target.closest('.qic-stepper');
+      if(b){ var k=b.getAttribute('data-k'), d=parseInt(b.getAttribute('data-d'),10); st[k]=Math.max(k==='ad'?1:0, st[k]+d); paint(); return; }
+      if(e.target.closest('.qic-done')) pop.classList.remove('qic-open');
+    });
+    document.body.appendChild(pop);
+  }
+  _lock=1; paint();
+  pop.style.setProperty('width',Math.min(300,box.getBoundingClientRect().width)+'px','important');
+  place(pop,box);
+}
+function build(){
+  document.querySelectorAll('.stay-dates-input').forEach(function(box){
+    var vis=box.querySelectorAll('input:not(.qic-dp)');
+    [['ci',vis[0]],['co',vis[1]]].forEach(function(pr){
+      var el=pr[1]; if(!el || el.getAttribute('data-qc')==='1') return;
+      el.setAttribute('data-qc','1');
+      var host=el.closest('.ds-base-input')||el.parentElement;
+      host.addEventListener('click',function(e){ e.stopPropagation(); e.preventDefault(); openCal(pr[0],host); });
+    });
+  });
+  document.querySelectorAll('.guests-input').forEach(function(box){
+    if(box.getAttribute('data-qg')==='1') return;
+    box.setAttribute('data-qg','1');
+    box.addEventListener('click',function(e){ e.stopPropagation(); openGuests(box); });
+  });
+  document.querySelectorAll('.hotel-stay-form__button, .hotel-stay-bar .ds-base-button').forEach(function(b){
+    if(b.getAttribute('data-qb')==='1') return; b.setAttribute('data-qb','1');
+    b.addEventListener('click',function(ev){ ev.preventDefault(); ev.stopPropagation();
+      var u=new URL(location.href);
+      u.searchParams.set('checkin_date',st.ci); u.searchParams.set('checkout_date',st.co);
+      u.searchParams.set('qty_adults',st.ad); u.searchParams.set('qty_children',st.ch);
+      location.href=u.toString();
+    });
+  });
+  sync();
+}
+document.addEventListener('click',function(e){
+  if(!e.target.closest('.qic-cal') && !e.target.closest('.stay-dates-input')) cal.classList.remove('qic-open');
+  if(!e.target.closest('.qic-guest-pop') && !e.target.closest('.guests-input')){ if(pop) pop.classList.remove('qic-open'); }
+},true);
+window.addEventListener('scroll',function(){ if(cal.classList.contains('qic-open')&&curBox) place(cal,curBox); },true);
+readP(); norm(); build();
+var _mo=0;
+new MutationObserver(function(){ if(_mo) return; _mo=1; setTimeout(function(){ _mo=0; build(); },150); }).observe(document.documentElement,{childList:true,subtree:true});
+var n=0,t=setInterval(function(){ build(); if(++n>40) clearInterval(t); },250);
+setInterval(sync,400);
+})();
+</script>
+<!-- FIX-STAY-V11-END -->>
 </body>
 
 </html>

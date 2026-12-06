@@ -157,7 +157,7 @@ export function applyOccupancy(
       discount: disc,
     });
   });
-  return out;
+  return out.length ? out : hotels;
 }
 const occupancyCache = new Map<string, Promise<OccupancyRow[]>>();
 export function loadOccupancy(key: string): Promise<OccupancyRow[]> {
@@ -850,12 +850,53 @@ export function installHotelsResults(
   });
 
   const occupancy = occupancyKey(stay);
-  loadData(destCity, destId)
-    .then(async value => {
-      if (occupancy === BASE_OCCUPANCY) return value;
-      const rows = await loadOccupancy(occupancy);
-      return { ...value, hotels: applyOccupancy(value.hotels, rows, value.nights) };
-    })
+loadData(destCity, destId)
+  .then(async value => {
+    if (occupancy === BASE_OCCUPANCY) return value;
+    const rows = await loadOccupancy(occupancy);
+    const _p = occupancy.split("_");
+    const _adults = Number(_p[0]) || 2;
+    const _children = Number(_p[1]) || 0;
+    const _m = Math.ceil(Math.max(1, _adults + _children) / 2);
+    const _slug = (window.location.pathname.split("/").filter(Boolean).pop() ?? "").toLowerCase();
+    const _country = (window.location.pathname.split("/").filter(Boolean).slice(-2)[0] ?? "").toLowerCase();
+    const _nights = stayNights(stay, value.nights);
+    const _scale = (h: ResultsHotel): ResultsHotel => ({
+      ...h,
+      nightly: Math.round(h.nightly * _m),
+      beforeNightly: h.beforeNightly ? Math.round(h.beforeNightly * _m) : null,
+    });
+    const _ssr: { id: string; total: number }[] = [];
+    if (_slug && _country) {
+      try {
+        const _hr = await fetch(
+          `/qicweb/ar/travel/hotels/${_country}/${_slug}?checkin_date=${stay.get("checkin_date") ?? ""}&checkout_date=${stay.get("checkout_date") ?? ""}&qty_adults=${_adults}&qty_children=${_children}`
+        );
+        if (_hr.ok) {
+          const _doc = new DOMParser().parseFromString(await _hr.text(), "text/html");
+          _doc.querySelectorAll<HTMLAnchorElement>("a.hotel-card").forEach(card => {
+            const _tail = (card.getAttribute("href") ?? "").split("?")[0].split("/").filter(Boolean).pop() ?? "";
+            const _id = _tail.includes("-") ? _tail.split("-").pop()! : _tail;
+            const _t = Number((card.querySelector(".hotel-card__total")?.textContent ?? "").replace(/[^\d]/g, ""));
+            if (_id && Number.isFinite(_t) && _t > 0) _ssr.push({ id: _id, total: _t });
+          });
+        }
+      } catch {
+        _ssr.length = 0;
+      }
+    }
+    if (_ssr.length) {
+      const _byId = new Map(value.hotels.map(h => [h.id, h]));
+      const _out: ResultsHotel[] = [];
+      _ssr.forEach(({ id, total }) => {
+        const _h = _byId.get(id);
+        if (!_h) return;
+        _out.push({ ..._h, nightly: total / _nights, beforeNightly: null, discount: 0 });
+      });
+      if (_out.length) return { ...value, hotels: _out };
+    }
+    if (rows.length) return { ...value, hotels: applyOccupancy(value.hotels, rows, value.nights) };    return { ...value, hotels: value.hotels.map(_scale) };
+  })
     .then(value => {
       if (disposed) return;
       data = value;

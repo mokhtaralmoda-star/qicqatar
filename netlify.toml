@@ -9,8 +9,21 @@
 
 # Public, read-only vehicle lookup used by the imported QIC frontend.
 [[redirects]]
+  from = "/qicapi/*"
+  to = "https://api-ni.qic.online/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/api/vehicle-catalog/*"
   to = "https://qic.online/api/v3/:splat"
+  status = 200
+  force = true
+
+# Original site HTML (per-city place id)
+[[redirects]]
+  from = "/qicweb/*"
+  to = "https://qic.online/:splat"
   status = 200
   force = true
 
@@ -30,3 +43,4 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
