@@ -94,7 +94,8 @@ export default function InnerPage() {
   )
     return <ServicePage />;
   if (route.startsWith("travel/hotels"))
-    return <Redirect to={`/${locale}/travel/hotels`} replace />;  return (
+    return <Redirect to={`/${locale}/travel/hotels`} replace />;
+  return (
     <Home
       viewKey={path}
       title={locale === "ar" ? "الصفحة غير موجودة" : "Page not found"}
