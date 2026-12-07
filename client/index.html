@@ -1104,7 +1104,39 @@ document.addEventListener('keydown', function(e){
 }, true);
 })();
 </script>
-<!-- FIX-PHONE-DIGITS-V1-END --></body>
+<!-- FIX-PHONE-DIGITS-V1-END --><!-- FIX-TABS-JUMP-V1-START -->
+<script>
+(function(){
+if(window.__qicTabs) return; window.__qicTabs=1;
+function norm(t){ return String(t||'').replace(/\s+/g,' ').trim(); }
+function find(label){
+  var l=norm(label);
+  if(!l) return null;
+  var q=document.querySelectorAll('h2,h3,h4');
+  var i;
+  for(i=0;i<q.length;i++){ if(norm(q[i].textContent)===l) return q[i]; }
+  for(i=0;i<q.length;i++){ var tx=norm(q[i].textContent); if(tx && (tx.indexOf(l)===0 || l.indexOf(tx)===0)) return q[i]; }
+  var alt=[];
+  if(/الغرف|غرف/.test(l)) alt=['.hotel-rooms-section','.hotel-room-card'];
+  if(/الموقع/.test(l)) alt=['.hotel-map','.mapbox-map__canvas','a[href*="google.com/maps"]'];
+  if(/المرافق/.test(l)) alt=['.hotel-facilities','.hotel-amenities'];
+  for(var k=0;k<alt.length;k++){ var e=document.querySelector(alt[k]); if(e) return e; }
+  return null;
+}
+document.addEventListener('click', function(e){
+  var t=e.target;
+  if(!t || !t.closest) return;
+  var tab=t.closest('.hotel-section-tabs button, .hotel-section-tabs a, .hotel-section-tabs [role="tab"]');
+  if(!tab) return;
+  var el=find(tab.textContent);
+  if(!el) return;
+  e.preventDefault();
+  el.style.setProperty('scroll-margin-top','96px','important');
+  el.scrollIntoView({behavior:'smooth', block:'start'});
+}, true);
+})();
+</script>
+<!-- FIX-TABS-JUMP-V1-END --></body>
 
 </html>
 
