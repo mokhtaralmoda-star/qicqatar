@@ -688,7 +688,7 @@ function select(cell){
   if(idx>=0) c.setAttribute('data-qic-sel', String(idx));
   var base=parseFloat(c.getAttribute('data-qic-base')||'');
   var tot=c.querySelector('.hotel-room-card__total');
-  if(tot && !isNaN(base)) setTotal(tot, base + deltaOf(cell));
+  if(tot && !isNaN(base)){ var _f=parseFloat(c.getAttribute('data-qic-nf')||'1')||1; setTotal(tot, base + deltaOf(cell)*_f); }
   var lab=cell.querySelector('.room-option-list__label')||cell;
   c.setAttribute('data-qic-extra', lab.textContent.replace(/\s+/g,' ').trim().slice(0,40));
 }
@@ -698,7 +698,7 @@ function baseOf(c, idx){
   if(v===null) return;
   var cells=c.querySelectorAll(SEL);
   var cell=cells[idx]||cells[0];
-  c.setAttribute('data-qic-base', String(v - (cell?deltaOf(cell):0)));
+  var _d=cell?deltaOf(cell):0; var _raw=parseFloat(c.getAttribute('data-qic-raw')||''); if(isNaN(_raw)){ _raw=v-_d; c.setAttribute('data-qic-raw', String(_raw)); } var _f=parseFloat(c.getAttribute('data-qic-nf')||'1')||1; c.setAttribute('data-qic-base', String(_raw*_f));
 }
 function current(c){
   var cells=c.querySelectorAll(SEL);
@@ -798,7 +798,7 @@ function build(){
   var total=parseFloat(String(totalRaw).replace(/[^\d.]/g,''))||0;
   var base=card? (parseFloat(card.getAttribute('data-qic-base'))||total) : total;
   var an=(function(){ var el=document.querySelector('.stay-price__meta'); var t=el?el.textContent:''; if(/ليلتين/.test(t)) return 2; if(/ليلة واحدة/.test(t)) return 1; var m=t.match(/(\d+)\s*ليل/); return m?parseInt(m[1],10):0; })();
-  if(an>0 && an!==nights){ total=total*nights/an; base=base*nights/an; }
+  if(an>0 && an!==nights && !(card && card.getAttribute('data-qic-ns'))){ total=total*nights/an; base=base*nights/an; }
   if(base>total) base=total;
   var tax=Math.max(0,total-base);
   var hotel=((document.querySelector('.hotel-details-header__name')||{}).textContent||'').trim() || (document.title||'').split('|')[0].trim() || 'الفندق';
@@ -902,7 +902,74 @@ var n2=0,t2=setInterval(function(){ tag(); if(isCheckout()) build(); if(++n2>120
 .hotel-section-tabs{position:relative!important;z-index:2!important;background:#fff!important;margin-bottom:8px!important}
 .hotel-overview__content{min-width:0!important}
 </style>
-</body>
+<!-- FIX-NIGHTS-PRICE-V1-START -->
+<script>
+(function(){
+if(window.__qicNP) return; window.__qicNP=1;
+function numOf(t){ var m=String(t||'').replace(/,/g,'').match(/\d+(\.\d+)?/); return m?parseFloat(m[0]):null; }
+function fmt(n){ return Math.round(n).toLocaleString('en-US'); }
+function setNum(node,val){
+  var w=document.createTreeWalker(node,4,null), n, ok=0;
+  while((n=w.nextNode())){ if(/\d/.test(n.nodeValue)){ n.nodeValue=n.nodeValue.replace(/[\d][\d.,]*/, fmt(val)); ok=1; break; } }
+  if(!ok) node.textContent=fmt(val);
+}
+function nightsOf(){
+  var q=new URLSearchParams(location.search);
+  var a=q.get('checkin_date'), b=q.get('checkout_date');
+  if(!a||!b) return 0;
+  var n=Math.round((new Date(b)-new Date(a))/86400000);
+  return (n>0 && n<400)?n:0;
+}
+function priced(){
+  var el=document.querySelector('.stay-price__meta'); var t=el?el.textContent:'';
+  if(/ليلتين/.test(t)) return 2;
+  if(/ليلة واحدة/.test(t)) return 1;
+  var m=t.match(/(\d+)\s*ليل/); return m?parseInt(m[1],10):0;
+}
+function run(){
+  var path=location.pathname;
+  if(!/\/travel\/hotels\//.test(path) || /\/checkout\/?$/.test(path)) return;
+  var N=nightsOf(); if(!N) return;
+  var an=priced(); if(!an || an===N) return;
+  var F=N/an;
+  var cards=document.querySelectorAll('.hotel-room-card');
+  for(var i=0;i<cards.length;i++){
+    var c=cards[i];
+    if(c.getAttribute('data-qic-ns')==='1') continue;
+    var tot=c.querySelector('.hotel-room-card__total');
+    if(!tot) continue;
+    var v=numOf(tot.textContent); if(v===null) continue;
+    var cells=c.querySelectorAll('.room-option-list__cell');
+    var si=parseInt(c.getAttribute('data-qic-sel')||'',10);
+    var dcell=cells[isNaN(si)?0:si]||cells[0];
+    var d=0;
+    if(dcell){ var de=dcell.querySelector('.room-option-list__detail'); d=de?(numOf(de.textContent)||0):0; }
+    var raw=parseFloat(c.getAttribute('data-qic-raw')||'');
+    if(isNaN(raw)) raw=v-d;
+    c.setAttribute('data-qic-raw', String(raw));
+    c.setAttribute('data-qic-nf', String(F));
+    c.setAttribute('data-qic-ns','1');
+    setNum(tot, (raw+d)*F);
+    c.setAttribute('data-qic-base', String(raw*F));
+  }
+  var meta=document.querySelector('.stay-price__meta');
+  if(meta && meta.getAttribute('data-qic-nm')!=='1'){
+    meta.setAttribute('data-qic-nm','1');
+    var w=document.createTreeWalker(meta,4,null), n;
+    while((n=w.nextNode())){
+      if(/ليلتين|ليلة واحدة|\d+\s*ليل/.test(n.nodeValue)){
+        n.nodeValue=n.nodeValue.replace(/ليلتين|ليلة واحدة|\d+\s*ليل(ة)?/, N+' ليلة');
+        break;
+      }
+    }
+  }
+}
+run();
+new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
+var n=0,t=setInterval(function(){ run(); if(++n>100) clearInterval(t); },250);
+})();
+</script>
+<!-- FIX-NIGHTS-PRICE-V1-END --></body>
 
 </html>
 
