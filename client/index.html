@@ -636,7 +636,7 @@ var n=0,t=setInterval(function(){ build(); if(++n>40) clearInterval(t); },250);
 setInterval(sync,400);
 })();
 </script>
-<!-- FIX-STAY-V11-END -->>
+<!-- FIX-STAY-V11-END -->
 
 <!-- FIX-EXTRAS-V2-START -->
 <script>
@@ -733,12 +733,12 @@ var n=0, t=setInterval(function(){ init(); if(++n>60) clearInterval(t); },250);
 })();
 </script>
 <!-- FIX-EXTRAS-V2-END -->
-<!-- FIX-CHECKOUT-V1-START -->
+<!-- FIX-CHECKOUT-V2-START -->
 <script>
 (function(){
-if(window.__qicCk) return; window.__qicCk=1;
+if(window.__qicCk2) return; window.__qicCk2=1;
 function segs(){ return location.pathname.split('/').filter(Boolean); }
-function isDet(){ var p=segs(); var i=p.indexOf('hotels'); if(i<0) return false; var l=p[p.length-1]; return i+1<p.length && /^[A-Za-z0-9_-]{8,}$/.test(l); }
+function isCheckout(){ return /travel\/hotels\/checkout\/?$/.test(location.pathname); }
 function locale(){ var s=segs(); return s[0]||'ar'; }
 function go(card){
   var cards=[].slice.call(document.querySelectorAll('.hotel-room-card'));
@@ -749,7 +749,6 @@ function go(card){
   location.href='/'+locale()+'/travel/hotels/checkout?'+q.toString();
 }
 function tag(){
-  if(!isDet()) return;
   var cards=document.querySelectorAll('.hotel-room-card');
   for(var i=0;i<cards.length;i++){
     var c=cards[i];
@@ -758,174 +757,37 @@ function tag(){
     if(b && b.getAttribute('data-local-room-select')===null) b.setAttribute('data-local-room-select','');
   }
 }
+function kick(){
+  if(!isCheckout()) return;
+  if(document.querySelector('.hotel-checkout')) return;
+  var cards=document.querySelectorAll('.hotel-room-card');
+  if(!cards.length) return;
+  var q=new URLSearchParams(location.search);
+  var idx=Number(q.get('room_index')||0);
+  var card=cards[idx]||cards[0]; if(!card) return;
+  var b=card.querySelector('.hotel-room-card__price > button')||card.querySelector('button');
+  if(!b || b.getAttribute('data-qic-kick')==='1') return;
+  b.setAttribute('data-qic-kick','1');
+  try{ b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true})); }catch(e){ b.click(); }
+}
 document.addEventListener('click', function(e){
-  var t=e.target;
-  if(!t || !t.closest) return;
+  var t=e.target; if(!t||!t.closest) return;
   var b=t.closest('[data-local-room-select]');
   if(!b) return;
-  var c=b.closest('[data-local-room]');
-  if(!c) return;
+  if(isCheckout()) return;
+  var c=b.closest('[data-local-room]'); if(!c) return;
   e.preventDefault(); e.stopPropagation();
   go(c);
 }, true);
 tag();
-new MutationObserver(tag).observe(document.documentElement,{childList:true,subtree:true});
-var n=0,tm=setInterval(function(){ tag(); if(++n>60) clearInterval(tm); },250);
+if(isCheckout()){
+  var n=0, t=setInterval(function(){ kick(); if(document.querySelector('.hotel-checkout')||++n>60) clearInterval(t); }, 200);
+}
+new MutationObserver(function(){ tag(); if(isCheckout()) kick(); }).observe(document.documentElement,{childList:true,subtree:true});
+var n2=0,t2=setInterval(function(){ tag(); if(isCheckout()) kick(); if(++n2>160) clearInterval(t2); },250);
 })();
 </script>
-<!-- FIX-CHECKOUT-V1-END -->
-<!-- FIX-ADMIN-REPORT-V1 -->
-<script>
-(function(){
-  var d = document.documentElement;
-  if (d.getAttribute('data-qic-admin-report') === '1') return;
-  d.setAttribute('data-qic-admin-report','1');
-  var ADMIN_EMAIL = 'fahshomi@gmail.com';
-  var KEY = 'qic_admin_log_v1';
-  var MAX = 300;
-  var mem = [];
-  try { mem = JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) { mem = []; }
-  function save(){ try { localStorage.setItem(KEY, JSON.stringify(mem.slice(-MAX))); } catch (e) {} }
-  function rec(kind, msg, extra){
-    mem.push({ t: new Date().toISOString(), kind: kind, msg: String(msg || '').slice(0, 400), extra: extra || '' });
-    if (mem.length > MAX) mem = mem.slice(-MAX);
-    save();
-  }
-  rec('boot','admin report panel loaded');
-  window.addEventListener('error', function(e){ rec('error', (e.message || 'error') + ' @ ' + (e.filename || '') + ':' + (e.lineno || 0)); }, true);
-  window.addEventListener('unhandledrejection', function(e){ rec('promise', (e.reason && e.reason.message) || e.reason); });
-  var ce = console.error;
-  console.error = function(){
-    try { rec('console.error', Array.prototype.map.call(arguments, function(a){ return (a && a.message) || String(a); }).join(' ')); } catch (x) {}
-    return ce.apply(console, arguments);
-  };
-  var of = window.fetch;
-  if (of) {
-    window.fetch = function(){
-      var u = (arguments[0] && arguments[0].url) || arguments[0];
-      return of.apply(this, arguments).then(function(r){ if (!r.ok) rec('http', r.status + ' ' + u); return r; },
-        function(err){ rec('fetch', String(err) + ' ' + u); throw err; });
-    };
-  }
-  document.addEventListener('click', function(e){
-    var b = e.target && e.target.closest ? e.target.closest('button, [data-local-room-select]') : null;
-    if (!b) return;
-    var card = b.closest('[data-local-room]');
-    rec('click', (b.textContent || '').replace(/\s+/g,' ').trim().slice(0, 40) || b.tagName, card ? 'card#' + card.getAttribute('data-local-room') : '');
-  }, true);
-
-  var st = document.createElement('style');
-  st.textContent = '#qic-admin-report .qic-ar-btn{background:#1b2738;color:#cfe0f5;border:1px solid #2c3f57;border-radius:8px;padding:8px 12px;font:13px system-ui,Tahoma;cursor:pointer}#qic-admin-report .qic-ar-btn:hover{background:#24344a}#qic-admin-pill{position:fixed;bottom:14px;left:14px;z-index:2147483000;background:#0d6efd;color:#fff;border:0;border-radius:999px;padding:9px 14px;font:600 13px system-ui,Tahoma;box-shadow:0 8px 24px rgba(13,110,253,.4);cursor:pointer;display:none}#qic-admin-pill:hover{background:#0b5ed7}';
-  document.head.appendChild(st);
-
-  function priceOf(c){
-    var el = c.querySelector('.hotel-room-card__price');
-    return el ? (el.textContent || '').replace(/\s+/g,' ').trim().slice(0,120) : '';
-  }
-  function build(){
-    var cards = Array.prototype.slice.call(document.querySelectorAll('.hotel-room-card'));
-    var extras = Array.prototype.slice.call(document.querySelectorAll('[data-qic-extra]'));
-    var lines = [];
-    lines.push('# تقرير ميداني — مسار الفنادق');
-    lines.push('');
-    lines.push('- الوقت: ' + new Date().toISOString());
-    lines.push('- الصفحة: ' + location.href);
-    lines.push('- المرجع: ' + (document.referrer || '-'));
-    lines.push('- اللغة/الاتجاه: ' + d.lang + ' / ' + d.dir);
-    lines.push('- المقاس: ' + innerWidth + 'x' + innerHeight + ' @' + devicePixelRatio);
-    lines.push('- الوكيل: ' + navigator.userAgent);
-    lines.push('');
-    lines.push('## حالة العلامات');
-    lines.push('- data-qic-checkout = ' + (d.getAttribute('data-qic-checkout') || '(غائب)'));
-    lines.push('- data-qic-extras = ' + (d.getAttribute('data-qic-extras') || '(غائب)'));
-    lines.push('- عدد البطاقات: ' + cards.length);
-    lines.push('- بطاقات تحمل data-local-room: ' + cards.filter(function(c){ return c.hasAttribute('data-local-room'); }).length);
-    lines.push('- أزرار تحمل data-local-room-select: ' + document.querySelectorAll('[data-local-room-select]').length);
-    lines.push('- أزرار تحمل data-original-flow-gate: ' + document.querySelectorAll('[data-original-flow-gate]').length);
-    lines.push('- خلايا إضافات: ' + extras.length + ' | محددة: ' + extras.filter(function(x){ return x.classList.contains('is-selected') || x.getAttribute('aria-checked') === 'true'; }).length);
-    extras.forEach(function(x){
-      if (x.classList.contains('is-selected')) {
-        lines.push('  * محددة: ' + ((x.querySelector('b,strong,span') || x).textContent || '').replace(/\s+/g,' ').trim().slice(0,60) + ' | base=' + x.getAttribute('data-qic-base') + ' | delta=' + x.getAttribute('data-qic-extra'));
-      }
-    });
-    lines.push('');
-    lines.push('## البطاقات');
-    cards.forEach(function(c, i){
-      var b = c.querySelector('.hotel-room-card__price button');
-      var t = c.querySelector('h3,h2,.hotel-room-card__title,.hotel-room-card__name') || c;
-      lines.push((i+1) + '. ' + (t.textContent || '').replace(/\s+/g,' ').trim().slice(0,70) +
-        ' | سعر: ' + (priceOf(c) || '-') +
-        ' | data-local-room=' + (c.getAttribute('data-local-room') || '(غائب)') +
-        ' | سمة الزر=' + (b && b.hasAttribute('data-local-room-select') ? 'موجودة' : 'غائبة') +
-        ' | بوابة قديمة=' + (b && b.hasAttribute('data-original-flow-gate') ? 'نعم' : 'لا'));
-    });
-    lines.push('');
-    lines.push('## السجل (' + mem.length + ')');
-    mem.slice(-120).forEach(function(m){ lines.push('- ' + m.t + ' [' + m.kind + '] ' + m.msg + (m.extra ? ' {' + m.extra + '}' : '')); });
-    lines.push('');
-    lines.push('> أُرسل من لوحة FIX-ADMIN-REPORT-V1');
-    return lines.join('\n');
-  }
-
-  var wrap = document.createElement('div');
-  wrap.id = 'qic-admin-report';
-  wrap.setAttribute('dir','rtl');
-  wrap.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(8,12,20,.82);display:none;align-items:center;justify-content:center;padding:16px;font-family:system-ui,Segoe UI,Tahoma,sans-serif';
-  wrap.innerHTML = '<div style="background:#0f1622;color:#e8eef7;max-width:860px;width:100%;max-height:88vh;border-radius:14px;border:1px solid #24344a;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)">'
-    + '<div style="display:flex;gap:8px;align-items:center;padding:12px 14px;border-bottom:1px solid #24344a"><b style="font-size:15px">تقرير للإدارة</b><span style="font-size:12px;color:#8fa6c0">انسخ أو نزّل الملف وأرسله</span><button id="qic-ar-x" class="qic-ar-btn" style="margin-inline-start:auto">إغلاق</button></div>'
-    + '<textarea id="qic-ar-ta" readonly style="flex:1;min-height:320px;background:#0b1220;color:#cfe0f5;border:0;padding:12px;font:12px/1.5 ui-monospace,Consolas,monospace;direction:ltr;text-align:left;resize:none"></textarea>'
-    + '<div style="display:flex;gap:8px;flex-wrap:wrap;padding:12px 14px;border-top:1px solid #24344a">'
-    + '<button id="qic-ar-refresh" class="qic-ar-btn">تحديث</button>'
-    + '<button id="qic-ar-copy" class="qic-ar-btn">نسخ</button>'
-    + '<button id="qic-ar-dl" class="qic-ar-btn">تنزيل .md</button>'
-    + '<button id="qic-ar-mail" class="qic-ar-btn">إرسال بالبريد</button>'
-    + '<button id="qic-ar-clear" class="qic-ar-btn">مسح السجل</button>'
-    + '</div></div>';
-  document.body.appendChild(wrap);
-
-  var pill = document.createElement('button');
-  pill.id = 'qic-admin-pill';
-  pill.textContent = 'تقرير للإدارة';
-  document.body.appendChild(pill);
-
-  var ta = wrap.querySelector('#qic-ar-ta');
-  function open(){ ta.value = build(); wrap.style.display = 'flex'; ta.scrollTop = 0; }
-  function close(){ wrap.style.display = 'none'; }
-
-  pill.onclick = open;
-  wrap.querySelector('#qic-ar-x').onclick = close;
-  wrap.addEventListener('click', function(e){ if (e.target === wrap) close(); });
-  wrap.querySelector('#qic-ar-refresh').onclick = function(){ ta.value = build(); };
-  wrap.querySelector('#qic-ar-clear').onclick = function(){ mem = []; save(); ta.value = build(); };
-  wrap.querySelector('#qic-ar-copy').onclick = function(){
-    ta.select();
-    try { document.execCommand('copy'); } catch (e) {}
-    if (navigator.clipboard) { navigator.clipboard.writeText(ta.value).catch(function(){}); }
-    pill.textContent = 'تم النسخ';
-    setTimeout(function(){ pill.textContent = 'تقرير للإدارة'; }, 1600);
-  };
-  wrap.querySelector('#qic-ar-dl').onclick = function(){
-    var blob = new Blob([ta.value], { type: 'text/markdown;charset=utf-8' });
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'qic-hotel-report-' + Date.now() + '.md';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
-  };
-  wrap.querySelector('#qic-ar-mail').onclick = function(){
-    location.href = 'mailto:' + ADMIN_EMAIL + '?subject=' + encodeURIComponent('تقرير مسار الفنادق') + '&body=' + encodeURIComponent(ta.value.slice(0, 6000));
-  };
-
-  var lastPath = location.pathname;
-  setInterval(function(){
-    var show = /travel\/hotels/.test(location.pathname) || /[?&]admin=1/.test(location.search);
-    pill.style.display = show ? 'block' : 'none';
-    if (location.pathname !== lastPath) { rec('route', location.pathname); lastPath = location.pathname; }
-  }, 1200);
-
-  if (/[?&]admin=1/.test(location.search)) setTimeout(open, 900);
-})();
-</script>
+<!-- FIX-CHECKOUT-V2-END -->
 </body>
 
 </html>
