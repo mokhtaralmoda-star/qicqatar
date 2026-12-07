@@ -419,7 +419,7 @@ function load(cb){
   s.onload=cb;
   document.head.appendChild(s);
 }
-function coords(){
+function coords(){ if(window.__qicGeo) return [window.__qicGeo.lon, window.__qicGeo.lat];
   var a=document.querySelector('.hotel-map a[href*="google.com/maps"], .mapbox-map__canvas a[href*="google.com/maps"], .hotel-location a[href*="google.com/maps"]') || document.querySelector('a[href*="google.com/maps"]');
   if(!a) return null;
   var m=(a.getAttribute('href')||'').match(/query=(-?[\d.]+),(-?[\d.]+)/);
@@ -456,7 +456,7 @@ function init(){
     }
   });
 }
-setTimeout(init,300);
+window.__qicMapRebuild=function(){ var _b=document.querySelectorAll('.mapbox-map__canvas'); for(var _i=0;_i<_b.length;_i++){ _b[_i].removeAttribute('data-k'); } init(); }; setTimeout(init,300);
 setInterval(init,1200);
 })();
 </script>
@@ -1136,7 +1136,55 @@ document.addEventListener('click', function(e){
 }, true);
 })();
 </script>
-<!-- FIX-TABS-JUMP-V1-END --></body>
+<!-- FIX-TABS-JUMP-V1-END --><!-- FIX-MAP-GEO-V1-START -->
+<script>
+(function(){
+if(window.__qicGeoBlock) return; window.__qicGeoBlock=1;
+function addr(){
+  var c=['.hotel-details-header__address','.hotel-map__address','.hotel-location__address','[class*="address"]'];
+  for(var i=0;i<c.length;i++){
+    var e=document.querySelector(c[i]);
+    if(e){ var t=(e.textContent||'').replace(/\s+/g,' ').trim(); if(t && t.length<170) return t; }
+  }
+  var all=document.querySelectorAll('p,span,div');
+  for(var j=0;j<all.length;j++){
+    var el=all[j];
+    if(el.children.length>2) continue;
+    var tx=(el.textContent||'').replace(/\s+/g,' ').trim();
+    if(tx.length>15 && tx.length<150 && /(QA|قطر|الدوحة|Doha)/.test(tx) && tx.indexOf(',')>-1) return tx;
+  }
+  return '';
+}
+function apply(lat,lon){
+  lat=parseFloat(lat); lon=parseFloat(lon);
+  if(!lat||!lon) return;
+  var pv=window.__qicGeo;
+  if(pv && Math.abs(pv.lat-lat)<0.00002 && Math.abs(pv.lon-lon)<0.00002) return;
+  window.__qicGeo={lat:lat,lon:lon};
+  if(window.__qicMapRebuild) window.__qicMapRebuild();
+}
+function run(){
+  var a=addr();
+  if(!a || window.__qicGeoAddr===a) return;
+  window.__qicGeoAddr=a;
+  var key='qic_geo_'+a;
+  try{ var c=sessionStorage.getItem(key); if(c){ var o=JSON.parse(c); apply(o.lat,o.lon); return; } }catch(e){}
+  fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(a))
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if(!j || !j.length) return;
+      var o={lat:j[0].lat, lon:j[0].lon};
+      try{ sessionStorage.setItem(key, JSON.stringify(o)); }catch(e){}
+      apply(o.lat,o.lon);
+    })
+    .catch(function(){});
+}
+run();
+new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
+var n=0,t=setInterval(function(){ run(); if(++n>40) clearInterval(t); },800);
+})();
+</script>
+<!-- FIX-MAP-GEO-V1-END --></body>
 
 </html>
 
