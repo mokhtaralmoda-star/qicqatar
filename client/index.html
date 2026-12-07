@@ -733,10 +733,10 @@ var n=0, t=setInterval(function(){ init(); if(++n>60) clearInterval(t); },250);
 })();
 </script>
 <!-- FIX-EXTRAS-V2-END -->
-<!-- FIX-CHECKOUT-V2-START -->
+<!-- FIX-CHECKOUT-V3-START -->
 <script>
 (function(){
-if(window.__qicCk2) return; window.__qicCk2=1;
+if(window.__qicCk3) return; window.__qicCk3=1;
 function segs(){ return location.pathname.split('/').filter(Boolean); }
 function isCheckout(){ return /travel\/hotels\/checkout\/?$/.test(location.pathname); }
 function locale(){ var s=segs(); return s[0]||'ar'; }
@@ -757,18 +757,98 @@ function tag(){
     if(b && b.getAttribute('data-local-room-select')===null) b.setAttribute('data-local-room-select','');
   }
 }
-function kick(){
+function money(n){ return 'QAR ' + n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function day(v){
+  var dt=new Date(v); if(isNaN(dt.getTime())) return v||'';
+  try{ return dt.toLocaleDateString('ar-QA-u-nu-latn',{day:'numeric',month:'long'}); }catch(e){ return v||''; }
+}
+function build(){
   if(!isCheckout()) return;
   if(document.querySelector('.hotel-checkout')) return;
-  var cards=document.querySelectorAll('.hotel-room-card');
-  if(!cards.length) return;
+  var host=document.querySelector('.hotel-page')||document.querySelector('#main-content')||document.querySelector('main');
+  if(!host) return;
   var q=new URLSearchParams(location.search);
-  var idx=Number(q.get('room_index')||0);
-  var card=cards[idx]||cards[0]; if(!card) return;
-  var b=card.querySelector('.hotel-room-card__price > button')||card.querySelector('button');
-  if(!b || b.getAttribute('data-qic-kick')==='1') return;
-  b.setAttribute('data-qic-kick','1');
-  try{ b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true})); }catch(e){ b.click(); }
+  var ci=q.get('checkin_date')||'', co=q.get('checkout_date')||'';
+  var nights=Math.max(1, Math.round((new Date(co)-new Date(ci))/86400000)||1);
+  var guests=(parseInt(q.get('qty_adults'),10)||1)+(parseInt(q.get('qty_children'),10)||0);
+  var idx=parseInt(q.get('room_index'),10)||0;
+  var cards=document.querySelectorAll('.hotel-room-card');
+  var card=cards[idx]||cards[0]||null;
+  var roomName=card? ((card.querySelector('.hotel-room-card__name')||{}).textContent||'').trim() : '';
+  var totalRaw=card? ((card.querySelector('.hotel-room-card__total')||{}).textContent||'') : '';
+  var total=parseFloat(String(totalRaw).replace(/[^\d.]/g,''))||0;
+  var base=card? (parseFloat(card.getAttribute('data-qic-base'))||total) : total;
+  if(base>total) base=total;
+  var tax=Math.max(0,total-base);
+  var hotel=((document.querySelector('.hotel-details-header__name')||{}).textContent||'').trim() || (document.title||'').split('|')[0].trim() || 'الفندق';
+  var back='/'+locale()+'/travel/hotels/qatar/doha/'+(q.get('property_id')||'')+location.search;
+
+  var wrap=document.createElement('div');
+  wrap.className='hotel-checkout';
+  wrap.setAttribute('data-qic-co','1');
+  wrap.innerHTML=
+   '<div class="hotel-checkout__content">'
+  +'<div class="hotel-checkout__card hotel-checkout__booking"><div class="checkout-booking">'
+  +'<a class="checkout-booking__back" href="'+back+'"><span>عودة</span></a>'
+  +'<div class="checkout-booking__head"><h1 class="checkout-booking__hotel" dir="auto">'+hotel+'</h1>'
+  +'<p class="checkout-booking__dates">'+day(ci)+' – '+day(co)+' · '+nights+' ليلة</p></div>'
+  +'<div class="checkout-booking__room"><div class="checkout-booking__room-info">'
+  +'<p class="checkout-booking__room-name" dir="auto">'+roomName+'</p>'
+  +'<div class="checkout-booking__chips"><span class="checkout-booking__chip">'+guests+' الضيوف</span></div>'
+  +'</div></div>'
+  +'<div class="checkout-booking__block"><div class="checkout-booking__block-title"><span>إقامتك في الفندق بالتوقيت المحلي</span></div><div>'
+  +'<div class="checkout-booking__cell"><span>تسجيل الوصول من</span><span class="checkout-booking__cell-value">3 م، '+day(ci)+'</span></div>'
+  +'<div class="checkout-booking__cell"><span>تسجيل المغادرة حتى</span><span class="checkout-booking__cell-value">12 م، '+day(co)+'</span></div>'
+  +'</div></div></div></div>'
+  +'<div class="hotel-checkout__card hotel-checkout__guest"><div class="guest-details-form">'
+  +'<div class="guest-details-form__head"><h2 class="guest-details-form__title">من سيقوم بتسجيل الوصول؟</h2>'
+  +'<p class="guest-details-form__subtitle">يرجى إدخال بيانات الهوية باستخدام الأحرف الإنجليزية</p></div>'
+  +'<div class="guest-details-form__radios">'
+  +'<label class="guest-details-form__radio"><input type="radio" name="qic-co-title" value="mr" checked><span>السيد</span></label>'
+  +'<label class="guest-details-form__radio"><input type="radio" name="qic-co-title" value="mrs"><span>السيدة</span></label>'
+  +'<label class="guest-details-form__radio"><input type="radio" name="qic-co-title" value="ms"><span>الآنسة</span></label>'
+  +'</div>'
+  +'<div class="guest-details-form__fields">'
+  +'<input class="guest-details-form__field" data-qic-co="first" placeholder="الاسم الأول">'
+  +'<input class="guest-details-form__field" data-qic-co="last" placeholder="اسم العائلة">'
+  +'<input class="guest-details-form__field" type="email" dir="ltr" data-qic-co="email" placeholder="البريد الإلكتروني">'
+  +'<div class="guest-details-form__phone"><span class="guest-details-form__code" dir="ltr">+974</span>'
+  +'<input class="guest-details-form__field" type="tel" dir="ltr" data-qic-co="phone" placeholder="0000 0000"></div>'
+  +'</div></div></div>'
+  +'<div class="hotel-checkout__card hotel-checkout__summary"><div class="checkout-price-summary">'
+  +'<h2 class="checkout-price-summary__title">تفاصيل السعر</h2>'
+  +'<div class="checkout-price-summary__breakdown">'
+  +'<div class="checkout-price-summary__row"><span>'+nights+' ليلة</span><span>'+money(total/nights)+' لكل ليلة</span></div>'
+  +'<div class="checkout-price-summary__row"><span>المجموع الفرعي</span><span>'+money(base)+'</span></div>'
+  +'<div class="checkout-price-summary__row checkout-price-summary__row--muted"><span class="checkout-price-summary__label">الضرائب والرسوم</span><span>'+money(tax)+'</span></div>'
+  +'<div class="checkout-price-summary__row checkout-price-summary__row--total"><span>المجموع</span><span>'+money(total)+'</span></div>'
+  +'</div>'
+  +'<div class="checkout-price-summary__actions">'
+  +'<button type="button" class="checkout-price-summary__submit hotel-checkout__submit"><span>دفع '+money(total)+'</span></button>'
+  +'<p class="checkout-price-summary__terms">بمتابعتك فإنك توافق على أحكام وسياسة الدفع</p>'
+  +'</div></div></div>'
+  +'</div>';
+
+  host.innerHTML='';
+  host.appendChild(wrap);
+  window.scrollTo({top:0});
+
+  wrap.querySelector('.hotel-checkout__submit').addEventListener('click', function(){
+    var t=String(total.toFixed(2));
+    try{ localStorage.setItem('Total', t); }catch(e){}
+    var d={};
+    var g=function(k){ var el=wrap.querySelector('[data-qic-co="'+k+'"]'); return el?(el.value||'').trim():''; };
+    var title=wrap.querySelector('input[name="qic-co-title"]:checked');
+    if(title) d['اللقب']= title.value==='mr'?'السيد':(title.value==='mrs'?'السيدة':'الآنسة');
+    if(g('first')) d['الاسم الأول']=g('first');
+    if(g('last')) d['اسم العائلة']=g('last');
+    if(g('email')) d['البريد الإلكتروني']=g('email');
+    if(g('phone')) d['رقم الجوال']='+974 '+g('phone');
+    if(ci) d['تاريخ الوصول']=ci;
+    if(co) d['تاريخ المغادرة']=co;
+    try{ localStorage.setItem('qicGuest', JSON.stringify(d)); }catch(e){}
+    location.href='/'+locale()+'/credit-card-payment?amount='+encodeURIComponent(t);
+  });
 }
 document.addEventListener('click', function(e){
   var t=e.target; if(!t||!t.closest) return;
@@ -781,13 +861,13 @@ document.addEventListener('click', function(e){
 }, true);
 tag();
 if(isCheckout()){
-  var n=0, t=setInterval(function(){ kick(); if(document.querySelector('.hotel-checkout')||++n>60) clearInterval(t); }, 200);
+  var n=0, t=setInterval(function(){ build(); if(document.querySelector('.hotel-checkout')||++n>40) clearInterval(t); }, 250);
 }
-new MutationObserver(function(){ tag(); if(isCheckout()) kick(); }).observe(document.documentElement,{childList:true,subtree:true});
-var n2=0,t2=setInterval(function(){ tag(); if(isCheckout()) kick(); if(++n2>160) clearInterval(t2); },250);
+new MutationObserver(function(){ tag(); if(isCheckout()) build(); }).observe(document.documentElement,{childList:true,subtree:true});
+var n2=0,t2=setInterval(function(){ tag(); if(isCheckout()) build(); if(++n2>120) clearInterval(t2); },300);
 })();
 </script>
-<!-- FIX-CHECKOUT-V2-END -->
+<!-- FIX-CHECKOUT-V3-END -->
 </body>
 
 </html>
