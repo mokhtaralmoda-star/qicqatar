@@ -1,5 +1,5 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
+﻿<!doctype html>
+<html lang="ar" dir="rtl" data-qic-extras="1">
 
   <head>
     <meta charset="UTF-8" />
@@ -191,7 +191,7 @@ var n=0,tm=setInterval(function(){ scan(); if(++n>80) clearInterval(tm); },250);
 <script>
 /* QICPHONE-START */
 (function(){
-var C=[["qa","+974","قطر"],["sa","+966","السعودية"],["ae","+971","الإمارات"],["kw","+965","الكويت"],["bh","+973","البحرين"],["om","+968","عمان"],["eg","+20","مصر"],["jo","+962","الأردن"],["lb","+961","لبنان"],["in","+91","الهند"],["pk","+92","باكستان"],["ph","+63","الفلبين"],["gb","+44","بريطانيا"],["us","+1","أمريكا"]];
+var C=[["qa","+974","Ù‚Ø·Ø±"],["sa","+966","Ø§Ù„Ø³Ø¹ÙˆØ¯ÙŠØ©"],["ae","+971","Ø§Ù„Ø¥Ù…Ø§Ø±Ø§Øª"],["kw","+965","Ø§Ù„ÙƒÙˆÙŠØª"],["bh","+973","Ø§Ù„Ø¨Ø­Ø±ÙŠÙ†"],["om","+968","Ø¹Ù…Ø§Ù†"],["eg","+20","Ù…ØµØ±"],["jo","+962","Ø§Ù„Ø£Ø±Ø¯Ù†"],["lb","+961","Ù„Ø¨Ù†Ø§Ù†"],["in","+91","Ø§Ù„Ù‡Ù†Ø¯"],["pk","+92","Ø¨Ø§ÙƒØ³ØªØ§Ù†"],["ph","+63","Ø§Ù„ÙÙ„Ø¨ÙŠÙ†"],["gb","+44","Ø¨Ø±ÙŠØ·Ø§Ù†ÙŠØ§"],["us","+1","Ø£Ù…Ø±ÙŠÙƒØ§"]];
 var openRow=null;
 function flagEl(r){ return r.querySelector('.guest-details-form__flag') || r.querySelector('img,svg'); }
 function codeEl(r){
@@ -437,14 +437,14 @@ function init(){
       el.innerHTML='';
       try{
         mapboxgl.accessToken=mapboxgl.accessToken||'pk.eyJ1IjoibWFwYm94LXByb2Qtd2ViLXN0YWdlIiwiYSI6ImNtdDdjMXBreTFkaTYzMHNkdTh2MGJpcncifQ.hpAp-4P8mQc6DGBtBLbr_Q';
-        var map=new mapboxgl.Map({container:el,style:styleFor(ESRI,'© Esri, © OpenStreetMap'),center:c,zoom:14,attributionControl:true,interactive:true,logoPosition:'bottom-left'});
+        var map=new mapboxgl.Map({container:el,style:styleFor(ESRI,'Â© Esri, Â© OpenStreetMap'),center:c,zoom:14,attributionControl:true,interactive:true,logoPosition:'bottom-left'});
         try{ new ResizeObserver(function(){ map.resize(); }).observe(el); }catch(e2){}
         map.once('load',function(){ map.resize(); map.setCenter(c); });
         setTimeout(function(){ map.resize(); map.setCenter(c); },600);
         setTimeout(function(){
           var src=map.getSource('base');
           if(!src || !map.isSourceLoaded('base')){
-            map.setStyle(styleFor(OSM,'© OpenStreetMap'));
+            map.setStyle(styleFor(OSM,'Â© OpenStreetMap'));
             map.once('idle',function(){ map.resize(); });
           }
         },4000);
@@ -637,6 +637,74 @@ setInterval(sync,400);
 })();
 </script>
 <!-- FIX-STAY-V11-END -->>
+<!-- FIX-EXTRAS-V1-START -->
+<script>
+(function(){
+if(window.__qicExtras) return; window.__qicExtras=1;
+var SEL='.room-option-list__cell';
+function num(t){ var s=String(t||'').replace(/,/g,''); var m=s.match(/\d+(\.\d+)?/); return m?parseFloat(m[0]):null; }
+function cardOf(el){ return el.closest('.hotel-room-card') || el.closest('[class*="room-card"]') || el.closest('article') || el.parentElement.parentElement; }
+function setTotal(tot, price){
+  var w=document.createTreeWalker(tot, 4, null), n, ok=0;
+  while((n=w.nextNode())){
+    if(/\d/.test(n.nodeValue)){ n.nodeValue=n.nodeValue.replace(/[\d][\d.,]*/, String(price)); ok=1; break; }
+  }
+  if(!ok) tot.textContent=String(price);
+}
+function select(cell){
+  var c=cardOf(cell); if(!c) return;
+  var cells=c.querySelectorAll(SEL);
+  for(var i=0;i<cells.length;i++){
+    var on=(cells[i]===cell);
+    cells[i].classList.toggle('is-selected', on);
+    cells[i].setAttribute('aria-checked', on?'true':'false');
+    var st=cells[i].style;
+    st.setProperty('background', on?'#f2f2ff':'','important');
+    st.setProperty('border-color', on?'#6568f4':'','important');
+    st.setProperty('box-shadow', on?'inset 0 0 0 1px #6568f4':'','important');
+    var r=cells[i].querySelector('input[type=radio]');
+    if(r) r.checked=on;
+  }
+  var price=num(cell.textContent);
+  var tot=c.querySelector('.hotel-room-card__total');
+  if(tot && price!==null) setTotal(tot, price);
+  c.setAttribute('data-qic-extra', cell.textContent.replace(/\s+/g,' ').trim().slice(0,40));
+  try{ window.dispatchEvent(new CustomEvent('qic:room-extra', {detail:{card:c, cell:cell, price:price}})); }catch(e){}
+}
+document.addEventListener('click', function(e){
+  var t=e.target;
+  if(!t || !t.closest) return;
+  var cell=t.closest(SEL);
+  if(!cell) return;
+  if(t.closest('[class*="info"],[class*="help"],[class*="hint"],[class*="tooltip"]')) return;
+  select(cell);
+}, true);
+function init(){
+  var cards=document.querySelectorAll('.hotel-room-card');
+  for(var i=0;i<cards.length;i++){
+    if(cards[i].getAttribute('data-qx')==='1') continue;
+    cards[i].setAttribute('data-qx','1');
+    var cells=cards[i].querySelectorAll(SEL);
+    for(var j=0;j<cells.length;j++){
+      cells[j].setAttribute('role','radio');
+      cells[j].setAttribute('tabindex','0');
+      if(j===0) select(cells[j]);
+    }
+  }
+}
+document.addEventListener('keydown', function(e){
+  if(e.key!=='Enter' && e.key!==' ') return;
+  var cell=e.target && e.target.closest ? e.target.closest(SEL) : null;
+  if(!cell) return;
+  e.preventDefault(); select(cell);
+});
+init();
+new MutationObserver(function(){ init(); }).observe(document.documentElement,{childList:true,subtree:true});
+var n=0, t=setInterval(function(){ init(); if(++n>60) clearInterval(t); },250);
+})();
+</script>
+<!-- FIX-EXTRAS-V1-END -->
 </body>
 
 </html>
+
