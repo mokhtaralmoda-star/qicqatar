@@ -1,5 +1,5 @@
 ﻿<!doctype html>
-<html lang="ar" dir="rtl" data-qic-extras="2">
+<html lang="ar" dir="rtl" data-qic-extras="2" data-qic-checkout="1">
 
   <head>
     <meta charset="UTF-8" />
@@ -733,8 +733,50 @@ var n=0, t=setInterval(function(){ init(); if(++n>60) clearInterval(t); },250);
 })();
 </script>
 <!-- FIX-EXTRAS-V2-END -->
+<!-- FIX-CHECKOUT-V1-START -->
+<script>
+(function(){
+if(window.__qicCk) return; window.__qicCk=1;
+function segs(){ return location.pathname.split('/').filter(Boolean); }
+function isDet(){ var p=segs(); var i=p.indexOf('hotels'); if(i<0) return false; var l=p[p.length-1]; return i+1<p.length && /^[A-Za-z0-9_-]{8,}$/.test(l); }
+function locale(){ var s=segs(); return s[0]||'ar'; }
+function go(card){
+  var cards=[].slice.call(document.querySelectorAll('.hotel-room-card'));
+  var i=cards.indexOf(card); if(i<0) return;
+  var q=new URLSearchParams(location.search);
+  q.set('property_id', segs()[segs().length-1]);
+  q.set('room_index', String(i));
+  location.href='/'+locale()+'/travel/hotels/checkout?'+q.toString();
+}
+function tag(){
+  if(!isDet()) return;
+  var cards=document.querySelectorAll('.hotel-room-card');
+  for(var i=0;i<cards.length;i++){
+    var c=cards[i];
+    if(c.getAttribute('data-local-room')===null) c.setAttribute('data-local-room', String(i));
+    var b=c.querySelector('.hotel-room-card__price > button');
+    if(b && b.getAttribute('data-local-room-select')===null) b.setAttribute('data-local-room-select','');
+  }
+}
+document.addEventListener('click', function(e){
+  var t=e.target;
+  if(!t || !t.closest) return;
+  var b=t.closest('[data-local-room-select]');
+  if(!b) return;
+  var c=b.closest('[data-local-room]');
+  if(!c) return;
+  e.preventDefault(); e.stopPropagation();
+  go(c);
+}, true);
+tag();
+new MutationObserver(tag).observe(document.documentElement,{childList:true,subtree:true});
+var n=0,tm=setInterval(function(){ tag(); if(++n>60) clearInterval(tm); },250);
+})();
+</script>
+<!-- FIX-CHECKOUT-V1-END -->
 </body>
 
 </html>
+
 
 
