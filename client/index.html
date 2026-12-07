@@ -825,18 +825,18 @@ function build(){
   +'</div></div></div></div>'
   +'<div class="hotel-checkout__card hotel-checkout__guest"><div class="guest-details-form">'
   +'<div class="guest-details-form__head"><h2 class="guest-details-form__title">من سيقوم بتسجيل الوصول؟</h2>'
-  +'<p class="guest-details-form__subtitle">يرجى إدخال بيانات الهوية باستخدام الأحرف الإنجليزية</p></div>'
+  +'<p class="guest-details-form__subtitle">يرجى إدخال بيانات الهوية باستخدام الأحرف الإنجليزية</p><p class="guest-details-form__hint" style="color:#f3405e;font-size:12px;margin:4px 0 0">جميع الحقول إجبارية</p></div>'
   +'<div class="guest-details-form__radios">'
   +'<label class="guest-details-form__radio"><input type="radio" name="qic-co-title" value="mr" checked><span>السيد</span></label>'
   +'<label class="guest-details-form__radio"><input type="radio" name="qic-co-title" value="mrs"><span>السيدة</span></label>'
   +'<label class="guest-details-form__radio"><input type="radio" name="qic-co-title" value="ms"><span>الآنسة</span></label>'
   +'</div>'
   +'<div class="guest-details-form__fields">'
-  +'<input class="guest-details-form__field" data-qic-co="first" placeholder="الاسم الأول">'
-  +'<input class="guest-details-form__field" data-qic-co="last" placeholder="اسم العائلة">'
-  +'<input class="guest-details-form__field" type="email" dir="ltr" data-qic-co="email" placeholder="البريد الإلكتروني">'
+  +'<input class="guest-details-form__field" data-qic-co="first" placeholder="الاسم الأول" required>'
+  +'<input class="guest-details-form__field" data-qic-co="last" placeholder="اسم العائلة" required>'
+  +'<input class="guest-details-form__field" type="email" dir="ltr" data-qic-co="email" placeholder="البريد الإلكتروني" required>'
   +'<div class="guest-details-form__phone"><span class="guest-details-form__flag"></span><span class="guest-details-form__code" dir="ltr">+974</span><span class="guest-details-form__chevron"></span>'
-  +'<input class="guest-details-form__field" type="tel" dir="ltr" data-qic-co="phone" placeholder="0000 0000"></div>'
+  +'<input class="guest-details-form__field" type="tel" dir="ltr" data-qic-co="phone" placeholder="0000 0000" required></div>'
   +'</div></div></div>'
   +'<div class="hotel-checkout__card hotel-checkout__summary"><div class="checkout-price-summary">'
   +'<h2 class="checkout-price-summary__title">تفاصيل السعر</h2>'
@@ -987,7 +987,37 @@ new MutationObserver(run).observe(document.documentElement,{childList:true,subtr
 var n=0,t=setInterval(function(){ run(); if(++n>100) clearInterval(t); },250);
 })();
 </script>
-<!-- FIX-NIGHTS-PRICE-V1-END --></body>
+<!-- FIX-NIGHTS-PRICE-V1-END --><!-- FIX-CO-REQUIRED-V1-START -->
+<script>
+(function(){
+if(window.__qicReq) return; window.__qicReq=1;
+document.addEventListener('input', function(e){
+  var el=e.target;
+  if(!el || !el.getAttribute || !el.getAttribute('data-qic-co')) return;
+  el.style.removeProperty('border-color');
+  el.style.removeProperty('box-shadow');
+}, true);
+document.addEventListener('click', function(e){
+  var b=e.target && e.target.closest ? e.target.closest('.hotel-checkout__submit') : null;
+  if(!b) return;
+  var wrap=document.querySelector('.hotel-checkout');
+  if(!wrap) return;
+  var f=wrap.querySelector('[data-qic-co="first"]'), l=wrap.querySelector('[data-qic-co="last"]'), m=wrap.querySelector('[data-qic-co="email"]'), ph=wrap.querySelector('[data-qic-co="phone"]');
+  var bad=false;
+  var t1=f?/^[A-Za-z][A-Za-z '\-]{0,40}$/.test((f.value||'').trim()):false;
+  var t2=l?/^[A-Za-z][A-Za-z '\-]{0,40}$/.test((l.value||'').trim()):false;
+  var t3=m?/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test((m.value||'').trim()):false;
+  var t4=ph?/^\d{7,15}$/.test((ph.value||'').replace(/\D/g,'')):false;
+  if(!t1||!t2||!t3||!t4) bad=true;
+  if(bad){
+    var hint=wrap.querySelector('.guest-details-form__hint');
+    if(hint) hint.style.setProperty('opacity','1');
+    setTimeout(function(){ var n=wrap.querySelector('.guest-details-form__hint'); if(n) n.style.removeProperty('opacity'); }, 1600);
+  }
+}, false);
+})();
+</script>
+<!-- FIX-CO-REQUIRED-V1-END --></body>
 
 </html>
 
