@@ -269,7 +269,7 @@ function pick(r,item){
   closeAll();
 }
 function scan(){
-  var ins=document.querySelectorAll('input[type="tel"],input[inputmode="tel"],input[placeholder*="0000"],input[data-test*="phone"]');
+  var ins=document.querySelectorAll('.hotel-checkout .guest-details-form__phone input[type="tel"]');
   var n=0;
   for(var i=0;i<ins.length;i++){
     var el=ins[i];
@@ -290,6 +290,8 @@ function scan(){
     n++;
   }
   document.documentElement.setAttribute('data-qp-rows', n);
+  var _ds=document.querySelectorAll('.guest-details-form__dropdown');
+  for(var _j=0;_j<_ds.length;_j++){ if(!_ds[_j].closest('.hotel-checkout')) _ds[_j].style.setProperty('display','none','important'); }
 }
 document.addEventListener('click', function(e){
   var t=e.target; if(!t||!t.closest) return;
