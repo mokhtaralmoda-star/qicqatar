@@ -232,7 +232,7 @@ function setOpen(r,on){
   if(!d) return;
   stamp(d);
   d.setAttribute('data-open', on?'1':'0');
-  d.style.setProperty('display', on?'block':'none','important');
+  d.style.setProperty('display', on?'block':'none','important'); if(on){ d.style.setProperty('left','0','important'); d.style.setProperty('right','0','important'); d.style.setProperty('width','100%','important'); var _rr=r.getBoundingClientRect(); if(_rr.bottom+260>window.innerHeight && _rr.top>280){ d.style.setProperty('bottom','calc(100% + 6px)','important'); d.style.setProperty('top','auto','important'); } else { d.style.setProperty('top','calc(100% + 6px)','important'); d.style.setProperty('bottom','auto','important'); } }
   var c=r.querySelector('.guest-details-form__country');
   if(c) c.setAttribute('aria-expanded', on?'true':'false');
 }
