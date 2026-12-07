@@ -868,6 +868,19 @@ var n2=0,t2=setInterval(function(){ tag(); if(isCheckout()) build(); if(++n2>120
 })();
 </script>
 <!-- FIX-CHECKOUT-V3-END -->
+<!-- FIX-HOTEL-LAYOUT-V1 -->
+<style>
+.hotel-overview__photos{position:relative!important;z-index:0!important;height:auto!important;overflow:hidden!important;margin-bottom:20px!important}
+.image-mosaic{position:relative!important;display:block!important;height:auto!important;overflow:hidden!important}
+.image-mosaic__hero{position:relative!important;height:320px!important;margin:0 0 8px!important}
+.image-mosaic__grid{display:grid!important;grid-template-columns:2fr 1fr 1fr!important;gap:8px!important;height:156px!important}
+.image-mosaic__grid .image-mosaic__cell{height:156px!important;overflow:hidden!important}
+.image-mosaic__more{position:absolute!important;bottom:8px!important;left:8px!important;top:auto!important;right:auto!important;font-size:12px!important;padding:4px 8px!important;border-radius:6px!important;background:rgba(0,0,0,.55)!important;color:#fff!important;white-space:nowrap!important}
+.hotel-overview__body{display:flex!important;align-items:flex-start!important;gap:24px!important;margin-top:8px!important;position:relative!important;z-index:1!important}
+.hotel-overview__aside{flex:0 0 360px!important;width:360px!important;align-self:flex-start!important}
+.hotel-section-tabs{position:relative!important;z-index:2!important;background:#fff!important;margin-bottom:8px!important}
+.hotel-overview__content{min-width:0!important}
+</style>
 </body>
 
 </html>
