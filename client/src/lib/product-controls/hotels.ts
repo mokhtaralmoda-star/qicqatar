@@ -189,6 +189,18 @@ function findScope(root: HTMLElement): HTMLElement {
   );
 }
 
+// Weekend-destination cards link to source landing pages that have no local copy.
+const STAYCATION_ROUTES: Record<string, string> = {
+  "travel/hotels/qatar/lusail": `travel/hotels/qatar/doha?${new URLSearchParams({
+    destination: "لوسيل",
+    destid: "241645",
+    country: "قطر",
+  })}`,
+  "travel/hotels/qatar/sealine": "travel/hotels/qatar/doha/XN9YULpvhtWO",
+  "travel/hotels/qatar/simaisma": "travel/hotels/qatar/doha/XNesvir3gcbz",
+  "travel/hotels/qatar/doha/banana-island": "travel/hotels/qatar/doha/XNgOAD4u8eLz",
+};
+
 function destinationPath(
   anchor: HTMLAnchorElement,
   locale: "ar" | "en",
@@ -203,6 +215,8 @@ function destinationPath(
     return null;
   }
   if (!isHotelRoute(url.pathname)) return null;
+  const staycation = STAYCATION_ROUTES[routeWithoutLocale(url.pathname)];
+  if (staycation) return carryHotelQuery(`/${locale}/${staycation}`, current);
   const route = routeWithoutLocale(url.pathname);
   const targetLocale = url.pathname.match(/^\/(ar|en)(?:\/|$)/)?.[1] ?? locale;
   return carryHotelQuery(
