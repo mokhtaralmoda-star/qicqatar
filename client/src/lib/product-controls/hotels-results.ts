@@ -457,6 +457,8 @@ export function installHotelsResults(
   const destCity = base.get("destination") || "الدوحة";
   const destId = base.get("destid") || "";
   const destCountry = base.get("country") || "";
+  // A staycation card can preselect one hotel: it leads the listing.
+  const pinnedId = base.get("hotel_id") || "";
   const destInput = scope.querySelector<HTMLInputElement>(
     '[data-test="hotels-search-form-destination-input"]'
   );
@@ -853,6 +855,10 @@ export function installHotelsResults(
   function render() {
     if (!data || disposed) return;
     list = filterHotels(data.hotels, state, nights);
+    if (pinnedId) {
+      const pinned = list.filter(h => h.id === pinnedId);
+      if (pinned.length) list = [...pinned, ...list.filter(h => h.id !== pinnedId)];
+    }
     heading.textContent = totalHeading(list.length, destCity);
     listing.querySelector("[data-local-hotels-empty]")?.remove();
     cards.innerHTML = "";

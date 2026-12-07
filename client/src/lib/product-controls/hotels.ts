@@ -91,7 +91,7 @@ function routeWithoutLocale(value: string): string {
     .split(/[?#]/, 1)[0]
     .replace(/^\/+|\/+$/g, "")
     .replace(/^(?:ar|en)(?:\/|$)/, "")
-    .replace(/^\/+|\/+$/g, "");
+    .replace(/^\/ +|\/ +$/g, "");
 }
 
 function isHotelRoute(value: string): boolean {
@@ -190,15 +190,32 @@ function findScope(root: HTMLElement): HTMLElement {
 }
 
 // Weekend-destination cards link to source landing pages that have no local copy.
+// Sealine and Simaisma have no snapshot of their own: they open the nearest
+// city listing (Al Wakra and Al Khor) with the resort's own hotel id preselected.
 const STAYCATION_ROUTES: Record<string, string> = {
   "travel/hotels/qatar/lusail": `travel/hotels/qatar/doha?${new URLSearchParams({
     destination: "لوسيل",
     destid: "241645",
     country: "قطر",
   })}`,
-  "travel/hotels/qatar/sealine": "travel/hotels/qatar/doha/XN9YULpvhtWO",
-  "travel/hotels/qatar/simaisma": "travel/hotels/qatar/doha/XNesvir3gcbz",
-  "travel/hotels/qatar/doha/banana-island": "travel/hotels/qatar/doha/XNgOAD4u8eLz",
+  "travel/hotels/qatar/sealine": `travel/hotels/qatar/doha?${new URLSearchParams({
+    destination: "الوكرة",
+    destid: "238345",
+    country: "قطر",
+    hotel_id: "XN9YULpvhtWO",
+  })}`,
+  "travel/hotels/qatar/simaisma": `travel/hotels/qatar/doha?${new URLSearchParams({
+    destination: "الخور",
+    destid: "241643",
+    country: "قطر",
+    hotel_id: "XNesvir3gcbz",
+  })}`,
+  "travel/hotels/qatar/doha/banana-island": `travel/hotels/qatar/doha?${new URLSearchParams({
+    destination: "الدوحة",
+    destid: "239450",
+    country: "قطر",
+    hotel_id: "XNgOAD4u8eLz",
+  })}`,
 };
 
 function destinationPath(
@@ -266,7 +283,7 @@ function isBackControl(target: Element): boolean {
 }
 
 function hotelRouteFromContext(route: string): string {
-  return routeWithoutLocale(route).replace(/^\/+|\/+$/g, "");
+  return routeWithoutLocale(route).replace(/^\/ +|\/ +$/g, "");
 }
 
 function isDetailsRoute(route: string): boolean {
