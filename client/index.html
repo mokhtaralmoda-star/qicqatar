@@ -761,6 +761,7 @@ function go(card){
   var q=new URLSearchParams(location.search);
   q.set('property_id', segs()[segs().length-1]);
   q.set('room_index', String(i));
+  var _te=card.querySelector('.hotel-room-card__total'); var _tt=_te?String(_te.textContent).replace(/[^\d.]/g,''):''; if(_tt) q.set('total', _tt); var _bb=card.getAttribute('data-qic-base'); if(_bb) q.set('base', _bb); var _ne=card.querySelector('.hotel-room-card__name'); if(_ne) q.set('room_name', (_ne.textContent||'').trim());
   location.href='/'+locale()+'/travel/hotels/checkout?'+q.toString();
 }
 function tag(){
@@ -782,7 +783,7 @@ function build(){
   if(document.querySelector('.hotel-checkout')) return;
   if(!window.__qicCoStart) window.__qicCoStart=Date.now();
   var sec=document.querySelector('section.hotel-overview');
-  var ready=!!(sec && sec.getAttribute('data-local-hotel-details'));
+  var ready=!!(sec && sec.getAttribute('data-local-hotel-details')) || /[?&]total=/.test(location.search);
   if(!ready && Date.now()-window.__qicCoStart<7000) return;
   var host=document.querySelector('.hotel-page')||document.querySelector('#main-content')||document.querySelector('main');
   if(!host) return;
@@ -793,12 +794,12 @@ function build(){
   var idx=parseInt(q.get('room_index'),10)||0;
   var cards=document.querySelectorAll('.hotel-room-card');
   var card=cards[idx]||cards[0]||null;
-  var roomName=card? ((card.querySelector('.hotel-room-card__name')||{}).textContent||'').trim() : '';
+  var roomName=(q.get('room_name')||'').trim() || (card? ((card.querySelector('.hotel-room-card__name')||{}).textContent||'').trim() : '');
   var totalRaw=card? ((card.querySelector('.hotel-room-card__total')||{}).textContent||'') : '';
-  var total=parseFloat(String(totalRaw).replace(/[^\d.]/g,''))||0;
-  var base=card? (parseFloat(card.getAttribute('data-qic-base'))||total) : total;
+  var total=parseFloat(String(q.get('total')||totalRaw).replace(/[^\d.]/g,''))||0;
+  var base=parseFloat(q.get('base')||'')||(card? (parseFloat(card.getAttribute('data-qic-base'))||total) : total);
   var an=(function(){ var el=document.querySelector('.stay-price__meta'); var t=el?el.textContent:''; if(/ليلتين/.test(t)) return 2; if(/ليلة واحدة/.test(t)) return 1; var m=t.match(/(\d+)\s*ليل/); return m?parseInt(m[1],10):0; })();
-  if(an>0 && an!==nights && !(card && card.getAttribute('data-qic-ns'))){ total=total*nights/an; base=base*nights/an; }
+  if(an>0 && an!==nights && !q.get('total') && !(card && card.getAttribute('data-qic-ns'))){ total=total*nights/an; base=base*nights/an; }
   if(base>total) base=total;
   var tax=Math.max(0,total-base);
   var hotel=((document.querySelector('.hotel-details-header__name')||{}).textContent||'').trim() || (document.title||'').split('|')[0].trim() || 'الفندق';
