@@ -1,5 +1,5 @@
 ﻿<!doctype html>
-<html lang="ar" dir="rtl" data-qic-extras="1">
+<html lang="ar" dir="rtl" data-qic-extras="2">
 
   <head>
     <meta charset="UTF-8" />
@@ -637,19 +637,38 @@ setInterval(sync,400);
 })();
 </script>
 <!-- FIX-STAY-V11-END -->>
-<!-- FIX-EXTRAS-V1-START -->
+
+<!-- FIX-EXTRAS-V2-START -->
 <script>
 (function(){
-if(window.__qicExtras) return; window.__qicExtras=1;
+if(window.__qicExtras2) return; window.__qicExtras2=1;
 var SEL='.room-option-list__cell';
 function num(t){ var s=String(t||'').replace(/,/g,''); var m=s.match(/\d+(\.\d+)?/); return m?parseFloat(m[0]):null; }
-function cardOf(el){ return el.closest('.hotel-room-card') || el.closest('[class*="room-card"]') || el.closest('article') || el.parentElement.parentElement; }
+function cardOf(el){ return el.closest('.hotel-room-card') || el.closest('[class*="room-card"]') || el.closest('article'); }
+function deltaOf(cell){ var d=cell.querySelector('.room-option-list__detail'); return d?(num(d.textContent)||0):0; }
+function fmt(n){ return Math.round(n).toLocaleString('en-US'); }
 function setTotal(tot, price){
-  var w=document.createTreeWalker(tot, 4, null), n, ok=0;
+  var txt=fmt(price), w=document.createTreeWalker(tot, 4, null), n, ok=0;
   while((n=w.nextNode())){
-    if(/\d/.test(n.nodeValue)){ n.nodeValue=n.nodeValue.replace(/[\d][\d.,]*/, String(price)); ok=1; break; }
+    if(/\d/.test(n.nodeValue)){ n.nodeValue=n.nodeValue.replace(/[\d][\d.,]*/, txt); ok=1; break; }
   }
-  if(!ok) tot.textContent=String(price);
+  if(!ok) tot.textContent=txt;
+}
+function paintDot(cell, on){
+  var lab=cell.querySelector('.ds-base-radio-button');
+  if(lab) lab.classList.toggle('ds-base-radio-button--checked', on);
+  var inp=cell.querySelector('input[type=radio]');
+  if(inp) inp.checked=on;
+  var mark=cell.querySelector('.ds-base-radio-button__checkmark');
+  if(mark){
+    var s=mark.style;
+    s.setProperty('box-sizing','border-box','important');
+    s.setProperty('border-radius','50%','important');
+    s.setProperty('border-style','solid','important');
+    s.setProperty('border-color', on?'#6568f4':'#dedaf1','important');
+    s.setProperty('border-width', on?'6px':'1px','important');
+    s.setProperty('background','#fff','important');
+  }
 }
 function select(cell){
   var c=cardOf(cell); if(!c) return;
@@ -662,30 +681,40 @@ function select(cell){
     st.setProperty('background', on?'#f2f2ff':'','important');
     st.setProperty('border-color', on?'#6568f4':'','important');
     st.setProperty('box-shadow', on?'inset 0 0 0 1px #6568f4':'','important');
-    var r=cells[i].querySelector('input[type=radio]');
-    if(r) r.checked=on;
+    paintDot(cells[i], on);
   }
-  var price=num(cell.textContent);
+  var base=parseFloat(c.getAttribute('data-qic-base')||'');
   var tot=c.querySelector('.hotel-room-card__total');
-  if(tot && price!==null) setTotal(tot, price);
-  c.setAttribute('data-qic-extra', cell.textContent.replace(/\s+/g,' ').trim().slice(0,40));
-  try{ window.dispatchEvent(new CustomEvent('qic:room-extra', {detail:{card:c, cell:cell, price:price}})); }catch(e){}
+  if(tot && !isNaN(base)) setTotal(tot, base + deltaOf(cell));
+  var lab=cell.querySelector('.room-option-list__label')||cell;
+  c.setAttribute('data-qic-extra', lab.textContent.replace(/\s+/g,' ').trim().slice(0,40));
+  try{ window.dispatchEvent(new CustomEvent('qic:room-extra', {detail:{card:c, cell:cell, price:deltaOf(cell)}})); }catch(e){}
+}
+function baseOf(c){
+  if(c.getAttribute('data-qic-base')!==null) return;
+  var tot=c.querySelector('.hotel-room-card__total');
+  var v=tot?num(tot.textContent):null;
+  if(v===null) return;
+  var sel=c.querySelector(SEL+'.is-selected') || c.querySelectorAll(SEL)[0];
+  c.setAttribute('data-qic-base', String(v - (sel?deltaOf(sel):0)));
 }
 document.addEventListener('click', function(e){
   var t=e.target;
   if(!t || !t.closest) return;
   var cell=t.closest(SEL);
   if(!cell) return;
-  if(t.closest('[class*="info"],[class*="help"],[class*="hint"],[class*="tooltip"]')) return;
+  if(t.closest('.room-option-list__info')) return;
   select(cell);
 }, true);
 function init(){
   var cards=document.querySelectorAll('.hotel-room-card');
   for(var i=0;i<cards.length;i++){
-    if(cards[i].getAttribute('data-qx')==='1') continue;
-    cards[i].setAttribute('data-qx','1');
-    var cells=cards[i].querySelectorAll(SEL);
+    var c=cards[i];
+    baseOf(c);
+    var cells=c.querySelectorAll(SEL);
     for(var j=0;j<cells.length;j++){
+      if(cells[j].getAttribute('data-qr')==='1') continue;
+      cells[j].setAttribute('data-qr','1');
       cells[j].setAttribute('role','radio');
       cells[j].setAttribute('tabindex','0');
       if(j===0) select(cells[j]);
@@ -703,8 +732,9 @@ new MutationObserver(function(){ init(); }).observe(document.documentElement,{ch
 var n=0, t=setInterval(function(){ init(); if(++n>60) clearInterval(t); },250);
 })();
 </script>
-<!-- FIX-EXTRAS-V1-END -->
+<!-- FIX-EXTRAS-V2-END -->
 </body>
 
 </html>
+
 
