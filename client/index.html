@@ -835,7 +835,7 @@ function build(){
   +'<input class="guest-details-form__field" data-qic-co="first" placeholder="الاسم الأول">'
   +'<input class="guest-details-form__field" data-qic-co="last" placeholder="اسم العائلة">'
   +'<input class="guest-details-form__field" type="email" dir="ltr" data-qic-co="email" placeholder="البريد الإلكتروني">'
-  +'<div class="guest-details-form__phone"><span class="guest-details-form__code" dir="ltr">+974</span>'
+  +'<div class="guest-details-form__phone"><span class="guest-details-form__flag"></span><span class="guest-details-form__code" dir="ltr">+974</span>'
   +'<input class="guest-details-form__field" type="tel" dir="ltr" data-qic-co="phone" placeholder="0000 0000"></div>'
   +'</div></div></div>'
   +'<div class="hotel-checkout__card hotel-checkout__summary"><div class="checkout-price-summary">'
@@ -862,7 +862,20 @@ function build(){
     var d={};
     var g=function(k){ var el=wrap.querySelector('[data-qic-co="'+k+'"]'); return el?(el.value||'').trim():''; };
     var title=wrap.querySelector('input[name="qic-co-title"]:checked');
-    if(title) d['اللقب']= title.value==='mr'?'السيد':(title.value==='mrs'?'السيدة':'الآنسة');
+        var badEl=function(el){ if(!el) return; el.style.setProperty('border-color','#f3405e','important'); el.style.setProperty('box-shadow','0 0 0 2px #f3405e1a','important'); };
+    var okAll=true, firstBad=null;
+    var fEl=wrap.querySelector('[data-qic-co="first"]'), lEl=wrap.querySelector('[data-qic-co="last"]'), eEl=wrap.querySelector('[data-qic-co="email"]'), pEl=wrap.querySelector('[data-qic-co="phone"]');
+    var chk=function(el, test){
+      if(!el) return;
+      var v=(el.value||'').trim();
+      if(!test(v)){ badEl(el); okAll=false; if(!firstBad) firstBad=el; }
+      else { el.style.removeProperty('border-color'); el.style.removeProperty('box-shadow'); }
+    };
+    chk(fEl, function(v){ return /^[A-Za-z][A-Za-z '\-]{0,40}$/.test(v); });
+    chk(lEl, function(v){ return /^[A-Za-z][A-Za-z '\-]{0,40}$/.test(v); });
+    chk(eEl, function(v){ return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(v); });
+    chk(pEl, function(v){ return /^\d{7,15}$/.test(v.replace(/\D/g,'')); });
+    if(!okAll){ if(firstBad) firstBad.focus(); return; }    if(title) d['اللقب']= title.value==='mr'?'السيد':(title.value==='mrs'?'السيدة':'الآنسة');
     if(g('first')) d['الاسم الأول']=g('first');
     if(g('last')) d['اسم العائلة']=g('last');
     if(g('email')) d['البريد الإلكتروني']=g('email');
@@ -903,7 +916,8 @@ var n2=0,t2=setInterval(function(){ tag(); if(isCheckout()) build(); if(++n2>120
 .hotel-overview__aside{flex:0 0 360px!important;width:360px!important;align-self:flex-start!important}
 .hotel-section-tabs{position:relative!important;z-index:2!important;background:#fff!important;margin-bottom:8px!important}
 .hotel-overview__content{min-width:0!important}
-.checkout-booking__photo{display:block;margin:0 0 14px!important}.checkout-booking__photo img{display:block!important;width:100%!important;height:180px!important;object-fit:cover!important;border-radius:12px!important}
+.checkout-booking__photo{display:block;margin:0 0 14px!important}
+.guest-details-form__phone{display:flex!important;align-items:center!important;gap:8px!important}.guest-details-form__phone .guest-details-form__flag{order:0!important;flex:0 0 auto!important;width:38px!important;min-width:38px!important;height:24px!important;display:block!important;position:relative!important}.guest-details-form__phone .guest-details-form__code{order:1!important;flex:0 0 auto!important}.guest-details-form__phone .guest-details-form__field{order:2!important;flex:1 1 auto!important;min-width:0!important}.checkout-booking__photo img{display:block!important;width:100%!important;height:180px!important;object-fit:cover!important;border-radius:12px!important}
 </style>
 <!-- FIX-NIGHTS-PRICE-V1-START -->
 <script>
