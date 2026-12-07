@@ -364,10 +364,10 @@ function cardHtml(
       : "";
   const total = totalPrice(hotel, nights);
   const perNight = Math.round(hotel.nightly);
-  const totalText = `‎${money(total)} ر.ق.‎`;
+  const totalText = `\u200f${money(total)}\u00a0ر.ق.\u200f`;
   const discounted = hotel.discount > 0 && hotel.beforeNightly;
   const amount = discounted
-    ? `<div class="hotel-discount-price hotel-discount-price--discounted"><p class="hotel-discount-price__before text-small-medium">‎${money(Math.round(hotel.beforeNightly! * nights))} ر.ق.‎</p><div class="hotel-discount-price__total-line"><p class="hotel-card__total heading-4">${totalText}</p><span class="hotel-chip hotel-chip--text-secondary hotel-chip--success" dir="ltr"><span class="hotel-chip__text text-small-medium">- ${hotel.discount}%</span></span></div></div>`
+    ? `<div class="hotel-discount-price hotel-discount-price--discounted"><p class="hotel-discount-price__before text-small-medium">\u200f${money(Math.round(hotel.beforeNightly! * nights))}\u00a0ر.ق.\u200f</p><div class="hotel-discount-price__total-line"><p class="hotel-card__total heading-4">${totalText}</p><span class="hotel-chip hotel-chip--text-secondary hotel-chip--success" dir="ltr"><span class="hotel-chip__text text-small-medium">- ${hotel.discount}%</span></span></div></div>`
     : `<div class="hotel-card__amount"><div class="hotel-card__total-line"><p class="hotel-card__total heading-4">${totalText}</p></div></div>`;
   return `<a class="hotel-card" href="${esc(href)}" data-local-link="" data-local-hotel-id="${esc(hotel.id)}"><div class="hotel-card__gallery"><div class="image-hover-gallery hotel-card__hover-gallery">${img(imgs[0])}${more}<div class="image-hover-gallery__zones">${zones}</div><div class="image-hover-gallery__indicators">${dots}</div></div><div class="ds-carousel image-carousel hotel-card__carousel"><div class="ds-carousel__inner"><div class="ds-carousel__viewport" style="--slide-size: calc((100% - 0px) / 1); --gap: 4px;"><div class="ds-carousel__container" style="transform: translate3d(0px, 0px, 0px);">${slides}</div></div></div></div></div><div class="hotel-card__info"><div class="hotel-card__head${score ? " hotel-card__head--rated" : ""}">${rating}${stars}<p class="hotel-card__name" dir="auto">${alt}</p><p class="hotel-card__meta text-small-medium"><span class="hotel-card__meta-item hotel-card__city" dir="auto">${esc(hotel.city)}</span><span class="hotel-card__meta-item">${hotel.dist} كيلومتر من موقع بحثك</span></p></div><ul class="hotel-amenities hotel-card__amenities">${chips}${moreChip}</ul></div><div class="hotel-card__price"><div class="hotel-card__price-info${discounted ? " hotel-card__price-info--discounted" : ""}">${amount}<p class="hotel-card__meta text-small-medium"><span class="hotel-card__meta-item">${nightsLabel("ar", nights)}</span><span class="hotel-card__meta-item">شامل الرسوم والضرائب</span><span class="hotel-card__meta-item hotel-card__per-night hotel-card__per-night--inline">${money(perNight)} ر.ق لكل ليلة</span></p><p class="hotel-card__per-night hotel-card__per-night--line text-small-medium">${money(perNight)} ر.ق لكل ليلة</p></div><div class="hotel-card__button"><button class="ds-base-button ds-base-button--small ds-base-button--outline text-small-medium" style="width: 100%;" tabindex="-1" type="button"><div class="ds-base-button__content"><span class="ds-base-button__content-inner">عرض الفندق</span></div></button></div></div></a>`;
 }
@@ -720,118 +720,106 @@ export function installHotelsResults(
   }
   function renderSortLabel() {
     if (sortLabel) sortLabel.textContent = SORT_LABELS[state.sort][0];
-    if (mobileSortLabel) mobileSortLabel.textContent = SORT_LABELS[state.sort][1];
+    if (mobileSortLabel) mobileSortLabel.textContent = SORT_LABELS[state.sort][0];
+  }
+  function openSort() {
+    if (sortList || !sortRoot || !data) return;
+    closeChains();
+    sortList = document.createElement("div");
+    sortList.className = "ds-base-dropdown ds-base-dropdown--rtl hotel-sort-dropdown__list";
+    sortList.setAttribute("data-test", "hotel-sort-dropdown-list");
+    sortList.style.setProperty("--v2f8120d8", "148px");
+    sortList.style.setProperty("--effedd7c", "148px");
+    sortList.innerHTML = `<div class="ds-base-dropdown__inner">${SORTS.map(
+      (sort, i) =>
+        `<div class="ds-dropdown-option text-small-medium${sort === state.sort ? " ds-dropdown-option--selected" : ""} ds-base-dropdown__option ds-base-dropdown__option--divider" data-test="DropdownOptionQC-${i}" data-local-sort="${sort}"><span class="ds-dropdown-option__inner"><span class="ds-dropdown-option__label">${SORT_LABELS[sort][1]}</span><div class="ds-dropdown-option__end"><div class="ds-dropdown-option__after-text">${sort === state.sort ? data!.svg.check ?? "" : '<div class="ds-dropdown-option__icon-placeholder"></div>'}</div></div></span></div>`
+    ).join("")}</div>`;
+    sortRoot.appendChild(sortList);
   }
   function closeSort() {
-    if (!sortList || !sortRoot || !sortButton) return;
-    sortList.remove();
+    sortList?.remove();
     sortList = null;
-    sortButton.setAttribute("aria-expanded", "false");
   }
   if (sortRoot && sortButton) {
-    enable(sortButton as unknown as HTMLInputElement);
-    on(sortButton, "click", () => {
-      if (sortList) {
-        closeSort();
-        return;
-      }
-      sortList = document.createElement("div");
-      sortList.className =
-        "ds-base-dropdown ds-base-dropdown--with-scroll ds-base-dropdown--rtl";
-      sortList.setAttribute("data-test", "hotel-sort-select-dropdown");
-      Object.assign(sortList.style, {
-        position: "absolute",
-        zIndex: "10000",
-        top: "calc(100% + 4px)",
-        insetInlineEnd: "0",
-        width: "240px",
-      });
-      sortRoot.style.position = "relative";
-      sortRoot.appendChild(sortList);
-      sortButton.setAttribute("aria-expanded", "true");
-      sortList.innerHTML = `<div class="ds-base-dropdown__inner">${SORTS.map(
-        (s, i) =>
-          `<div class="ds-dropdown-option text-small-medium ds-base-dropdown__option${state.sort === s ? " ds-dropdown-option--selected" : ""}" data-local-sort="${s}"><span class="ds-dropdown-option__inner"><span class="ds-dropdown-option__label">${SORT_LABELS[s][1]}</span><div class="ds-dropdown-option__end">${data?.svg.check ?? ""}</div></div></div>`
-      ).join("")}</div>`;
-    });
-    on(sortRoot, "mousedown", event => {
-      const target = event.target as Element;
-      const option = target.closest<HTMLElement>("[data-local-sort]");
-      if (option) {
+    on(
+      sortButton,
+      "click",
+      event => {
         event.preventDefault();
-        state.sort = option.dataset.localSort as ResultsSort;
-        renderSortLabel();
-        closeSort();
-        apply();
-      }
-    });
-    on(document, "click", event => {
-      if (!sortList) return;
-      const target = event.target as Element;
-      if (!sortRoot.contains(target)) closeSort();
-    });
-  }
-  const mobileSortRoot = scope.querySelector<HTMLElement>(".hotel-sort-mobile");
-  if (mobileSortRoot) {
-    on(mobileSortRoot, "click", event => {
+        event.stopImmediatePropagation();
+        if (sortList) closeSort();
+        else openSort();
+      },
+      true
+    );
+    on(sortRoot, "click", event => {
       const option = (event.target as Element).closest<HTMLElement>("[data-local-sort]");
-      if (option) {
-        state.sort = option.dataset.localSort as ResultsSort;
-        renderSortLabel();
-        apply();
-      }
+      if (!option) return;
+      event.preventDefault();
+      event.stopPropagation();
+      state.sort = option.dataset.localSort as ResultsSort;
+      closeSort();
+      renderSortLabel();
+      apply();
     });
   }
 
-  // ----- star / distance / budget inputs -----
+  // ----- outside close -----
+  on(
+    document,
+    "mousedown",
+    event => {
+      const target = event.target as Node;
+      if (chainDropdown && chainRoot && !chainRoot.contains(target)) closeChains();
+      if (sortList && sortRoot && !sortRoot.contains(target)) closeSort();
+    },
+    true
+  );
+  on(document, "keydown", event => {
+    if ((event as KeyboardEvent).key === "Escape") {
+      closeChains();
+      closeSort();
+    }
+  });
+
+  // ----- inputs -> state -----
   function syncControls() {
-    starInputs.forEach(input => {
-      const value = Number(input.id.split("-").pop());
-      input.checked = state.ratings.includes(value);
-      input.disabled = false;
-      input.removeAttribute("aria-disabled");
-    });
-    distInputs.forEach(input => {
-      const value = Number(input.id.split("-").pop());
-      input.checked = state.distance === value;
-      input.disabled = false;
-      input.removeAttribute("aria-disabled");
-    });
-    const [minInput, maxInput] = budget;
-    if (minInput) minInput.value = state.min !== null ? String(state.min) : "";
-    if (maxInput) maxInput.value = state.max !== null ? String(state.max) : "";
-    renderSortLabel();
+    starInputs.forEach(input => (input.checked = state.ratings.includes(starValue(input))));
+    distInputs.forEach(input => (input.checked = state.distance === distValue(input)));
+    if (budget[0]) budget[0].value = state.min === null ? "" : String(state.min);
+    if (budget[1]) budget[1].value = state.max === null ? "" : String(state.max);
+    budget.forEach(setFilled);
     renderChainBadges();
+    renderSortLabel();
   }
 
-  starInputs.forEach(input => {
-    on(input, "change", () => {
-      const value = Number(input.id.split("-").pop());
+  on(panel, "change", event => {
+    const input = event.target as HTMLInputElement;
+    if (starInputs.includes(input)) {
+      const value = starValue(input);
       state.ratings = input.checked
-        ? [...state.ratings, value]
+        ? [...state.ratings.filter(r => r !== value), value]
         : state.ratings.filter(r => r !== value);
       apply();
-    });
-  });
-  distInputs.forEach(input => {
-    on(input, "change", () => {
-      const value = Number(input.id.split("-").pop());
-      state.distance = input.checked ? value : null;
+    } else if (distInputs.includes(input)) {
+      state.distance = input.checked ? distValue(input) : null;
+      distInputs.forEach(other => {
+        if (other !== input) other.checked = false;
+      });
       apply();
-    });
+    }
   });
+
   let budgetTimer: ReturnType<typeof setTimeout> | null = null;
-  function readBudget() {
-    const [minInput, maxInput] = budget;
-    const read = (input: HTMLInputElement | undefined) => {
-      if (!input) return null;
-      const value = input.value.replace(/\D/g, "");
-      return value ? Number(value) : null;
+  const readBudget = () => {
+    const parse = (input?: HTMLInputElement) => {
+      const digits = (input?.value ?? "").replace(/\D/g, "");
+      return digits ? Number(digits) : null;
     };
-    state.min = read(minInput);
-    state.max = read(maxInput);
+    state.min = parse(budget[0]);
+    state.max = parse(budget[1]);
     apply();
-  }
+  };
   budget.forEach(input => {
     on(input, "input", () => {
       const digits = input.value.replace(/\D/g, "").slice(0, 7);
@@ -965,7 +953,7 @@ export function installHotelsResults(
     if (img && hotel?.imgs[0]) img.setAttribute("src", hotel.imgs[0]);
     gallery
       .querySelectorAll(".image-hover-gallery__indicator--active")
-      .forEach((dot, i) => dot.classList.remove("image-hover-gallery__indicator--active"));
+      .forEach(dot => dot.classList.remove("image-hover-gallery__indicator--active"));
     gallery.querySelector(".more-photos-overlay")?.classList.remove("more-photos-overlay--active");
   });
 
