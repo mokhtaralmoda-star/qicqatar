@@ -420,7 +420,7 @@ function load(cb){
   document.head.appendChild(s);
 }
 function coords(){
-  var a=document.querySelector('a[href*="google.com/maps"]');
+  var a=document.querySelector('.hotel-map a[href*="google.com/maps"], .mapbox-map__canvas a[href*="google.com/maps"], .hotel-location a[href*="google.com/maps"]') || document.querySelector('a[href*="google.com/maps"]');
   if(!a) return null;
   var m=(a.getAttribute('href')||'').match(/query=(-?[\d.]+),(-?[\d.]+)/);
   return m?[parseFloat(m[2]),parseFloat(m[1])]:null;
@@ -432,7 +432,7 @@ function init(){
   load(function(){
     for(var i=0;i<boxes.length;i++){
       var el=boxes[i];
-      if(el.dataset.mb==='1' && el.querySelector('canvas')) continue;
+      var key=c[0]+'|'+c[1]; if(el.dataset.mb==='1' && el.querySelector('canvas') && el.dataset.k===key) continue; el.dataset.k=key;
       el.dataset.mb='1';
       var pin=el.querySelector('.hotel-map__pin');
       var pinHtml=pin?pin.outerHTML:'<span class="hotel-map__pin"><span class="hotel-map__pin-badge"></span></span>';
