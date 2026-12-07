@@ -44,3 +44,8 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# Never cache the SPA shell so a new bundle is picked up on the next load.
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
