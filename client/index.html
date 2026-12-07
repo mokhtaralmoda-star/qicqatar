@@ -797,6 +797,8 @@ function build(){
   var totalRaw=card? ((card.querySelector('.hotel-room-card__total')||{}).textContent||'') : '';
   var total=parseFloat(String(totalRaw).replace(/[^\d.]/g,''))||0;
   var base=card? (parseFloat(card.getAttribute('data-qic-base'))||total) : total;
+  var an=(function(){ var el=document.querySelector('.stay-price__meta'); var t=el?el.textContent:''; if(/ليلتين/.test(t)) return 2; if(/ليلة واحدة/.test(t)) return 1; var m=t.match(/(\d+)\s*ليل/); return m?parseInt(m[1],10):0; })();
+  if(an>0 && an!==nights){ total=total*nights/an; base=base*nights/an; }
   if(base>total) base=total;
   var tax=Math.max(0,total-base);
   var hotel=((document.querySelector('.hotel-details-header__name')||{}).textContent||'').trim() || (document.title||'').split('|')[0].trim() || 'الفندق';
