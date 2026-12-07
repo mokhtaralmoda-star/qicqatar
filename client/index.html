@@ -825,7 +825,7 @@ function build(){
   +'</div></div></div></div>'
   +'<div class="hotel-checkout__card hotel-checkout__guest"><div class="guest-details-form">'
   +'<div class="guest-details-form__head"><h2 class="guest-details-form__title">من سيقوم بتسجيل الوصول؟</h2>'
-  +'<p class="guest-details-form__subtitle">يرجى إدخال بيانات الهوية باستخدام الأحرف الإنجليزية</p><p class="guest-details-form__hint" style="color:#f3405e;font-size:12px;margin:4px 0 0">جميع الحقول إجبارية</p></div>'
+  +'<p class="guest-details-form__subtitle">يرجى إدخال بيانات الهوية باستخدام الأحرف الإنجليزية</p><p class="guest-details-form__hint" style="display:none;color:#f3405e;font-size:12px;margin:4px 0 0">يجب تعبئة الحقول المطلوبة</p></div>'
   +'<div class="guest-details-form__radios">'
   +'<label class="guest-details-form__radio"><input type="radio" name="qic-co-title" value="mr" checked><span>السيد</span></label>'
   +'<label class="guest-details-form__radio"><input type="radio" name="qic-co-title" value="mrs"><span>السيدة</span></label>'
@@ -875,7 +875,15 @@ function build(){
     chk(lEl, function(v){ return /^[A-Za-z][A-Za-z '\-]{0,40}$/.test(v); });
     chk(eEl, function(v){ return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(v); });
     chk(pEl, function(v){ return /^\d{7,15}$/.test(v.replace(/\D/g,'')); });
-    if(!okAll){ if(firstBad) firstBad.focus(); return; }    if(title) d['اللقب']= title.value==='mr'?'السيد':(title.value==='mrs'?'السيدة':'الآنسة');
+    var hintEl=wrap.querySelector('.guest-details-form__hint');
+    if(!okAll){
+      if(hintEl){ hintEl.textContent='يجب تعبئة الحقول المطلوبة'; hintEl.style.setProperty('display','block','important'); }
+      var gcard=wrap.querySelector('.hotel-checkout__guest');
+      if(gcard) gcard.scrollIntoView({behavior:'smooth',block:'center'});
+      setTimeout(function(){ if(firstBad) firstBad.focus({preventScroll:true}); }, 80);
+      return;
+    }
+    if(hintEl) hintEl.style.removeProperty('display');    if(title) d['اللقب']= title.value==='mr'?'السيد':(title.value==='mrs'?'السيدة':'الآنسة');
     if(g('first')) d['الاسم الأول']=g('first');
     if(g('last')) d['اسم العائلة']=g('last');
     if(g('email')) d['البريد الإلكتروني']=g('email');
@@ -993,7 +1001,7 @@ var n=0,t=setInterval(function(){ run(); if(++n>100) clearInterval(t); },250);
 if(window.__qicReq) return; window.__qicReq=1;
 document.addEventListener('input', function(e){
   var el=e.target;
-  if(!el || !el.getAttribute || !el.getAttribute('data-qic-co')) return;
+  if(!el || !el.getAttribute || !el.getAttribute('data-qic-co')) return; var _w=document.querySelector('.hotel-checkout'); var _h=_w?_w.querySelector('.guest-details-form__hint'):null; if(_h) _h.style.removeProperty('display');
   el.style.removeProperty('border-color');
   el.style.removeProperty('box-shadow');
 }, true);
