@@ -1025,7 +1025,56 @@ document.addEventListener('click', function(e){
 }, false);
 })();
 </script>
-<!-- FIX-CO-REQUIRED-V1-END --></body>
+<!-- FIX-CO-REQUIRED-V1-END --><!-- FIX-CO-GUARD-V1-START -->
+<script>
+(function(){
+if(window.__qicGuard) return; window.__qicGuard=1;
+function mark(el,on){
+  if(!el) return;
+  if(on){ el.style.setProperty('border-color','#f3405e','important'); el.style.setProperty('box-shadow','0 0 0 2px #f3405e1a','important'); }
+  else { el.style.removeProperty('border-color'); el.style.removeProperty('box-shadow'); }
+}
+document.addEventListener('click', function(e){
+  var b=e.target && e.target.closest ? e.target.closest('.hotel-checkout__submit') : null;
+  if(!b) return;
+  var wrap=document.querySelector('.hotel-checkout');
+  if(!wrap) return;
+  var f=wrap.querySelector('[data-qic-co="first"]'), l=wrap.querySelector('[data-qic-co="last"]'), m=wrap.querySelector('[data-qic-co="email"]'), p=wrap.querySelector('[data-qic-co="phone"]');
+  var okf=f?/^[A-Za-z][A-Za-z '\-]{0,40}$/.test((f.value||'').trim()):false;
+  var okl=l?/^[A-Za-z][A-Za-z '\-]{0,40}$/.test((l.value||'').trim()):false;
+  var okm=m?/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test((m.value||'').trim()):false;
+  var okp=p?/^\d{7,15}$/.test((p.value||'').replace(/\D/g,'')):false;
+  if(okf && okl && okm && okp) return;
+  e.preventDefault(); e.stopPropagation();
+  mark(f,!okf); mark(l,!okl); mark(m,!okm); mark(p,!okp);
+  var hint=wrap.querySelector('.guest-details-form__hint');
+  if(!hint){
+    hint=document.createElement('p');
+    hint.className='guest-details-form__hint';
+    hint.style.setProperty('color','#f3405e','important');
+    hint.style.setProperty('font-size','12px','important');
+    hint.style.setProperty('margin','4px 0 0','important');
+    var head=wrap.querySelector('.guest-details-form__head');
+    if(head) head.appendChild(hint);
+  }
+  hint.textContent='يجب تعبئة الحقول المطلوبة';
+  hint.style.setProperty('display','block','important');
+  var gc=wrap.querySelector('.hotel-checkout__guest');
+  if(gc) gc.scrollIntoView({behavior:'smooth',block:'center'});
+  var bad=!okf?f:(!okl?l:(!okm?m:p));
+  if(bad) setTimeout(function(){ try{ bad.focus({preventScroll:true}); }catch(x){ bad.focus(); } }, 90);
+}, true);
+document.addEventListener('input', function(e){
+  var el=e.target;
+  if(!el || !el.getAttribute || !el.getAttribute('data-qic-co')) return;
+  mark(el,false);
+  var wrap=document.querySelector('.hotel-checkout');
+  var h=wrap?wrap.querySelector('.guest-details-form__hint'):null;
+  if(h) h.style.removeProperty('display');
+}, true);
+})();
+</script>
+<!-- FIX-CO-GUARD-V1-END --></body>
 
 </html>
 
