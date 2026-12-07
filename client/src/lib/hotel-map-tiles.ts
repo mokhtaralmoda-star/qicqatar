@@ -1,5 +1,13 @@
 const ZOOM = 16;
 const TILE = 256;
+const MAP_LINK = 'a[href*="google.com/maps"]';
+
+type GeoPoint = { lat: number; lon: number };
+declare global {
+  interface Window {
+    __qicGeo?: GeoPoint;
+  }
+}
 
 function tileImg(x: number, y: number, left: number, top: number): string {
   const osm = `https://tile.openstreetmap.org/${ZOOM}/${x}/${y}.png`;
@@ -20,8 +28,7 @@ function tilesHtml(lat: number, lng: number): string {
   return `<div style="position:absolute;left:50%;top:50%;width:0;height:0">${imgs.join("")}</div><span style="position:absolute;right:4px;bottom:2px;font-size:10px;line-height:1.5;color:#333;background:rgba(255,255,255,.8);padding:0 4px;border-radius:2px;pointer-events:none">&copy; OpenStreetMap</span>`;
 }
 
-function coordsFor(map: Element): [number, number] | null {
-  const link = map.closest(".hotel-location__map")?.querySelector<HTMLAnchorElement>('a[href*="google.com/maps"]');
+function linkCoords(link: Element | null | undefined): [number, number] | null {
   const m = link?.getAttribute("href")?.match(/query=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/);
   if (!m) return null;
   const lat = parseFloat(m[1]), lng = parseFloat(m[2]);
@@ -30,7 +37,7 @@ function coordsFor(map: Element): [number, number] | null {
 
 function render() {
   document.querySelectorAll<HTMLElement>(".hotel-map .qic-map").forEach(canvas => {
-    const c = coordsFor(canvas);
+    const c = linkCoords(canvas.closest(".hotel-location__map")?.querySelector(MAP_LINK));
     if (!c) return;
     const key = c.join(",");
     if (canvas.dataset.tiles === key) return;
@@ -41,7 +48,23 @@ function render() {
   });
 }
 
+// Legacy page scripts guess coordinates from unrelated API responses; the hotel's own map link is authoritative.
+function preferHotelLinkCoords() {
+  let guessed = window.__qicGeo;
+  Object.defineProperty(window, "__qicGeo", {
+    configurable: true,
+    get() {
+      const c = linkCoords(document.querySelector(`.hotel-location ${MAP_LINK}`) ?? document.querySelector(MAP_LINK));
+      return c ? { lat: c[0], lon: c[1] } : guessed;
+    },
+    set(value: GeoPoint | undefined) {
+      guessed = value;
+    },
+  });
+}
+
 export function installHotelMapTiles() {
+  preferHotelLinkCoords();
   render();
   new MutationObserver(render).observe(document.documentElement, { childList: true, subtree: true });
 }
