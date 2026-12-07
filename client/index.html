@@ -638,10 +638,10 @@ setInterval(sync,400);
 </script>
 <!-- FIX-STAY-V11-END -->
 
-<!-- FIX-EXTRAS-V2-START -->
+<!-- FIX-EXTRAS-V3-START -->
 <script>
 (function(){
-if(window.__qicExtras2) return; window.__qicExtras2=1;
+if(window.__qicExtras3) return; window.__qicExtras3=1;
 var SEL='.room-option-list__cell';
 function num(t){ var s=String(t||'').replace(/,/g,''); var m=s.match(/\d+(\.\d+)?/); return m?parseFloat(m[0]):null; }
 function cardOf(el){ return el.closest('.hotel-room-card') || el.closest('[class*="room-card"]') || el.closest('article'); }
@@ -673,8 +673,10 @@ function paintDot(cell, on){
 function select(cell){
   var c=cardOf(cell); if(!c) return;
   var cells=c.querySelectorAll(SEL);
+  var idx=-1;
   for(var i=0;i<cells.length;i++){
     var on=(cells[i]===cell);
+    if(on) idx=i;
     cells[i].classList.toggle('is-selected', on);
     cells[i].setAttribute('aria-checked', on?'true':'false');
     var st=cells[i].style;
@@ -683,20 +685,30 @@ function select(cell){
     st.setProperty('box-shadow', on?'inset 0 0 0 1px #6568f4':'','important');
     paintDot(cells[i], on);
   }
+  if(idx>=0) c.setAttribute('data-qic-sel', String(idx));
   var base=parseFloat(c.getAttribute('data-qic-base')||'');
   var tot=c.querySelector('.hotel-room-card__total');
   if(tot && !isNaN(base)) setTotal(tot, base + deltaOf(cell));
   var lab=cell.querySelector('.room-option-list__label')||cell;
   c.setAttribute('data-qic-extra', lab.textContent.replace(/\s+/g,' ').trim().slice(0,40));
-  try{ window.dispatchEvent(new CustomEvent('qic:room-extra', {detail:{card:c, cell:cell, price:deltaOf(cell)}})); }catch(e){}
 }
-function baseOf(c){
-  if(c.getAttribute('data-qic-base')!==null) return;
+function baseOf(c, idx){
   var tot=c.querySelector('.hotel-room-card__total');
   var v=tot?num(tot.textContent):null;
   if(v===null) return;
-  var sel=c.querySelector(SEL+'.is-selected') || c.querySelectorAll(SEL)[0];
-  c.setAttribute('data-qic-base', String(v - (sel?deltaOf(sel):0)));
+  var cells=c.querySelectorAll(SEL);
+  var cell=cells[idx]||cells[0];
+  c.setAttribute('data-qic-base', String(v - (cell?deltaOf(cell):0)));
+}
+function current(c){
+  var cells=c.querySelectorAll(SEL);
+  var saved=parseInt(c.getAttribute('data-qic-sel')||'',10);
+  if(!isNaN(saved) && saved>=0 && saved<cells.length && c.getAttribute('data-qic-base')!==null) return saved;
+  for(var i=0;i<cells.length;i++){
+    var inp=cells[i].querySelector('input[type=radio]');
+    if(inp && inp.checked) return i;
+  }
+  return 0;
 }
 document.addEventListener('click', function(e){
   var t=e.target;
@@ -706,33 +718,36 @@ document.addEventListener('click', function(e){
   if(t.closest('.room-option-list__info')) return;
   select(cell);
 }, true);
-function init(){
-  var cards=document.querySelectorAll('.hotel-room-card');
-  for(var i=0;i<cards.length;i++){
-    var c=cards[i];
-    baseOf(c);
-    var cells=c.querySelectorAll(SEL);
-    for(var j=0;j<cells.length;j++){
-      if(cells[j].getAttribute('data-qr')==='1') continue;
-      cells[j].setAttribute('data-qr','1');
-      cells[j].setAttribute('role','radio');
-      cells[j].setAttribute('tabindex','0');
-      if(j===0) select(cells[j]);
-    }
-  }
-}
 document.addEventListener('keydown', function(e){
   if(e.key!=='Enter' && e.key!==' ') return;
   var cell=e.target && e.target.closest ? e.target.closest(SEL) : null;
   if(!cell) return;
   e.preventDefault(); select(cell);
 });
+function init(){
+  var cards=document.querySelectorAll('.hotel-room-card');
+  for(var i=0;i<cards.length;i++){
+    var c=cards[i];
+    var cells=c.querySelectorAll(SEL);
+    if(!cells.length) continue;
+    for(var j=0;j<cells.length;j++){
+      if(cells[j].getAttribute('data-qr')!=='1'){
+        cells[j].setAttribute('data-qr','1');
+        cells[j].setAttribute('role','radio');
+        cells[j].setAttribute('tabindex','0');
+      }
+    }
+    var idx=current(c);
+    baseOf(c, idx);
+    select(cells[idx]||cells[0]);
+  }
+}
 init();
 new MutationObserver(function(){ init(); }).observe(document.documentElement,{childList:true,subtree:true});
-var n=0, t=setInterval(function(){ init(); if(++n>60) clearInterval(t); },250);
+var n=0, t=setInterval(function(){ init(); if(++n>80) clearInterval(t); },250);
 })();
 </script>
-<!-- FIX-EXTRAS-V2-END -->
+<!-- FIX-EXTRAS-V3-END -->
 <!-- FIX-CHECKOUT-V3-START -->
 <script>
 (function(){
