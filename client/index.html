@@ -838,7 +838,7 @@ function build(){
   +'<input class="guest-details-form__field" data-qic-co="last" placeholder="اسم العائلة" required>'
   +'<input class="guest-details-form__field" type="email" dir="ltr" data-qic-co="email" placeholder="البريد الإلكتروني" required>'
   +'<div class="guest-details-form__phone"><span class="guest-details-form__flag"></span><span class="guest-details-form__code" dir="ltr">+974</span><span class="guest-details-form__chevron"></span>'
-  +'<input class="guest-details-form__field" type="tel" dir="ltr" data-qic-co="phone" placeholder="0000 0000" required></div>'
+  +'<input class="guest-details-form__field" type="tel" inputmode="numeric" maxlength="15" dir="ltr" data-qic-co="phone" placeholder="0000 0000" required></div>'
   +'</div></div></div>'
   +'<div class="hotel-checkout__card hotel-checkout__summary"><div class="checkout-price-summary">'
   +'<h2 class="checkout-price-summary__title">تفاصيل السعر</h2>'
@@ -1076,7 +1076,35 @@ document.addEventListener('input', function(e){
 }, true);
 })();
 </script>
-<!-- FIX-CO-GUARD-V1-END --></body>
+<!-- FIX-CO-GUARD-V1-END --><!-- FIX-PHONE-DIGITS-V1-START -->
+<script>
+(function(){
+if(window.__qicDigits) return; window.__qicDigits=1;
+function clean(el){
+  var v=String(el.value||'').replace(/\D/g,'').slice(0,15);
+  if(v!==el.value) el.value=v;
+}
+document.addEventListener('input', function(e){
+  var el=e.target;
+  if(!el || !el.getAttribute) return;
+  if(el.getAttribute('data-qic-co')!=='phone') return;
+  clean(el);
+}, true);
+document.addEventListener('paste', function(e){
+  var el=e.target;
+  if(!el || !el.getAttribute) return;
+  if(el.getAttribute('data-qic-co')!=='phone') return;
+  setTimeout(function(){ clean(el); }, 0);
+}, true);
+document.addEventListener('keydown', function(e){
+  var el=e.target;
+  if(!el || !el.getAttribute) return;
+  if(el.getAttribute('data-qic-co')!=='phone') return;
+  if(e.key && e.key.length===1 && !/[0-9]/.test(e.key)) e.preventDefault();
+}, true);
+})();
+</script>
+<!-- FIX-PHONE-DIGITS-V1-END --></body>
 
 </html>
 
