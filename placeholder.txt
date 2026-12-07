@@ -1,2 +1,0 @@
-import { captureForPath, captures, flowEntryPath } from "./original-flow-pages";
-import documentMap from "./qic-document-map.json";
