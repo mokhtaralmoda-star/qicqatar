@@ -780,6 +780,10 @@ function day(v){
 function build(){
   if(!isCheckout()) return;
   if(document.querySelector('.hotel-checkout')) return;
+  if(!window.__qicCoStart) window.__qicCoStart=Date.now();
+  var sec=document.querySelector('section.hotel-overview');
+  var ready=!!(sec && sec.getAttribute('data-local-hotel-details'));
+  if(!ready && Date.now()-window.__qicCoStart<7000) return;
   var host=document.querySelector('.hotel-page')||document.querySelector('#main-content')||document.querySelector('main');
   if(!host) return;
   var q=new URLSearchParams(location.search);
