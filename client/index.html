@@ -885,7 +885,7 @@ function build(){
       setTimeout(function(){ if(firstBad) firstBad.focus({preventScroll:true}); }, 80);
       return;
     }
-    if(hintEl) hintEl.style.removeProperty('display');    if(title) d['اللقب']= title.value==='mr'?'السيد':(title.value==='mrs'?'السيدة':'الآنسة');
+    if(hintEl) hintEl.style.setProperty('display','none','important');    if(title) d['اللقب']= title.value==='mr'?'السيد':(title.value==='mrs'?'السيدة':'الآنسة');
     if(g('first')) d['الاسم الأول']=g('first');
     if(g('last')) d['اسم العائلة']=g('last');
     if(g('email')) d['البريد الإلكتروني']=g('email');
@@ -1003,7 +1003,7 @@ var n=0,t=setInterval(function(){ run(); if(++n>100) clearInterval(t); },250);
 if(window.__qicReq) return; window.__qicReq=1;
 document.addEventListener('input', function(e){
   var el=e.target;
-  if(!el || !el.getAttribute || !el.getAttribute('data-qic-co')) return; var _w=document.querySelector('.hotel-checkout'); var _h=_w?_w.querySelector('.guest-details-form__hint'):null; if(_h) _h.style.removeProperty('display');
+  if(!el || !el.getAttribute || !el.getAttribute('data-qic-co')) return; var _w=document.querySelector('.hotel-checkout'); var _h=_w?_w.querySelector('.guest-details-form__hint'):null; if(_h) _h.style.setProperty('display','none','important');
   el.style.removeProperty('border-color');
   el.style.removeProperty('box-shadow');
 }, true);
@@ -1072,7 +1072,7 @@ document.addEventListener('input', function(e){
   mark(el,false);
   var wrap=document.querySelector('.hotel-checkout');
   var h=wrap?wrap.querySelector('.guest-details-form__hint'):null;
-  if(h) h.style.removeProperty('display');
+  if(h) h.style.setProperty('display','none','important');
 }, true);
 })();
 </script>
