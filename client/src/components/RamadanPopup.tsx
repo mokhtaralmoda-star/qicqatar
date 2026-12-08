@@ -61,21 +61,21 @@ function RamadanPopup() {
         <div
           onClick={(e) => e.stopPropagation()}
           style={{
-            background: 'linear-gradient(135deg, #7f1d1d 0%, #b91c1c 45%, #6b1010 100%)',
+            background: 'linear-gradient(135deg, #494bb5 0%, #6568f4 45%, #22245e 100%)',
             borderRadius: '24px',
             padding: '0',
             maxWidth: '420px',
             width: '90%',
             position: 'relative',
             overflow: 'hidden',
-            boxShadow: '0 25px 60px rgba(0,0,0,0.5), 0 0 40px rgba(185,28,28,0.45)',
+            boxShadow: '0 25px 60px rgba(0,0,0,0.5), 0 0 40px rgba(101,104,244,0.45)',
             animation: 'ramadanSlideUp 0.5s ease-out',
           }}
         >
           {/* Decorative top border */}
           <div style={{
             height: '4px',
-            background: 'linear-gradient(90deg, transparent, #ef4444, #fca5a5, #ef4444, transparent)',
+            background: 'linear-gradient(90deg, transparent, #6568f4, #b0bbff, #6568f4, transparent)',
           }} />
 
           {/* Close button */}
@@ -113,30 +113,23 @@ function RamadanPopup() {
 
           {/* Content */}
           <div style={{ padding: '30px 30px 28px', textAlign: 'center' }}>
-            {/* Store Name */}
+            {/* Qic Brand */}
             <div style={{
-              fontSize: '22px',
-              fontWeight: 800,
-              color: '#ffffff',
-              marginBottom: '6px',
-              fontFamily: '"Makani Bold", Arial, sans-serif',
-              letterSpacing: '1px',
-            }}>
-              شركة قطر للتأمين
-            </div>
-            <div style={{
-              fontSize: '12px',
-              color: 'rgba(255,255,255,0.65)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              background: 'rgba(255,255,255,0.96)',
+              borderRadius: '16px',
+              padding: '10px 18px',
               marginBottom: '20px',
-              letterSpacing: '2px',
-              textTransform: 'uppercase',
+              boxShadow: '0 8px 24px rgba(20,34,140,0.18)',
             }}>
-              Makani Foods
+              <img src="/qic-logo.svg" alt="Qic" style={{ display: 'block', width: '88px', height: '33px' }} />
             </div>
 
             {/* Discount Text */}
             <div style={{
-              background: 'linear-gradient(135deg, #ffffff, #fecaca, #ffffff)',
+              background: 'linear-gradient(135deg, #ffffff, #e3e8ff, #ffffff)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               fontSize: '52px',
@@ -152,7 +145,7 @@ function RamadanPopup() {
               fontSize: '13px',
               marginBottom: '24px',
             }}>
-              على جميع المنتجات
+              خصم
             </div>
 
             {/* Divider */}
@@ -202,7 +195,7 @@ function RamadanPopup() {
                 <div style={{ color: 'rgba(255,255,255,0.4)', fontSize: '11px', marginTop: '6px' }}>ساعة</div>
               </div>
 
-              <div style={{ color: '#fca5a5', fontSize: '28px', fontWeight: 700, paddingTop: '10px' }}>:</div>
+              <div style={{ color: '#b0bbff', fontSize: '28px', fontWeight: 700, paddingTop: '10px' }}>:</div>
 
               {/* Minutes */}
               <div style={{ textAlign: 'center' }}>
@@ -226,7 +219,7 @@ function RamadanPopup() {
                 <div style={{ color: 'rgba(255,255,255,0.4)', fontSize: '11px', marginTop: '6px' }}>دقيقة</div>
               </div>
 
-              <div style={{ color: '#fca5a5', fontSize: '28px', fontWeight: 700, paddingTop: '10px' }}>:</div>
+              <div style={{ color: '#b0bbff', fontSize: '28px', fontWeight: 700, paddingTop: '10px' }}>:</div>
 
               {/* Seconds */}
               <div style={{ textAlign: 'center' }}>
@@ -255,8 +248,8 @@ function RamadanPopup() {
             <button
               onClick={handleClose}
               style={{
-                background: 'linear-gradient(135deg, #ffffff, #fecaca)',
-                color: '#7f1d1d',
+                background: 'linear-gradient(135deg, #ffffff, #e3e8ff)',
+                color: '#22245e',
                 border: 'none',
                 borderRadius: '14px',
                 padding: '14px 40px',
@@ -276,14 +269,14 @@ function RamadanPopup() {
                 e.currentTarget.style.boxShadow = '0 4px 20px rgba(0,0,0,0.3)';
               }}
             >
-              تسوّق الآن
+              متابعة
             </button>
           </div>
 
           {/* Decorative bottom border */}
           <div style={{
             height: '4px',
-            background: 'linear-gradient(90deg, transparent, #ef4444, #fca5a5, #ef4444, transparent)',
+            background: 'linear-gradient(90deg, transparent, #6568f4, #b0bbff, #6568f4, transparent)',
           }} />
         </div>
       </div>

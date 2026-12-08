@@ -1,4 +1,5 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, type KeyboardEvent } from "react";
+import { MessageCircle, Send, X } from "lucide-react";
 import { socket, visitor } from "@/lib/store";
 
 interface Message {
@@ -10,7 +11,6 @@ interface Message {
 
 export default function AmerChat() {
   const [isOpen, setIsOpen] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [newMessage, setNewMessage] = useState("");
   const [hasNewAdminMessage, setHasNewAdminMessage] = useState(false);
@@ -18,29 +18,22 @@ export default function AmerChat() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const isOpenRef = useRef(isOpen);
 
-  // Keep ref in sync with state
   useEffect(() => {
     isOpenRef.current = isOpen;
   }, [isOpen]);
 
-  // Initialize audio
   useEffect(() => {
     audioRef.current = new Audio("data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2teleAkAHIveli8QABmT6NmTQgAAE5Hv4pVGAAAOjvDknEsAAAmK8OWgUAAABYbw5qRUAAABgvDnp1gAAP198OsA");
   }, []);
 
-  // Scroll to bottom when new messages arrive
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
-  // Clear notification when chat is opened
   useEffect(() => {
-    if (isOpen) {
-      setHasNewAdminMessage(false);
-    }
+    if (isOpen) setHasNewAdminMessage(false);
   }, [isOpen]);
 
-  // Listen for messages from admin
   useEffect(() => {
     const handleAdminMessage = (data: { message: string; timestamp: string }) => {
       const newMsg: Message = {
@@ -50,14 +43,10 @@ export default function AmerChat() {
         timestamp: new Date(data.timestamp),
       };
       setMessages((prev) => [...prev, newMsg]);
-      
-      // Show notification and play sound only if chat is NOT open
+
       if (!isOpenRef.current) {
         setHasNewAdminMessage(true);
-        // Play notification sound
-        if (audioRef.current) {
-          audioRef.current.play().catch(() => {});
-        }
+        audioRef.current?.play().catch(() => {});
       }
     };
 
@@ -69,150 +58,147 @@ export default function AmerChat() {
   }, []);
 
   const sendMessage = () => {
-    if (!newMessage.trim()) return;
+    const messageText = newMessage.trim();
+    if (!messageText) return;
 
-    const msg: Message = {
+    const message: Message = {
       id: Date.now().toString(),
-      text: newMessage,
+      text: messageText,
       sender: "visitor",
       timestamp: new Date(),
     };
 
-    setMessages((prev) => [...prev, msg]);
-    
-    // Send to server
+    setMessages((prev) => [...prev, message]);
     socket.value.emit("chat:fromVisitor", {
       visitorSocketId: visitor.value.socketId,
-      message: newMessage,
+      message: messageText,
       timestamp: new Date().toISOString(),
     });
-
     setNewMessage("");
   };
 
-  const handleKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault();
+  const handleKeyPress = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
       sendMessage();
     }
   };
 
   return (
     <>
-      {/* Chat Button */}
-      <div
-        className="fixed left-2 md:left-4 bottom-4 md:bottom-6 z-50 cursor-pointer"
-        onClick={() => setIsOpen(true)}
-      >
-        {/* New Message Notification */}
+      <div className="fixed left-4 bottom-4 md:left-6 md:bottom-6 z-[60]" dir="rtl">
         {hasNewAdminMessage && (
-          <div className="absolute -top-10 left-0 bg-[#e4042c] text-white text-sm px-3 py-1 rounded-lg shadow-lg animate-bounce whitespace-nowrap">
-            رسالة من الدعم
-            <div className="absolute bottom-0 left-4 transform translate-y-1/2 rotate-45 w-2 h-2 bg-[#e4042c]"></div>
+          <div className="absolute bottom-[calc(100%+12px)] left-0 rounded-2xl bg-[#2638c8] px-4 py-2 text-sm font-bold text-white shadow-xl shadow-[#2638c8]/25 whitespace-nowrap animate-bounce">
+            رسالة جديدة من خدمة العملاء
+            <span className="absolute -bottom-1 left-7 h-3 w-3 rotate-45 bg-[#2638c8]" />
           </div>
         )}
-        
-        <div className="flex items-center gap-2" dir="rtl">
-          {/* Avatar Image */}
-          <div className={`transition-all duration-300 ${hasNewAdminMessage ? "ring-2 ring-[#e4042c] ring-offset-2 rounded-full" : ""}`}>
-            <img
-              src="/makani-logo.png"
-              alt="شركة قطر للتأمين"
-              className="w-12 h-12 md:w-14 md:h-14 object-contain rounded-full shadow-lg bg-white p-1"
-            />
-          </div>
-        </div>
+
+        <button
+          type="button"
+          onClick={() => setIsOpen(true)}
+          aria-label="فتح خدمة عملاء Qic"
+          className="group flex h-16 min-w-[92px] items-center justify-center rounded-2xl border border-white/80 bg-white px-3 shadow-[0_12px_32px_rgba(35,56,200,0.28)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_38px_rgba(35,56,200,0.38)]"
+        >
+          <img src="/qic-logo.svg" alt="Qic" className="h-8 w-auto transition duration-300 group-hover:scale-105" />
+          <span className="sr-only">خدمة العملاء</span>
+        </button>
       </div>
 
-      {/* Chat Window */}
       {isOpen && (
-        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl shadow-2xl w-full max-w-md h-[500px] flex flex-col overflow-hidden">
-            {/* Header */}
-            <div style={{ background: '#e4042c' }} className="text-white p-4 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <img
-                  src="/makani-logo.png"
-                  alt="شركة قطر للتأمين"
-                  className="w-10 h-10 object-contain bg-white rounded-full p-1"
-                />
-                <div>
-                  <h3 className="font-bold text-sm">شركة قطر للتأمين</h3>
-                  <p className="text-xs text-white/80">خدمة العملاء</p>
-                </div>
-              </div>
-              <button
-                onClick={() => setIsOpen(false)}
-                className="text-white hover:bg-white/20 rounded-full p-2 transition"
-              >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
-            </div>
-
-            {/* Messages */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-gray-50">
-              {messages.length === 0 ? (
-                <div className="text-center text-gray-500 mt-8">
-                  <img
-                    src="/makani-logo.png"
-                    alt="شركة قطر للتأمين"
-                    className="w-16 h-16 mx-auto mb-4 opacity-50"
-                  />
-                  <p>مرحباً بك في شركة قطر للتأمين</p>
-                  <p className="text-sm">كيف يمكننا مساعدتك؟</p>
-                </div>
-              ) : (
-                messages.map((msg) => (
-                  <div
-                    key={msg.id}
-                    className={`flex ${msg.sender === "visitor" ? "justify-start" : "justify-end"}`}
-                  >
-                    <div
-                      className={`max-w-[80%] rounded-2xl px-4 py-2 ${
-                        msg.sender === "visitor"
-                          ? "text-white rounded-br-none"
-                          : "bg-white text-gray-800 shadow rounded-bl-none"
-                      }`}
-                      style={msg.sender === "visitor" ? { background: '#e4042c' } : undefined}
-                    >
-                      <p>{msg.text}</p>
-                      <p className={`text-xs mt-1 ${msg.sender === "visitor" ? "text-white/70" : "text-gray-400"}`}>
-                        {msg.timestamp.toLocaleTimeString("ar-SA", { hour: "2-digit", minute: "2-digit" })}
-                      </p>
+        <div
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-sm"
+          onClick={() => setIsOpen(false)}
+        >
+          <div
+            className="flex h-[min(640px,calc(100vh-32px))] w-full max-w-md flex-col overflow-hidden rounded-[28px] border border-white/70 bg-[#f6f8ff] shadow-[0_28px_80px_rgba(15,23,80,0.35)]"
+            onClick={(event) => event.stopPropagation()}
+            dir="rtl"
+          >
+            <div className="relative overflow-hidden bg-gradient-to-br from-[#2436c4] via-[#4f61ee] to-[#7181ff] px-5 py-5 text-white">
+              <div className="absolute -left-10 -top-14 h-36 w-36 rounded-full bg-white/10" />
+              <div className="absolute -right-14 bottom-[-70px] h-44 w-44 rounded-full bg-[#14228c]/25" />
+              <div className="relative flex items-center justify-between gap-4">
+                <div className="flex min-w-0 items-center gap-3">
+                  <div className="flex h-12 w-20 shrink-0 items-center justify-center rounded-2xl bg-white px-2 shadow-lg shadow-[#14228c]/20">
+                    <img src="/qic-logo.svg" alt="Qic" className="h-7 w-auto" />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="truncate text-base font-bold">خدمة عملاء Qic</h3>
+                    <div className="mt-1 flex items-center gap-1.5 text-xs text-white/80">
+                      <span className="h-2 w-2 rounded-full bg-emerald-300 shadow-[0_0_0_3px_rgba(167,243,208,0.18)]" />
+                      نحن هنا لمساعدتك
                     </div>
                   </div>
-                ))
-              )}
-              <div ref={messagesEndRef} />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsOpen(false)}
+                  aria-label="إغلاق المحادثة"
+                  className="rounded-full p-2 text-white/85 transition hover:bg-white/15 hover:text-white"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
             </div>
 
-            {/* Input */}
-            <div className="p-4 bg-white border-t">
-              <div className="flex gap-2">
+            <div className="flex-1 overflow-y-auto bg-[radial-gradient(circle_at_top,#eef1ff_0%,#f8f9ff_48%,#ffffff_100%)] p-4 sm:p-5">
+              {messages.length === 0 ? (
+                <div className="flex h-full flex-col items-center justify-center text-center text-slate-500">
+                  <div className="mb-5 flex h-20 w-28 items-center justify-center rounded-3xl bg-white shadow-[0_12px_30px_rgba(46,61,180,0.12)]">
+                    <img src="/qic-logo.svg" alt="Qic" className="h-8 w-auto opacity-80" />
+                  </div>
+                  <h4 className="text-base font-bold text-slate-700">مرحباً بك في Qic</h4>
+                  <p className="mt-2 text-sm text-slate-500">كيف يمكننا مساعدتك اليوم؟</p>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {messages.map((message) => (
+                    <div key={message.id} className={`flex ${message.sender === "visitor" ? "justify-start" : "justify-end"}`}>
+                      <div
+                        className={`max-w-[82%] rounded-2xl px-4 py-3 text-sm leading-6 shadow-sm ${
+                          message.sender === "visitor"
+                            ? "rounded-br-md bg-[#4f61ee] text-white shadow-[#4f61ee]/15"
+                            : "rounded-bl-md border border-slate-100 bg-white text-slate-700"
+                        }`}
+                      >
+                        <p>{message.text}</p>
+                        <p className={`mt-1 text-[10px] ${message.sender === "visitor" ? "text-white/65" : "text-slate-400"}`}>
+                          {message.timestamp.toLocaleTimeString("ar-SA", { hour: "2-digit", minute: "2-digit" })}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                  <div ref={messagesEndRef} />
+                </div>
+              )}
+            </div>
+
+            <div className="border-t border-slate-200/80 bg-white p-4">
+              <div className="flex items-center gap-2 rounded-2xl border border-slate-200 bg-slate-50 p-1.5 transition focus-within:border-[#4f61ee] focus-within:ring-4 focus-within:ring-[#4f61ee]/10">
                 <input
                   type="text"
                   value={newMessage}
-                  onChange={(e) => setNewMessage(e.target.value)}
-                  onKeyPress={handleKeyPress}
+                  onChange={(event) => setNewMessage(event.target.value)}
+                  onKeyDown={handleKeyPress}
                   placeholder="اكتب رسالتك..."
-                  className="flex-1 px-4 py-2 border rounded-full focus:outline-none focus:ring-2 focus:ring-[#e4042c]"
-                  dir="rtl"
+                  aria-label="اكتب رسالتك"
+                  className="min-w-0 flex-1 bg-transparent px-3 py-2 text-sm text-slate-700 outline-none placeholder:text-slate-400"
                 />
                 <button
+                  type="button"
                   onClick={sendMessage}
                   disabled={!newMessage.trim()}
-                  className="text-white p-2 rounded-full transition disabled:opacity-50 disabled:cursor-not-allowed"
-                  style={{ background: '#e4042c' }}
-                  onMouseEnter={(e) => (e.currentTarget.style.background = '#c5031f')}
-                  onMouseLeave={(e) => (e.currentTarget.style.background = '#e4042c')}
+                  aria-label="إرسال الرسالة"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#4f61ee] text-white transition hover:bg-[#2638c8] disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
-                  </svg>
+                  <Send className="h-4 w-4" />
                 </button>
               </div>
+              <p className="mt-2 flex items-center justify-center gap-1 text-center text-[10px] text-slate-400">
+                <MessageCircle className="h-3 w-3" />
+                نرد عليك في أقرب وقت
+              </p>
             </div>
           </div>
         </div>
