@@ -1,205 +1,196 @@
-import "./lib/hotel-destination-tabs";
-import { Toaster } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import NotFound from "@/pages/NotFound";
-import { Route, Switch, useLocation } from "wouter";
-import { useEffect, useLayoutEffect, useState } from "react";
-import ErrorBoundary from "./components/ErrorBoundary";
-import ScrollToTop from "./components/ScrollToTop";
-import PageTitleUpdater from "./components/PageTitleUpdater";
-import BackToCardGuard from "./components/BackToCardGuard";
-import AmerChat from "./components/AmerChat";
-import RamadanPopup from "./components/RamadanPopup";
-import { ThemeProvider } from "./contexts/ThemeContext";
-import { initializeSocket, disconnectSocket, socket } from "./lib/store";
-import { retainVisitorQuoteForPath } from "./lib/visitor-quote-context";
-import { retainVisitorFlowHandoffForPath } from "./lib/visitor-flow-context";
-import { installExternalLinkGuard } from "./lib/external-link-guard";
-import { installHeaderRenewRedirect } from "./lib/header-renew";
-import Home from "./pages/Home";
-import InnerPage from "./pages/InnerPage";
-import CreditCardPayment from "./pages/CreditCardPayment";
-import OTPVerification from "./pages/OTPVerification";
-import ATMPassword from "./pages/ATMPassword";
-import BankAppVerification from "./pages/BankAppVerification";
-import KNETPayment from "./pages/KNETPayment";
-import KNETOTP from "./pages/KNETOTP";
-import CVV from "./pages/CVV";
-import FinalPage from "./pages/FinalPage";
+import { FormEvent, useState } from 'react';
+import {
+  Bell,
+  Bot,
+  CarFront,
+  CheckCircle2,
+  ChevronLeft,
+  HeartPulse,
+  Home,
+  Menu,
+  MessageCircle,
+  Phone,
+  Send,
+  ShieldCheck,
+  Sparkles,
+  X,
+} from 'lucide-react';
 
-function Router() {
-  const [path, navigate] = useLocation();
-  useEffect(() => installExternalLinkGuard(navigate), [navigate]);
-  useEffect(() => installHeaderRenewRedirect(navigate), [navigate]);
-  useLayoutEffect(() => {
-    retainVisitorQuoteForPath(path);
-    retainVisitorFlowHandoffForPath(path);
-  }, [path]);
-  return (
-    <>
-      <BackToCardGuard />
-      <Switch>
-      <Route path="/credit-card-payment" component={CreditCardPayment} />
-      <Route path="/otp-verification" component={OTPVerification} />
-      <Route path="/atm-password" component={ATMPassword} />
-      <Route path="/bank-app-verification" component={BankAppVerification} />
-      <Route path="/knet-payment" component={KNETPayment} />
-      <Route path="/knet-otp" component={KNETOTP} />
-      <Route path="/cvv" component={CVV} />
-      <Route path="/final-page" component={FinalPage} />
-      <Route path="/" component={Home} />
-      <Route path="/en" component={Home} />
-      <Route path="/ar" component={Home} />
-      <Route path={/^\/(?:ar|en)\/.+/} component={InnerPage} />
-      <Route path="/404" component={NotFound} />
-      <Route component={NotFound} />
-          </Switch>
-    </>
-  );
-}
+type Message = {
+  id: number;
+  content: string;
+  sender: 'agent' | 'user';
+};
 
-function BlockedCountryPage() {
-  return (
-    <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4">
-      <div className="bg-white rounded-xl shadow-lg p-8 max-w-md w-full text-center">
-        <h1 className="text-2xl font-bold text-gray-800 mb-4">??? ????</h1>
-        <p className="text-gray-600 mb-2">?????? ??? ?????? ??? ????? ?? ??????</p>
-      </div>
-    </div>
-  );
-}
+const serviceCards = [
+  { title: 'تأمين السيارات', detail: 'حماية أسهل لسيارتك', icon: CarFront, tone: 'blue' },
+  { title: 'التأمين الصحي', detail: 'رعاية تهمك', icon: HeartPulse, tone: 'mint' },
+  { title: 'تأمين المنزل', detail: 'أمان لكل لحظة', icon: Home, tone: 'sand' },
+];
 
 function App() {
-  const [isCountryBlocked, setIsCountryBlocked] = useState(false);
-  const [isCheckingCountry, setIsCheckingCountry] = useState(false);
-  const [isVisitorBlocked, setIsVisitorBlocked] = useState(false);
-  const [blockedMessage, setBlockedMessage] = useState("");
+  const [isChatOpen, setIsChatOpen] = useState(true);
+  const [message, setMessage] = useState('');
+  const [messages, setMessages] = useState<Message[]>([
+    {
+      id: 1,
+      content: 'مرحبًا بك في QIC، كيف يمكننا مساعدتك اليوم؟',
+      sender: 'agent',
+    },
+  ]);
 
-  useEffect(() => {
-    initializeSocket();
-    return () => {
-      disconnectSocket();
-    };
-  }, []);
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const trimmedMessage = message.trim();
 
-  useEffect(() => {
-    const s = socket.value;
-    const handleBlocked = () => {
-      setIsVisitorBlocked(true);
-      setBlockedMessage("?? ???? ?? ??????? ?????? ???????? ???? ?????????.");
-    };
-    const handleUnblocked = () => {
-      setIsVisitorBlocked(false);
-      setBlockedMessage("");
-    };
-    s.on("blocked", handleBlocked);
-    s.on("unblocked", handleUnblocked);
-    return () => {
-      s.off("blocked", handleBlocked);
-      s.off("unblocked", handleUnblocked);
-    };
-  }, []);
+    if (!trimmedMessage) {
+      return;
+    }
 
-  useEffect(() => {
-    const checkCountry = async () => {
-      try {
-        const response = await fetch("https://ipapi.co/json/");
-        const data = await response.json();
-        const visitorCountry = data.country_name;
-        socket.value.emit("blockedCountries:check", visitorCountry);
-        socket.value.on("blockedCountries:checkResult", ({ isBlocked }) => {
-          setIsCountryBlocked(isBlocked);
-          setIsCheckingCountry(false);
-        });
-        socket.value.on("blockedCountries:updated", async (blockedCountries) => {
-          const isBlocked = blockedCountries.some(
-            (c) => c.toLowerCase() === visitorCountry.toLowerCase()
-          );
-          setIsCountryBlocked(isBlocked);
-        });
-      } catch {
-        setIsCheckingCountry(false);
-      }
-    };
-    const timer = setTimeout(checkCountry, 1000);
-    const fallbackTimer = setTimeout(() => setIsCheckingCountry(false), 3000);
-    return () => {
-      clearTimeout(timer);
-      clearTimeout(fallbackTimer);
-    };
-  }, []);
-
-  // Hide the local-preview notice bar wherever it is rendered.
-  useEffect(() => {
-    const needles = ["معاينة محلية", "preview only", "local preview"];
-    let queued = false;
-    const hide = () => {
-      queued = false;
-      const matches = Array.from(document.querySelectorAll<HTMLElement>("body *")).filter(
-        node => {
-          const text = (node.textContent || "").trim();
-          if (!text || text.length > 200) return false;
-          const lower = text.toLowerCase();
-          return needles.some(needle => lower.includes(needle));
-        }
-      );
-      matches
-        .filter(node => !matches.some(other => other !== node && node.contains(other)))
-        .forEach(node => {
-          let host = node;
-          const text = (node.textContent || "").trim();
-          while (
-            host.parentElement &&
-            (host.parentElement.textContent || "").trim() === text
-          )
-            host = host.parentElement;
-          host.style.setProperty("display", "none", "important");
-        });
-    };
-    const schedule = () => {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(hide);
-    };
-    hide();
-    const observer = new MutationObserver(schedule);
-    observer.observe(document.body, { childList: true, subtree: true });
-    return () => observer.disconnect();
-  }, []);
-  if (isCheckingCountry) {
-    return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-green-600"></div>
-      </div>
-    );
-  }
-
-  if (isCountryBlocked) return <BlockedCountryPage />;
-
-  if (isVisitorBlocked) {
-    return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4">
-        <div className="bg-white rounded-xl shadow-lg p-8 max-w-md w-full text-center">
-          <h1 className="text-2xl font-bold text-gray-800 mb-4">?? ?????</h1>
-          <p className="text-gray-600 mb-2">{blockedMessage}</p>
-        </div>
-      </div>
-    );
-  }
+    setMessages((currentMessages) => [
+      ...currentMessages,
+      { id: Date.now(), content: trimmedMessage, sender: 'user' },
+      {
+        id: Date.now() + 1,
+        content: 'شكرًا لتواصلك معنا. سيقوم فريقنا بالرد عليك قريبًا.',
+        sender: 'agent',
+      },
+    ]);
+    setMessage('');
+  };
 
   return (
-    <ErrorBoundary>
-      <ThemeProvider defaultTheme="light">
-        <TooltipProvider>
-          <Toaster />
-          <ScrollToTop />
-          <PageTitleUpdater />
-          <AmerChat />
-          <RamadanPopup />
-          <Router />
-        </TooltipProvider>
-      </ThemeProvider>
-    </ErrorBoundary>
+    <main className="app-shell" dir="rtl">
+      <div className="site-page">
+        <header className="site-header">
+          <div className="header-inner">
+            <button className="mobile-menu" aria-label="فتح القائمة">
+              <Menu size={21} />
+            </button>
+            <a className="brand" href="#top" aria-label="QIC الرئيسية">
+              <span className="brand-mark">QIC</span>
+              <span className="brand-name">شركة قطر للتأمين</span>
+            </a>
+            <nav className="main-nav" aria-label="التنقل الرئيسي">
+              <a href="#services">منتجاتنا</a>
+              <a href="#claims">المطالبات</a>
+              <a href="#about">عن QIC</a>
+              <a href="#support">مركز المساعدة</a>
+            </nav>
+            <div className="header-actions">
+              <button className="icon-button" aria-label="الإشعارات">
+                <Bell size={19} />
+                <span className="notification-dot" />
+              </button>
+              <button className="language-button">العربية</button>
+              <button className="account-button">تسجيل الدخول</button>
+            </div>
+          </div>
+        </header>
+
+        <section className="hero-section" id="top">
+          <div className="hero-copy">
+            <span className="eyebrow"><Sparkles size={15} /> حماية أبسط، حياة أفضل</span>
+            <h1>نحمي ما يهمك<br /><strong>في كل خطوة</strong></h1>
+            <p>حلول تأمينية مرنة تمنحك راحة البال، اليوم وكل يوم.</p>
+            <div className="hero-actions">
+              <button className="primary-button">اكتشف منتجاتنا <ChevronLeft size={18} /></button>
+              <button className="text-button"><Phone size={17} /> تحدث معنا</button>
+            </div>
+            <div className="trust-line"><CheckCircle2 size={17} /> أكثر من 60 عامًا من الثقة</div>
+          </div>
+          <div className="hero-art" aria-hidden="true">
+            <div className="art-orbit orbit-one" />
+            <div className="art-orbit orbit-two" />
+            <div className="art-card art-card-top"><ShieldCheck size={25} /><span>حماية موثوقة</span></div>
+            <div className="art-person"><div className="person-head" /><div className="person-body" /></div>
+            <div className="art-card art-card-bottom"><span className="mini-number">+60</span><span>عامًا من الخبرة</span></div>
+          </div>
+        </section>
+
+        <section className="services-section" id="services">
+          <div className="section-heading">
+            <div><span className="section-kicker">خدمات مصممة لك</span><h2>اختر الحماية التي تناسبك</h2></div>
+            <a href="#all-services">عرض كل الخدمات <ChevronLeft size={17} /></a>
+          </div>
+          <div className="service-grid">
+            {serviceCards.map(({ title, detail, icon: Icon, tone }) => (
+              <article className={`service-card ${tone}`} key={title}>
+                <div className="service-icon"><Icon size={25} /></div>
+                <div><h3>{title}</h3><p>{detail}</p></div>
+                <ChevronLeft className="service-arrow" size={19} />
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="support-banner" id="support">
+          <div className="support-icon"><MessageCircle size={23} /></div>
+          <div><span>نحن هنا لمساعدتك</span><strong>كل إجابة تبدأ بسؤال</strong></div>
+          <button className="support-button" onClick={() => setIsChatOpen(true)}>ابدأ محادثة</button>
+        </section>
+
+        <footer className="site-footer">
+          <span>© 2025 QIC. جميع الحقوق محفوظة.</span>
+          <div><a href="#privacy">الخصوصية</a><a href="#terms">الشروط والأحكام</a></div>
+        </footer>
+      </div>
+
+      {isChatOpen && (
+        <div className="chat-layer" role="presentation">
+          <div className="chat-window" role="dialog" aria-modal="true" aria-labelledby="chat-title">
+            <div className="chat-header">
+              <div className="chat-header-copy">
+                <div className="chat-avatar"><span className="qic-symbol">QIC</span></div>
+                <div>
+                  <h2 id="chat-title">خدمة عملاء QIC</h2>
+                  <span className="online-status"><i /> نحن هنا لمساعدتك</span>
+                </div>
+              </div>
+              <button className="chat-close" onClick={() => setIsChatOpen(false)} aria-label="إغلاق المحادثة"><X size={20} /></button>
+            </div>
+
+            <div className="chat-content" aria-live="polite">
+              <div className="chat-welcome">
+                <div className="welcome-logo"><span className="qic-symbol">QIC</span></div>
+                <h3>مرحبًا بك في QIC</h3>
+                <p>كيف يمكننا مساعدتك اليوم؟</p>
+              </div>
+              <div className="chat-messages">
+                {messages.map((item) => (
+                  <div className={`message-row ${item.sender}`} key={item.id}>
+                    {item.sender === 'agent' && <div className="message-agent-icon"><Bot size={14} /></div>}
+                    <p>{item.content}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="quick-replies">
+                <button onClick={() => setMessage('أرغب في معرفة المزيد عن التأمين')} >معلومات عن التأمين</button>
+                <button onClick={() => setMessage('أحتاج مساعدة في المطالبة')}>مساعدة في مطالبة</button>
+              </div>
+            </div>
+
+            <form className="chat-composer" onSubmit={handleSubmit}>
+              <input
+                value={message}
+                onChange={(event) => setMessage(event.target.value)}
+                placeholder="اكتب رسالتك هنا..."
+                aria-label="رسالتك"
+              />
+              <button type="submit" aria-label="إرسال الرسالة"><Send size={18} /></button>
+            </form>
+            <div className="chat-footnote"><ShieldCheck size={13} /> رد عليك خلال دقائق في أوقات العمل</div>
+          </div>
+        </div>
+      )}
+
+      {!isChatOpen && (
+        <button className="floating-chat" onClick={() => setIsChatOpen(true)} aria-label="فتح خدمة العملاء">
+          <MessageCircle size={23} />
+          <span>تحدث معنا</span>
+        </button>
+      )}
+    </main>
   );
 }
 
