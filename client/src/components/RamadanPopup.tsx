@@ -122,7 +122,7 @@ function RamadanPopup() {
               fontFamily: '"Makani Bold", Arial, sans-serif',
               letterSpacing: '1px',
             }}>
-              شركة قطر للتأمين
+              Qic
             </div>
             <div style={{
               fontSize: '12px',
@@ -276,7 +276,7 @@ function RamadanPopup() {
                 e.currentTarget.style.boxShadow = '0 4px 20px rgba(0,0,0,0.3)';
               }}
             >
-              تسوّق الآن
+              متابعة
             </button>
           </div>
 
