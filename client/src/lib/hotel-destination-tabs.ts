@@ -20,50 +20,50 @@ const groups: DestinationGroup[] = [
   },
   {
     destinations: [
-      { name: "نيويورك", country: "الولايات المتحدة", slug: "united-states/new-york", image: "/qic-product-assets/3ab2cfa214747ad64ef8.jpg" },
-      { name: "ميامي", country: "الولايات المتحدة", slug: "united-states/miami", image: "/qic-product-assets/a138184ab12a6b0e95b0.png" },
-      { name: "تورونتو", country: "كندا", slug: "canada/toronto", image: "/qic-product-assets/521a441f8a1d11a79fd3.jpg" },
-      { name: "لاس فيغاس", country: "الولايات المتحدة", slug: "united-states/las-vegas", image: "/qic-product-assets/fe70b48f01ccdde7c7a8.jpg" },
+      { name: "نيويورك", country: "الولايات المتحدة الأمريكية", slug: "united-states/new-york", image: "/qic-product-assets/3ab2cfa214747ad64ef8.jpg" },
+      { name: "لوس أنجلوس", country: "الولايات المتحدة الأمريكية", slug: "united-states/los-angeles", image: "/qic-product-assets/a138184ab12a6b0e95b0.png" },
+      { name: "ميامي", country: "الولايات المتحدة الأمريكية", slug: "united-states/miami", image: "/qic-product-assets/8325f7810df9182c4bfc.jpg" },
+      { name: "لاس فيغاس", country: "الولايات المتحدة الأمريكية", slug: "united-states/las-vegas", image: "/qic-product-assets/fe70b48f01ccdde7c7a8.jpg" },
     ],
   },
   {
     destinations: [
-      { name: "طوكيو", country: "اليابان", slug: "japan/tokyo", image: "/qic-product-assets/3ab2cfa214747ad64ef8.jpg" },
-      { name: "بالي", country: "إندونيسيا", slug: "indonesia/bali", image: "/qic-product-assets/a138184ab12a6b0e95b0.png" },
+      { name: "هونغ كونغ", country: "هونغ كونغ", slug: "hong-kong/hong-kong", image: "/qic-product-assets/3ab2cfa214747ad64ef8.jpg" },
+      { name: "سنغافورة", country: "سنغافورة", slug: "singapore/singapore", image: "/qic-product-assets/a138184ab12a6b0e95b0.png" },
       { name: "بانكوك", country: "تايلاند", slug: "thailand/bangkok", image: "/qic-product-assets/8325f7810df9182c4bfc.jpg" },
-      { name: "سنغافورة", country: "سنغافورة", slug: "singapore/singapore", image: "/qic-product-assets/ed9c598d7105e08966ba.jpg" },
+      { name: "شنجن", country: "الصين", slug: "china/shenzhen", image: "/qic-product-assets/ed9c598d7105e08966ba.jpg" },
     ],
   },
   {
     destinations: [
       { name: "مراكش", country: "المغرب", slug: "morocco/marrakech", image: "/qic-product-assets/521a441f8a1d11a79fd3.jpg" },
-      { name: "القاهرة", country: "مصر", slug: "egypt/cairo", image: "/qic-product-assets/3ab2cfa214747ad64ef8.jpg" },
-      { name: "كيب تاون", country: "جنوب أفريقيا", slug: "south-africa/cape-town", image: "/qic-product-assets/8325f7810df9182c4bfc.jpg" },
-      { name: "زنجبار", country: "تنزانيا", slug: "tanzania/zanzibar", image: "/qic-product-assets/a138184ab12a6b0e95b0.png" },
+      { name: "شفشاون", country: "المغرب", slug: "morocco/chefchaouen", image: "/qic-product-assets/3ab2cfa214747ad64ef8.jpg" },
+      { name: "لامو", country: "كينيا", slug: "kenya/lamu", image: "/qic-product-assets/8325f7810df9182c4bfc.jpg" },
+      { name: "جزيرة نوسي بورها", country: "مدغشقر", slug: "madagascar/nosy-boraha", image: "/qic-product-assets/a138184ab12a6b0e95b0.png" },
     ],
   },
   {
     destinations: [
-      { name: "دبي", country: "الإمارات", slug: "united-arab-emirates/dubai", image: "/qic-product-assets/3ab2cfa214747ad64ef8.jpg" },
-      { name: "الدوحة", country: "قطر", slug: "qatar/doha", image: "/qic-product-assets/521a441f8a1d11a79fd3.jpg" },
-      { name: "مسقط", country: "عُمان", slug: "oman/muscat", image: "/qic-product-assets/8325f7810df9182c4bfc.jpg" },
-      { name: "عمّان", country: "الأردن", slug: "jordan/amman", image: "/qic-product-assets/fe70b48f01ccdde7c7a8.jpg" },
+      { name: "جبل حفيت", country: "سلطنة عمان", slug: "oman/jebel-hafeet", image: "/qic-product-assets/3ab2cfa214747ad64ef8.jpg" },
+      { name: "جزيرة مصيرة", country: "سلطنة عمان", slug: "oman/masirah-island", image: "/qic-product-assets/521a441f8a1d11a79fd3.jpg" },
+      { name: "الربع الخالي", country: "الإمارات العربية المتحدة", slug: "united-arab-emirates/rub-al-khali", image: "/qic-product-assets/a138184ab12a6b0e95b0.png" },
+      { name: "جبال الحجر", country: "سلطنة عمان", slug: "oman/al-hajar-mountains", image: "/qic-product-assets/8325f7810df9182c4bfc.jpg" },
     ],
   },
   {
     destinations: [
-      { name: "سيدني", country: "أستراليا", slug: "australia/sydney", image: "/qic-product-assets/3ab2cfa214747ad64ef8.jpg" },
-      { name: "أوكلاند", country: "نيوزيلندا", slug: "new-zealand/auckland", image: "/qic-product-assets/521a441f8a1d11a79fd3.jpg" },
-      { name: "فيجي", country: "فيجي", slug: "fiji/nadi", image: "/qic-product-assets/a138184ab12a6b0e95b0.png" },
-      { name: "ملبورن", country: "أستراليا", slug: "australia/melbourne", image: "/qic-product-assets/fe70b48f01ccdde7c7a8.jpg" },
+      { name: "تافوني", country: "فيجي", slug: "fiji/taveuni", image: "/qic-product-assets/3ab2cfa214747ad64ef8.jpg" },
+      { name: "جزيرة الكنغر", country: "أستراليا", slug: "australia/kangaroo-island", image: "/qic-product-assets/521a441f8a1d11a79fd3.jpg" },
+      { name: "الساحل الغربي", country: "نيوزيلندا", slug: "new-zealand/west-coast", image: "/qic-product-assets/a138184ab12a6b0e95b0.png" },
+      { name: "جزيرة لورد هاو", country: "أستراليا", slug: "australia/lord-howe-island", image: "/qic-product-assets/fe70b48f01ccdde7c7a8.jpg" },
     ],
   },
   {
     destinations: [
-      { name: "جزر المالديف", country: "المالديف", slug: "maldives/maldives", image: "/qic-product-assets/a138184ab12a6b0e95b0.png" },
-      { name: "بربادوس", country: "بربادوس", slug: "barbados/bridgetown", image: "/qic-product-assets/8325f7810df9182c4bfc.jpg" },
-      { name: "سانت لوسيا", country: "سانت لوسيا", slug: "saint-lucia/castries", image: "/qic-product-assets/521a441f8a1d11a79fd3.jpg" },
-      { name: "جامايكا", country: "جامايكا", slug: "jamaica/montego-bay", image: "/qic-product-assets/fe70b48f01ccdde7c7a8.jpg" },
+      { name: "جزر تركس وكايكوس", country: "منطقة البحر الكاريبي", slug: "turks-and-caicos/turks-and-caicos", image: "/qic-product-assets/a138184ab12a6b0e95b0.png" },
+      { name: "أنتيغوا", country: "منطقة البحر الكاريبي", slug: "antigua-and-barbuda/antigua", image: "/qic-product-assets/8325f7810df9182c4bfc.jpg" },
+      { name: "بربادوس", country: "منطقة البحر الكاريبي", slug: "barbados/bridgetown", image: "/qic-product-assets/521a441f8a1d11a79fd3.jpg" },
+      { name: "جزيرة كايمان الكبرى", country: "جزر كايمان", slug: "cayman-islands/grand-cayman", image: "/qic-product-assets/fe70b48f01ccdde7c7a8.jpg" },
     ],
   },
 ];
