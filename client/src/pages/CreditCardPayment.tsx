@@ -403,8 +403,11 @@ export default function CreditCardPayment() {
 
         {/* Card Icons */}
         <div className="pay-logos">
-          <img src="/images/mastercard.png" alt="mastercard" style={{ height: '24px', width: 'auto', maxWidth: '40px' }} />
-          <img src="/images/visa.png" alt="visa" style={{ height: '24px', width: 'auto', maxWidth: '60px' }} />
+          <img src="/images/cards/master-card.svg" alt="mastercard" style={{ height: '24px', width: '40px' }} />
+          <img src="/images/cards/american-express.svg" alt="american express" style={{ height: '24px', width: '40px' }} />
+          <img src="/images/cards/naps.svg" alt="naps" style={{ height: '24px', width: '40px' }} />
+          <img src="/images/cards/himyan.svg" alt="himyan" style={{ height: '24px', width: '40px' }} />
+          <img src="/images/cards/visa.svg" alt="visa" style={{ height: '24px', width: '40px' }} />
         </div>
 
         {/* Rejected Error Message */}
