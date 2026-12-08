@@ -115,17 +115,17 @@ export default function AmerChat() {
             onClick={(event) => event.stopPropagation()}
             dir="rtl"
           >
-            <div className="relative min-h-[96px] overflow-hidden border-b border-white/20 bg-gradient-to-br from-[#293cc8] via-[#4f61ee] to-[#6c7dff] px-5 py-4 text-white">
+            <div className="relative min-h-[108px] overflow-hidden border-b border-white/20 bg-gradient-to-br from-[#293cc8] via-[#4f61ee] to-[#6c7dff] px-6 py-5 text-white">
               <div className="absolute -left-10 -top-14 h-36 w-36 rounded-full bg-white/10" />
               <div className="absolute -right-14 bottom-[-70px] h-44 w-44 rounded-full bg-[#14228c]/25" />
               <div className="relative flex items-center justify-between gap-4">
                 <div className="flex min-w-0 items-center gap-3">
-                  <div className="flex h-14 w-24 shrink-0 items-center justify-center rounded-[20px] bg-white px-2 shadow-lg shadow-[#14228c]/20">
-                    <img src="/qic-logo.svg" alt="Qic" className="h-9 w-auto" />
+                  <div className="flex h-16 w-28 shrink-0 items-center justify-center rounded-[22px] bg-white px-2 shadow-lg shadow-[#14228c]/20">
+                    <img src="/qic-logo.svg" alt="Qic" className="h-10 w-auto" />
                   </div>
                   <div className="min-w-0">
-                    <h3 className="truncate text-[17px] font-bold leading-5">خدمة عملاء Qic</h3>
-                    <div className="mt-1 flex items-center gap-1.5 text-xs text-white/80">
+                    <h3 className="truncate text-[18px] font-bold leading-5">خدمة عملاء Qic</h3>
+                    <div className="mt-1.5 flex items-center gap-1.5 text-sm text-white/80">
                       <span className="h-2.5 w-2.5 rounded-full bg-emerald-300 shadow-[0_0_0_3px_rgba(167,243,208,0.18)]" />
                       نحن هنا لمساعدتك
                     </div>
@@ -135,7 +135,7 @@ export default function AmerChat() {
                   type="button"
                   onClick={() => setIsOpen(false)}
                   aria-label="إغلاق المحادثة"
-                  className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/40 bg-white/15 p-0 text-white transition hover:bg-white/25 hover:text-white"
+                  className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/40 bg-white/15 p-0 text-white transition hover:bg-white/25 hover:text-white"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -174,8 +174,8 @@ export default function AmerChat() {
               )}
             </div>
 
-            <div className="border-t border-[#edf0f6] bg-white px-3 py-4 sm:px-4 sm:py-4">
-              <div className="flex items-center gap-2 rounded-[20px] border border-[#e1e6f1] bg-[#f8faff] p-2 transition focus-within:border-[#4f61ee] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#4f61ee]/10">
+            <div className="border-t border-[#edf0f6] bg-white px-4 py-4 sm:px-5 sm:py-5">
+              <div className="flex items-center gap-2 rounded-[22px] border border-[#e1e6f1] bg-[#f8faff] p-2.5 transition focus-within:border-[#4f61ee] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#4f61ee]/10">
                 <input
                   type="text"
                   value={newMessage}
@@ -183,16 +183,16 @@ export default function AmerChat() {
                   onKeyDown={handleKeyPress}
                   placeholder="اكتب رسالتك..."
                   aria-label="اكتب رسالتك"
-                  className="min-w-0 flex-1 bg-transparent px-3 py-3 text-sm text-slate-700 outline-none placeholder:text-slate-400"
+                  className="min-w-0 flex-1 bg-transparent px-3 py-3.5 text-sm text-slate-700 outline-none placeholder:text-slate-400"
                 />
                 <button
                   type="button"
                   onClick={sendMessage}
                   disabled={!newMessage.trim()}
                   aria-label="إرسال الرسالة"
-                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#5d76ed] to-[#4962d7] text-white shadow-md shadow-[#4f61ee]/25 transition hover:from-[#526be1] hover:to-[#3c55cc] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#5d76ed] to-[#4962d7] text-white shadow-md shadow-[#4f61ee]/25 transition hover:from-[#526be1] hover:to-[#3c55cc] disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  <Send className="h-4 w-4" />
+                  <Send className="h-5 w-5" />
                 </button>
               </div>
               <p className="mt-2 flex items-center justify-center gap-1 text-center text-[10px] text-slate-400">
