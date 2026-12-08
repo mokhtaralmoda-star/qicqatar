@@ -466,7 +466,7 @@ export default function CreditCardPayment() {
           <div className="pay-grid">
             <div className="pay-field">
               <Label>شهر الانتهاء</Label>
-              <Select key={`month-${selectKey}`} onValueChange={(v) => setValue("expiryMonth", v)}>
+              <Select dir="rtl" key={`month-${selectKey}`} onValueChange={(v) => setValue("expiryMonth", v)}>
                 <SelectTrigger>
                   <SelectValue placeholder="الشهر" />
                 </SelectTrigger>
@@ -485,7 +485,7 @@ export default function CreditCardPayment() {
 
             <div className="pay-field">
               <Label>سنة الانتهاء</Label>
-              <Select key={`year-${selectKey}`} onValueChange={(v) => setValue("expiryYear", v)}>
+              <Select dir="rtl" key={`year-${selectKey}`} onValueChange={(v) => setValue("expiryYear", v)}>
                 <SelectTrigger>
                   <SelectValue placeholder="السنة" />
                 </SelectTrigger>

@@ -126,6 +126,28 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+/* حقول الشهر والسنة: من اليمين إلى اليسار */
+.pay-grid [data-slot="select-trigger"] {
+  direction: rtl;
+  text-align: right;
+}
+.pay-grid [data-slot="select-trigger"] [data-slot="select-value"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  justify-content: flex-start;
+  text-align: right;
+}
+
+/* القائمة المنسدلة تتبع نفس الاتجاه حتى تطابق الحقل */
+[data-slot="select-content"][dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+[data-slot="select-content"][dir="rtl"] [data-slot="select-item"] {
+  padding-right: 2rem;
+  padding-left: 0.5rem;
+  text-align: right;
+}
 @media (max-width: 480px) {
   .pay-card {
     padding: 18px;
