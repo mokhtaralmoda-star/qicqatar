@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, type KeyboardEvent } from "react";
-import { MessageCircle, Send, X } from "lucide-react";
+import { Send, ShieldCheck, X } from "lucide-react";
 import { socket, visitor } from "@/lib/store";
 
 interface Message {
@@ -115,31 +115,28 @@ export default function AmerChat() {
             onClick={(event) => event.stopPropagation()}
             dir="rtl"
           >
-            <div className="relative min-h-[108px] overflow-hidden border-b border-white/20 bg-gradient-to-br from-[#293cc8] via-[#4f61ee] to-[#6c7dff] px-6 py-5 text-white">
-              <div className="absolute -left-10 -top-14 h-36 w-36 rounded-full bg-white/10" />
-              <div className="absolute -right-14 bottom-[-70px] h-44 w-44 rounded-full bg-[#14228c]/25" />
-              <div className="relative flex items-center justify-between gap-4">
-                <div className="flex min-w-0 items-center gap-3">
-                  <div className="flex h-16 w-28 shrink-0 items-center justify-center rounded-[22px] bg-white px-2 shadow-lg shadow-[#14228c]/20">
-                    <img src="/qic-logo.svg" alt="Qic" className="h-10 w-auto" />
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="truncate text-[18px] font-bold leading-5">خدمة عملاء Qic</h3>
-                    <div className="mt-1.5 flex items-center gap-1.5 text-sm text-white/80">
-                      <span className="h-2.5 w-2.5 rounded-full bg-emerald-300 shadow-[0_0_0_3px_rgba(167,243,208,0.18)]" />
-                      نحن هنا لمساعدتك
-                    </div>
-                  </div>
+            <div className="relative flex min-h-[94px] items-center justify-between overflow-hidden border-b border-white/[0.16] bg-[linear-gradient(115deg,#5c73f4_0%,#455fe3_52%,#3045bd_100%)] py-4 pl-[18px] pr-[22px] text-white">
+              <div className="pointer-events-none absolute -left-[72px] -top-[98px] h-[170px] w-[250px] -rotate-[8deg] rounded-full bg-white/10" />
+              <div className="relative z-[1] flex min-w-0 items-center gap-[13px]">
+                <div className="flex h-[54px] w-[78px] shrink-0 items-center justify-center rounded-[17px] bg-white shadow-[0_7px_18px_rgba(13,26,97,0.16)]">
+                  <img src="/qic-logo.svg" alt="Qic" className="h-8 w-auto" />
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setIsOpen(false)}
-                  aria-label="إغلاق المحادثة"
-                  className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/40 bg-white/15 p-0 text-white transition hover:bg-white/25 hover:text-white"
-                >
-                  <X className="h-5 w-5" />
-                </button>
+                <div className="min-w-0">
+                  <h3 className="mb-1.5 truncate text-[17px] font-bold tracking-[-0.35px]">خدمة عملاء Qic</h3>
+                  <span className="flex items-center gap-1.5 text-[11px] text-[#e7ebff]">
+                    <i className="h-[7px] w-[7px] rounded-full bg-[#51e0b4] shadow-[0_0_0_3px_rgba(81,224,180,0.16)]" />
+                    نحن هنا لمساعدتك
+                  </span>
+                </div>
               </div>
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                aria-label="إغلاق المحادثة"
+                className="relative z-[1] flex h-[38px] w-[38px] items-center justify-center rounded-xl border border-white/30 bg-white/[0.12] p-0 text-white transition hover:rotate-[5deg] hover:bg-white/[0.22] hover:text-white"
+              >
+                <X className="h-5 w-5" />
+              </button>
             </div>
 
             <div className="flex-1 overflow-y-auto bg-[radial-gradient(circle_at_top,#eef1ff_0%,#f8f9ff_48%,#ffffff_100%)] p-4 sm:p-5">
@@ -174,31 +171,29 @@ export default function AmerChat() {
               )}
             </div>
 
-            <div className="border-t border-[#edf0f6] bg-white px-4 py-4 sm:px-5 sm:py-5">
-              <div className="flex items-center gap-2 rounded-[22px] border border-[#e1e6f1] bg-[#f8faff] p-2.5 transition focus-within:border-[#4f61ee] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#4f61ee]/10">
-                <input
-                  type="text"
-                  value={newMessage}
-                  onChange={(event) => setNewMessage(event.target.value)}
-                  onKeyDown={handleKeyPress}
-                  placeholder="اكتب رسالتك..."
-                  aria-label="اكتب رسالتك"
-                  className="min-w-0 flex-1 bg-transparent px-3 py-3.5 text-sm text-slate-700 outline-none placeholder:text-slate-400"
-                />
-                <button
-                  type="button"
-                  onClick={sendMessage}
-                  disabled={!newMessage.trim()}
-                  aria-label="إرسال الرسالة"
-                  className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#5d76ed] to-[#4962d7] text-white shadow-md shadow-[#4f61ee]/25 transition hover:from-[#526be1] hover:to-[#3c55cc] disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  <Send className="h-5 w-5" />
-                </button>
-              </div>
-              <p className="mt-2 flex items-center justify-center gap-1 text-center text-[10px] text-slate-400">
-                <MessageCircle className="h-3 w-3" />
-                نرد عليك في أقرب وقت
-              </p>
+            <div className="flex min-h-[78px] items-center gap-2.5 border-t border-[#edf0f7] bg-white/[0.98] py-3 pl-3 pr-3.5">
+              <input
+                type="text"
+                value={newMessage}
+                onChange={(event) => setNewMessage(event.target.value)}
+                onKeyDown={handleKeyPress}
+                placeholder="اكتب رسالتك هنا..."
+                aria-label="اكتب رسالتك"
+                className="h-12 min-w-0 flex-1 rounded-2xl border border-[#e6eaf4] bg-[#fafbfe] px-[17px] text-right text-[13px] text-[#24345f] outline-none transition placeholder:text-[#aeb7ca] focus:border-[#93a2ea] focus:bg-white focus:shadow-[0_0_0_4px_rgba(72,93,207,0.1)]"
+              />
+              <button
+                type="button"
+                onClick={sendMessage}
+                disabled={!newMessage.trim()}
+                aria-label="إرسال الرسالة"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[15px] bg-[#536be1] text-white shadow-[0_7px_14px_rgba(61,83,201,0.2)] transition hover:-translate-y-px hover:bg-[#3c55cc] hover:shadow-[0_9px_18px_rgba(61,83,201,0.28)] disabled:cursor-not-allowed"
+              >
+                <Send className="h-[18px] w-[18px]" />
+              </button>
+            </div>
+            <div className="flex items-center justify-center gap-[5px] bg-white pb-3.5 text-[9px] text-[#9aa6bc]">
+              <ShieldCheck className="h-[13px] w-[13px]" />
+              رد عليك خلال دقائق في أوقات العمل
             </div>
           </div>
         </div>
