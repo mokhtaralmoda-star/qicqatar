@@ -69,7 +69,7 @@ const groups: DestinationGroup[] = [
 ];
 
 function cardMarkup(destination: Destination): string {
-  return `<a class="destination-card" data-test="destination-card" href="https://qic.online/ar/travel/hotels/${destination.slug}"><img alt="${destination.name}" class="destination-card__image" decoding="async" loading="eager" src="${destination.image}"><div aria-hidden="true" class="destination-card__overlay"></div><div class="destination-card__content"><div class="destination-card__title-row"><h3 class="destination-card__title">${destination.name}</h3><span class="destination-card__icon" aria-hidden="true">‹</span></div><p class="destination-card__country">${destination.country}</p></div></a>`;
+  return `<a class="destination-card" data-test="destination-card" data-v-7e7ae7c1="" data-v-8b621814="" href="https://qic.online/ar/travel/hotels/${destination.slug}"><img alt="${destination.name}" class="destination-card__image" data-v-8b621814="" decoding="async" loading="eager" src="${destination.image}"><div aria-hidden="true" class="destination-card__overlay" data-v-8b621814=""></div><div class="destination-card__content" data-v-8b621814=""><div class="destination-card__title-row" data-v-8b621814=""><h3 class="destination-card__title" data-v-8b621814="">${destination.name}</h3><span class="destination-card__icon" data-v-8b621814="" aria-hidden="true">‹</span></div><p class="destination-card__country" data-v-8b621814="">${destination.country}</p></div></a>`;
 }
 
 function renderGroup(section: HTMLElement, groupIndex: number): void {
