@@ -20,18 +20,18 @@ const groups: DestinationGroup[] = [
   },
   {
     destinations: [
-      { name: "نيويورك", country: "الولايات المتحدة الأمريكية", slug: "united-states/new-york", image: "/qic-product-assets/3ab2cfa214747ad64ef8.jpg" },
-      { name: "لوس أنجلوس", country: "الولايات المتحدة الأمريكية", slug: "united-states/los-angeles", image: "/qic-product-assets/a138184ab12a6b0e95b0.png" },
-      { name: "ميامي", country: "الولايات المتحدة الأمريكية", slug: "united-states/miami", image: "/qic-product-assets/8325f7810df9182c4bfc.jpg" },
       { name: "لاس فيغاس", country: "الولايات المتحدة الأمريكية", slug: "united-states/las-vegas", image: "/qic-product-assets/fe70b48f01ccdde7c7a8.jpg" },
+      { name: "ميامي", country: "الولايات المتحدة الأمريكية", slug: "united-states/miami", image: "/qic-product-assets/8325f7810df9182c4bfc.jpg" },
+      { name: "لوس أنجلوس", country: "الولايات المتحدة الأمريكية", slug: "united-states/los-angeles", image: "/qic-product-assets/a138184ab12a6b0e95b0.png" },
+      { name: "نيويورك", country: "الولايات المتحدة الأمريكية", slug: "united-states/new-york", image: "/qic-product-assets/3ab2cfa214747ad64ef8.jpg" },
     ],
   },
   {
     destinations: [
-      { name: "هونغ كونغ", country: "هونغ كونغ", slug: "hong-kong/hong-kong", image: "/qic-product-assets/3ab2cfa214747ad64ef8.jpg" },
-      { name: "سنغافورة", country: "سنغافورة", slug: "singapore/singapore", image: "/qic-product-assets/a138184ab12a6b0e95b0.png" },
-      { name: "بانكوك", country: "تايلاند", slug: "thailand/bangkok", image: "/qic-product-assets/8325f7810df9182c4bfc.jpg" },
       { name: "شنجن", country: "الصين", slug: "china/shenzhen", image: "/qic-product-assets/ed9c598d7105e08966ba.jpg" },
+      { name: "بانكوك", country: "تايلاند", slug: "thailand/bangkok", image: "/qic-product-assets/8325f7810df9182c4bfc.jpg" },
+      { name: "سنغافورة", country: "سنغافورة", slug: "singapore/singapore", image: "/qic-product-assets/a138184ab12a6b0e95b0.png" },
+      { name: "هونغ كونغ", country: "هونغ كونغ", slug: "hong-kong/hong-kong", image: "/qic-product-assets/3ab2cfa214747ad64ef8.jpg" },
     ],
   },
   {
