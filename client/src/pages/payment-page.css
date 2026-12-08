@@ -148,6 +148,57 @@
   padding-left: 0.5rem;
   text-align: right;
 }
+/* سطر الأمان + الشعارات أسفل الزر كما في الأصل */
+.pay-disclaimer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.pay-ssl {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 40px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: #2e2c3a;
+  text-align: center;
+}
+.pay-ssl img {
+  flex-shrink: 0;
+}
+.pay-disclaimer .pay-logos {
+  margin-bottom: 0;
+}
+.pay-logos img {
+  display: block;
+}
+
+/* صندوق "بياناتك آمنة على موقعنا" تحت البطاقة */
+.pay-secure {
+  display: flex;
+  justify-content: center;
+  padding: 24px 8px;
+}
+.pay-secure-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 24px;
+  border: 1px solid #dedaf1;
+  border-radius: 12px;
+  color: #1c1c1c;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+.pay-secure-box img {
+  width: 80px;
+  display: block;
+}
 @media (max-width: 480px) {
   .pay-card {
     padding: 18px;
