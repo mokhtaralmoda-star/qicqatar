@@ -113,25 +113,18 @@ function RamadanPopup() {
 
           {/* Content */}
           <div style={{ padding: '30px 30px 28px', textAlign: 'center' }}>
-            {/* Store Name */}
+            {/* Qic Brand */}
             <div style={{
-              fontSize: '22px',
-              fontWeight: 800,
-              color: '#ffffff',
-              marginBottom: '6px',
-              fontFamily: '"Makani Bold", Arial, sans-serif',
-              letterSpacing: '1px',
-            }}>
-              Qic
-            </div>
-            <div style={{
-              fontSize: '12px',
-              color: 'rgba(255,255,255,0.65)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              background: 'rgba(255,255,255,0.96)',
+              borderRadius: '16px',
+              padding: '10px 18px',
               marginBottom: '20px',
-              letterSpacing: '2px',
-              textTransform: 'uppercase',
+              boxShadow: '0 8px 24px rgba(20,34,140,0.18)',
             }}>
-              Qic
+              <img src="/qic-logo.svg" alt="Qic" style={{ display: 'block', width: '88px', height: '33px' }} />
             </div>
 
             {/* Discount Text */}
