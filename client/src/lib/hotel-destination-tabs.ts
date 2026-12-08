@@ -100,12 +100,14 @@ function install(): void {
       const section = tab.closest<HTMLElement>(".top-destinations");
       if (!section) return;
       event.preventDefault();
+      event.stopPropagation();
       renderGroup(section, Number(tab.dataset.test?.split("-").pop() ?? 0));
       return;
     }
     const card = target.closest<HTMLAnchorElement>(".top-destinations .destination-card");
     if (card) {
       event.preventDefault();
+      event.stopPropagation();
       window.location.assign(card.href);
     }
   }, true);
