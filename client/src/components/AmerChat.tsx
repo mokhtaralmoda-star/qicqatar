@@ -23,7 +23,7 @@ export default function AmerChat() {
   }, [isOpen]);
 
   useEffect(() => {
-    audioRef.current = new Audio("data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2teleAkAHIveli8QABmT6NmTQgAAE5Hv4pVGAAAOjvDknEsAAAmK8OWgUAAABYbw5qRUAAABgvDnp1gAAP198OsA");
+    audioRef.current = new Audio("data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2teleAkAHIveli8QABmT6NmTQgAAE5Hv4pVGAAAOjvDknEsAAAmK8OWgUAAABYbw5qRUAAABYbw5qRUAAABgvDnp1gAAP198OsA");
   }, []);
 
   useEffect(() => {
@@ -111,16 +111,16 @@ export default function AmerChat() {
           onClick={() => setIsOpen(false)}
         >
           <div
-            className="flex h-[min(700px,calc(100vh-32px))] w-full max-w-[460px] flex-col overflow-hidden rounded-[30px] border border-white/80 bg-[#f7f9ff] shadow-[0_32px_90px_rgba(15,23,80,0.4)]"
+            className="flex h-[min(740px,calc(100vh-32px))] w-full max-w-[500px] flex-col overflow-hidden rounded-[32px] border border-white/90 bg-[#f7f9ff] shadow-[0_36px_100px_rgba(15,23,80,0.46)]"
             onClick={(event) => event.stopPropagation()}
             dir="rtl"
           >
-            <div className="relative min-h-[92px] overflow-hidden bg-gradient-to-br from-[#2436c4] via-[#4f61ee] to-[#7181ff] px-5 py-4 text-white">
+            <div className="relative min-h-[112px] overflow-hidden bg-gradient-to-br from-[#202fae] via-[#4059e5] to-[#6c7dff] px-6 py-5 text-white">
               <div className="absolute -left-10 -top-14 h-36 w-36 rounded-full bg-white/10" />
               <div className="absolute -right-14 bottom-[-70px] h-44 w-44 rounded-full bg-[#14228c]/25" />
               <div className="relative flex items-center justify-between gap-4">
                 <div className="flex min-w-0 items-center gap-3">
-                  <div className="flex h-14 w-[88px] shrink-0 items-center justify-center rounded-[18px] bg-white px-2 shadow-lg shadow-[#14228c]/20">
+                  <div className="flex h-16 w-[104px] shrink-0 items-center justify-center rounded-[20px] bg-white px-2 shadow-xl shadow-[#14228c]/25">
                     <img src="/qic-logo.svg" alt="Qic" className="h-8 w-auto" />
                   </div>
                   <div className="min-w-0">
@@ -135,21 +135,25 @@ export default function AmerChat() {
                   type="button"
                   onClick={() => setIsOpen(false)}
                   aria-label="إغلاق المحادثة"
-                  className="rounded-xl border border-white/25 bg-white/10 p-2 text-white/90 transition hover:bg-white/20 hover:text-white"
+                  className="rounded-xl border-2 border-white/40 bg-white/15 p-2.5 text-white transition hover:bg-white/25 hover:text-white"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
             </div>
 
-            <div className="flex-1 overflow-y-auto bg-[radial-gradient(circle_at_top,#eef1ff_0%,#f8f9ff_48%,#ffffff_100%)] px-5 py-8 sm:px-6 sm:py-9">
+            <div className="flex-1 overflow-y-auto bg-[radial-gradient(circle_at_top,#e9edff_0%,#f8f9ff_48%,#ffffff_100%)] px-6 py-10 sm:px-8 sm:py-12">
               {messages.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center text-center text-slate-500">
-                  <div className="mb-6 flex h-[92px] w-[116px] items-center justify-center rounded-[26px] border border-white/80 bg-white shadow-[0_14px_32px_rgba(46,61,180,0.14)]">
-                    <img src="/qic-logo.svg" alt="Qic" className="h-9 w-auto opacity-80" />
+                  <div className="mb-7 flex h-[112px] w-[140px] items-center justify-center rounded-[30px] border-2 border-[#eef1ff] bg-white shadow-[0_18px_38px_rgba(46,61,180,0.17)]">
+                    <img src="/qic-logo.svg" alt="Qic" className="h-11 w-auto opacity-85" />
                   </div>
-                  <h4 className="text-lg font-bold text-slate-700">مرحباً بك في Qic</h4>
-                  <p className="mt-2 text-sm text-slate-500">كيف يمكننا مساعدتك اليوم؟</p>
+                  <h4 className="text-xl font-bold text-slate-700">مرحباً بك في Qic</h4>
+                  <p className="mt-2 text-base text-slate-500">كيف يمكننا مساعدتك اليوم؟</p>
+                  <div className="mt-6 flex flex-wrap justify-center gap-2">
+                    <button type="button" onClick={() => setNewMessage("أرغب في معرفة المزيد عن التأمين")} className="rounded-full border border-[#d9e0ff] bg-white px-4 py-2 text-xs font-semibold text-[#4059d8] transition hover:border-[#4059d8] hover:bg-[#f5f7ff]">معلومات عن التأمين</button>
+                    <button type="button" onClick={() => setNewMessage("أحتاج مساعدة في المطالبة")} className="rounded-full border border-[#d9e0ff] bg-white px-4 py-2 text-xs font-semibold text-[#4059d8] transition hover:border-[#4059d8] hover:bg-[#f5f7ff]">مساعدة في مطالبة</button>
+                  </div>
                 </div>
               ) : (
                 <div className="space-y-3.5">
@@ -174,8 +178,8 @@ export default function AmerChat() {
               )}
             </div>
 
-            <div className="border-t border-slate-200/80 bg-white px-4 py-3.5 sm:px-5 sm:py-4">
-              <div className="flex items-center gap-2 rounded-[18px] border border-slate-200 bg-slate-50 p-1.5 transition focus-within:border-[#4f61ee] focus-within:ring-4 focus-within:ring-[#4f61ee]/10">
+            <div className="border-t-2 border-slate-200/80 bg-white px-4 py-4 sm:px-6 sm:py-5">
+              <div className="flex items-center gap-2 rounded-[20px] border-2 border-[#dce2f3] bg-white p-2 transition focus-within:border-[#4f61ee] focus-within:ring-4 focus-within:ring-[#4f61ee]/10">
                 <input
                   type="text"
                   value={newMessage}
@@ -190,7 +194,7 @@ export default function AmerChat() {
                   onClick={sendMessage}
                   disabled={!newMessage.trim()}
                   aria-label="إرسال الرسالة"
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-[#4f61ee] text-white transition hover:bg-[#2638c8] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[15px] bg-[#4f61ee] text-white shadow-md shadow-[#4f61ee]/20 transition hover:bg-[#2638c8] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <Send className="h-4 w-4" />
                 </button>
