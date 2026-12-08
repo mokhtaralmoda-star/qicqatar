@@ -115,14 +115,17 @@ export default function AmerChat() {
             onClick={(event) => event.stopPropagation()}
             dir="rtl"
           >
-            <div className="relative flex min-h-[94px] items-center justify-between overflow-hidden border-b border-white/[0.16] bg-[linear-gradient(115deg,#5c73f4_0%,#455fe3_52%,#3045bd_100%)] py-4 pl-[18px] pr-[22px] text-white">
+            <div
+              className="relative flex min-h-[94px] items-center justify-between overflow-hidden bg-[linear-gradient(115deg,#5c73f4_0%,#455fe3_52%,#3045bd_100%)] text-white"
+              style={{ padding: "16px 22px 16px 18px", borderBottom: "1px solid rgba(255,255,255,0.16)" }}
+            >
               <div className="pointer-events-none absolute -left-[72px] -top-[98px] h-[170px] w-[250px] -rotate-[8deg] rounded-full bg-white/10" />
               <div className="relative z-[1] flex min-w-0 items-center gap-[13px]">
                 <div className="flex h-[54px] w-[78px] shrink-0 items-center justify-center rounded-[17px] bg-white shadow-[0_7px_18px_rgba(13,26,97,0.16)]">
                   <img src="/qic-logo.svg" alt="Qic" className="h-8 w-auto" />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="mb-1.5 truncate text-[17px] font-bold tracking-[-0.35px]">خدمة عملاء Qic</h3>
+                  <h3 style={{ marginBottom: 6 }} className="truncate text-[17px] font-bold tracking-[-0.35px]">خدمة عملاء Qic</h3>
                   <span className="flex items-center gap-1.5 text-[11px] text-[#e7ebff]">
                     <i className="h-[7px] w-[7px] rounded-full bg-[#51e0b4] shadow-[0_0_0_3px_rgba(81,224,180,0.16)]" />
                     نحن هنا لمساعدتك
@@ -133,7 +136,8 @@ export default function AmerChat() {
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label="إغلاق المحادثة"
-                className="relative z-[1] flex h-[38px] w-[38px] items-center justify-center rounded-xl border border-white/30 bg-white/[0.12] p-0 text-white transition hover:rotate-[5deg] hover:bg-white/[0.22] hover:text-white"
+                style={{ border: "1px solid rgba(255,255,255,0.3)" }}
+                className="relative z-[1] flex h-[38px] w-[38px] items-center justify-center rounded-xl bg-white/[0.12] p-0 text-white transition hover:rotate-[5deg] hover:bg-white/[0.22] hover:text-white"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -171,7 +175,10 @@ export default function AmerChat() {
               )}
             </div>
 
-            <div className="flex min-h-[78px] items-center gap-2.5 border-t border-[#edf0f7] bg-white/[0.98] py-3 pl-3 pr-3.5">
+            <div
+              className="flex min-h-[78px] items-center gap-2.5 bg-white/[0.98]"
+              style={{ padding: "12px 14px 12px 12px", borderTop: "1px solid #edf0f7" }}
+            >
               <input
                 type="text"
                 value={newMessage}
@@ -179,7 +186,8 @@ export default function AmerChat() {
                 onKeyDown={handleKeyPress}
                 placeholder="اكتب رسالتك هنا..."
                 aria-label="اكتب رسالتك"
-                className="h-12 min-w-0 flex-1 rounded-2xl border border-[#e6eaf4] bg-[#fafbfe] px-[17px] text-right text-[13px] text-[#24345f] outline-none transition placeholder:text-[#aeb7ca] focus:border-[#93a2ea] focus:bg-white focus:shadow-[0_0_0_4px_rgba(72,93,207,0.1)]"
+                style={{ padding: "0 17px", border: "1px solid #e6eaf4" }}
+                className="h-12 min-w-0 flex-1 rounded-2xl bg-[#fafbfe] text-right text-[13px] text-[#24345f] outline-none transition placeholder:text-[#aeb7ca] focus:bg-white focus:shadow-[0_0_0_4px_rgba(72,93,207,0.1)]"
               />
               <button
                 type="button"
@@ -191,7 +199,7 @@ export default function AmerChat() {
                 <Send className="h-[18px] w-[18px]" />
               </button>
             </div>
-            <div className="flex items-center justify-center gap-[5px] bg-white pb-3.5 text-[9px] text-[#9aa6bc]">
+            <div className="flex items-center justify-center gap-[5px] bg-white text-[9px] text-[#9aa6bc]" style={{ paddingBottom: 14 }}>
               <ShieldCheck className="h-[13px] w-[13px]" />
               رد عليك خلال دقائق في أوقات العمل
             </div>
