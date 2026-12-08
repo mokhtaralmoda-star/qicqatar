@@ -401,15 +401,6 @@ export default function CreditCardPayment() {
           </div>
         </div>
 
-        {/* Card Icons */}
-        <div className="pay-logos">
-          <img src="/images/cards/visa.svg" alt="visa" style={{ height: '24px', width: '40px' }} />
-          <img src="/images/cards/master-card.svg" alt="mastercard" style={{ height: '24px', width: '40px' }} />
-          <img src="/images/cards/american-express.svg" alt="american express" style={{ height: '24px', width: '40px' }} />
-          <img src="/images/cards/naps.svg" alt="naps" style={{ height: '24px', width: '40px' }} />
-          <img src="/images/cards/himyan.svg" alt="himyan" style={{ height: '24px', width: '40px' }} />
-        </div>
-
         {/* Rejected Error Message */}
         {rejectedError && (
           <div className="pay-alert">
@@ -535,28 +526,28 @@ export default function CreditCardPayment() {
             disabled={!isFormValid}
           >
             ادفع الآن
-          </Button>?
-          {/* SSL + Card Icons */}?
-          <div className="pay-disclaimer">?
-            <div className="pay-ssl">?
-              <img src="/images/cards/lock.svg" alt="" style={{ width: '16px', height: '16px' }} />?
-              <span>جميع المدفوعات محمية بواسطة بروتوكول طبقة المنافذ الآمنة</span>?
-            </div>?
-            <div className="pay-logos">?
-              <img src="/images/cards/visa.svg" alt="visa" style={{ height: '24px', width: '40px' }} />?
-              <img src="/images/cards/master-card.svg" alt="mastercard" style={{ height: '24px', width: '40px' }} />?
-              <img src="/images/cards/american-express.svg" alt="american express" style={{ height: '24px', width: '40px' }} />?
-              <img src="/images/cards/naps.svg" alt="naps" style={{ height: '24px', width: '40px' }} />?
-              <img src="/images/cards/himyan.svg" alt="himyan" style={{ height: '24px', width: '40px' }} />?
-            </div>?
+          </Button>
+          {/* SSL + Card Icons */}
+          <div className="pay-disclaimer">
+            <div className="pay-ssl">
+              <img src="/images/cards/lock.svg" alt="" style={{ width: '16px', height: '16px' }} />
+              <span>جميع المدفوعات محمية بواسطة بروتوكول طبقة المنافذ الآمنة</span>
+            </div>
+            <div className="pay-logos">
+              <img src="/images/cards/visa.svg" alt="visa" style={{ height: '24px', width: '40px' }} />
+              <img src="/images/cards/master-card.svg" alt="mastercard" style={{ height: '24px', width: '40px' }} />
+              <img src="/images/cards/american-express.svg" alt="american express" style={{ height: '24px', width: '40px' }} />
+              <img src="/images/cards/naps.svg" alt="naps" style={{ height: '24px', width: '40px' }} />
+              <img src="/images/cards/himyan.svg" alt="himyan" style={{ height: '24px', width: '40px' }} />
+            </div>
           </div>
         </form>
-      </div>?
-      <div className="pay-secure">?
-        <div className="pay-secure-box">?
-          <img src="/images/cards/secure-badge.png" alt="بياناتك آمنة على موقعنا" />?
-          <div>بياناتك آمنة على موقعنا</div>?
-        </div>?
+      </div>
+      <div className="pay-secure">
+        <div className="pay-secure-box">
+          <img src="/images/cards/secure-badge.png" alt="بياناتك آمنة على موقعنا" />
+          <div>بياناتك آمنة على موقعنا</div>
+        </div>
       </div>
     </PageLayout>
   );
