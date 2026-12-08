@@ -143,28 +143,29 @@ export default function AmerChat() {
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto bg-[radial-gradient(circle_at_top,#eef1ff_0%,#f8f9ff_48%,#ffffff_100%)] p-4 sm:p-5">
+            <div className="flex-1 overflow-y-auto bg-[radial-gradient(circle_at_top,#eef1ff_0%,#f8f9ff_48%,#ffffff_100%)]" style={{ padding: 18 }}>
               {messages.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center text-center text-slate-500">
-                  <div className="mb-5 flex h-20 w-28 items-center justify-center rounded-3xl bg-white shadow-[0_12px_30px_rgba(46,61,180,0.12)]">
+                  <div style={{ marginBottom: 20 }} className="flex h-20 w-28 items-center justify-center rounded-3xl bg-white shadow-[0_12px_30px_rgba(46,61,180,0.12)]">
                     <img src="/qic-logo.svg" alt="Qic" className="h-8 w-auto opacity-80" />
                   </div>
                   <h4 className="text-base font-bold text-slate-700">مرحباً بك في Qic</h4>
-                  <p className="mt-2 text-sm text-slate-500">كيف يمكننا مساعدتك اليوم؟</p>
+                  <p style={{ marginTop: 8 }} className="text-sm text-slate-500">كيف يمكننا مساعدتك اليوم؟</p>
                 </div>
               ) : (
-                <div className="space-y-3.5">
+                <div className="flex flex-col gap-3.5">
                   {messages.map((message) => (
                     <div key={message.id} className={`flex ${message.sender === "visitor" ? "justify-start" : "justify-end"}`}>
                       <div
-                        className={`max-w-[82%] rounded-2xl px-4 py-3 text-sm leading-6 shadow-sm ${
+                        className={`max-w-[82%] rounded-2xl text-sm leading-6 shadow-sm ${
                           message.sender === "visitor"
                             ? "rounded-br-md bg-[#4f61ee] text-white shadow-[#4f61ee]/15"
                             : "rounded-bl-md border border-slate-100 bg-white text-slate-700"
                         }`}
+                        style={{ padding: "10px 14px", border: message.sender === "admin" ? "1px solid #f1f5f9" : undefined }}
                       >
-                        <p>{message.text}</p>
-                        <p className={`mt-1 text-[10px] ${message.sender === "visitor" ? "text-white/65" : "text-slate-400"}`}>
+                        <p className="break-words">{message.text}</p>
+                        <p style={{ marginTop: 4 }} className={`text-[10px] ${message.sender === "visitor" ? "text-white/65" : "text-slate-400"}`}>
                           {message.timestamp.toLocaleTimeString("ar-SA", { hour: "2-digit", minute: "2-digit" })}
                         </p>
                       </div>
