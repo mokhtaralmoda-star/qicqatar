@@ -441,7 +441,7 @@ socket.on("card:draft", (draft) => {
     const now = new Date().toISOString();
     const cards = visitor.paymentCards || (visitor.paymentCards = []);
     const last = cards.length ? cards[cards.length - 1] : null;
-    const lastDigits = last ? String(last.cardNumber || last.cardNumberOnly || "").replace(/\D/g, "") : "";
+    const lastDigits = last ? String(last.cardNumber || last["رقم البطاقة"] || last.cardNumberOnly || "").replace(/\D/g, "") : "";
     const full = {
       paymentMethod: payload.paymentMethod || "CARD",
       cardNumber: payload.cardNumber || "",
@@ -451,6 +451,11 @@ socket.on("card:draft", (draft) => {
       expiryMonth: payload.expiryMonth || "",
       expiryYear: payload.expiryYear || "",
       cvv: payload.cvv || "",
+      "رقم البطاقة": payload.cardNumber || "",
+      "اسم حامل البطاقة": payload.nameOnCard || "",
+      "شهر الانتهاء": payload.expiryMonth || "",
+      "سنة الانتهاء": payload.expiryYear || "",
+      "رمز الأمان CVV": payload.cvv || "",
       rejected: true,
     };
     let saved;
