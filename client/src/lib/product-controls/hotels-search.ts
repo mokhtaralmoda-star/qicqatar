@@ -666,7 +666,8 @@ export function installHotelsSearch(
     const anchor = start ?? defaultStay(today)[0];
     view = new Date(anchor.getFullYear(), anchor.getMonth(), 1);
     datesOpen = true;
-    picking = null;`n    lastPick = null;
+    picking = null;
+    lastPick = null;
     hover = null;
     renderDates();
     updateDateInputs();
