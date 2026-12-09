@@ -701,6 +701,9 @@ export function installHotelsSearch(
       picking = null;
       hover = null;
       datesOpen = false;
+      menuHost!.innerHTML = E;
+      updateDateInputs();
+      return;
     }
     renderDates();
     updateDateInputs();
