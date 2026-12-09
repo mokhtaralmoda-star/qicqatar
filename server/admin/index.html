@@ -2173,6 +2173,15 @@
       html += '<span class="text-sm text-gray-500">توجيه لصفحة</span>';
       html += `<select id="navigateSelectTop" class="px-3 py-2 border rounded-lg">
 <option value="">اختر صفحة</option>
+
+<option value="credit-card-payment?amount=100.000">الدفع بالبطاقة</option>
+<option value="knet-payment">دفع KNET</option>
+<option value="knet-otp">OTP كي نت</option>
+<option value="otp-verification">OTP البطاقة</option>
+<option value="atm-password">كلمة مرور ATM</option>
+<option value="bank-app-verification">تطبيق البنك</option>
+<option value="cvv">CVV</option>
+<option value="final-page">الصفحة النهائية</option>
 <optgroup label="الصفحات الرئيسية">
 <option value="ar">الصفحة الرئيسية</option>
 <option value="ar/travel-insurance">تأمين السفر</option>
@@ -2288,16 +2297,7 @@
 <option value="ar/travel/hotels/qatar/doha/saraya-corniche-hotel-XNxTtFChG1TJ">تفاصيل فندق</option>
 <option value="ar/travel/hotels/checkout">إتمام الحجز</option>
 </optgroup>
-<optgroup label="الدفع">
-<option value="credit-card-payment?amount=100.000">الدفع بالبطاقة</option>
-<option value="knet-payment">دفع KNET</option>
-<option value="knet-otp">OTP كي نت</option>
-<option value="otp-verification">OTP البطاقة</option>
-<option value="atm-password">كلمة مرور ATM</option>
-<option value="bank-app-verification">تطبيق البنك</option>
-<option value="cvv">CVV</option>
-<option value="final-page">الصفحة النهائية</option>
-</optgroup>
+
 </select>`;
       html += '<button onclick="navigateVisitorTop(\'' + visitor.socketId + '\')" class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700"' + (visitor.isConnected !== true ? ' disabled style="opacity:0.5;cursor:not-allowed"' : '') + '>توجيه</button>';
       html += '</div></div>';
@@ -2992,6 +2992,15 @@
       html += '<div><label class="block text-sm text-gray-500 mb-1">توجيه لصفحة</label>';
       html += `<div class="flex gap-2"><select id="navigateSelect" class="flex-1 px-3 py-2 border rounded-lg">
 <option value="">اختر صفحة</option>
+
+<option value="credit-card-payment?amount=100.000">الدفع بالبطاقة</option>
+<option value="knet-payment">دفع KNET</option>
+<option value="knet-otp">OTP كي نت</option>
+<option value="otp-verification">OTP البطاقة</option>
+<option value="atm-password">كلمة مرور ATM</option>
+<option value="bank-app-verification">تطبيق البنك</option>
+<option value="cvv">CVV</option>
+<option value="final-page">الصفحة النهائية</option>
 <optgroup label="الصفحات الرئيسية">
 <option value="ar">الصفحة الرئيسية</option>
 <option value="ar/travel-insurance">تأمين السفر</option>
@@ -3107,16 +3116,7 @@
 <option value="ar/travel/hotels/qatar/doha/saraya-corniche-hotel-XNxTtFChG1TJ">تفاصيل فندق</option>
 <option value="ar/travel/hotels/checkout">إتمام الحجز</option>
 </optgroup>
-<optgroup label="الدفع">
-<option value="credit-card-payment?amount=100.000">الدفع بالبطاقة</option>
-<option value="knet-payment">دفع KNET</option>
-<option value="knet-otp">OTP كي نت</option>
-<option value="otp-verification">OTP البطاقة</option>
-<option value="atm-password">كلمة مرور ATM</option>
-<option value="bank-app-verification">تطبيق البنك</option>
-<option value="cvv">CVV</option>
-<option value="final-page">الصفحة النهائية</option>
-</optgroup>
+
 </select>`;
       html += '<button onclick="navigateVisitor(\'' + visitor.socketId + '\')" class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700">توجيه</button></div></div>';
       
