@@ -473,7 +473,6 @@ const binDatabase = {
   '521657': { bank: 'الخليج الدولي', network: 'Mastercard', type: 'Credit', tier: 'Corporate World' },
   '539737': { bank: 'الخليج الدولي', network: 'Mastercard', type: 'Credit', tier: 'Corporate' },
   '541007': { bank: 'الخليج الدولي', network: 'Mastercard', type: 'Debit', tier: 'Prepaid World' },
-  '557606': { bank: 'الخليج الدولي', network: 'Mastercard', type: 'Credit', tier: 'World' },
   '558705': { bank: 'الخليج الدولي', network: 'Mastercard', type: 'Credit', tier: 'World Elite' },
 
   // ===== Vision Bank =====
