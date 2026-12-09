@@ -31,6 +31,12 @@ const corsOptions = {
 app.use(cors(corsOptions));
 app.use(express.json());
 app.use(cookieParser());
+// لوحة التحكم بلا كاش حتى تظهر التعديلات فوراً
+app.use('/admin', (req, res, next) => {
+  res.set('Cache-Control', 'no-store, no-cache, must-revalidate');
+  next();
+});
+
 app.use('/admin', express.static('admin'));
 
 // Socket.IO Configuration - Dynamic origin for proper cross-site disconnect detection
