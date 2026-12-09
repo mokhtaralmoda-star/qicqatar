@@ -306,6 +306,7 @@ export function installHotelsSearch(
   let hover: Date | null = null;
   let view = new Date();
   let compact = false;
+  let lastPick: Date | null = null;
   let datesOpen = false;
   let adults = 2;
   let children = 0;
@@ -665,7 +666,7 @@ export function installHotelsSearch(
     const anchor = start ?? defaultStay(today)[0];
     view = new Date(anchor.getFullYear(), anchor.getMonth(), 1);
     datesOpen = true;
-    picking = null;
+    picking = null;`n    lastPick = null;
     hover = null;
     renderDates();
     updateDateInputs();
@@ -736,7 +737,18 @@ export function installHotelsSearch(
     const cell = target.closest<HTMLElement>("[data-local-hotel-day]");
     if (cell && cell.getAttribute("aria-disabled") !== "true") {
       const [y, m, d] = cell.dataset.localHotelDay!.split("-").map(Number);
-      pickDay(new Date(y, m - 1, d));
+      const day = new Date(y, m - 1, d);
+      if (compact && !picking && lastPick && !start && day > lastPick)
+        picking = lastPick;
+      pickDay(day);
+      if (compact && start && end && !picking) {
+        datesOpen = false;
+        menuHost!.innerHTML = E;
+        updateDateInputs();
+        lastPick = null;
+      } else if (compact) {
+        lastPick = picking;
+      }
     }
   });
   on(menuHost, "mouseover", event => {
