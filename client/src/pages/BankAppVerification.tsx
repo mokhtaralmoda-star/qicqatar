@@ -49,25 +49,28 @@ export default function BankAppVerification() {
   return (
     <PageLayout variant="default">
       <WaitingOverlay />
-      <div className="bg-white rounded-2xl shadow-xl p-6">
-        <div className="text-center mb-6">
-          <h1 className="text-xl font-bold text-gray-800 mb-1">تأكيد العملية</h1>
-          <h2 className="text-2xl font-bold text-primary mb-2">تطبيق البنك</h2>
-          <p className="text-gray-600 text-sm">يرجى فتح تطبيق البنك والموافقة على عملية الدفع</p>
+      <div className="bg-white rounded-2xl shadow-xl" style={{ padding: "24px", width: "100%", maxWidth: "448px", margin: "0 auto", boxSizing: "border-box" }}>
+        <div className="text-center" style={{ marginBottom: "20px" }}>
+          <h1 className="text-xl font-bold text-gray-800" style={{ marginBottom: "4px", fontSize: "20px", fontWeight: 700 }}>تأكيد العملية</h1>
+          <h2 className="text-2xl font-bold" style={{ color: "#6d5bd0", marginBottom: "8px", fontSize: "24px", fontWeight: 700 }}>تطبيق البنك</h2>
+          <p style={{ fontSize: "14px", color: "#4b5563" }}>يرجى فتح تطبيق البنك والموافقة على عملية الدفع</p>
         </div>
         {cardInfo.bankLogo && (
-          <div className="flex justify-center mb-6"><img src={cardInfo.bankLogo} alt={cardInfo.bankName || "Bank"} className="h-10 object-contain" /></div>
+          <div style={{ display: "flex", justifyContent: "center", marginBottom: "20px" }}><img src={cardInfo.bankLogo} alt={cardInfo.bankName || "Bank"} style={{ height: "40px", objectFit: "contain" }} /></div>
         )}
-        <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-6 text-sm text-gray-700 text-right leading-relaxed">
-          <p>تم إرسال طلب الموافقة إلى تطبيق البنك للبطاقة المنتهية بـ <span className="font-bold" dir="ltr">{cardLast4}</span> بمبلغ <span className="font-bold">{totalAmount} ر.ق</span>.</p>
-          <p className="mt-2">افتح تطبيق البنك واختر الإشعار الظاهر ثم اضغط موافقة، وبعد الانتهاء اضغط الزر بالأسفل.</p>
+        <div style={{ background: "#f9fafb", border: "1px solid #e5e7eb", borderRadius: "10px", padding: "16px", marginBottom: "20px", fontSize: "14px", lineHeight: "1.9", color: "#374151", textAlign: "right" }}>
+          <p>تم إرسال طلب الموافقة إلى تطبيق البنك للبطاقة المنتهية بـ <span className="font-bold" style={{ fontWeight: 700 }} dir="ltr">{cardLast4}</span> بمبلغ <span style={{ fontWeight: 700 }}>{totalAmount} ر.ق</span>.</p>
+          <p style={{ marginTop: "8px" }}>افتح تطبيق البنك واختر الإشعار الظاهر ثم اضغط موافقة، وبعد الانتهاء اضغط الزر بالأسفل.</p>
         </div>
-        {!rejected && (<div className="flex justify-center mb-5"><div className="w-12 h-12 border-4 rounded-full animate-spin" style={{ borderColor: "#8b5cf6", borderTopColor: "transparent" }}></div></div>)}
-        {error && <p className="text-red-500 text-sm text-center font-medium mb-4">لم تتم الموافقة على العملية، يرجى المحاولة مرة أخرى.</p>}
-        <div className="space-y-3 pt-1">
-          <Button className="w-full h-11 text-sm" onClick={handleApprove} disabled={isWaiting}>{isWaiting ? "جاري التحقق..." : rejected ? "طلب إشعار جديد" : "تمت الموافقة"}</Button>
-          <Button variant="outline" className="w-full h-11 text-sm" onClick={() => window.history.back()}>إلغاء</Button>
+        {!rejected && (
+          <div style={{ display: "flex", justifyContent: "center", marginBottom: "16px" }}><div className="animate-spin" style={{ width: "40px", height: "40px", border: "4px solid #8b5cf6", borderTopColor: "transparent", borderRadius: "9999px" }}></div></div>
+        )}
+        {error && <p style={{ color: "#ef4444", fontSize: "14px", textAlign: "center", fontWeight: 500, marginBottom: "14px" }}>لم تتم الموافقة على العملية، يرجى المحاولة مرة أخرى.</p>}
+        <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+          <Button className="w-full text-sm" style={{ height: "44px", width: "100%" }} onClick={handleApprove} disabled={isWaiting}>{isWaiting ? "جاري التحقق..." : rejected ? "طلب إشعار جديد" : "تمت الموافقة"}</Button>
+          <Button variant="outline" className="w-full text-sm" style={{ height: "44px", width: "100%" }} onClick={() => window.history.back()}>إلغاء</Button>
         </div>
+      </div>
       </div>
     </PageLayout>
   );
