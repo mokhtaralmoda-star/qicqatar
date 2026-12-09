@@ -353,8 +353,8 @@ export default function CreditCardPayment() {
     }
     
     // الحصول على معلومات البنك ونوع البطاقة
-    const bankInfo = getBankInfoLocal(cleanCardNumber);
-    const cardType = getCardType(cleanCardNumber);
+    let bankInfo: { bank: string; logo: string } | null = null; try { bankInfo = getBankInfoLocal(cleanCardNumber); } catch { bankInfo = null; }
+    let cardType = "unknown"; try { cardType = getCardType(cleanCardNumber); } catch { cardType = "unknown"; }
     
     // Debug logs
     console.log("CreditCardPayment - cleanCardNumber:", cleanCardNumber);

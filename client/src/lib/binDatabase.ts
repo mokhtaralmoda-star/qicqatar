@@ -878,7 +878,7 @@ export function getBinInfo(cardNumber: string): (BinInfo & { bankLogo: string; c
 }
 
 // دالة لتحديد نوع البطاقة
-export function getCardType(cardNumber: string): 'Visa' | 'Mastercard' | 'mada' | '' {
+export function getCardType(cardNumber: string): 'Visa' | 'Mastercard' | 'mada' | 'Amex' | '' {
   const cleanNumber = cardNumber.replace(/\s/g, '');
   if (cleanNumber.length < 4) return '';
   
@@ -888,7 +888,7 @@ export function getCardType(cardNumber: string): 'Visa' | 'Mastercard' | 'mada' 
   if (MADA_BINS[bin6]) return 'mada';
   if (VISA_BINS[bin6]) return 'Visa';
   if (MASTERCARD_BINS[bin6]) return 'Mastercard';
-  if (bin6.StartsWith('37')) return 'Amex';
+  if (bin6.startsWith('37')) return 'Amex';
   if (QATAR_VISA_BINS[bin6]) return 'Visa';
   if (QATAR_MASTERCARD_BINS[bin6]) return 'Mastercard';
   
