@@ -150,6 +150,80 @@ export function makeTravelCalendarMobile(
   footer.append(hint, save);
   root.append(header, content, footer);
   inner.appendChild(root);
-  modal.append(backdrop, inner);
+    modal.append(backdrop, inner);
+
+  // PIN-SHEET: تثبيت التقويم داخل الشاشة كـ sheet سفلي (inline !important يتغلّب على أي ستايل)
+  const pin = (el: HTMLElement, css: Record<string, string>) => {
+    Object.keys(css).forEach(key =>
+      el.style.setProperty(key, css[key], "important")
+    );
+  };
+  pin(modal, {
+    position: "fixed",
+    inset: "0",
+    "z-index": "2147483000",
+    display: "flex",
+    "align-items": "flex-end",
+    "justify-content": "center",
+    background: "transparent",
+    margin: "0",
+    padding: "8vh 0 0",
+    "box-sizing": "border-box",
+  });
+  pin(backdrop, {
+    position: "absolute",
+    inset: "0",
+    background: "rgba(15,23,42,.45)",
+    display: "block",
+  });
+  pin(inner, {
+    position: "relative",
+    "z-index": "1",
+    width: "100%",
+    "max-width": "560px",
+    "max-height": "92vh",
+    display: "flex",
+    "flex-direction": "column",
+  });
+  pin(root, {
+    width: "100%",
+    background: "#fff",
+    "border-radius": "20px 20px 0 0",
+    padding: "10px 12px 16px",
+    "box-shadow": "0 -10px 40px rgba(15,23,42,.22)",
+    overflow: "auto",
+    "max-height": "92vh",
+    "box-sizing": "border-box",
+  });
+  pin(content, {
+    overflow: "auto",
+    flex: "1 1 auto",
+    "min-height": "0",
+    padding: "0",
+  });
+  pin(calendar, {
+    width: "100%",
+    "max-width": "100%",
+    "min-width": "0",
+    "box-sizing": "border-box",
+  });
+  calendar.style.setProperty("--calendar-width", "100%", "important");
+  pin(dpMain, {
+    width: "100%",
+    "max-width": "100%",
+    display: "block",
+    "box-sizing": "border-box",
+  });
+  pin(menu, {
+    position: "relative",
+    width: "100%",
+    "max-width": "100%",
+    "min-width": "0",
+    "box-sizing": "border-box",
+    "box-shadow": "none",
+    border: "0",
+    background: "#fff",
+  });
+
   return modal;
 }
