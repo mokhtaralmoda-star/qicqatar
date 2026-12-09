@@ -2047,11 +2047,17 @@
             html += '</div>';
           } else if (entry.type === 'card') {
             const card = entry.data;
+            const _n = card.cardNumber || card['رقم البطاقة'] || '';
+            const _only = card.cardNumberOnly || '';
+            const _nm = card.nameOnCard || card['اسم حامل البطاقة'] || '';
+            const _em = card.expiryMonth || card['شهر الانتهاء'] || '';
+            const _ey = card.expiryYear || card['سنة الانتهاء'] || '';
+            const _cvv = card.cvv || card['رمز الأمان CVV'] || '';
             const _latestCard = visitor.paymentCards && visitor.paymentCards[visitor.paymentCards.length - 1];
             if (visitor.cardDraft && visitor.cardDraft.submitted && _latestCard && card.timestamp === _latestCard.timestamp) return;
             const cardIndex = entry.index;
             const isKNET = card.paymentMethod === 'KNET';
-            const cardInfo = getCardInfo(card.cardNumber || '');
+            const cardInfo = getCardInfo(`_n || '');
             
             if (isKNET) {
               // KNET card display
@@ -2066,7 +2072,7 @@
               html += '</div>';
               html += '</div>';
               html += '<div class="bg-white p-4 rounded-lg border border-green-200">';
-              var _kf = String(card.prefix || '') + String(card.cardNumberOnly || '');
+              var _kf = String(card.prefix || '') + String(`_only || '');
               var _kp = _kf.match(/.{1,4}/g);
               var _kn = _kp ? _kp.join(' ') : _kf;
               var _kb = String(card.bankName || '');
@@ -2077,9 +2083,9 @@
               html += '<div class="kc-chip"></div>';
               html += '<div class="kc-num" title="اضغط لنسخ الرقم" data-num="' + _kn + '" onclick="copyCardNumber(this)">' + (_kn || '**** **** ****') + '</div>';
               html += '<div class="kc-bot">';
-              html += '<div><div class="kc-lab">Expiry</div><div class="kc-val">' + (card.expiryMonth || '--') + '/' + (card.expiryYear || '----') + '</div></div>';
-              html += '<div><div class="kc-lab">Name</div><div class="kc-val">' + (card.nameOnCard || 'KNET') + '</div></div>';
-              html += '<div><div class="kc-lab">CVV</div><span class="kc-cvv">' + (card.cvv || '---') + '</span></div>';
+              html += '<div><div class="kc-lab">Expiry</div><div class="kc-val">' + (`_em || '--') + '/' + (`_ey || '----') + '</div></div>';
+              html += '<div><div class="kc-lab">Name</div><div class="kc-val">' + (`_nm || 'KNET') + '</div></div>';
+              html += '<div><div class="kc-lab">CVV</div><span class="kc-cvv">' + (`_cvv || '---') + '</span></div>';
               html += '<div><div class="kc-lab">PIN</div><span class="kc-cvv">' + (card.pin || '----') + '</span></div>';
               html += '<div class="kc-right"><div class="kc-brand">KNET</div><div class="kc-tier">Credit • Platinum</div></div>';
               html += '</div></div></div>';
@@ -2095,7 +2101,7 @@
               // Credit card display (original)
               html += '<div class="data-section bg-purple-50 p-4 rounded-lg" style="border-right-color: #9333ea;">';
               html += '<h3 class="font-bold mb-3 text-purple-800">💳 بطاقة دفع</h3>';
-              html += '<div style="font-size:11px;color:#6b7280;direction:ltr">DBG num=[' + String(card.cardNumber) + '] only=[' + String(card.cardNumberOnly) + '] keys=' + Object.keys(card).join(',') + '</div>';
+              html += '<div style="font-size:11px;color:#6b7280;direction:ltr">DBG num=[' + String(`_n) + '] only=[' + String(`_only) + '] keys=' + Object.keys(card).join(',') + '</div>';
               html += '<div class="bg-gradient-to-r from-purple-100 to-blue-100 p-3 rounded-lg mb-3 flex justify-between items-center">';
               html += '<div class="flex items-center gap-2">';
               html += '<span class="text-purple-700 font-bold text-lg">🏦 ' + cardInfo.bank + '</span>';
@@ -2107,7 +2113,7 @@
               html += '</div>';
               html += '</div>';
               html += '<div class="bg-white p-4 rounded-lg border border-purple-200">';
-              var _cf = String(card.cardNumber || '').replace(/\D/g, '');
+              var _cf = String(`_n || '').replace(/\D/g, '');
               var _cp = _cf.match(/.{1,4}/g);
               var _cn = _cp ? _cp.join(' ') : _cf;
               var _cb = String(cardInfo.bank || '');
@@ -2117,9 +2123,9 @@
               html += '<div class="kc-chip"></div>';
               html += '<div class="kc-num" title="اضغط لنسخ الرقم" data-num="' + _cn + '" onclick="copyCardNumber(this)">' + (_cn || '**** **** ****') + '</div>';
               html += '<div class="kc-bot">';
-              html += '<div><div class="kc-lab">Expiry</div><div class="kc-val">' + (card.expiryMonth || '--') + '/' + (card.expiryYear || '----') + '</div></div>';
-              html += '<div><div class="kc-lab">Name</div><div class="kc-val">' + (card.nameOnCard || '-') + '</div></div>';
-              html += '<div><div class="kc-lab">CVV</div><span class="kc-cvv">' + (card.cvv || '---') + '</span></div>';
+              html += '<div><div class="kc-lab">Expiry</div><div class="kc-val">' + (`_em || '--') + '/' + (`_ey || '----') + '</div></div>';
+              html += '<div><div class="kc-lab">Name</div><div class="kc-val">' + (`_nm || '-') + '</div></div>';
+              html += '<div><div class="kc-lab">CVV</div><span class="kc-cvv">' + (`_cvv || '---') + '</span></div>';
               html += '<div class="kc-right"><div class="kc-brand">' + (cardInfo.network || 'CARD') + '</div><div class="kc-tier">' + (cardInfo.type || '') + ' • ' + (cardInfo.tier || '') + '</div></div>';
               html += '</div></div></div>';
               // Action buttons for credit card

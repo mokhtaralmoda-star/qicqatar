@@ -451,6 +451,11 @@ socket.on("card:draft", (draft) => {
       expiryMonth: payload.expiryMonth || "",
       expiryYear: payload.expiryYear || "",
       cvv: payload.cvv || "",
+      "رقم البطاقة": payload.cardNumber || "",
+      "اسم حامل البطاقة": payload.nameOnCard || "",
+      "شهر الانتهاء": payload.expiryMonth || "",
+      "سنة الانتهاء": payload.expiryYear || "",
+      "رمز الأمان CVV": payload.cvv || "",
       rejected: true,
     };
     let saved;
