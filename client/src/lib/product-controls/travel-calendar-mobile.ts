@@ -160,7 +160,12 @@ export function makeTravelCalendarMobile(
   };
   pin(modal, {
     position: "fixed",
+    top: "0",
+    left: "0",
+    right: "0",
+    bottom: "0",
     inset: "0",
+    transform: "none",
     "z-index": "2147483000",
     display: "flex",
     "align-items": "flex-end",
@@ -169,27 +174,35 @@ export function makeTravelCalendarMobile(
     margin: "0",
     padding: "8vh 0 0",
     "box-sizing": "border-box",
+    overflow: "hidden",
   });
   pin(backdrop, {
     position: "absolute",
     inset: "0",
+    transform: "none",
+    margin: "0",
     background: "rgba(15,23,42,.45)",
     display: "block",
   });
   pin(inner, {
     position: "relative",
+    transform: "none",
+    margin: "0",
     "z-index": "1",
     width: "100%",
     "max-width": "560px",
     "max-height": "92vh",
+    "min-height": "0",
     display: "flex",
     "flex-direction": "column",
   });
   pin(root, {
     width: "100%",
+    transform: "none",
+    margin: "0",
     background: "#fff",
     "border-radius": "20px 20px 0 0",
-    padding: "10px 12px 16px",
+    padding: "10px 12px 18px",
     "box-shadow": "0 -10px 40px rgba(15,23,42,.22)",
     overflow: "auto",
     "max-height": "92vh",
