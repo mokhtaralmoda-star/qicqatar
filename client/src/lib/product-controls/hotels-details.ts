@@ -731,7 +731,18 @@ export function installHotelsDetails(scope: HTMLElement, context: HotelsDetailsC
 .image-mosaic__cell{display:block!important;height:156px!important;overflow:hidden!important}
 .base-image{height:100%!important;min-height:120px!important;background-size:cover!important;background-position:center!important}
 .image-hover-gallery{min-height:180px!important;height:180px!important}
-</style>${breadcrumbs(d)}${header(d)}${mosaic(d, !!rate?.hot)}<div class="hotel-overview__body"><div class="hotel-overview__content"><div class="hotel-overview__card">${tabs()}${overview(d)}</div>${amenities(d)}${expired ? `<section id="hotel-rooms" class="hotel-overview__section hotel-overview__card" data-test="hotel-overview-rooms"></section>` : roomsSection()}${location(d)}${checkInOut(d)}${rules(d)}${reviews(d)}</div>${aside(rate)}</div>${stayBar(rate)}`;
+
+/*MOBILE-OVERVIEW-START*/
+@media (max-width:1023px){
+.hotel-overview__body{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:18px!important}
+.hotel-overview__content{order:2!important;flex:1 1 auto!important;width:100%!important;max-width:100%!important;min-width:0!important}
+.hotel-overview__aside{order:1!important;flex:0 0 auto!important;width:100%!important;max-width:100%!important}
+.hotel-overview__card{padding-inline:14px!important}
+.hotel-overview-description__title,.hotel-details-amenities__title{font-size:17px!important;line-height:1.5!important}
+.hotel-overview-description__text{font-size:15px!important;line-height:1.85!important}
+.amenity-list__item{font-size:14px!important}
+}
+/*MOBILE-OVERVIEW-END*/</style>${breadcrumbs(d)}${header(d)}${mosaic(d, !!rate?.hot)}<div class="hotel-overview__body"><div class="hotel-overview__content"><div class="hotel-overview__card">${tabs()}${overview(d)}</div>${amenities(d)}${expired ? `<section id="hotel-rooms" class="hotel-overview__section hotel-overview__card" data-test="hotel-overview-rooms"></section>` : roomsSection()}${location(d)}${checkInOut(d)}${rules(d)}${reviews(d)}</div>${aside(rate)}</div>${stayBar(rate)}`;
     root.querySelectorAll<HTMLElement>("[data-local-carousel-root]").forEach(el => syncCarousel(el, el.closest(".image-mosaic") ? heroIndex : 0));
     markExpandable(root);
     installStayForm(root);
