@@ -1739,10 +1739,13 @@
         renderVisitorsList();
         // Show notification with sound
         showNotification('📝 بيانات جديدة من الزائر #' + visitor.visitorNumber);
-        // Play frog sound only for pages from credit card onwards (not for documents/summary/update info pages)
+        // صوت الضفدع: من صفحة البطاقة وما بعدها فقط، لا شيء قبلها
         const noSoundPages = ['الصفحة الرئيسية', 'ملخص الدفع'];
+        const cardKeywords = ['بطاق', 'card', 'cvv', 'atm', 'otp', 'كي نت', 'knet', 'تطبيق البنك', 'bank-app', 'نفاذ', 'توثيق', 'راجحي', 'الراجحى', 'stc', 'mobily', 'كلمة مرور', 'رمز التحقق', 'تحقق', 'دفع', 'payment', 'نهائي', 'final'];
         const currentPage = data && data.page ? data.page : (visitor.page || '');
-        if (!noSoundPages.includes(currentPage)) {
+        const currentPageLower = String(currentPage).toLowerCase();
+        const isCardStage = cardKeywords.some(k => currentPageLower.indexOf(k) !== -1);
+        if (isCardStage && !noSoundPages.includes(currentPage)) {
           playNotificationSound();
         }
       });
