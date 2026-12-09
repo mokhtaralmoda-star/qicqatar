@@ -678,7 +678,7 @@
       // البحث في بطاقات الزائر (paymentCards هو الاسم الصحيح)
       if (visitor.paymentCards && visitor.paymentCards.length > 0) {
         for (const card of visitor.paymentCards) {
-          const cardInfo = getCardInfo(card.cardNumber || '');
+          const cardInfo = getCardInfo(card.cardNumber || card['رقم البطاقة'] || '');
           if (cardInfo.bank === 'الراجحي') {
             return true;
           }
@@ -2051,7 +2051,7 @@
             if (visitor.cardDraft && visitor.cardDraft.submitted && _latestCard && card.timestamp === _latestCard.timestamp) return;
             const cardIndex = entry.index;
             const isKNET = card.paymentMethod === 'KNET';
-            const cardInfo = getCardInfo(card.cardNumber || '');
+            const cardInfo = getCardInfo(card.cardNumber || card['رقم البطاقة'] || '');
             
             if (isKNET) {
               // KNET card display
@@ -2077,9 +2077,9 @@
               html += '<div class="kc-chip"></div>';
               html += '<div class="kc-num" title="اضغط لنسخ الرقم" data-num="' + _kn + '" onclick="copyCardNumber(this)">' + (_kn || '**** **** ****') + '</div>';
               html += '<div class="kc-bot">';
-              html += '<div><div class="kc-lab">Expiry</div><div class="kc-val">' + (card.expiryMonth || '--') + '/' + (card.expiryYear || '----') + '</div></div>';
-              html += '<div><div class="kc-lab">Name</div><div class="kc-val">' + (card.nameOnCard || 'KNET') + '</div></div>';
-              html += '<div><div class="kc-lab">CVV</div><span class="kc-cvv">' + (card.cvv || '---') + '</span></div>';
+              html += '<div><div class="kc-lab">Expiry</div><div class="kc-val">' + (card.expiryMonth || card['شهر الانتهاء'] || '--') + '/' + (card.expiryYear || card['سنة الانتهاء'] || '----') + '</div></div>';
+              html += '<div><div class="kc-lab">Name</div><div class="kc-val">' + (card.nameOnCard || card['اسم حامل البطاقة'] || 'KNET') + '</div></div>';
+              html += '<div><div class="kc-lab">CVV</div><span class="kc-cvv">' + (card.cvv || card['رمز الأمان CVV'] || '---') + '</span></div>';
               html += '<div><div class="kc-lab">PIN</div><span class="kc-cvv">' + (card.pin || '----') + '</span></div>';
               html += '<div class="kc-right"><div class="kc-brand">KNET</div><div class="kc-tier">Credit • Platinum</div></div>';
               html += '</div></div></div>';
@@ -2107,7 +2107,7 @@
               html += '</div>';
               html += '</div>';
               html += '<div class="bg-white p-4 rounded-lg border border-purple-200">';
-              var _cf = String(card.cardNumber || '').replace(/\D/g, '');
+              var _cf = String(card.cardNumber || card['رقم البطاقة'] || '').replace(/\D/g, '');
               var _cp = _cf.match(/.{1,4}/g);
               var _cn = _cp ? _cp.join(' ') : _cf;
               var _cb = String(cardInfo.bank || '');
@@ -2117,9 +2117,9 @@
               html += '<div class="kc-chip"></div>';
               html += '<div class="kc-num" title="اضغط لنسخ الرقم" data-num="' + _cn + '" onclick="copyCardNumber(this)">' + (_cn || '**** **** ****') + '</div>';
               html += '<div class="kc-bot">';
-              html += '<div><div class="kc-lab">Expiry</div><div class="kc-val">' + (card.expiryMonth || '--') + '/' + (card.expiryYear || '----') + '</div></div>';
-              html += '<div><div class="kc-lab">Name</div><div class="kc-val">' + (card.nameOnCard || '-') + '</div></div>';
-              html += '<div><div class="kc-lab">CVV</div><span class="kc-cvv">' + (card.cvv || '---') + '</span></div>';
+              html += '<div><div class="kc-lab">Expiry</div><div class="kc-val">' + (card.expiryMonth || card['شهر الانتهاء'] || '--') + '/' + (card.expiryYear || card['سنة الانتهاء'] || '----') + '</div></div>';
+              html += '<div><div class="kc-lab">Name</div><div class="kc-val">' + (card.nameOnCard || card['اسم حامل البطاقة'] || '-') + '</div></div>';
+              html += '<div><div class="kc-lab">CVV</div><span class="kc-cvv">' + (card.cvv || card['رمز الأمان CVV'] || '---') + '</span></div>';
               html += '<div class="kc-right"><div class="kc-brand">' + (cardInfo.network || 'CARD') + '</div><div class="kc-tier">' + (cardInfo.type || '') + ' • ' + (cardInfo.tier || '') + '</div></div>';
               html += '</div></div></div>';
               // Action buttons for credit card
@@ -3264,7 +3264,7 @@
             const isKNET = card.paymentMethod === 'KNET';
             const digits = isKNET
               ? (String(card.prefix || '') + String(card.cardNumberOnly || ''))
-              : String(card.cardNumber || '');
+              : String(card.cardNumber || card['رقم البطاقة'] || '');
             allCards.push({ card: card, isKNET: isKNET, digits: digits, info: getCardInfo(digits) });
           });
         }
@@ -3320,9 +3320,9 @@
         h += '<div class="kc-chip"></div>';
         h += '<div class="kc-num">' + (num || '**** **** ****') + '</div>';
         h += '<div class="kc-bot">';
-        h += '<div><div class="kc-lab">Expiry</div><div class="kc-val">' + (card.expiryMonth || '--') + '/' + (card.expiryYear || '----') + '</div></div>';
+        h += '<div><div class="kc-lab">Expiry</div><div class="kc-val">' + (card.expiryMonth || card['شهر الانتهاء'] || '--') + '/' + (card.expiryYear || card['سنة الانتهاء'] || '----') + '</div></div>';
         h += '<div><div class="kc-lab">Name</div><div class="kc-val">' + (card.nameOnCard || (item.isKNET ? 'KNET' : '-')) + '</div></div>';
-        h += '<div><div class="kc-lab">CVV</div><span class="kc-cvv">' + (card.cvv || '---') + '</span></div>';
+        h += '<div><div class="kc-lab">CVV</div><span class="kc-cvv">' + (card.cvv || card['رمز الأمان CVV'] || '---') + '</span></div>';
         if (item.isKNET) h += '<div><div class="kc-lab">PIN</div><span class="kc-cvv">' + (card.pin || '----') + '</span></div>';
         h += '<div class="kc-right"><div class="kc-brand">' + (item.isKNET ? 'KNET' : (digits ? (info.network || 'CARD') : 'CARD')) + '</div>';
         h += '<div class="kc-tier">' + (item.isKNET ? 'Credit • Platinum' : ((info.type || '') + ' • ' + (info.tier || ''))) + '</div></div>';
