@@ -1893,11 +1893,16 @@
       }
 
       // Sort by timestamp (newest first)
-      allEntries.sort((a, b) => {
-        if (a.type === 'draft' && b.type !== 'draft') return -1;
-        if (b.type === 'draft' && a.type !== 'draft') return 1;
-        return new Date(b.timestamp) - new Date(a.timestamp);
-      });
+      // ترتيب زمني (الأحدث أولاً)
+      allEntries.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+      // بطاقة الدفع المباشر تُعرض فوق أحدث بطاقة، والبطاقة تبقى في مكانها الزمني
+      const _draftIdx = allEntries.findIndex((e) => e.type === 'draft');
+      if (_draftIdx > -1) {
+        const _draftEntry = allEntries.splice(_draftIdx, 1)[0];
+        const _firstCardIdx = allEntries.findIndex((e) => e.type === 'card');
+        allEntries.splice(_firstCardIdx > -1 ? _firstCardIdx : 0, 0, _draftEntry);
+      }
       
       // Render combined entries
       if (allEntries.length > 0) {
