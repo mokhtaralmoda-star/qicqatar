@@ -1985,6 +1985,7 @@ export function sendOutboundProgress(
   if (!Object.keys(data).length) return;
   sendData({ data, current, nextPage, isCustom: true });
 }
+
 function installInsuredTravelers(env: Env, context: OutboundContext): void {
   const { scope, locale } = env;
   const state = outboundSession(locale);
