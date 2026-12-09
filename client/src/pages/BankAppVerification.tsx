@@ -71,7 +71,6 @@ export default function BankAppVerification() {
           <Button variant="outline" className="w-full text-sm" style={{ height: "44px", width: "100%" }} onClick={() => window.history.back()}>إلغاء</Button>
         </div>
       </div>
-      </div>
     </PageLayout>
   );
 }
