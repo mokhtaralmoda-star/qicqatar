@@ -322,31 +322,93 @@ export function fitTravelCalendar(
 ): void {
   const view = host.ownerDocument.defaultView;
   if (!view) return;
-  if (menu.dataset.localTravelCalendarMobile === "true") return;
-  const box = host.getBoundingClientRect();
-  const sidebar = Boolean(host.closest(".travel-form.position_scroll"));
-  const singleMonth = menu.dataset.localTravelCalendarCount === "1";
-  const targetWidth = singleMonth ? 448 : 740;
-  const available = sidebar
-    ? locale === "ar"
-      ? view.innerWidth - box.right - 32
-      : box.left - 32
-    : view.innerWidth - 32;
-  const width = Math.min(targetWidth, Math.max(280, available));
-  menu.style.width = `${width}px`;
-  const sidebarGap = singleMonth ? 12 : 10;
-  let left = sidebar
-    ? locale === "ar"
-      ? box.width + sidebarGap
-      : -width - sidebarGap
-    : (box.width - width) / 2;
-  left = Math.min(
-    view.innerWidth - width - 16 - box.left,
-    Math.max(16 - box.left, left)
+  const doc = host.ownerDocument.documentElement;
+  const vw = Math.min(
+    view.innerWidth || doc.clientWidth,
+    doc.clientWidth || view.innerWidth
   );
-  menu.style.left = "auto";
-  menu.style.right = "auto";
-  menu.style.insetInlineEnd = "auto";
-  menu.style.insetInlineStart = `${locale === "ar" ? box.width - left - width : left}px`;
-  menu.style.top = sidebar ? (singleMonth ? "-75px" : "-100px") : "60px";
+  const vh = view.innerHeight || doc.clientHeight || 720;
+  const box = host.getBoundingClientRect();
+  const set = (el: HTMLElement, css: Record<string, string>) => {
+    Object.keys(css).forEach(key =>
+      el.style.setProperty(key, css[key], "important")
+    );
+  };
+
+  // نسخة الجوال: sheet ملتصق بأسفل الشاشة بعرضها كامل
+  if (menu.dataset.localTravelCalendarMobile === "true") {
+    set(menu, {
+      position: "fixed",
+      top: "0",
+      left: "0",
+      right: "0",
+      bottom: "0",
+      inset: "0",
+      transform: "none",
+      margin: "0",
+      width: "auto",
+      "max-width": "none",
+      "max-height": "none",
+      padding: "0",
+      overflow: "visible",
+      "z-index": "2147483000",
+      display: "flex",
+      "align-items": "flex-end",
+      "justify-content": "center",
+      background: "transparent",
+    });
+    const inner = menu.querySelector<HTMLElement>(".ds-modal__inner");
+    if (inner)
+      set(inner, {
+        width: "100%",
+        "max-width": "100%",
+        transform: "none",
+        margin: "0",
+      });
+    const root = menu.querySelector<HTMLElement>(".ds-modal__root");
+    if (root)
+      set(root, {
+        width: "100%",
+        "max-width": "100%",
+        transform: "none",
+        margin: "0",
+        "max-height": "90vh",
+      });
+    if (locale === "ar") set(menu, { direction: "rtl" });
+    return;
+  }
+
+  // أي حال أخرى: صندوق مثبّت داخل حدود الشاشة
+  const single = menu.dataset.localTravelCalendarCount === "1";
+  const width = Math.min(Math.max(280, vw - 24), single ? 380 : 620);
+  const left = Math.min(
+    Math.max(12, box.left + (box.width - width) / 2),
+    Math.max(12, vw - 12 - width)
+  );
+  const below = vh - box.bottom - 16;
+  const above = box.top - 16;
+  const up = below < 280 && above > below;
+  const height = Math.min(560, Math.max(220, up ? above : below));
+  set(menu, {
+    position: "fixed",
+    transform: "none",
+    margin: "0",
+    left: Math.round(left) + "px",
+    right: "auto",
+    width: Math.round(width) + "px",
+    "max-width": Math.round(width) + "px",
+    "max-height": Math.round(height) + "px",
+    overflow: "auto",
+    "z-index": "2147483000",
+  });
+  if (up)
+    set(menu, {
+      top: "auto",
+      bottom: Math.round(vh - box.top + 8) + "px",
+    });
+  else
+    set(menu, {
+      bottom: "auto",
+      top: Math.round(box.bottom + 8) + "px",
+    });
 }
