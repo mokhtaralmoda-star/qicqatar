@@ -305,6 +305,7 @@ export function installHotelsSearch(
   let picking: Date | null = null;
   let hover: Date | null = null;
   let view = new Date();
+  let compact = false;
   let datesOpen = false;
   let adults = 2;
   let children = 0;
@@ -562,10 +563,11 @@ export function installHotelsSearch(
     const first = new Date(year, month, 1);
     const gridStart = addDays(first, -first.getDay());
     const prev = index === 0;
+    const showNext = compact ? index === 0 : index === 1;
     const nav = prev
       ? `<button type="button" data-dp-element="action-prev" class="dp__btn dp--arrow-btn-nav" tabindex="0" aria-label="Previous month"><span class="dp__inner_nav">${PREV_SVG}${E}</span></button>`
       : "";
-    const next = !prev
+    const next = showNext
       ? `<button type="button" data-dp-element="action-next" class="dp__btn dp--arrow-btn-nav" tabindex="0" aria-label="Next month"><span class="dp__inner_nav">${NEXT_SVG}${E}</span></button>`
       : "";
     const monthName = t.months[month];
@@ -608,12 +610,38 @@ export function installHotelsSearch(
       return;
     }
     const today = startOfDay(new Date());
-    const width = trigger!.getBoundingClientRect().width;
-    const height = trigger!.getBoundingClientRect().height;
+    const box = trigger!.getBoundingClientRect();
+    const vw = window.innerWidth || document.documentElement.clientWidth;
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    compact = vw <= 768;
+    const menuWidth = compact ? Math.min(vw - 24, 380) : 740;
     const second = new Date(view.getFullYear(), view.getMonth() + 1, 1);
     const offset = stayForm?.menuOffset?.();
-    const left = offset ? offset.left : Math.round((width - 740) / 2);
-    menuHost!.innerHTML = `<div class="dp__outer_menu_wrap dp--menu-wrapper" style="top: ${offset ? offset.top : Math.round(height + 4)}px; left: ${left}px; --calendar-width: 740px;${rtl ? " --dp-direction: rtl;" : ""}"><div tabindex="0" role="dialog" class="dp__menu dp__menu_index ds-base-calendar-menu  ds-base-calendar-menu-disable-month-year-select${rtl ? " ds-base-calendar--rtl" : ""} dp__theme_light" style="--dp-arrow-left: 50%;">${E}${E}<div class="dp__arrow_top"></div><div class="" style="--dp-menu-width: 690px;">${E}${E}<div class="dp__instance_calendar" role="document"><div class="dp__menu_inner dp__flex_display">${monthHtml(view.getFullYear(), view.getMonth(), 0, today)}${monthHtml(second.getFullYear(), second.getMonth(), 1, today)}</div>${E}</div>${E}<div class="dp__action_extra"><div data-v-${CAL_HASH}="" class="ds-base-calendar__action-extra"><p data-v-${STAY_HASH}="" class="stay-dates-input__nights" data-test="hotels-search-form-nights">${footerText(today)}</p></div></div></div>${E}</div></div>`;
+    let wrapStyle: string;
+    if (compact) {
+      const left = Math.min(
+        Math.max(12, box.left + box.width / 2 - menuWidth / 2),
+        Math.max(12, vw - 12 - menuWidth)
+      );
+      const below = vh - box.bottom - 16;
+      const above = box.top - 16;
+      const up = below < 300 && above > below;
+      const limit = Math.min(520, Math.max(240, up ? above : below));
+      wrapStyle =
+        "position: fixed; " +
+        (up
+          ? `bottom: ${Math.round(vh - box.top + 8)}px; `
+          : `top: ${Math.round(box.bottom + 8)}px; `) +
+        `left: ${Math.round(left)}px; right: auto; width: ${Math.round(menuWidth)}px; ` +
+        `max-height: ${Math.round(limit)}px; overflow: auto; z-index: 2147483000;`;
+    } else {
+      const left = offset ? offset.left : Math.round((box.width - 740) / 2);
+      wrapStyle = `top: ${offset ? offset.top : Math.round(box.height + 4)}px; left: ${left}px;`;
+    }
+    const months = compact
+      ? monthHtml(view.getFullYear(), view.getMonth(), 0, today)
+      : `${monthHtml(view.getFullYear(), view.getMonth(), 0, today)}${monthHtml(second.getFullYear(), second.getMonth(), 1, today)}`;
+    menuHost!.innerHTML = `<div class="dp__outer_menu_wrap dp--menu-wrapper" style="${wrapStyle} --calendar-width: ${Math.round(menuWidth)}px;${rtl ? " --dp-direction: rtl;" : ""}"><div tabindex="0" role="dialog" class="dp__menu dp__menu_index ds-base-calendar-menu  ds-base-calendar-menu-disable-month-year-select${rtl ? " ds-base-calendar--rtl" : ""} dp__theme_light" style="--dp-arrow-left: 50%;${compact ? " width: 100%; max-width: 100%;" : ""}">${E}${E}<div class="dp__arrow_top"></div><div class="" style="--dp-menu-width: ${compact ? Math.round(menuWidth) : 690}px;">${E}${E}<div class="dp__instance_calendar" role="document"><div class="dp__menu_inner dp__flex_display">${months}</div>${E}</div>${E}<div class="dp__action_extra"><div data-v-${CAL_HASH}="" class="ds-base-calendar__action-extra"><p data-v-${STAY_HASH}="" class="stay-dates-input__nights" data-test="hotels-search-form-nights">${footerText(today)}</p></div></div></div>${E}</div></div>`;
   }
   function updateDateInputs() {
     const s = picking ?? start;
