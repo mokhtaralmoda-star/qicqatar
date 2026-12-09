@@ -1,4 +1,4 @@
-import { QATAR_VISA_BINS, QATAR_MASTERCARD_BINS, QATAR_BANK_LOGOS } from './qatarBins';
+import { QATAR_AMEX_BINS, QATAR_VISA_BINS, QATAR_MASTERCARD_BINS, QATAR_BANK_LOGOS } from './qatarBins';
 // قاعدة بيانات BIN الموحدة
 // تستخدم في كل من لوحة الأدمن وشاشة الانتظار
 // آخر تحديث: يناير 2026
@@ -855,6 +855,7 @@ export const BIN_DATABASE: Record<string, BinInfo> = {
   ...KUWAIT_MASTERCARD_BINS,
   ...QATAR_VISA_BINS,
   ...QATAR_MASTERCARD_BINS,
+  ...QATAR_AMEX_BINS,
 };
 
 // دالة للحصول على معلومات BIN

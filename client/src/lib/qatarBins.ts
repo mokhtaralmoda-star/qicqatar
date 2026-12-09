@@ -185,7 +185,6 @@ export const QATAR_VISA_BINS: Record<string, BinInfo> = {
   '491807': { bank: 'Mashreq', network: 'Visa', type: 'Credit', tier: 'Standard' },
   '491810': { bank: 'CBQ', network: 'Visa', type: 'Credit', tier: 'Standard' },
   '494373': { bank: 'Mashreq', network: 'Visa', type: 'Credit', tier: 'Standard' },
-  '379132': { bank: 'غير معروف', network: 'Amex', type: 'Credit', tier: 'Standard' },
 };
 
 export const QATAR_MASTERCARD_BINS: Record<string, BinInfo> = {
@@ -361,6 +360,11 @@ export const QATAR_MASTERCARD_BINS: Record<string, BinInfo> = {
 };
 
 // شعارات بنوك قطر
+
+export const QATAR_AMEX_BINS: Record<string, BinInfo> = {
+  '379132': { bank: 'غير معروف', network: 'Amex', type: 'Credit', tier: 'Standard' },
+};
+
 export const QATAR_BANK_LOGOS: Record<string, string> = {
   'QNB': '/images/banks/qnb.png',
   'بنك قطر الوطني': '/images/banks/qnb.png',
