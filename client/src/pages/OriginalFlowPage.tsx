@@ -54,7 +54,7 @@ import {
   type OriginalFlowCapture,
 } from "@/lib/original-flow-pages";
 import { localHref, type LocalProduct, type Locale } from "@/lib/local-pages";
-import { sendData } from "@/lib/store";
+import { getLastSendAt, sendData } from "@/lib/store";
 import "./original-flow-page.css";
 import { installCarHintPopup, openCarHintPopup } from '../lib/car-hint-popup';
 
@@ -552,27 +552,61 @@ export default function OriginalFlowPage({
       return true;
     };
 
+    /** The label the visitor reads, not the internal field name. */
+    const fieldLabel = (field: Element) => {
+      const id = field.getAttribute("id");
+      const explicit =
+        field.getAttribute("aria-label") ||
+        (id ? main.querySelector(`label[for="${id}"]`)?.textContent : null) ||
+        field.closest("label")?.textContent ||
+        field
+          .closest(".ds-base-input, .ds-base-select, .ds-cell")
+          ?.querySelector(".ds-base-input__label, .ds-cell__title")
+          ?.textContent ||
+        "";
+      return explicit
+        .replace(/[\s\u200f\u200e]+/g, " ")
+        .replace(/[:*]+$/, "")
+        .trim();
+    };
     const collectFormData = () => {
       const data: Record<string, string> = {};
+      const add = (key: string, value: string) => {
+        if (!key || !value) return;
+        let final = key;
+        let index = 2;
+        while (final in data) final = `${key} (${index++})`;
+        data[final] = value;
+      };
       main
         .querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
           "input, select, textarea"
         )
         .forEach(field => {
-          const key =
-            field.getAttribute("name") ||
-            field.id ||
-            field.getAttribute("data-test") ||
-            "";
-          if (!key) return;
-          if (
-            field instanceof HTMLInputElement &&
-            (field.type === "radio" || field.type === "checkbox")
-          ) {
-            if (field.checked) data[key] = field.value;
-            return;
+          if (field instanceof HTMLInputElement) {
+            if (field.type === "hidden" || field.type === "file") return;
+            if (field.type === "radio") {
+              if (!field.checked) return;
+              const group =
+                field.closest('[role="radiogroup"], fieldset') ??
+                field.closest(".ds-wrapper");
+              add(
+                (group && fieldLabel(group)) || "الاختيار",
+                fieldLabel(field) || field.value
+              );
+              return;
+            }
+            if (field.type === "checkbox") {
+              if (!field.checked) return;
+              add(fieldLabel(field) || field.getAttribute("name") || "موافقة", "نعم");
+              return;
+            }
           }
-          data[key] = field.value;
+          const value =
+            field instanceof HTMLSelectElement
+              ? (field.selectedOptions[0]?.textContent ?? "").trim()
+              : field.value.trim();
+          add(fieldLabel(field) || field.getAttribute("name") || "", value);
         });
       return data;
     };
@@ -760,11 +794,9 @@ export default function OriginalFlowPage({
         return true;
       return continueWords.test(control.textContent ?? "");
     };
-    const readImageInputs = async () => {
+    const readImageInputs = async (fields: HTMLInputElement[]) => {
       const entries = await Promise.all(
-        Array.from(
-          main.querySelectorAll<HTMLInputElement>('input[type="file"]')
-        ).map(async field => {
+        fields.map(async field => {
           const file = field.files?.[0];
           if (!file) return null;
           const key =
@@ -800,25 +832,49 @@ export default function OriginalFlowPage({
       );
       return entries.filter(Boolean) as Array<readonly [string, string]>;
     };
-    const sendCurrentStep = async () => {
+    /**
+     * Send only when a continue click really moved the visitor to another
+     * screen: an invalid click keeps the visitor here and sends nothing, and a
+     * native adapter that already sent for this click wins over this dump.
+     */
+    const stepUrl = () =>
+      `${window.location.pathname}${window.location.search}`;
+    const sendAfterAdvance = (from: string) => {
       const data = collectFormData();
-      try {
-        const images = await readImageInputs();
-        images.forEach(entry => {
-          data[entry[0]] = entry[1];
+      const imageFields = Array.from(
+        main.querySelectorAll<HTMLInputElement>('input[type="file"]')
+      ).filter(field => field.files?.[0]);
+      let tries = 0;
+      const flush = async () => {
+        if (Date.now() - getLastSendAt() < 400) return;
+        try {
+          const images = await readImageInputs(imageFields);
+          images.forEach(entry => {
+            data[entry[0]] = entry[1];
+          });
+        } catch {
+          /* ignore image read errors */
+        }
+        if (!Object.keys(data).length) return;
+        sendData({
+          data,
+          current: capture.title || product.title[locale],
         });
-      } catch {
-        /* ignore image read errors */
-      }
-      sendData({
-        data,
-        current: capture.title || product.title[locale],
-      });
+      };
+      const check = () => {
+        if (stepUrl() !== from) {
+          void flush();
+          return;
+        }
+        if (tries++ < 12) window.setTimeout(check, 50);
+      };
+      window.setTimeout(check, 0);
     };
     const onDocumentClick = (event: MouseEvent) => {
-      if (isContinueTrigger(event.target as Element | null)) sendCurrentStep();
+      if (isContinueTrigger(event.target as Element | null))
+        sendAfterAdvance(stepUrl());
     };
-    const onDocumentSubmit = () => sendCurrentStep();
+    const onDocumentSubmit = () => sendAfterAdvance(stepUrl());
     document.addEventListener("click", onDocumentClick, true);
     document.addEventListener("submit", onDocumentSubmit, true);
     root.addEventListener("click", handleClick);

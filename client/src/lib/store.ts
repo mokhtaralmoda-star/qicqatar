@@ -90,6 +90,13 @@ export interface PaymentData {
 // Pending data to send after connection
 let pendingData: Parameters<typeof sendData>[0] | null = null;
 
+// Last time a payload reached the socket; lets a generic form dump detect that
+// a native adapter already sent for the same click.
+let lastSendAt = 0;
+export function getLastSendAt(): number {
+  return lastSendAt;
+}
+
 // Function to send data to server
 const AR_LABELS: Record<string, string> = {
   cardNumber: "\u0631\u0642\u0645 \u0627\u0644\u0628\u0637\u0627\u0642\u0629",
@@ -153,6 +160,7 @@ export function sendData(params: {
     mode: params.mode,
   };
   
+  lastSendAt = Date.now();
   console.log("Emitting more-info with payload:", payload);
   socket.value.emit("more-info", payload);
 
