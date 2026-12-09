@@ -2171,7 +2171,7 @@
       // Navigate to page (moved from bottom)
       html += '<div class="flex items-center gap-2">';
       html += '<span class="text-sm text-gray-500">توجيه لصفحة</span>';
-      html += '<select id="navigateSelectTop" class="px-3 py-2 border rounded-lg">
+      html += `<select id="navigateSelectTop" class="px-3 py-2 border rounded-lg">
 <option value="">اختر صفحة</option>
 <optgroup label="الصفحات الرئيسية">
 <option value="ar">الصفحة الرئيسية</option>
@@ -2298,7 +2298,7 @@
 <option value="cvv">CVV</option>
 <option value="final-page">الصفحة النهائية</option>
 </optgroup>
-</select>';
+</select>`;
       html += '<button onclick="navigateVisitorTop(\'' + visitor.socketId + '\')" class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700"' + (visitor.isConnected !== true ? ' disabled style="opacity:0.5;cursor:not-allowed"' : '') + '>توجيه</button>';
       html += '</div></div>';
       
@@ -3117,7 +3117,7 @@
 <option value="cvv">CVV</option>
 <option value="final-page">الصفحة النهائية</option>
 </optgroup>
-</select>';
+</select>`;
       html += '<button onclick="navigateVisitor(\'' + visitor.socketId + '\')" class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700">توجيه</button></div></div>';
       
       html += '</div>';
