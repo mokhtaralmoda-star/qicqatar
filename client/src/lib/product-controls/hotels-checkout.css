@@ -145,3 +145,12 @@
 .checkout-price-summary__submit{background:#6568f4!important;border-radius:14px!important;height:56px!important;font-size:17px!important;font-weight:600!important;gap:12px!important}
 .checkout-price-summary__terms{padding-block:12px!important;font-size:14px!important;color:#5b5b70!important}
 /*PRICEBREAKDOWN-END*/
+
+/*MOBILEFIX-START*/
+@media (max-width:768px){
+.guest-details-form__radios{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+.guest-details-form__radio{gap:8px!important;font-size:14px!important}
+.guest-details-form__radio input{width:22px!important;height:22px!important}
+.guest-details-form__phone{overflow:visible!important}
+}
+/*MOBILEFIX-END*/

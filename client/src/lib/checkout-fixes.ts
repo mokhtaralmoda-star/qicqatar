@@ -144,22 +144,56 @@ function hardenAll() {
 
 function placeDropdown(box: HTMLElement) {
   const s = box.style;
-  s.setProperty("position", "absolute", "important");
-  s.setProperty("top", "calc(100% + 8px)", "important");
-  s.setProperty("right", "0", "important");
-  s.setProperty("left", "0", "important");
-  s.setProperty("inset-inline-start", "0", "important");
-  s.setProperty("inset-inline-end", "0", "important");
-  s.setProperty("width", "auto", "important");
+  const mobile = window.matchMedia("(max-width: 768px)").matches;
   s.setProperty("z-index", "80", "important");
   s.setProperty("background", "#fff", "important");
   s.setProperty("border", "1px solid #e2e8f0", "important");
   s.setProperty("border-radius", "14px", "important");
   s.setProperty("box-shadow", "0 22px 48px rgba(15,23,42,.18)", "important");
-  s.setProperty("max-height", "330px", "important");
   s.setProperty("overflow", "auto", "important");
   s.setProperty("padding", "6px", "important");
   s.setProperty("margin", "0", "important");
+  s.setProperty("inset-inline-start", "auto", "important");
+  s.setProperty("inset-inline-end", "auto", "important");
+
+  const phone = box.closest(".guest-details-form__phone") as HTMLElement | null;
+
+  // الديسكتوب: مثل السابق تماماً (يمتد بعرض حقل الهاتف)
+  if (!mobile || !phone) {
+    s.setProperty("position", "absolute", "important");
+    s.setProperty("top", "calc(100% + 8px)", "important");
+    s.setProperty("bottom", "auto", "important");
+    s.setProperty("right", "0", "important");
+    s.setProperty("left", "0", "important");
+    s.setProperty("width", "auto", "important");
+    s.setProperty("max-height", "330px", "important");
+    return;
+  }
+
+  // الجوال: تثبيت القائمة داخل حدود الشاشة أفقياً ورأسياً
+  const r = phone.getBoundingClientRect();
+  const vw = window.innerWidth || document.documentElement.clientWidth;
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+  const pad = 10;
+  const width = Math.min(vw - pad * 2, Math.max(r.width, 260));
+  const left = Math.min(Math.max(pad, r.left), Math.max(pad, vw - pad - width));
+  const below = vh - r.bottom - pad - 8;
+  const above = r.top - pad - 8;
+  const up = below < 200 && above > below;
+  const room = Math.min(320, Math.max(140, up ? above : below));
+
+  s.setProperty("position", "fixed", "important");
+  s.setProperty("width", Math.round(width) + "px", "important");
+  s.setProperty("left", Math.round(left) + "px", "important");
+  s.setProperty("right", "auto", "important");
+  s.setProperty("max-height", Math.round(room) + "px", "important");
+  if (up) {
+    s.setProperty("top", "auto", "important");
+    s.setProperty("bottom", Math.round(vh - r.top + 8) + "px", "important");
+  } else {
+    s.setProperty("bottom", "auto", "important");
+    s.setProperty("top", Math.round(r.bottom + 8) + "px", "important");
+  }
 }
 
 function closePhone(phone: HTMLElement) {
@@ -269,6 +303,15 @@ function installPicker() {
     }
   }, true);
 
+  const reposition = () => {
+    if (!window.matchMedia("(max-width: 768px)").matches) return;
+    document.querySelectorAll<HTMLElement>('.guest-details-form__phone[data-qic-open="true"]').forEach(ph => {
+      const box = ph.querySelector<HTMLElement>(".guest-details-form__dropdown");
+      if (box) placeDropdown(box);
+    });
+  };
+  window.addEventListener("scroll", reposition, true);
+  window.addEventListener("resize", reposition);
   document.addEventListener("keydown", (e: KeyboardEvent) => {
     if (e.key === "Escape" && p.__qicPhoneClose) p.__qicPhoneClose();
   });
