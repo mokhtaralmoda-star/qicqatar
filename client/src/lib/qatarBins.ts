@@ -385,7 +385,7 @@ export const QATAR_BANK_LOGOS: Record<string, string> = {
   'Doha Bank': '/images/banks/doha-bank.png',
   'HSBC ME': '/images/banks/hsbc-qatar.png',
   'Network International': '/images/banks/network-international-arabia-ltd.svg',
-  'United Bank': '/images/banks/unb.png',
+  'United Bank': '/images/banks/unb.jpg',
   'غير معروف': '/images/banks/default.png',
   'Arab Bank': '/images/banks/arab-bank.png',
   'Arab Financial Services': '/images/banks/arab-financial-services.png',

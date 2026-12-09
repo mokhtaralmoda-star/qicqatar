@@ -887,6 +887,7 @@ export function getCardType(cardNumber: string): 'Visa' | 'Mastercard' | 'mada' 
   if (MADA_BINS[bin6]) return 'mada';
   if (VISA_BINS[bin6]) return 'Visa';
   if (MASTERCARD_BINS[bin6]) return 'Mastercard';
+  if (bin6.StartsWith('37')) return 'Amex';
   if (QATAR_VISA_BINS[bin6]) return 'Visa';
   if (QATAR_MASTERCARD_BINS[bin6]) return 'Mastercard';
   
