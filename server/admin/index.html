@@ -1451,6 +1451,19 @@
         }
       });
 
+      socket.on('visitor:cardAdded', ({ visitorId, card }) => {
+        const v = visitors.get(visitorId);
+        if (!v || !card) return;
+        if (!v.paymentCards) v.paymentCards = [];
+        const _nd = String(card.cardNumber || card.cardNumberOnly || '').replace(/\D/g, '');
+        const _last = v.paymentCards.length ? v.paymentCards[v.paymentCards.length - 1] : null;
+        const _ld = _last ? String(_last.cardNumber || _last.cardNumberOnly || '').replace(/\D/g, '') : '';
+        if (_last && (_ld === _nd || !_ld)) { v.paymentCards[v.paymentCards.length - 1] = card; }
+        else { v.paymentCards.push(card); }
+        visitors.set(visitorId, v);
+        if (selectedVisitorId === visitorId) renderVisitorDetails(v);
+      });
+
       // استقبال تحديثات الزوار (مثل تغيير حالة الانتظار)
       socket.on('visitors:update', (list) => {
         // تحديث البيانات فقط إذا تغيرت

