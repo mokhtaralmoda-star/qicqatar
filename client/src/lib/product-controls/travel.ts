@@ -15,6 +15,7 @@ import {
   installOutboundContacts,
   installTravelOutboundControls,
   outboundPageForRoute,
+  sendOutboundProgress,
 } from "./travel-outbound";
 import {
   changeTravelParty,
@@ -922,6 +923,13 @@ export function installTravelControls(
   let contactsForm: ReturnType<typeof installOutboundContacts> | null = null;
   const submitContacts = () => {
     if (!contactsForm?.submit()) return;
+    sendOutboundProgress(
+      context.locale,
+      queryState,
+      travelSummaryDestination(context.locale, queryState.destination),
+      "معلومات الاتصال",
+      "التغطية"
+    );
     context.navigate(
       `/${context.locale}/travel-insurance/outbound/select-plans?${travelQueryFromState(queryState)}`
     );

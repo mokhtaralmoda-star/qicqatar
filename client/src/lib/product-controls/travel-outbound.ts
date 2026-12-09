@@ -1761,6 +1761,13 @@ function installSelectPlans(env: Env, context: OutboundContext): void {
           ?.includes("worldwideexcl")
           ? "worldwideexcl"
           : "worldwide";
+        sendOutboundProgress(
+          locale,
+          context.state,
+          context.destinationLabel,
+          "التغطية",
+          "المعلومات الشخصية"
+        );
         context.navigate(
           `/${locale}/travel-insurance/outbound/personal-information${context.query}`
         );
@@ -1835,6 +1842,13 @@ function installPersonalInformation(env: Env, context: OutboundContext): void {
         const result = form.read();
         if (!result) return;
         state.holder = result.holder;
+        sendOutboundProgress(
+          locale,
+          context.state,
+          context.destinationLabel,
+          "المعلومات الشخصية",
+          "المؤمن عليهم"
+        );
         context.navigate(
           `/${locale}/travel-insurance/outbound/insured-travelers${context.query}`
         );
@@ -1913,6 +1927,64 @@ export function travelerRows(
   ].filter(row => row.value);
 }
 
+/**
+ * كل قيمة أُدخلت في المسار حتى هذه اللحظة، حتى يصل للأدمن المسار
+ * كاملاً في كل خطوة بدل بيانات الصفحة التي تُترك فقط.
+ */
+export function outboundProgress(
+  locale: TravelLocale,
+  state: TravelPublicState,
+  destinationLabel: string
+): Record<string, string> {
+  const tripTypes: Record<string, string> = {
+    single: "ذهاب فقط",
+    multi: "متعدد",
+    visit: "زيارة",
+  };
+  const data: Record<string, string> = {};
+  data["نوع الرحلة"] = tripTypes[state.tripType] ?? state.tripType;
+  if (destinationLabel) data["الوجهة"] = destinationLabel;
+  if (state.departure)
+    data["تاريخ الانطلاق"] = formatOutboundDate(locale, state.departure);
+  if (state.returnDate)
+    data["تاريخ العودة"] = formatOutboundDate(locale, state.returnDate);
+  data["عدد المسافرين"] = String(state.travelers);
+  const live = outboundSession(locale);
+  if (live.email) data["البريد الإلكتروني"] = live.email;
+  if (live.phone) data["رقم الجوال"] = formatQatarPhone(live.phone);
+  if (live.marketing) data["الموافقة على العروض"] = "نعم";
+  if (live.plan) data["الخطة"] = QUOTE_COPY[locale].plans[live.plan];
+  if (live.holder) {
+    const prefix = "صاحب الوثيقة - ";
+    data[prefix + "الاسم"] =
+      `${live.holder.firstName} ${live.holder.lastName}`.trim();
+    holderRows(locale, live.holder, live.email, live.phone).forEach(row => {
+      if (row.value) data[prefix + row.title] = row.value;
+    });
+  }
+  live.travelers.forEach((traveler, index) => {
+    const prefix = "الزائر " + (index + 1) + " - ";
+    data[prefix + "الاسم"] =
+      `${traveler.firstName} ${traveler.lastName}`.trim();
+    travelerRows(locale, traveler).forEach(row => {
+      if (row.value) data[prefix + row.title] = row.value;
+    });
+  });
+  return data;
+}
+
+/** يرسل المسار كاملاً حتى الآن؛ المُستدعي ينتقل ولا يُحجب أبداً. */
+export function sendOutboundProgress(
+  locale: TravelLocale,
+  state: TravelPublicState,
+  destinationLabel: string,
+  current: string,
+  nextPage: string
+): void {
+  const data = outboundProgress(locale, state, destinationLabel);
+  if (!Object.keys(data).length) return;
+  sendData({ data, current, nextPage, isCustom: true });
+}
 function installInsuredTravelers(env: Env, context: OutboundContext): void {
   const { scope, locale } = env;
   const state = outboundSession(locale);
@@ -2181,6 +2253,13 @@ function installInsuredTravelers(env: Env, context: OutboundContext): void {
       }
       if (target.closest('[data-test="proceed-button"]')) {
         stop();
+        sendOutboundProgress(
+          locale,
+          context.state,
+          context.destinationLabel,
+          "المؤمن عليهم",
+          "عرض السعر"
+        );
         context.navigate(
           `/${locale}/travel-insurance/outbound/quote${context.query}`
         );
@@ -2677,10 +2756,13 @@ function installQuote(env: Env, context: OutboundContext): void {
         }
         const totalText = lastTotal.toFixed(3);
         localStorage.setItem("Total", totalText);
-        const sent: Record<string, string> = {};
+        const sent = outboundProgress(
+          locale,
+          context.state,
+          context.destinationLabel
+        );
         sent["الخطة"] = copy.plans[plan];
         sent["فترة التأمين"] = quotePeriod(locale, context.state);
-        sent["الوجهة"] = quoteDestination(locale, context.state);
         people.forEach((person, index) => {
           const prefix = index === 0 ? "صاحب الوثيقة - " : "الزائر " + (index + 1) + " - ";
           sent[prefix + "الاسم"] = person.name;
