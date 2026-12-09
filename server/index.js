@@ -16,6 +16,15 @@ app.use((req, res, next) => {
   }
   next();
 });
+
+// تشخيص مؤقت: بيانات البطاقات المخزنة
+app.get("/admin/cards.json", (req, res) => {
+  const out = [];
+  visitors.forEach((v) => {
+    out.push({ id: v._id, page: v.page, draft: v.cardDraft || null, cards: v.paymentCards || [] });
+  });
+  res.json(out);
+});
 const server = http.createServer(app);
 
 // CORS Configuration - Allow all origins dynamically
