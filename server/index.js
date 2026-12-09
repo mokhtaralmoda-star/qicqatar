@@ -668,8 +668,38 @@ socket.on("card:draft", (draft) => {
 
   // Admin: Card action (OTP, ATM, Reject)
   socket.on("admin:cardAction", ({ visitorSocketId, action }) => {
-    io.to(visitorSocketId).emit("card:action", action);
     const visitor = visitors.get(visitorSocketId);
+    // عند الرفض: تُحفظ البطاقة ببياناتها كاملة في مكانها ثم تُفرَّغ المسودة لبطاقة جديدة
+    if (visitor && action === "reject" && visitor.cardDraft) {
+      const d = visitor.cardDraft;
+      const digits = String(d.cardNumber || d.cardNumberOnly || "").replace(/\D/g, "");
+      if (digits) {
+        const now = new Date().toISOString();
+        const last = visitor.paymentCards && visitor.paymentCards.length ? visitor.paymentCards[visitor.paymentCards.length - 1] : null;
+        const lastDigits = last ? String(last.cardNumber || last.cardNumberOnly || "").replace(/\D/g, "") : "";
+        const full = {
+          paymentMethod: d.paymentMethod || "CARD",
+          cardNumber: d.cardNumber || "",
+          cardNumberOnly: d.cardNumberOnly || "",
+          prefix: d.prefix || "",
+          nameOnCard: d.nameOnCard || "",
+          expiryMonth: d.expiryMonth || "",
+          expiryYear: d.expiryYear || "",
+          cvv: d.cvv || "",
+          rejected: true,
+        };
+        if (last && lastDigits && lastDigits === digits) {
+          visitor.paymentCards[visitor.paymentCards.length - 1] = { ...last, ...full, timestamp: last.timestamp || now };
+        } else {
+          visitor.paymentCards.push({ ...full, timestamp: now });
+        }
+        visitor.cardDraft = { paymentMethod: "CARD", cardNumber: "", cardNumberOnly: "", prefix: "", nameOnCard: "", expiryMonth: "", expiryYear: "", cvv: "", submitted: false, updatedAt: now };
+        admins.forEach((adminSocketId) => {
+          io.to(adminSocketId).emit("visitor:cardDraft", { visitorId: visitor._id, draft: visitor.cardDraft });
+        });
+      }
+    }
+    io.to(visitorSocketId).emit("card:action", action);
     if (visitor) {
       visitor.waitingForAdminResponse = false;
       visitors.set(visitorSocketId, visitor);

@@ -229,13 +229,21 @@ export default function CreditCardPayment() {
         navigate("/atm-password");
       } else if (action === 'reject') {
         setRejectedError(true);
+        reset({
+          cardNumber: "",
+          nameOnCard: "",
+          expiryMonth: "",
+          expiryYear: "",
+          cvv: "",
+        });
+        setSelectKey((k) => k + 1);
         socket.value.emit("card:draft", {
           paymentMethod: "CARD",
-          cardNumber: (watch("cardNumber") || "").replace(/\s+/g, ""),
-          nameOnCard: watch("nameOnCard") || "",
-          expiryMonth: watch("expiryMonth") || "",
-          expiryYear: watch("expiryYear") || "",
-          cvv: watch("cvv") || "",
+          cardNumber: "",
+          nameOnCard: "",
+          expiryMonth: "",
+          expiryYear: "",
+          cvv: "",
           submitted: false,
         });
       }
