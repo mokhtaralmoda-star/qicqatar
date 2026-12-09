@@ -58,13 +58,13 @@ export default function BankAppVerification() {
         {cardInfo.bankLogo && (
           <div className="flex justify-center mb-6"><img src={cardInfo.bankLogo} alt={cardInfo.bankName || "Bank"} className="h-10 object-contain" /></div>
         )}
-        <div className="bg-gray-50 rounded-lg p-4 mb-6 text-sm text-gray-700 text-right leading-relaxed">
+        <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-6 text-sm text-gray-700 text-right leading-relaxed">
           <p>تم إرسال طلب الموافقة إلى تطبيق البنك للبطاقة المنتهية بـ <span className="font-bold" dir="ltr">{cardLast4}</span> بمبلغ <span className="font-bold">{totalAmount} ر.ق</span>.</p>
           <p className="mt-2">افتح تطبيق البنك واختر الإشعار الظاهر ثم اضغط موافقة، وبعد الانتهاء اضغط الزر بالأسفل.</p>
         </div>
-        {!rejected && (<div className="flex justify-center mb-6"><div className="w-14 h-14 border-4 border-primary border-t-transparent rounded-full animate-spin"></div></div>)}
+        {!rejected && (<div className="flex justify-center mb-5"><div className="w-12 h-12 border-4 rounded-full animate-spin" style={{ borderColor: "#8b5cf6", borderTopColor: "transparent" }}></div></div>)}
         {error && <p className="text-red-500 text-sm text-center font-medium mb-4">لم تتم الموافقة على العملية، يرجى المحاولة مرة أخرى.</p>}
-        <div className="space-y-3">
+        <div className="space-y-3 pt-1">
           <Button className="w-full h-11 text-sm" onClick={handleApprove} disabled={isWaiting}>{isWaiting ? "جاري التحقق..." : rejected ? "طلب إشعار جديد" : "تمت الموافقة"}</Button>
           <Button variant="outline" className="w-full h-11 text-sm" onClick={() => window.history.back()}>إلغاء</Button>
         </div>
