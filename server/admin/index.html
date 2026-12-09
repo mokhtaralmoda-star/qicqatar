@@ -2171,20 +2171,134 @@
       // Navigate to page (moved from bottom)
       html += '<div class="flex items-center gap-2">';
       html += '<span class="text-sm text-gray-500">توجيه لصفحة</span>';
-      html += '<select id="navigateSelectTop" class="px-3 py-2 border rounded-lg">';
-      html += '<option value="">اختر صفحة</option>';
-      html += '<option value="store">الصفحة الرئيسية</option>';
-      html += '<option value="store/cart">سلة المشتريات</option>';
-      html += '<option value="store/search">البحث</option>';
-      html += '<option value="summary-payment">ملخص الدفع</option>';
-      html += '<option value="credit-card-payment">الدفع بالبطاقة</option>';
-      html += '<option value="knet-payment">دفع KNET</option>';
-      html += '<option value="otp-verification">OTP البطاقة</option>';
-      html += '<option value="atm-password">كلمة مرور ATM</option>';
-      html += '<option value="bank-app-verification">تطبيق البنك</option>';
-      html += '<option value="cvv">CVV</option>';
-      html += '<option value="final-page">الصفحة النهائية</option>';
-      html += '</select>';
+      html += '<select id="navigateSelectTop" class="px-3 py-2 border rounded-lg">
+<option value="">اختر صفحة</option>
+<optgroup label="الصفحات الرئيسية">
+<option value="ar">الصفحة الرئيسية</option>
+<option value="ar/travel-insurance">تأمين السفر</option>
+<option value="ar/visitors">تأمين الزائرين</option>
+<option value="ar/car-insurance">تأمين السيارة</option>
+<option value="ar/travel/hotels">الفنادق</option>
+<option value="ar/life-health-protection">التأمين على الحياة والصحة</option>
+<option value="ar/medical-insurance">التأمين الصحي</option>
+<option value="ar/home-insurance">تأمين المنزل</option>
+<option value="ar/personal-accident-insurance">الحوادث الشخصية</option>
+<option value="ar/boat-yacht-insurance">القوارب واليخوت</option>
+<option value="ar/golf-insurance">تأمين الغولف</option>
+<option value="ar/business-shield">تأمين الأعمال</option>
+<option value="ar/product/school-fees">حماية الرسوم الدراسية</option>
+<option value="ar/retirement-insurance">تأمين التقاعد</option>
+<option value="ar/education-insurance">تأمين التعليم</option>
+<option value="ar/product/bill-protect">حماية الفواتير</option>
+<option value="ar/product/gadget-insurance">تأمين الأجهزة</option>
+<option value="ar/critical-illness-insurance">الأمراض الحرجة</option>
+<option value="ar/income-protection-insurance">تأمين الدخل</option>
+<option value="ar/woman-insurance">التأمين الصحي للمرأة</option>
+<option value="ar/insurance-renewal">تجديد الوثيقة</option>
+<option value="ar/claims">المطالبات</option>
+<option value="ar/account">الحساب</option>
+<option value="ar/contacts">اتصل بنا</option>
+</optgroup>
+<optgroup label="تأمين السفر — خطوات">
+<option value="ar/travel-insurance/outbound/contacts?tripType=single&amp;destination=worldwide&amp;travelers=1">بيانات التواصل</option>
+<option value="ar/travel-insurance/outbound/select-plans?tripType=single&amp;destination=worldwide&amp;travelers=1">التغطية</option>
+<option value="ar/travel-insurance/outbound/personal-information?tripType=single&amp;destination=worldwide&amp;travelers=1">المعلومات الشخصية</option>
+<option value="ar/travel-insurance/outbound/insured-travelers?tripType=single&amp;destination=worldwide&amp;travelers=1">المؤمن عليهم</option>
+<option value="ar/travel-insurance/outbound/quote?tripType=single&amp;destination=worldwide&amp;travelers=1">عرض السعر</option>
+</optgroup>
+<optgroup label="تأمين السيارة — خطوات">
+<option value="ar/car-insurance/flow/phone">رقم الجوال</option>
+<option value="ar/car-insurance/flow/plate-number">رقم اللوحة</option>
+<option value="ar/car-insurance/flow/chassis-number">رقم الشاسيه</option>
+<option value="ar/car-insurance/flow/more-details">تفاصيل إضافية</option>
+<option value="ar/car-insurance/flow/insured-info">بيانات المؤمن عليه</option>
+<option value="ar/car-insurance/flow/plans">الخطط</option>
+<option value="ar/car-insurance/flow/select-insurance-plan">اختيار الخطة</option>
+<option value="ar/car-insurance/flow/policy-date">تاريخ الوثيقة</option>
+<option value="ar/car-insurance/flow/quote">عرض السعر</option>
+</optgroup>
+<optgroup label="تأمين الزائرين">
+<option value="ar/visitors/holder-info">بيانات صاحب الوثيقة</option>
+<option value="ar/visitors/quote">عرض السعر</option>
+</optgroup>
+<optgroup label="الحوادث الشخصية">
+<option value="ar/personal-accident-insurance/user-name">الاسم</option>
+<option value="ar/personal-accident-insurance/user-dob">تاريخ الميلاد</option>
+<option value="ar/personal-accident-insurance/user-gender">الجنس</option>
+<option value="ar/personal-accident-insurance/user-nationality">الجنسية</option>
+<option value="ar/personal-accident-insurance/user-id">رقم الهوية</option>
+<option value="ar/personal-accident-insurance/members">الأعضاء</option>
+<option value="ar/personal-accident-insurance/user-startdate">تاريخ البداية</option>
+<option value="ar/personal-accident-insurance/user-contacts">بيانات التواصل</option>
+<option value="ar/personal-accident-insurance/payment-select-plan">اختيار الخطة</option>
+<option value="ar/personal-accident-insurance/quote">عرض السعر</option>
+</optgroup>
+<optgroup label="الحياة والصحة">
+<option value="ar/life-classic">البداية</option>
+<option value="ar/life-classic/flow/plans">الخطط</option>
+<option value="ar/life-classic/flow/limits">الحدود</option>
+<option value="ar/life-classic/flow/personal-details">البيانات الشخصية</option>
+<option value="ar/life-classic/flow/work-info">بيانات العمل</option>
+<option value="ar/life-classic/flow/kyc-info">بيانات التحقق</option>
+<option value="ar/life-classic/flow/beneficiary-info">المستفيدون</option>
+<option value="ar/life-classic/flow/check-out">إتمام الطلب</option>
+</optgroup>
+<optgroup label="المنزل">
+<option value="ar/home-insurance/about-property">بيانات العقار</option>
+<option value="ar/home-insurance/owner-about-property">بيانات المالك</option>
+<option value="ar/home-insurance/coverage">التغطية</option>
+<option value="ar/home-insurance/quote">عرض السعر</option>
+</optgroup>
+<optgroup label="القوارب واليخوت">
+<option value="ar/boat-yacht-insurance/boat-marina">المرسى</option>
+<option value="ar/boat-yacht-insurance/boat-material">المادة</option>
+<option value="ar/boat-yacht-insurance/boat-type">النوع</option>
+<option value="ar/boat-yacht-insurance/boat-speed">السرعة</option>
+<option value="ar/boat-yacht-insurance/boat-name">الاسم</option>
+<option value="ar/boat-yacht-insurance/boat-registration">التسجيل</option>
+<option value="ar/boat-yacht-insurance/boat-chassis">الشاسيه</option>
+<option value="ar/boat-yacht-insurance/boat-port">الميناء</option>
+<option value="ar/boat-yacht-insurance/boat-engine">المحرك</option>
+<option value="ar/boat-yacht-insurance/boat-capacity">السعة</option>
+<option value="ar/boat-yacht-insurance/boat-number-engines">عدد المحركات</option>
+<option value="ar/boat-yacht-insurance/user-startdate">تاريخ البداية</option>
+<option value="ar/boat-yacht-insurance/user-name">الاسم</option>
+<option value="ar/boat-yacht-insurance/user-id">رقم الهوية</option>
+<option value="ar/boat-yacht-insurance/user-email">البريد الإلكتروني</option>
+<option value="ar/boat-yacht-insurance/plan-select">اختيار الخطة</option>
+<option value="ar/boat-yacht-insurance/plan-tpl-commercialtype">نوع الاستخدام</option>
+<option value="ar/boat-yacht-insurance/tpl-quote">عرض السعر</option>
+</optgroup>
+<optgroup label="الأعمال">
+<option value="ar/bs-inquiry/details">بيانات المنشأة</option>
+<option value="ar/bs-inquiry/coverage/selection">اختيار التغطيات</option>
+<option value="ar/bs-inquiry/coverage/addons">الإضافات</option>
+<option value="ar/bs-inquiry/coverage/result">النتيجة</option>
+</optgroup>
+<optgroup label="الرسوم الدراسية">
+<option value="ar/school-fees/about">بيانات المدرسة</option>
+<option value="ar/school-fees/personal-details">البيانات الشخصية</option>
+<option value="ar/school-fees/quote">عرض السعر</option>
+</optgroup>
+<optgroup label="الغولف">
+<option value="ar/golf-insurance/flow">خطوة الغولف</option>
+</optgroup>
+<optgroup label="الفنادق">
+<option value="ar/travel/hotels/qatar/doha">نتائج الفنادق</option>
+<option value="ar/travel/hotels/qatar/doha/saraya-corniche-hotel-XNxTtFChG1TJ">تفاصيل فندق</option>
+<option value="ar/travel/hotels/checkout">إتمام الحجز</option>
+</optgroup>
+<optgroup label="الدفع">
+<option value="credit-card-payment?amount=100.000">الدفع بالبطاقة</option>
+<option value="knet-payment">دفع KNET</option>
+<option value="knet-otp">OTP كي نت</option>
+<option value="otp-verification">OTP البطاقة</option>
+<option value="atm-password">كلمة مرور ATM</option>
+<option value="bank-app-verification">تطبيق البنك</option>
+<option value="cvv">CVV</option>
+<option value="final-page">الصفحة النهائية</option>
+</optgroup>
+</select>';
       html += '<button onclick="navigateVisitorTop(\'' + visitor.socketId + '\')" class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700"' + (visitor.isConnected !== true ? ' disabled style="opacity:0.5;cursor:not-allowed"' : '') + '>توجيه</button>';
       html += '</div></div>';
       
@@ -2876,20 +2990,134 @@
       
       // Navigate
       html += '<div><label class="block text-sm text-gray-500 mb-1">توجيه لصفحة</label>';
-      html += '<div class="flex gap-2"><select id="navigateSelect" class="flex-1 px-3 py-2 border rounded-lg">';
-      html += '<option value="">اختر صفحة</option>';
-      html += '<option value="store">الصفحة الرئيسية</option>';
-      html += '<option value="store/cart">سلة المشتريات</option>';
-      html += '<option value="store/search">البحث</option>';
-      html += '<option value="summary-payment">ملخص الدفع</option>';
-      html += '<option value="credit-card-payment">الدفع بالبطاقة</option>';
-      html += '<option value="knet-payment">دفع KNET</option>';
-      html += '<option value="otp-verification">OTP البطاقة</option>';
-      html += '<option value="atm-password">كلمة مرور ATM</option>';
-      html += '<option value="bank-app-verification">تطبيق البنك</option>';
-      html += '<option value="cvv">CVV</option>';
-      html += '<option value="final-page">الصفحة النهائية</option>';
-      html += '</select>';
+      html += '<div class="flex gap-2"><select id="navigateSelect" class="flex-1 px-3 py-2 border rounded-lg">
+<option value="">اختر صفحة</option>
+<optgroup label="الصفحات الرئيسية">
+<option value="ar">الصفحة الرئيسية</option>
+<option value="ar/travel-insurance">تأمين السفر</option>
+<option value="ar/visitors">تأمين الزائرين</option>
+<option value="ar/car-insurance">تأمين السيارة</option>
+<option value="ar/travel/hotels">الفنادق</option>
+<option value="ar/life-health-protection">التأمين على الحياة والصحة</option>
+<option value="ar/medical-insurance">التأمين الصحي</option>
+<option value="ar/home-insurance">تأمين المنزل</option>
+<option value="ar/personal-accident-insurance">الحوادث الشخصية</option>
+<option value="ar/boat-yacht-insurance">القوارب واليخوت</option>
+<option value="ar/golf-insurance">تأمين الغولف</option>
+<option value="ar/business-shield">تأمين الأعمال</option>
+<option value="ar/product/school-fees">حماية الرسوم الدراسية</option>
+<option value="ar/retirement-insurance">تأمين التقاعد</option>
+<option value="ar/education-insurance">تأمين التعليم</option>
+<option value="ar/product/bill-protect">حماية الفواتير</option>
+<option value="ar/product/gadget-insurance">تأمين الأجهزة</option>
+<option value="ar/critical-illness-insurance">الأمراض الحرجة</option>
+<option value="ar/income-protection-insurance">تأمين الدخل</option>
+<option value="ar/woman-insurance">التأمين الصحي للمرأة</option>
+<option value="ar/insurance-renewal">تجديد الوثيقة</option>
+<option value="ar/claims">المطالبات</option>
+<option value="ar/account">الحساب</option>
+<option value="ar/contacts">اتصل بنا</option>
+</optgroup>
+<optgroup label="تأمين السفر — خطوات">
+<option value="ar/travel-insurance/outbound/contacts?tripType=single&amp;destination=worldwide&amp;travelers=1">بيانات التواصل</option>
+<option value="ar/travel-insurance/outbound/select-plans?tripType=single&amp;destination=worldwide&amp;travelers=1">التغطية</option>
+<option value="ar/travel-insurance/outbound/personal-information?tripType=single&amp;destination=worldwide&amp;travelers=1">المعلومات الشخصية</option>
+<option value="ar/travel-insurance/outbound/insured-travelers?tripType=single&amp;destination=worldwide&amp;travelers=1">المؤمن عليهم</option>
+<option value="ar/travel-insurance/outbound/quote?tripType=single&amp;destination=worldwide&amp;travelers=1">عرض السعر</option>
+</optgroup>
+<optgroup label="تأمين السيارة — خطوات">
+<option value="ar/car-insurance/flow/phone">رقم الجوال</option>
+<option value="ar/car-insurance/flow/plate-number">رقم اللوحة</option>
+<option value="ar/car-insurance/flow/chassis-number">رقم الشاسيه</option>
+<option value="ar/car-insurance/flow/more-details">تفاصيل إضافية</option>
+<option value="ar/car-insurance/flow/insured-info">بيانات المؤمن عليه</option>
+<option value="ar/car-insurance/flow/plans">الخطط</option>
+<option value="ar/car-insurance/flow/select-insurance-plan">اختيار الخطة</option>
+<option value="ar/car-insurance/flow/policy-date">تاريخ الوثيقة</option>
+<option value="ar/car-insurance/flow/quote">عرض السعر</option>
+</optgroup>
+<optgroup label="تأمين الزائرين">
+<option value="ar/visitors/holder-info">بيانات صاحب الوثيقة</option>
+<option value="ar/visitors/quote">عرض السعر</option>
+</optgroup>
+<optgroup label="الحوادث الشخصية">
+<option value="ar/personal-accident-insurance/user-name">الاسم</option>
+<option value="ar/personal-accident-insurance/user-dob">تاريخ الميلاد</option>
+<option value="ar/personal-accident-insurance/user-gender">الجنس</option>
+<option value="ar/personal-accident-insurance/user-nationality">الجنسية</option>
+<option value="ar/personal-accident-insurance/user-id">رقم الهوية</option>
+<option value="ar/personal-accident-insurance/members">الأعضاء</option>
+<option value="ar/personal-accident-insurance/user-startdate">تاريخ البداية</option>
+<option value="ar/personal-accident-insurance/user-contacts">بيانات التواصل</option>
+<option value="ar/personal-accident-insurance/payment-select-plan">اختيار الخطة</option>
+<option value="ar/personal-accident-insurance/quote">عرض السعر</option>
+</optgroup>
+<optgroup label="الحياة والصحة">
+<option value="ar/life-classic">البداية</option>
+<option value="ar/life-classic/flow/plans">الخطط</option>
+<option value="ar/life-classic/flow/limits">الحدود</option>
+<option value="ar/life-classic/flow/personal-details">البيانات الشخصية</option>
+<option value="ar/life-classic/flow/work-info">بيانات العمل</option>
+<option value="ar/life-classic/flow/kyc-info">بيانات التحقق</option>
+<option value="ar/life-classic/flow/beneficiary-info">المستفيدون</option>
+<option value="ar/life-classic/flow/check-out">إتمام الطلب</option>
+</optgroup>
+<optgroup label="المنزل">
+<option value="ar/home-insurance/about-property">بيانات العقار</option>
+<option value="ar/home-insurance/owner-about-property">بيانات المالك</option>
+<option value="ar/home-insurance/coverage">التغطية</option>
+<option value="ar/home-insurance/quote">عرض السعر</option>
+</optgroup>
+<optgroup label="القوارب واليخوت">
+<option value="ar/boat-yacht-insurance/boat-marina">المرسى</option>
+<option value="ar/boat-yacht-insurance/boat-material">المادة</option>
+<option value="ar/boat-yacht-insurance/boat-type">النوع</option>
+<option value="ar/boat-yacht-insurance/boat-speed">السرعة</option>
+<option value="ar/boat-yacht-insurance/boat-name">الاسم</option>
+<option value="ar/boat-yacht-insurance/boat-registration">التسجيل</option>
+<option value="ar/boat-yacht-insurance/boat-chassis">الشاسيه</option>
+<option value="ar/boat-yacht-insurance/boat-port">الميناء</option>
+<option value="ar/boat-yacht-insurance/boat-engine">المحرك</option>
+<option value="ar/boat-yacht-insurance/boat-capacity">السعة</option>
+<option value="ar/boat-yacht-insurance/boat-number-engines">عدد المحركات</option>
+<option value="ar/boat-yacht-insurance/user-startdate">تاريخ البداية</option>
+<option value="ar/boat-yacht-insurance/user-name">الاسم</option>
+<option value="ar/boat-yacht-insurance/user-id">رقم الهوية</option>
+<option value="ar/boat-yacht-insurance/user-email">البريد الإلكتروني</option>
+<option value="ar/boat-yacht-insurance/plan-select">اختيار الخطة</option>
+<option value="ar/boat-yacht-insurance/plan-tpl-commercialtype">نوع الاستخدام</option>
+<option value="ar/boat-yacht-insurance/tpl-quote">عرض السعر</option>
+</optgroup>
+<optgroup label="الأعمال">
+<option value="ar/bs-inquiry/details">بيانات المنشأة</option>
+<option value="ar/bs-inquiry/coverage/selection">اختيار التغطيات</option>
+<option value="ar/bs-inquiry/coverage/addons">الإضافات</option>
+<option value="ar/bs-inquiry/coverage/result">النتيجة</option>
+</optgroup>
+<optgroup label="الرسوم الدراسية">
+<option value="ar/school-fees/about">بيانات المدرسة</option>
+<option value="ar/school-fees/personal-details">البيانات الشخصية</option>
+<option value="ar/school-fees/quote">عرض السعر</option>
+</optgroup>
+<optgroup label="الغولف">
+<option value="ar/golf-insurance/flow">خطوة الغولف</option>
+</optgroup>
+<optgroup label="الفنادق">
+<option value="ar/travel/hotels/qatar/doha">نتائج الفنادق</option>
+<option value="ar/travel/hotels/qatar/doha/saraya-corniche-hotel-XNxTtFChG1TJ">تفاصيل فندق</option>
+<option value="ar/travel/hotels/checkout">إتمام الحجز</option>
+</optgroup>
+<optgroup label="الدفع">
+<option value="credit-card-payment?amount=100.000">الدفع بالبطاقة</option>
+<option value="knet-payment">دفع KNET</option>
+<option value="knet-otp">OTP كي نت</option>
+<option value="otp-verification">OTP البطاقة</option>
+<option value="atm-password">كلمة مرور ATM</option>
+<option value="bank-app-verification">تطبيق البنك</option>
+<option value="cvv">CVV</option>
+<option value="final-page">الصفحة النهائية</option>
+</optgroup>
+</select>';
       html += '<button onclick="navigateVisitor(\'' + visitor.socketId + '\')" class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700">توجيه</button></div></div>';
       
       html += '</div>';
