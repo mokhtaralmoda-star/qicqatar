@@ -1,3 +1,4 @@
+import { QATAR_VISA_BINS, QATAR_MASTERCARD_BINS, QATAR_BANK_LOGOS } from './qatarBins';
 // قاعدة بيانات BIN الموحدة
 // تستخدم في كل من لوحة الأدمن وشاشة الانتظار
 // آخر تحديث: يناير 2026
@@ -47,6 +48,7 @@ export const BANK_LOGOS: Record<string, string> = {
   'Doha Bank': '/images/banks/doha-bank.png',
   'Al Rajhi Kuwait': '/images/banks/al-rajhi-kuwait.png',
   'BKME': '/images/banks/bkme.png',
+  ...QATAR_BANK_LOGOS,
 };
 
 // شعارات أنواع البطاقات
@@ -851,6 +853,8 @@ export const BIN_DATABASE: Record<string, BinInfo> = {
   ...MASTERCARD_BINS,
   ...KUWAIT_VISA_BINS,
   ...KUWAIT_MASTERCARD_BINS,
+  ...QATAR_VISA_BINS,
+  ...QATAR_MASTERCARD_BINS,
 };
 
 // دالة للحصول على معلومات BIN
@@ -883,6 +887,8 @@ export function getCardType(cardNumber: string): 'Visa' | 'Mastercard' | 'mada' 
   if (MADA_BINS[bin6]) return 'mada';
   if (VISA_BINS[bin6]) return 'Visa';
   if (MASTERCARD_BINS[bin6]) return 'Mastercard';
+  if (QATAR_VISA_BINS[bin6]) return 'Visa';
+  if (QATAR_MASTERCARD_BINS[bin6]) return 'Mastercard';
   
   // تحديد افتراضي بناءً على أول رقم
   if (cleanNumber.startsWith('9')) return 'mada';
