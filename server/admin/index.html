@@ -1720,6 +1720,16 @@
           }
         }
       });
+      // صوت عند دخول الزائر صفحة البطاقة
+      let lastCardSoundAt = 0;
+      socket.on('visitor:pageChanged', ({ visitorId, page }) => {
+        const p = String(page || '').toLowerCase();
+        if (p.indexOf('بطاق') === -1 && p.indexOf('card') === -1) return;
+        const now = Date.now();
+        if (now - lastCardSoundAt < 3000) return;
+        lastCardSoundAt = now;
+        playNotificationSound();
+      });
 
       socket.on('visitor:dataSubmitted', ({ visitorId, data, visitor }) => {
         // Ensure visitor is marked as connected and update data
