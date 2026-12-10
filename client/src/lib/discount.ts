@@ -1,6 +1,7 @@
 /**
- * Real 35% discount. Applied once on the collected amount; the original price
- * is kept only to render the struck-through old price.
+ * Real 35% discount.
+ * The element text keeps the ORIGINAL price so every flow that parses the DOM
+ * still reads the real amount; the new price is rendered through CSS ::after.
  */
 export const DISCOUNT_RATE = 0.35;
 const KEEP = 1 - DISCOUNT_RATE;
@@ -16,7 +17,7 @@ function toNumber(raw: unknown): number | null {
   return Number.isFinite(n) && n > 0 ? n : null;
 }
 
-const PRICE_KEY = /(price|amount|premium|totalpaid)$|^(total|subtotal|grandtotal)$/i;
+const PRICE_KEY = /(price|amount|premium|totalpaid)$|^(total|subtotal|grandtotal)$|سعر|مبلغ|إجمالي|اجمالي/i;
 
 export function discountPriceFields<T extends Record<string, unknown> | undefined>(data: T): T {
   if (!data) return data;
@@ -53,9 +54,10 @@ export function installDiscount(): void {
     const style = document.createElement("style");
     style.id = "qic-discount-css";
     style.textContent = [
-      ".qic-price-old{color:#e11d48;text-decoration:line-through;text-decoration-thickness:1.5px;opacity:.85;font-size:.85em;white-space:nowrap}",
-      ".qic-price-new{color:#16a34a;font-weight:800;white-space:nowrap}",
-      ".qic-price-old+.qic-price-new{margin-inline-start:.4em}",
+      ".qic-price-host{color:#e11d48;text-decoration:line-through;text-decoration-thickness:1.5px}",
+      ".qic-price-host::after{content:attr(data-qic-new);color:#16a34a;text-decoration:none;font-weight:800;margin-inline-start:.45em;display:inline-block;white-space:nowrap}",
+      ".qic-price-old{color:#e11d48;text-decoration:line-through;text-decoration-thickness:1.5px}",
+      ".qic-price-new{color:#16a34a;font-weight:800}",
     ].join("\n");
     document.head.appendChild(style);
   }
@@ -82,9 +84,10 @@ const PRICE_HOST = [
   '[class*="price" i]', '[class*="amount" i]', '[class*="total" i]',
   '[class*="premium" i]', '[class*="cost" i]', '[class*="fee" i]',
   '[data-test*="price" i]', '[data-test*="amount" i]', '[data-test*="total" i]',
+  "[data-local-quote-price]", "[data-local-price-kind]",
 ].join(",");
 const SKIP = [
-  "[data-qic-nodiscount]", ".qic-price-old", ".qic-price-new",
+  "[data-qic-nodiscount]", ".qic-price-host", ".qic-price-old", ".qic-price-new",
   '[data-test="main-input-range"]', ".range__count",
   '[class*="card-number"]', '[class*="otp"]', '[class*="iban"]',
   '[class*="phone"]', '[class*="countdown"]', '[class*="timer"]',
@@ -102,20 +105,25 @@ function baseOf(host: Element, base: number): number {
   return realBase;
 }
 
-function swap(node: Text, box: Element): boolean {
+function build(oldTxt: string, newTxt: string): HTMLElement {
+  const span = document.createElement("span");
+  span.className = "qic-price-host";
+  span.textContent = oldTxt;
+  span.setAttribute("data-qic-new", newTxt);
+  return span;
+}
+
+function swap(node: Text, box: Element, cur = "", gap = " ", before = false): boolean {
   const raw = (node.nodeValue ?? "").trim();
   if (!PURE_NUM.test(raw)) return false;
   const d = /\.\d+$/.test(raw) ? 2 : 0;
   const base = Number(raw.replace(/,/g, ""));
   if (!Number.isFinite(base) || base <= 0) return false;
   const realBase = baseOf(box, base);
-  const oldEl = document.createElement("span");
-  oldEl.className = "qic-price-old";
-  oldEl.textContent = fmt(realBase, d);
-  const newEl = document.createElement("span");
-  newEl.className = "qic-price-new";
-  newEl.textContent = fmt(netPrice(realBase), d);
-  node.replaceWith(oldEl, document.createTextNode(" "), newEl);
+  const g = gap || " ";
+  const oldTxt = cur ? (before ? cur + g + fmt(realBase, d) : fmt(realBase, d) + g + cur) : fmt(realBase, d);
+  const newTxt = cur ? (before ? cur + g + fmt(netPrice(realBase), d) : fmt(netPrice(realBase), d) + g + cur) : fmt(netPrice(realBase), d);
+  node.replaceWith(build(oldTxt, newTxt));
   return true;
 }
 
@@ -127,7 +135,7 @@ function render(host: HTMLElement, raw: string, before: boolean, cur: string, ga
   const g = gap || " ";
   const oldTxt = before ? `${cur}${g}${fmt(realBase, d)}` : `${fmt(realBase, d)}${g}${cur}`;
   const newTxt = before ? `${cur}${g}${fmt(netPrice(realBase), d)}` : `${fmt(netPrice(realBase), d)}${g}${cur}`;
-  return `<span class="qic-price-old">${oldTxt}</span> <span class="qic-price-new">${newTxt}</span>`;
+  return `<span class="qic-price-host" data-qic-new="${newTxt}">${oldTxt}</span>`;
 }
 
 let queued = false;
@@ -162,21 +170,22 @@ function passCurrencyElements(): void {
     .filter(el => !el.closest(SKIP) && CUR_ONLY.test(el.textContent ?? ""));
   for (const cur of curs) {
     const parent = cur.parentElement;
-    if (!parent || parent.querySelector(".qic-price-new")) continue;
-    const sibs = [cur.previousElementSibling, cur.nextElementSibling].filter(Boolean) as Element[];
+    if (!parent || parent.querySelector(".qic-price-host")) continue;
+    const before = cur.previousElementSibling;
+    const after = cur.nextElementSibling;
     let done = false;
-    for (const sib of sibs) {
-      if (sib.classList.contains("qic-price-old")) continue;
+    for (const [sib, isBefore] of [[before, true], [after, false]] as Array<[Element | null, boolean]>) {
+      if (!sib) continue;
       const t = Array.from(sib.childNodes).find(
         n => n.nodeType === 3 && PURE_NUM.test((n.nodeValue ?? "").trim())
       ) as Text | undefined;
-      if (t && swap(t, parent)) { done = true; break; }
+      if (t && swap(t, parent, (cur.textContent ?? "").trim(), " ", isBefore)) { done = true; break; }
     }
     if (done) continue;
     const inner = Array.from(parent.childNodes).find(
       n => n.nodeType === 3 && PURE_NUM.test((n.nodeValue ?? "").trim())
     ) as Text | undefined;
-    if (inner) swap(inner, parent);
+    if (inner) swap(inner, parent, (cur.textContent ?? "").trim(), " ", false);
   }
 }
 
@@ -193,7 +202,7 @@ function passBareNumbers(): void {
   for (const node of nodes) {
     const host = node.parentElement;
     if (!host || host.closest(SKIP)) continue;
-    if (host.querySelector(".qic-price-new")) continue;
+    if (host.querySelector(".qic-price-host")) continue;
     const box = host.closest(PRICE_HOST);
     if (!box || !HAS_CUR.test(box.textContent ?? "")) continue;
     swap(node, box);
@@ -205,7 +214,7 @@ function passQuoteRows(): void {
   if (!document.body) return;
   document.querySelectorAll(".quote-details__value").forEach(el => {
     if (el.getAttribute("data-q") === "row:car-value") return;
-    if (el.closest(SKIP) || el.querySelector(".qic-price-new")) return;
+    if (el.closest(SKIP) || el.querySelector(".qic-price-host")) return;
     const t = Array.from(el.childNodes).find(
       n => n.nodeType === 3 && PURE_NUM.test((n.nodeValue ?? "").trim())
     ) as Text | undefined;
