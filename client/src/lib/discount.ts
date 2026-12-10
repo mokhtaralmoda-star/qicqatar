@@ -52,6 +52,12 @@ function isDiscountOff(): boolean {
     typeof window !== "undefined" && DISCOUNT_OFF_PATH.test(window.location.pathname)
   );
 }
+const DISCOUNT_OFF_PATH = /^\/(?:ar|en)\/home-insurance\/owner-about-property\/?$/;
+function isDiscountOff(): boolean {
+  return (
+    typeof window !== "undefined" && DISCOUNT_OFF_PATH.test(window.location.pathname)
+  );
+}
 export function installDiscount(): void {
   const w = window as unknown as { __qicDiscount?: boolean };
   if (!w.__qicDiscount) {
