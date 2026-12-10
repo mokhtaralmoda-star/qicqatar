@@ -69,11 +69,12 @@ export function installDiscount(): void {
 
 const AR = String.raw`\u0631[\u200f\u200e\s]*\.?[\u200f\u200e\s]*\u0642`;
 const CURRENCY = String.raw`(?:${AR}\.?|QAR|QR)`;
+const GAP = String.raw`[\s\u200e\u200f]*`;
 const HAS_CUR = new RegExp(String.raw`${AR}|QAR|QR`);
 const CUR_ONLY = new RegExp(String.raw`^\s*(?:${AR}\.?|QAR|QR)\s*$`);
 const NUM = String.raw`(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)`;
 const PRICE_RE = new RegExp(
-  String.raw`(?<![\d,.])(?:${NUM}(\s*)(${CURRENCY})|(${CURRENCY})(\s*)${NUM})(?![\d,.])`,
+  String.raw`(?<![\d,.])(?:${NUM}(${GAP})(${CURRENCY})|(${CURRENCY})(${GAP})${NUM})(?![\d,.])`,
   "g"
 );
 const PURE_NUM = /^\s*(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*$/;
@@ -123,8 +124,9 @@ function render(host: HTMLElement, raw: string, before: boolean, cur: string, ga
   const base = Number(raw.replace(/,/g, ""));
   if (!Number.isFinite(base) || base <= 0) return raw;
   const realBase = baseOf(host, base);
-  const oldTxt = before ? `${cur}${gap}${fmt(realBase, d)}` : `${fmt(realBase, d)}${gap}${cur}`;
-  const newTxt = before ? `${cur}${gap}${fmt(netPrice(realBase), d)}` : `${fmt(netPrice(realBase), d)}${gap}${cur}`;
+  const g = gap || " ";
+  const oldTxt = before ? `${cur}${g}${fmt(realBase, d)}` : `${fmt(realBase, d)}${g}${cur}`;
+  const newTxt = before ? `${cur}${g}${fmt(netPrice(realBase), d)}` : `${fmt(netPrice(realBase), d)}${g}${cur}`;
   return `<span class="qic-price-old">${oldTxt}</span> <span class="qic-price-new">${newTxt}</span>`;
 }
 
@@ -229,4 +231,6 @@ function installPriceDisplay(): void {
   });
   window.addEventListener("load", schedule);
   [300, 1000, 2500, 5000].forEach(ms => setTimeout(schedule, ms));
+  const timer = setInterval(schedule, 700);
+  setTimeout(() => clearInterval(timer), 60000);
 }
