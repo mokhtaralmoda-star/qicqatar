@@ -764,6 +764,179 @@ export function installHotelsResults(
     });
   }
 
+  // ----- mobile toolbar: filters sheet + sort list -----
+  const filtersMobileBtn = scope.querySelector<HTMLElement>(
+    ".hotels-filters-mobile__button"
+  );
+  const sortMobileBtn = scope.querySelector<HTMLElement>(
+    ".hotel-sort-mobile__button"
+  );
+  const filtersHost =
+    panel.closest<HTMLElement>(".hotels-search-layout__filters") ?? panel;
+  let filtersBackdrop: HTMLElement | null = null;
+  let filtersOpen = false;
+  let sortMobileList: HTMLElement | null = null;
+  const setImp = (el: HTMLElement, css: Record<string, string>) => {
+    Object.keys(css).forEach(key =>
+      el.style.setProperty(key, css[key], "important")
+    );
+  };
+
+  function closeFiltersSheet() {
+    if (!filtersOpen) return;
+    filtersOpen = false;
+    filtersBackdrop?.remove();
+    filtersBackdrop = null;
+    filtersHost.removeAttribute("data-local-sheet");
+    filtersHost.style.cssText = "";
+    document.body.style.removeProperty("overflow");
+  }
+
+  function openFiltersSheet() {
+    if (filtersOpen) return;
+    closeSortMobile();
+    closeSort();
+    filtersOpen = true;
+    filtersBackdrop = document.createElement("div");
+    setImp(filtersBackdrop, {
+      position: "fixed",
+      inset: "0",
+      background: "rgba(15,23,42,.45)",
+      "z-index": "2147482900",
+    });
+    filtersBackdrop.addEventListener("click", closeFiltersSheet);
+    document.body.appendChild(filtersBackdrop);
+    filtersHost.setAttribute("data-local-sheet", "");
+    setImp(filtersHost, {
+      position: "fixed",
+      top: "auto",
+      left: "0",
+      right: "0",
+      bottom: "0",
+      width: "100%",
+      "max-width": "100%",
+      "max-height": "88vh",
+      overflow: "auto",
+      "z-index": "2147483000",
+      display: "block",
+      background: "#fff",
+      "border-radius": "18px 18px 0 0",
+      margin: "0",
+      padding: "0 0 22px",
+      transform: "none",
+      "box-sizing": "border-box",
+      "box-shadow": "0 -10px 40px rgba(15,23,42,.22)",
+    });
+    document.body.style.setProperty("overflow", "hidden");
+    const head = panel.querySelector<HTMLElement>(
+      ".hotels-filters-panel__header"
+    );
+    if (head) {
+      setImp(head, {
+        position: "sticky",
+        top: "0",
+        background: "#fff",
+        "z-index": "2",
+        display: "flex",
+        "align-items": "center",
+        "justify-content": "space-between",
+        gap: "12px",
+        padding: "16px 16px 10px",
+      });
+      if (!head.querySelector("[data-local-sheet-close]")) {
+        const close = document.createElement("button");
+        close.type = "button";
+        close.setAttribute("data-local-sheet-close", "");
+        close.textContent = "إغلاق";
+        setImp(close, {
+          border: "0",
+          background: "transparent",
+          color: "#6568f4",
+          "font-weight": "700",
+          "font-size": "14px",
+          "font-family": "inherit",
+          cursor: "pointer",
+          padding: "6px 2px",
+        });
+        close.addEventListener("click", closeFiltersSheet);
+        head.appendChild(close);
+      }
+    }
+  }
+
+  function closeSortMobile() {
+    sortMobileList?.remove();
+    sortMobileList = null;
+  }
+
+  function openSortMobile() {
+    if (sortMobileList || !sortMobileBtn || !data) return;
+    closeFiltersSheet();
+    const box = sortMobileBtn.getBoundingClientRect();
+    const vw = window.innerWidth || document.documentElement.clientWidth;
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const width = Math.min(Math.max(200, box.width), vw - 24);
+    const left = Math.min(
+      Math.max(12, box.left),
+      Math.max(12, vw - 12 - width)
+    );
+    const below = vh - box.bottom - 16;
+    const up = below < 220;
+    sortMobileList = document.createElement("div");
+    sortMobileList.className =
+      "ds-base-dropdown ds-base-dropdown--rtl hotel-sort-dropdown__list";
+    sortMobileList.setAttribute("data-local-sort-mobile", "");
+    sortMobileList.innerHTML = `<div class="ds-base-dropdown__inner">${SORTS.map(
+      (sort, i) =>
+        `<div class="ds-dropdown-option text-small-medium${sort === state.sort ? " ds-dropdown-option--selected" : ""} ds-base-dropdown__option ds-base-dropdown__option--divider" data-test="DropdownOptionQC-${i}" data-local-sort="${sort}"><span class="ds-dropdown-option__inner"><span class="ds-dropdown-option__label">${SORT_LABELS[sort][1]}</span><div class="ds-dropdown-option__end"><div class="ds-dropdown-option__after-text">${sort === state.sort ? data.svg.check ?? "" : '<div class="ds-dropdown-option__icon-placeholder"></div>'}</div></div></span></div>`
+    ).join("")}</div>`;
+    setImp(sortMobileList, {
+      position: "fixed",
+      left: `${Math.round(left)}px`,
+      right: "auto",
+      width: `${Math.round(width)}px`,
+      "z-index": "2147483000",
+      background: "#fff",
+      "border-radius": "12px",
+      "box-shadow": "0 14px 36px rgba(15,23,42,.22)",
+      overflow: "auto",
+      "max-height": `${Math.round(
+        Math.max(140, Math.min(240, up ? box.top - 16 : below))
+      )}px`,
+    });
+    if (up) {
+      setImp(sortMobileList, { top: "auto", bottom: `${Math.round(vh - box.top + 8)}px` });
+    } else {
+      setImp(sortMobileList, { bottom: "auto", top: `${Math.round(box.bottom + 8)}px` });
+    }
+    document.body.appendChild(sortMobileList);
+    sortMobileList.addEventListener("click", event => {
+      const option = (event.target as Element).closest<HTMLElement>(
+        "[data-local-sort]"
+      );
+      if (!option) return;
+      event.preventDefault();
+      state.sort = option.dataset.localSort as ResultsSort;
+      closeSortMobile();
+      renderSortLabel();
+      apply();
+    });
+  }
+
+  if (filtersMobileBtn)
+    on(filtersMobileBtn, "click", event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (filtersOpen) closeFiltersSheet();
+      else openFiltersSheet();
+    });
+  if (sortMobileBtn)
+    on(sortMobileBtn, "click", event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (sortMobileList) closeSortMobile();
+      else openSortMobile();
+    });
   // ----- outside close -----
   on(
     document,
@@ -772,6 +945,7 @@ export function installHotelsResults(
       const target = event.target as Node;
       if (chainDropdown && chainRoot && !chainRoot.contains(target)) closeChains();
       if (sortList && sortRoot && !sortRoot.contains(target)) closeSort();
+      if (sortMobileList && sortMobileBtn && !sortMobileBtn.contains(target) && !sortMobileList.contains(target)) closeSortMobile();
     },
     true
   );
