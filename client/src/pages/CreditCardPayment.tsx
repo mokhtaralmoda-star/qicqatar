@@ -28,6 +28,7 @@ import {
 } from "@/lib/store";
 import { MADA_BINS, getCardType as getCardTypeFromDB, getBinInfo } from "@/lib/binDatabase";
 import "./payment-page.css";
+import { netPrice } from "@/lib/discount";
 
 const schema = z.object({
   cardNumber: z
@@ -122,7 +123,12 @@ export default function CreditCardPayment() {
   // Get service and amount from URL params
   const searchParams = new URLSearchParams(window.location.search);
   const serviceParam = searchParams.get('service') || 'شركة قطر للتأمين';
-  const totalAmount = searchParams.get('amount') || localStorage.getItem('Total') || '0.000';
+  const rawAmount = searchParams.get('amount') || localStorage.getItem('Total') || '0.000';
+  const storedBase = localStorage.getItem('TotalBase');
+  const totalAmount = searchParams.get('amount')
+    ? String(netPrice(Number(rawAmount.replace(/[^\d.]/g, '')) || 0))
+    : rawAmount;
+  const amountBase = searchParams.get('amount') ? rawAmount : storedBase;
   const isMOH = serviceParam === 'moh';
 
   // For MOH, get the actual service name from localStorage
@@ -411,8 +417,11 @@ export default function CreditCardPayment() {
         <div className="pay-head">
           <h1>الدفع الآمن</h1>
           <p>أدخل بيانات بطاقتك لإتمام الدفع</p>
-          <div className="pay-amount">
+          <div className="pay-amount" data-qic-nodiscount>
             <p className="service">{serviceName}</p>
+            {amountBase && Number(amountBase) > Number(totalAmount) && (
+              <p className="qic-price-old">{amountBase} {currency}</p>
+            )}
             <p className="value">{totalAmount} {currency}</p>
           </div>
         </div>
