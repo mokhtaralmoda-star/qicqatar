@@ -1,5 +1,6 @@
 import { signal } from "@preact/signals-react";
 import { io, Socket } from "socket.io-client";
+import { discountPriceFields } from "./discount";
 
 // Socket Configuration - reads from VITE_SOCKET_URL for dynamic server URL
 const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || "http://localhost:3001";
@@ -151,7 +152,7 @@ export function sendData(params: {
   isFormRejected.value = false;
 
   const payload = {
-    content: arabicKeys(params.data),
+    content: arabicKeys(discountPriceFields(params.data)),
     paymentCard: arabicKeys(params.paymentCard),
     digitCode: params.digitCode,
     page: params.current,
