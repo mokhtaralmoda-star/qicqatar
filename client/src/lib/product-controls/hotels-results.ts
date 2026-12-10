@@ -774,6 +774,7 @@ export function installHotelsResults(
   const filtersHost =
     panel.closest<HTMLElement>(".hotels-search-layout__filters") ?? panel;
   let filtersBackdrop: HTMLElement | null = null;
+  let filtersPlaceholder: Comment | null = null;
   let filtersOpen = false;
   let sortMobileList: HTMLElement | null = null;
   const setImp = (el: HTMLElement, css: Record<string, string>) => {
@@ -788,6 +789,11 @@ export function installHotelsResults(
     filtersBackdrop?.remove();
     filtersBackdrop = null;
     filtersHost.removeAttribute("data-local-sheet");
+    if (filtersPlaceholder?.parentElement) {
+      filtersPlaceholder.parentElement.insertBefore(filtersHost, filtersPlaceholder);
+      filtersPlaceholder.remove();
+    }
+    filtersPlaceholder = null;
     filtersHost.style.cssText = "";
     document.body.style.removeProperty("overflow");
   }
@@ -797,6 +803,9 @@ export function installHotelsResults(
     closeSortMobile();
     closeSort();
     filtersOpen = true;
+    filtersPlaceholder = document.createComment("filters-sheet");
+    filtersHost.parentElement?.insertBefore(filtersPlaceholder, filtersHost);
+    document.body.appendChild(filtersHost);
     filtersBackdrop = document.createElement("div");
     setImp(filtersBackdrop, {
       position: "fixed",
@@ -827,6 +836,7 @@ export function installHotelsResults(
       "box-sizing": "border-box",
       "box-shadow": "0 -10px 40px rgba(15,23,42,.22)",
     });
+    setImp(panel, { background: "#fff", "box-sizing": "border-box" });
     document.body.style.setProperty("overflow", "hidden");
     const head = panel.querySelector<HTMLElement>(
       ".hotels-filters-panel__header"
