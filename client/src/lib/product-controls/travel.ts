@@ -1515,6 +1515,24 @@ export function installTravelControls(
   const sheetDoc = scope.ownerDocument;
   sheetDoc.addEventListener("click", onSheetClose, true);
   actions.push(() => sheetDoc.removeEventListener("click", onSheetClose, true));
+  // Direct binding: the sheet is portaled outside `root`, so bind every close target as it appears.
+  const bindSheetClosers = () => {
+    sheetDoc.querySelectorAll<HTMLElement>("[data-local-travel-calendar-close]").forEach(el => {
+      if (el.dataset.qicCloseBound === "1") return;
+      el.dataset.qicCloseBound = "1";
+      el.addEventListener("click", (event: Event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        const sheet = (event.currentTarget as Element).closest(".ds-modal");
+        closeCalendar();
+        if (sheet && sheet.isConnected) sheet.remove();
+      });
+    });
+  };
+  const sheetObserver = new MutationObserver(bindSheetClosers);
+  sheetObserver.observe(sheetDoc.body, { childList: true, subtree: true });
+  actions.push(() => sheetObserver.disconnect());
+  bindSheetClosers();
   listeners.push(() => root.removeEventListener("click", handleClick, true));
   listeners.push(() =>
     root.removeEventListener("keydown", handleKeydown, true)
