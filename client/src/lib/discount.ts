@@ -243,3 +243,50 @@ function installPriceDisplay(): void {
   const timer = setInterval(schedule, 700);
   setTimeout(() => clearInterval(timer), 60000);
 }
+
+/* ---- localized quote summary rows: <bdi>ر.ق</bdi> <span data-local-quote-price>100</span> ---- */
+function passLocalQuoteRows(): void {
+  if (!document.body) return;
+  const nodes = document.querySelectorAll<HTMLElement>("[data-local-quote-price]");
+  nodes.forEach(el => {
+    if (el.closest("[data-qic-nodiscount]") || el.closest(".qic-price-host")) return;
+    if (el.classList.contains("qic-price-host")) return;
+    const raw = (el.textContent ?? "").trim();
+    if (!PURE_NUM.test(raw)) return;
+    const d = /\.\d+$/.test(raw) ? 2 : 0;
+    const base = Number(raw.replace(/,/g, ""));
+    if (!Number.isFinite(base) || base <= 0) return;
+    el.setAttribute(BASE, String(base));
+    el.setAttribute("data-qic-new", fmt(netPrice(base), d));
+    el.classList.add("qic-price-host");
+    const cur = el.previousElementSibling;
+    if (cur && CUR_ONLY.test(cur.textContent ?? "")) cur.classList.add("qic-price-cur");
+  });
+}
+
+(function installLocalQuoteRows() {
+  if (typeof window === "undefined" || typeof document === "undefined") return;
+  if (!document.getElementById("qic-discount-css2")) {
+    const s = document.createElement("style");
+    s.id = "qic-discount-css2";
+    s.textContent = ".qic-price-cur{color:#e11d48;text-decoration:line-through;text-decoration-thickness:1.5px}";
+    (document.head || document.documentElement).appendChild(s);
+  }
+  let ticking = false;
+  const run = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      try { passLocalQuoteRows(); } catch { /* noop */ }
+    });
+  };
+  if (document.body) run();
+  document.addEventListener("DOMContentLoaded", run);
+  window.addEventListener("load", run);
+  new MutationObserver(run).observe(document.documentElement, {
+    childList: true, subtree: true, characterData: true,
+  });
+  const t = window.setInterval(run, 700);
+  window.setTimeout(() => window.clearInterval(t), 180000);
+})();
