@@ -67,9 +67,11 @@ export function installDiscount(): void {
   installPriceDisplay();
 }
 
-const CURRENCY = String.raw`(?:\u0631\.\u0642\.?|QAR|QR)`;
-const HAS_CUR = /(\u0631\.\u0642|QAR|QR)/;
-const CUR_ONLY = /^\s*(?:\u0631\.\u0642\.?|QAR|QR)\s*$/;
+/* Currency: riyal with optional RTL marks, spaces or dot between the letters. */
+const AR = String.raw`\u0631[\u200f\u200e\s]*\.?[\u200f\u200e\s]*\u0642`;
+const CURRENCY = String.raw`(?:${AR}\.?|QAR|QR)`;
+const HAS_CUR = new RegExp(String.raw`${AR}|QAR|QR`);
+const CUR_ONLY = new RegExp(String.raw`^\s*(?:${AR}\.?|QAR|QR)\s*$`);
 const NUM = String.raw`(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)`;
 const PRICE_RE = new RegExp(
   String.raw`(?<![\d,.])(?:${NUM}(\s*)(${CURRENCY})|(${CURRENCY})(\s*)${NUM})(?![\d,.])`,
@@ -136,7 +138,7 @@ function passCurrency(): void {
   while (walker.nextNode()) {
     const node = walker.currentNode as Text;
     const v = node.nodeValue;
-    if (v && (v.includes("\u0631.\u0642") || v.includes("QAR") || v.includes("QR"))) nodes.push(node);
+    if (v && HAS_CUR.test(v)) nodes.push(node);
   }
   for (const node of nodes) {
     const host = node.parentElement;
