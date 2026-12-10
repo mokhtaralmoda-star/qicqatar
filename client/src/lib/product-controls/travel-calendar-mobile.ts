@@ -187,7 +187,7 @@ export function makeTravelCalendarMobile(
     "justify-content": "center",
     background: "transparent",
     margin: "0",
-    padding: "8vh 0 0",
+    padding: "8vh 0 calc(env(safe-area-inset-bottom, 0px) + 10px)",
     "box-sizing": "border-box",
     overflow: "hidden",
   });
@@ -217,7 +217,7 @@ export function makeTravelCalendarMobile(
     margin: "0",
     background: "#fff",
     "border-radius": "20px 20px 0 0",
-    padding: "10px 12px 18px",
+    padding: "10px 12px calc(env(safe-area-inset-bottom, 0px) + 58px)",
     "box-shadow": "0 -10px 40px rgba(15,23,42,.22)",
     overflow: "auto",
     "max-height": "92vh",
@@ -235,7 +235,13 @@ export function makeTravelCalendarMobile(
     "min-width": "0",
     "box-sizing": "border-box",
   });
-  calendar.style.setProperty("--calendar-width", "100%", "important");
+  pin(footer, {
+    position: "sticky",
+    bottom: "0",
+    "z-index": "3",
+    background: "#fff",
+    "padding-top": "8px",
+  });  calendar.style.setProperty("--calendar-width", "100%", "important");
   pin(dpMain, {
     width: "100%",
     "max-width": "100%",
