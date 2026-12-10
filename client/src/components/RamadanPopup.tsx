@@ -141,7 +141,7 @@ function RamadanPopup() {
             </div>
 
             <div style={{
-              color: '#ff3b30',
+              color: '#ffffff',
               fontSize: '16px',
               fontWeight: 800,
               marginBottom: '24px',
