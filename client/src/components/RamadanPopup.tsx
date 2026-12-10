@@ -90,7 +90,7 @@ function RamadanPopup() {
               color: 'rgba(255,255,255,0.7)',
               width: '32px',
               height: '32px',
-              borderRadius: '50%',
+              borderRadius: '35%',
               cursor: 'pointer',
               fontSize: '18px',
               display: 'flex',
@@ -137,16 +137,15 @@ function RamadanPopup() {
               lineHeight: 1,
               marginBottom: '4px',
             }}>
-              50%
+              35%
             </div>
 
             <div style={{
-              color: 'rgba(255,255,255,0.5)',
-              fontSize: '13px',
+              color: '#ff3b30',
+              fontSize: '16px',
+              fontWeight: 800,
               marginBottom: '24px',
-            }}>
-              خصم
-            </div>
+            }}>خصم بمناسبة اليوم الوطني</div>
 
             {/* Divider */}
             <div style={{
