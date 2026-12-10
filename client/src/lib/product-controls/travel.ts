@@ -1535,6 +1535,11 @@ export function installTravelControls(
   const onSheetClosed = () => closeCalendar();
   sheetDoc.addEventListener("qic-travel-sheet-close", onSheetClosed);
   actions.push(() => sheetDoc.removeEventListener("qic-travel-sheet-close", onSheetClosed));
+  const onTravelersClosed = () => closeTravelers();
+  sheetDoc.addEventListener("qic-travel-travelers-close", onTravelersClosed);
+  actions.push(() =>
+    sheetDoc.removeEventListener("qic-travel-travelers-close", onTravelersClosed)
+  );
   bindSheetClosers();
   listeners.push(() => root.removeEventListener("click", handleClick, true));
   listeners.push(() =>

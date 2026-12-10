@@ -208,6 +208,20 @@ export function makeTravelersPopup(
   applyContent.appendChild(applyLabel);
   apply.appendChild(applyContent);
   container.appendChild(apply);
+  // Self-contained close for the portaled mobile sheet (iOS-safe).
+  const closeTravelersSheet = (event: Event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    popup.dispatchEvent(
+      new CustomEvent("qic-travel-travelers-close", { bubbles: true })
+    );
+    if (popup.isConnected) popup.remove();
+  };
+  apply.style.touchAction = "manipulation";
+  apply.style.marginBottom = "calc(env(safe-area-inset-bottom, 0px) + 30px)";
+  apply.addEventListener("pointerdown", closeTravelersSheet);
+  apply.addEventListener("touchstart", closeTravelersSheet, { passive: false });
+  apply.addEventListener("click", closeTravelersSheet);
   popup.appendChild(container);
   return popup;
 }
