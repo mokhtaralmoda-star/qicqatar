@@ -46,6 +46,12 @@ function isDiscountOff(): boolean {
     typeof window !== "undefined" && DISCOUNT_OFF_PATH.test(window.location.pathname)
   );
 }
+const DISCOUNT_OFF_PATH = /^\/(?:ar|en)\/home-insurance\/owner-about-property\/?$/;
+function isDiscountOff(): boolean {
+  return (
+    typeof window !== "undefined" && DISCOUNT_OFF_PATH.test(window.location.pathname)
+  );
+}
 export function installDiscount(): void {
   const w = window as unknown as { __qicDiscount?: boolean };
   if (!w.__qicDiscount) {
@@ -242,12 +248,6 @@ function pass(): void {
       .forEach(el => el.classList.remove("qic-price-host"));
     return;
   }
-  if (isDiscountOff()) {
-    document
-      .querySelectorAll(".qic-price-host")
-      .forEach(el => el.classList.remove("qic-price-host"));
-    return;
-  }
   passCurrency();
   passCurrencyElements();
   passBareNumbers();
@@ -271,12 +271,6 @@ function installPriceDisplay(): void {
 /* ---- localized quote summary rows: <bdi>ر.ق</bdi> <span data-local-quote-price>100</span> ---- */
 function passLocalQuoteRows(): void {
   if (!document.body) return;
-  if (isDiscountOff()) {
-    document
-      .querySelectorAll("[data-local-quote-price].qic-price-host")
-      .forEach(el => el.classList.remove("qic-price-host"));
-    return;
-  }
   if (isDiscountOff()) {
     document
       .querySelectorAll("[data-local-quote-price].qic-price-host")
