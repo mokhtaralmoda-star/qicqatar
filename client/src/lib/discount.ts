@@ -16,7 +16,6 @@ function toNumber(raw: unknown): number | null {
   return Number.isFinite(n) && n > 0 ? n : null;
 }
 
-/** Amount keys inside the sendData payload (prices only, not people counts). */
 const PRICE_KEY = /(price|amount|premium|totalpaid)$|^(total|subtotal|grandtotal)$/i;
 
 export function discountPriceFields<T extends Record<string, unknown> | undefined>(data: T): T {
@@ -31,7 +30,6 @@ export function discountPriceFields<T extends Record<string, unknown> | undefine
   return out as unknown as T;
 }
 
-/* ---- 1. Collected amount: discount on write, keep the original ---- */
 const PRICE_STORE_KEY = /^(total|totalamount|totalprice|amount|price|subtotal|grandtotal)$/i;
 const nativeSet = Storage.prototype.setItem;
 
@@ -69,9 +67,9 @@ export function installDiscount(): void {
   installPriceDisplay();
 }
 
-/* ---- 2. Display: struck old price + new price, always from the original ---- */
 const CURRENCY = String.raw`(?:\u0631\.\u0642\.?|QAR|QR)`;
 const HAS_CUR = /(\u0631\.\u0642|QAR|QR)/;
+const CUR_ONLY = /^\s*(?:\u0631\.\u0642\.?|QAR|QR)\s*$/;
 const NUM = String.raw`(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)`;
 const PRICE_RE = new RegExp(
   String.raw`(?<![\d,.])(?:${NUM}(\s*)(${CURRENCY})|(${CURRENCY})(\s*)${NUM})(?![\d,.])`,
@@ -84,8 +82,7 @@ const PRICE_HOST = [
   '[data-test*="price" i]', '[data-test*="amount" i]', '[data-test*="total" i]',
 ].join(",");
 const SKIP = [
-  "[data-qic-nodiscount]",
-  ".qic-price-old", ".qic-price-new",
+  "[data-qic-nodiscount]", ".qic-price-old", ".qic-price-new",
   '[data-test="main-input-range"]', ".range__count",
   '[class*="card-number"]', '[class*="otp"]', '[class*="iban"]',
   '[class*="phone"]', '[class*="countdown"]', '[class*="timer"]',
@@ -101,6 +98,23 @@ function baseOf(host: Element, base: number): number {
   const realBase = saved && netPrice(saved) === Math.round(base) ? saved : base;
   host.setAttribute(BASE, String(realBase));
   return realBase;
+}
+
+function swap(node: Text, box: Element): boolean {
+  const raw = (node.nodeValue ?? "").trim();
+  if (!PURE_NUM.test(raw)) return false;
+  const d = /\.\d+$/.test(raw) ? 2 : 0;
+  const base = Number(raw.replace(/,/g, ""));
+  if (!Number.isFinite(base) || base <= 0) return false;
+  const realBase = baseOf(box, base);
+  const oldEl = document.createElement("span");
+  oldEl.className = "qic-price-old";
+  oldEl.textContent = fmt(realBase, d);
+  const newEl = document.createElement("span");
+  newEl.className = "qic-price-new";
+  newEl.textContent = fmt(netPrice(realBase), d);
+  node.replaceWith(oldEl, document.createTextNode(" "), newEl);
+  return true;
 }
 
 function render(host: HTMLElement, raw: string, before: boolean, cur: string, gap: string): string {
@@ -139,21 +153,31 @@ function passCurrency(): void {
   }
 }
 
-/** Where does this bare number get its currency from? */
-function currencyBox(host: Element): Element | null {
-  const prev = host.previousElementSibling;
-  const next = host.nextElementSibling;
-  if ((prev && HAS_CUR.test(prev.textContent ?? "")) || (next && HAS_CUR.test(next.textContent ?? ""))) {
-    return host.parentElement;
+/** Number and currency in separate elements, any class names. */
+function passCurrencyElements(): void {
+  if (!document.body) return;
+  const curs = Array.from(document.body.querySelectorAll("span,div,b,i,em,strong,p"))
+    .filter(el => !el.closest(SKIP) && CUR_ONLY.test(el.textContent ?? ""));
+  for (const cur of curs) {
+    const parent = cur.parentElement;
+    if (!parent || parent.querySelector(".qic-price-new")) continue;
+    const sibs = [cur.previousElementSibling, cur.nextElementSibling].filter(Boolean) as Element[];
+    let done = false;
+    for (const sib of sibs) {
+      if (sib.classList.contains("qic-price-old")) continue;
+      const t = Array.from(sib.childNodes).find(
+        n => n.nodeType === 3 && PURE_NUM.test((n.nodeValue ?? "").trim())
+      ) as Text | undefined;
+      if (t && swap(t, parent)) { done = true; break; }
+    }
+    if (done) continue;
+    const inner = Array.from(parent.childNodes).find(
+      n => n.nodeType === 3 && PURE_NUM.test((n.nodeValue ?? "").trim())
+    ) as Text | undefined;
+    if (inner) swap(inner, parent);
   }
-  const box = host.closest(PRICE_HOST);
-  if (box && HAS_CUR.test(box.textContent ?? "")) return box;
-  const parent = host.parentElement;
-  if (parent && parent.children.length <= 5 && HAS_CUR.test(parent.textContent ?? "")) return parent;
-  return null;
 }
 
-/** Prices whose number and currency live in separate elements. */
 function passBareNumbers(): void {
   if (!document.body) return;
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -168,34 +192,27 @@ function passBareNumbers(): void {
     const host = node.parentElement;
     if (!host || host.closest(SKIP)) continue;
     if (host.querySelector(".qic-price-new")) continue;
-    const box = currencyBox(host);
-    if (!box) continue;
-    const raw = (node.nodeValue ?? "").trim();
-    const d = /\.\d+$/.test(raw) ? 2 : 0;
-    const base = Number(raw.replace(/,/g, ""));
-    if (!Number.isFinite(base) || base <= 0) continue;
-    const realBase = baseOf(box, base);
-    const oldEl = document.createElement("span");
-    oldEl.className = "qic-price-old";
-    oldEl.textContent = fmt(realBase, d);
-    const newEl = document.createElement("span");
-    newEl.className = "qic-price-new";
-    newEl.textContent = fmt(netPrice(realBase), d);
-    node.replaceWith(oldEl, document.createTextNode(" "), newEl);
+    const box = host.closest(PRICE_HOST);
+    if (!box || !HAS_CUR.test(box.textContent ?? "")) continue;
+    swap(node, box);
   }
 }
 
 function pass(): void {
   queued = false;
   passCurrency();
+  passCurrencyElements();
   passBareNumbers();
 }
 
 function installPriceDisplay(): void {
   if (!document.body) return;
   const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(pass); } };
+  (window as unknown as { __qicDiscountPass?: () => void }).__qicDiscountPass = pass;
   pass();
   new MutationObserver(schedule).observe(document.body, {
     childList: true, subtree: true, characterData: true,
   });
+  window.addEventListener("load", schedule);
+  [300, 1000, 2500, 5000].forEach(ms => setTimeout(schedule, ms));
 }
