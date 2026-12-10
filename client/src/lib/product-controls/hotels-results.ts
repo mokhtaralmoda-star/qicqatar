@@ -809,12 +809,13 @@ export function installHotelsResults(
     "[data-local-sheet] .budget-filter .ds-base-input,[data-local-sheet] .hotel-chains-filter__select,[data-local-sheet] .ds-base-input,[data-local-sheet] .ds-base-input__wrapper{width:100%!important;max-width:100%!important}",
     "[data-local-sheet] .hotels-filters-panel__form{padding-bottom:8px!important}",
     "[data-local-sheet] .hotels-filters-panel{position:static!important;display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;background:#fff!important;box-shadow:none!important;height:auto!important;top:auto!important;overflow:visible!important}",
+    "[data-local-sheet],[data-local-sheet] .hotels-filters-panel{opacity:1!important;visibility:visible!important;filter:none!important}"
     "[data-local-sheet] .filter-category__content{display:block!important;max-height:none!important;overflow:visible!important;height:auto!important;opacity:1!important}",
     "[data-local-sheet] .ds-base-select,[data-local-sheet] .hotel-chains-filter__select{width:100%!important;max-width:100%!important}",
     "[data-local-sheet] .ds-base-checkbox{display:block!important;position:relative!important;width:100%!important}",
     "[data-local-sheet] .ds-base-checkbox__input{position:absolute!important;opacity:0!important;width:22px!important;height:22px!important;margin:0!important;top:50%!important;inset-inline-start:0!important;transform:translateY(-50%)!important;z-index:2!important;cursor:pointer!important}",
     "[data-local-sheet] .ds-base-checkbox__checkmark{display:block!important;position:relative!important;flex:0 0 22px!important;width:22px!important;height:22px!important;min-width:22px!important;border:2px solid #cbd5e1!important;border-radius:6px!important;background:#fff!important;box-sizing:border-box!important}",
-    "[data-local-sheet] .ds-base-checkbox__checkmark::after{content:'!important;position:absolute!important;left:6px!important;top:2px!important;width:6px!important;height:11px!important;border:solid #fff!important;border-width:0 2px 2px 0!important;transform:rotate(45deg)!important;opacity:0!important}",
+    "[data-local-sheet] .ds-base-checkbox__checkmark::after{content:\"\"!important;position:absolute!important;left:6px!important;top:2px!important;width:6px!important;height:11px!important;border:solid #fff!important;border-width:0 2px 2px 0!important;transform:rotate(45deg)!important;opacity:0!important}",
     "[data-local-sheet] .ds-base-checkbox input:checked+label .ds-base-checkbox__checkmark{background:#6568f4!important;border-color:#6568f4!important}",
     "[data-local-sheet] .ds-base-checkbox input:checked+label .ds-base-checkbox__checkmark::after{opacity:1!important}",
     "[data-local-sheet] .star-rating-filter__label,[data-local-sheet] .distance-filter__label{flex:1 1 auto!important;text-align:start!important}"
@@ -862,6 +863,9 @@ export function installHotelsResults(
       transform: "none",
       "box-sizing": "border-box",
       "box-shadow": "0 -10px 40px rgba(15,23,42,.22)",
+      opacity: "1",
+      visibility: "visible",
+      filter: "none",
     });
     setImp(panel, { background: "#fff", "box-sizing": "border-box" });
     panel
