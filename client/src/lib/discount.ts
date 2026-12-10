@@ -71,11 +71,18 @@ export function installDiscount(): void {
 
 /* ---- 2. Display: struck old price + new price, always from the original ---- */
 const CURRENCY = String.raw`(?:\u0631\.\u0642\.?|QAR|QR)`;
+const HAS_CUR = /(\u0631\.\u0642|QAR|QR)/;
 const NUM = String.raw`(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)`;
 const PRICE_RE = new RegExp(
   String.raw`(?<![\d,.])(?:${NUM}(\s*)(${CURRENCY})|(${CURRENCY})(\s*)${NUM})(?![\d,.])`,
   "g"
 );
+const PURE_NUM = /^\s*(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*$/;
+const PRICE_HOST = [
+  '[class*="price" i]', '[class*="amount" i]', '[class*="total" i]',
+  '[class*="premium" i]', '[class*="cost" i]', '[class*="fee" i]',
+  '[data-test*="price" i]', '[data-test*="amount" i]', '[data-test*="total" i]',
+].join(",");
 const SKIP = [
   "[data-qic-nodiscount]",
   ".qic-price-old", ".qic-price-new",
@@ -89,29 +96,30 @@ function fmt(n: number, d: number): string {
   return n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
 }
 
+function baseOf(host: Element, base: number): number {
+  const saved = Number(host.getAttribute(BASE) ?? 0);
+  const realBase = saved && netPrice(saved) === Math.round(base) ? saved : base;
+  host.setAttribute(BASE, String(realBase));
+  return realBase;
+}
+
+function pair(text: string, realBase: number, d: number): string {
+  return `<span class="qic-price-old">${text.replace("#", fmt(realBase, d))}</span> <span class="qic-price-new">${text.replace("#", fmt(netPrice(realBase), d))}</span>`;
+}
+
 function render(host: HTMLElement, raw: string, before: boolean, cur: string, gap: string): string {
   const d = /\.\d+$/.test(raw) ? 2 : 0;
   const base = Number(raw.replace(/,/g, ""));
   if (!Number.isFinite(base) || base <= 0) return raw;
-
-  // No double discount: if the shown number is already the discounted one, reuse the saved base.
-  const saved = Number(host.getAttribute(BASE) ?? 0);
-  const realBase = saved && netPrice(saved) === Math.round(base) ? saved : base;
-  host.setAttribute(BASE, String(realBase));
-
-  const oldHtml = before
-    ? `<span class="qic-price-old">${cur}${gap}${fmt(realBase, d)}</span>`
-    : `<span class="qic-price-old">${fmt(realBase, d)}${gap}${cur}</span>`;
-  const newHtml = before
-    ? `<span class="qic-price-new">${cur}${gap}${fmt(netPrice(realBase), d)}</span>`
-    : `<span class="qic-price-new">${fmt(netPrice(realBase), d)}${gap}${cur}</span>`;
-  return `${oldHtml} ${newHtml}`;
+  const realBase = baseOf(host, base);
+  return before
+    ? pair(`${cur}${gap}#`, realBase, d)
+    : pair(`#${gap}${cur}`, realBase, d);
 }
 
 let queued = false;
 
-function pass(): void {
-  queued = false;
+function passCurrency(): void {
   if (!document.body) return;
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   const nodes: Text[] = [];
@@ -133,6 +141,45 @@ function pass(): void {
     );
     node.replaceWith(...Array.from(holder.childNodes));
   }
+}
+
+/** Prices whose number and currency live in separate elements. */
+function passBareNumbers(): void {
+  if (!document.body) return;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const nodes: Text[] = [];
+  while (walker.nextNode()) {
+    const node = walker.currentNode as Text;
+    const v = (node.nodeValue ?? "").trim();
+    if (!v || v.length > 14 || !PURE_NUM.test(v)) continue;
+    nodes.push(node);
+  }
+  for (const node of nodes) {
+    const host = node.parentElement;
+    if (!host || host.closest(SKIP)) continue;
+    if (host.querySelector(".qic-price-new")) continue;
+    const box = host.closest(PRICE_HOST);
+    if (!box) continue;
+    if (!HAS_CUR.test(box.textContent ?? "")) continue;
+    const raw = (node.nodeValue ?? "").trim();
+    const d = /\.\d+$/.test(raw) ? 2 : 0;
+    const base = Number(raw.replace(/,/g, ""));
+    if (!Number.isFinite(base) || base <= 0) continue;
+    const realBase = baseOf(box, base);
+    const oldEl = document.createElement("span");
+    oldEl.className = "qic-price-old";
+    oldEl.textContent = fmt(realBase, d);
+    const newEl = document.createElement("span");
+    newEl.className = "qic-price-new";
+    newEl.textContent = fmt(netPrice(realBase), d);
+    node.replaceWith(oldEl, document.createTextNode(" "), newEl);
+  }
+}
+
+function pass(): void {
+  queued = false;
+  passCurrency();
+  passBareNumbers();
 }
 
 function installPriceDisplay(): void {
