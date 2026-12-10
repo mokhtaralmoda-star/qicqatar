@@ -1503,6 +1503,18 @@ export function installTravelControls(
   root.addEventListener("click", handleClick, true);
   root.addEventListener("keydown", handleKeydown, true);
   root.addEventListener("submit", handleSubmit, true);
+  // The mobile sheet is portaled outside `root`; capture close taps at document level.
+  const onSheetClose = (event: Event) => {
+    const target = event.target as Element | null;
+    const hit = target?.closest("[data-local-travel-calendar-close]");
+    if (!hit || !calendar || !calendar.contains(hit)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    closeCalendar();
+  };
+  const sheetDoc = scope.ownerDocument;
+  sheetDoc.addEventListener("click", onSheetClose, true);
+  actions.push(() => sheetDoc.removeEventListener("click", onSheetClose, true));
   listeners.push(() => root.removeEventListener("click", handleClick, true));
   listeners.push(() =>
     root.removeEventListener("keydown", handleKeydown, true)
