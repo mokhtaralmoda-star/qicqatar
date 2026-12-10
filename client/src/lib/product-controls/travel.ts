@@ -1532,6 +1532,9 @@ export function installTravelControls(
   const sheetObserver = new MutationObserver(bindSheetClosers);
   sheetObserver.observe(sheetDoc.body, { childList: true, subtree: true });
   actions.push(() => sheetObserver.disconnect());
+  const onSheetClosed = () => closeCalendar();
+  sheetDoc.addEventListener("qic-travel-sheet-close", onSheetClosed);
+  actions.push(() => sheetDoc.removeEventListener("qic-travel-sheet-close", onSheetClosed));
   bindSheetClosers();
   listeners.push(() => root.removeEventListener("click", handleClick, true));
   listeners.push(() =>

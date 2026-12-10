@@ -148,6 +148,15 @@ export function makeTravelCalendarMobile(
   saveContent.appendChild(saveText);
   save.appendChild(saveContent);
   footer.append(hint, save);
+  // Self-contained close: the sheet is portaled, so wire the close targets here.
+  const closeSheet = (event: Event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    modal.dispatchEvent(new CustomEvent("qic-travel-sheet-close", { bubbles: true }));
+    if (modal.isConnected) modal.remove();
+  };
+  save.addEventListener("click", closeSheet);
+  backdrop.addEventListener("click", closeSheet);
   root.append(header, content, footer);
   inner.appendChild(root);
     modal.append(backdrop, inner);
