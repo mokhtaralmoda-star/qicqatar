@@ -798,8 +798,25 @@ export function installHotelsResults(
     document.body.style.removeProperty("overflow");
   }
 
+  const SHEET_CSS = [
+    "[data-local-sheet] *{box-sizing:border-box}",
+    "[data-local-sheet] .hotel-filters-form{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:18px!important;width:100%!important;padding:0 16px!important}",
+    "[data-local-sheet] .filter-category{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;width:100%!important}",
+    "[data-local-sheet] .filter-category__header,[data-local-sheet] .filter-category__title-row{display:flex!important;align-items:center!important;gap:8px!important;width:100%!important}",
+    "[data-local-sheet] .star-rating-filter,[data-local-sheet] .distance-filter{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:2px!important;width:100%!important}",
+    "[data-local-sheet] .star-rating-filter label,[data-local-sheet] .distance-filter label{display:flex!important;align-items:center!important;gap:10px!important;width:100%!important;padding:9px 0!important;justify-content:flex-start!important}",
+    "[data-local-sheet] .budget-filter{display:flex!important;gap:10px!important;width:100%!important}",
+    "[data-local-sheet] .budget-filter .ds-base-input,[data-local-sheet] .hotel-chains-filter__select,[data-local-sheet] .ds-base-input,[data-local-sheet] .ds-base-input__wrapper{width:100%!important;max-width:100%!important}",
+    "[data-local-sheet] .hotels-filters-panel__form{padding-bottom:8px!important}",
+  ].join("");
   function openFiltersSheet() {
     if (filtersOpen) return;
+    if (!document.getElementById("qic-filters-sheet-css")) {
+      const st = document.createElement("style");
+      st.id = "qic-filters-sheet-css";
+      st.textContent = SHEET_CSS;
+      document.head.appendChild(st);
+    }
     closeSortMobile();
     closeSort();
     filtersOpen = true;
