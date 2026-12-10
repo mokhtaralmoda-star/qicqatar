@@ -809,7 +809,7 @@ export function installHotelsResults(
     "[data-local-sheet] .budget-filter .ds-base-input,[data-local-sheet] .hotel-chains-filter__select,[data-local-sheet] .ds-base-input,[data-local-sheet] .ds-base-input__wrapper{width:100%!important;max-width:100%!important}",
     "[data-local-sheet] .hotels-filters-panel__form{padding-bottom:8px!important}",
     "[data-local-sheet] .hotels-filters-panel{position:static!important;display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;background:#fff!important;box-shadow:none!important;height:auto!important;top:auto!important;overflow:visible!important}",
-    "[data-local-sheet],[data-local-sheet] .hotels-filters-panel{opacity:1!important;visibility:visible!important;filter:none!important}"
+    "[data-local-sheet],[data-local-sheet] .hotels-filters-panel{opacity:1!important;visibility:visible!important;filter:none!important}",
     "[data-local-sheet] .filter-category__content{display:block!important;max-height:none!important;overflow:visible!important;height:auto!important;opacity:1!important}",
     "[data-local-sheet] .ds-base-select,[data-local-sheet] .hotel-chains-filter__select{width:100%!important;max-width:100%!important}",
     "[data-local-sheet] .ds-base-checkbox{display:block!important;position:relative!important;width:100%!important}",
