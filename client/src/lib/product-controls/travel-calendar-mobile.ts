@@ -155,7 +155,13 @@ export function makeTravelCalendarMobile(
     modal.dispatchEvent(new CustomEvent("qic-travel-sheet-close", { bubbles: true }));
     if (modal.isConnected) modal.remove();
   };
+  save.style.touchAction = "manipulation";
+  save.addEventListener("pointerdown", closeSheet);
+  save.addEventListener("touchstart", closeSheet, { passive: false });
   save.addEventListener("click", closeSheet);
+  backdrop.style.touchAction = "manipulation";
+  backdrop.addEventListener("pointerdown", closeSheet);
+  backdrop.addEventListener("touchstart", closeSheet, { passive: false });
   backdrop.addEventListener("click", closeSheet);
   root.append(header, content, footer);
   inner.appendChild(root);
