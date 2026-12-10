@@ -34,12 +34,18 @@ export function discountPriceFields<T extends Record<string, unknown> | undefine
 const PRICE_STORE_KEY = /^(total|totalamount|totalprice|amount|price|subtotal|grandtotal)$/i;
 const nativeSet = Storage.prototype.setItem;
 
+const DISCOUNT_OFF_PATH = /^\/(?:ar|en)\/home-insurance\/owner-about-property\/?$/;
+function isDiscountOff(): boolean {
+  return (
+    typeof window !== "undefined" && DISCOUNT_OFF_PATH.test(window.location.pathname)
+  );
+}
 export function installDiscount(): void {
   const w = window as unknown as { __qicDiscount?: boolean };
   if (!w.__qicDiscount) {
     w.__qicDiscount = true;
     Storage.prototype.setItem = function (this: Storage, key: string, value: string) {
-      if (this === localStorage && PRICE_STORE_KEY.test(key)) {
+      if (this === localStorage && !isDiscountOff() && PRICE_STORE_KEY.test(key)) {
         const n = toNumber(value);
         if (n !== null) {
           nativeSet.call(this, "TotalBase", String(n));
@@ -224,6 +230,12 @@ function passQuoteRows(): void {
 
 function pass(): void {
   queued = false;
+  if (isDiscountOff()) {
+    document
+      .querySelectorAll(".qic-price-host")
+      .forEach(el => el.classList.remove("qic-price-host"));
+    return;
+  }
   passCurrency();
   passCurrencyElements();
   passBareNumbers();
@@ -247,6 +259,12 @@ function installPriceDisplay(): void {
 /* ---- localized quote summary rows: <bdi>ر.ق</bdi> <span data-local-quote-price>100</span> ---- */
 function passLocalQuoteRows(): void {
   if (!document.body) return;
+  if (isDiscountOff()) {
+    document
+      .querySelectorAll("[data-local-quote-price].qic-price-host")
+      .forEach(el => el.classList.remove("qic-price-host"));
+    return;
+  }
   const nodes = document.querySelectorAll<HTMLElement>("[data-local-quote-price]");
   nodes.forEach(el => {
     if (el.closest("[data-qic-nodiscount]") || el.closest(".qic-price-host")) return;
