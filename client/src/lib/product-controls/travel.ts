@@ -1302,7 +1302,7 @@ export function installTravelControls(
       return;
     }
     const calendarClose = target.closest("[data-local-travel-calendar-close]");
-    if (calendarClose && calendar?.contains(calendarClose)) {
+    if (calendarClose && (calendar?.contains(calendarClose) || calendarClose.closest(".ds-modal"))) {
       event.preventDefault();
       event.stopImmediatePropagation();
       closeCalendar();
