@@ -67,7 +67,6 @@ export function installDiscount(): void {
   installPriceDisplay();
 }
 
-/* Currency: riyal with optional RTL marks, spaces or dot between the letters. */
 const AR = String.raw`\u0631[\u200f\u200e\s]*\.?[\u200f\u200e\s]*\u0642`;
 const CURRENCY = String.raw`(?:${AR}\.?|QAR|QR)`;
 const HAS_CUR = new RegExp(String.raw`${AR}|QAR|QR`);
@@ -155,7 +154,6 @@ function passCurrency(): void {
   }
 }
 
-/** Number and currency in separate elements, any class names. */
 function passCurrencyElements(): void {
   if (!document.body) return;
   const curs = Array.from(document.body.querySelectorAll("span,div,b,i,em,strong,p"))
@@ -200,11 +198,25 @@ function passBareNumbers(): void {
   }
 }
 
+/** Quote detail rows: a value span with no currency token at all. */
+function passQuoteRows(): void {
+  if (!document.body) return;
+  document.querySelectorAll(".quote-details__value").forEach(el => {
+    if (el.getAttribute("data-q") === "row:car-value") return;
+    if (el.closest(SKIP) || el.querySelector(".qic-price-new")) return;
+    const t = Array.from(el.childNodes).find(
+      n => n.nodeType === 3 && PURE_NUM.test((n.nodeValue ?? "").trim())
+    ) as Text | undefined;
+    if (t) swap(t, el);
+  });
+}
+
 function pass(): void {
   queued = false;
   passCurrency();
   passCurrencyElements();
   passBareNumbers();
+  passQuoteRows();
 }
 
 function installPriceDisplay(): void {
