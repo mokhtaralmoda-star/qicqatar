@@ -103,18 +103,14 @@ function baseOf(host: Element, base: number): number {
   return realBase;
 }
 
-function pair(text: string, realBase: number, d: number): string {
-  return `<span class="qic-price-old">${text.replace("#", fmt(realBase, d))}</span> <span class="qic-price-new">${text.replace("#", fmt(netPrice(realBase), d))}</span>`;
-}
-
 function render(host: HTMLElement, raw: string, before: boolean, cur: string, gap: string): string {
   const d = /\.\d+$/.test(raw) ? 2 : 0;
   const base = Number(raw.replace(/,/g, ""));
   if (!Number.isFinite(base) || base <= 0) return raw;
   const realBase = baseOf(host, base);
-  return before
-    ? pair(`${cur}${gap}#`, realBase, d)
-    : pair(`#${gap}${cur}`, realBase, d);
+  const oldTxt = before ? `${cur}${gap}${fmt(realBase, d)}` : `${fmt(realBase, d)}${gap}${cur}`;
+  const newTxt = before ? `${cur}${gap}${fmt(netPrice(realBase), d)}` : `${fmt(netPrice(realBase), d)}${gap}${cur}`;
+  return `<span class="qic-price-old">${oldTxt}</span> <span class="qic-price-new">${newTxt}</span>`;
 }
 
 let queued = false;
@@ -143,6 +139,20 @@ function passCurrency(): void {
   }
 }
 
+/** Where does this bare number get its currency from? */
+function currencyBox(host: Element): Element | null {
+  const prev = host.previousElementSibling;
+  const next = host.nextElementSibling;
+  if ((prev && HAS_CUR.test(prev.textContent ?? "")) || (next && HAS_CUR.test(next.textContent ?? ""))) {
+    return host.parentElement;
+  }
+  const box = host.closest(PRICE_HOST);
+  if (box && HAS_CUR.test(box.textContent ?? "")) return box;
+  const parent = host.parentElement;
+  if (parent && parent.children.length <= 5 && HAS_CUR.test(parent.textContent ?? "")) return parent;
+  return null;
+}
+
 /** Prices whose number and currency live in separate elements. */
 function passBareNumbers(): void {
   if (!document.body) return;
@@ -158,9 +168,8 @@ function passBareNumbers(): void {
     const host = node.parentElement;
     if (!host || host.closest(SKIP)) continue;
     if (host.querySelector(".qic-price-new")) continue;
-    const box = host.closest(PRICE_HOST);
+    const box = currencyBox(host);
     if (!box) continue;
-    if (!HAS_CUR.test(box.textContent ?? "")) continue;
     const raw = (node.nodeValue ?? "").trim();
     const d = /\.\d+$/.test(raw) ? 2 : 0;
     const base = Number(raw.replace(/,/g, ""));
