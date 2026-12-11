@@ -243,6 +243,27 @@ function passQuoteRows(): void {
   });
 }
 
+/** Plan prices inside limit cards must stay discounted even though the card is skipped. */
+function passLimitPrices(): void {
+  if (!document.body) return;
+  document
+    .querySelectorAll(".policy-limit-card__price, .policy-limit-card [class*='price' i]")
+    .forEach(el => {
+      const box = el as HTMLElement;
+      if (box.querySelector(".qic-price-host")) return;
+      const txt = box.textContent ?? "";
+      if (!PRICE_RE.test(txt)) { PRICE_RE.lastIndex = 0; return; }
+      PRICE_RE.lastIndex = 0;
+      const holder = document.createElement("span");
+      holder.innerHTML = txt.replace(
+        PRICE_RE,
+        (_m, n1, g1, c1, c2, g2, n2) =>
+          render(box, String(c2 ? n2 : n1), Boolean(c2), String(c2 ? c2 : c1), String(c2 ? g2 : g1))
+      );
+      box.innerHTML = holder.innerHTML;
+    });
+}
+
 function pass(): void {
   queued = false;
   if (isDiscountOff()) {
@@ -253,6 +274,7 @@ function pass(): void {
   }
   document.querySelectorAll(".qic-price-host").forEach(el => {
     if (!el.parentElement?.closest(SKIP)) return;
+    if (el.closest(".policy-limit-card__price")) return;
     if (el.children.length) { el.classList.remove("qic-price-host"); return; }
     const text = el.getAttribute("data-qic-orig") ?? (el.textContent ?? "");
     const prev = el.previousSibling;
@@ -265,6 +287,7 @@ function pass(): void {
   passCurrencyElements();
   passBareNumbers();
   passQuoteRows();
+  passLimitPrices();
 }
 
 function installPriceDisplay(): void {
