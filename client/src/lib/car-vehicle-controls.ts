@@ -1557,7 +1557,7 @@ export function installCarVehicleControls(
     const input = fieldInput(scope, field);
     if (!input || input.disabled) return false;
     const options = await loadFieldOptions(field, version);
-    if (cleaned || version !== selectionVersion || !options) return false;
+    if (cleaned || !options) return false;
     if (!options.length) {
       closeDropdown();
       notice(
@@ -2332,6 +2332,7 @@ export function installCarVehicleControls(
     if (field && scope.contains(target)) {
       event.preventDefault();
       event.stopImmediatePropagation();
+      if (openField && openField !== field) closeDropdown(false);
       openFieldDropdown(field);
       return;
     }
@@ -2484,6 +2485,12 @@ export function installCarVehicleControls(
   root.addEventListener("click", onHintClick, true);
   window.addEventListener("click", onHintClick, true);
   window.addEventListener("pointerdown", onHintClick, true);
+  scope.addEventListener("pointerdown", event => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const hit = fieldFromTarget(target);
+    if (hit && scope.contains(target)) event.preventDefault();
+  }, true);
   listeners.push(() =>
     window.removeEventListener("click", onHintClick, true)
   );
