@@ -48,7 +48,7 @@ describe("Classic limits reference", () => {
           String(option.coverage),
           "classic"
         );
-        expect(covers).toHaveLength(2);
+        expect(covers).toHaveLength(5);
         expect(covers?.reduce((sum, cover) => sum + cover.amount, 0)).toBe(
           option.coverage
         );
@@ -57,7 +57,7 @@ describe("Classic limits reference", () => {
           String(option.coverage),
           "classic"
         );
-        expect(markup.match(/data-local-limit-info-cover>/g)).toHaveLength(2);
+        expect(markup.match(/data-local-limit-info-cover>/g)).toHaveLength(5);
       }
     }
   );

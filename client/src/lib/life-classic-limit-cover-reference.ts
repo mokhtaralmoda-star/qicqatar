@@ -65,15 +65,15 @@ const observedPlusAmounts: Readonly<Record<string, readonly number[]>> = {
  * a local reference until their original dialogs are compared.
  */
 const classicAmounts: Readonly<Record<string, readonly number[]>> = {
-  "150000": [100000, 50000],
-  "300000": [200000, 100000],
-  "450000": [300000, 150000],
-  "600000": [400000, 200000],
+  "150000": [35000, 500, 25000, 25000, 64500],
+  "300000": [70000, 1000, 45000, 45000, 139000],
+  "450000": [105000, 1500, 70000, 70000, 203500],
+  "600000": [140000, 2000, 90000, 90000, 278000],
 };
 
 // The source More order is not the order of the public comparison table.
 const observedPlusCopyOrder = [0, 2, 3, 1, 4] as const;
-const classicCopyOrder = [0, 1] as const;
+const classicCopyOrder = [0, 2, 3, 1, 4] as const;
 
 export function lifeClassicLimitCoverRows(
   locale: LifeClassicCoverageLocale,
