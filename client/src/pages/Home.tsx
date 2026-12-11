@@ -718,7 +718,8 @@ export default function Home({
       if (
         trigger instanceof HTMLAnchorElement &&
         trigger.hasAttribute("href") &&
-        action !== "language"
+        action !== "language" &&
+        action !== "renew"
       )
         return;
       event.preventDefault();
