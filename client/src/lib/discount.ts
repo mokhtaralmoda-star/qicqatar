@@ -241,6 +241,9 @@ function pass(): void {
       .forEach(el => el.classList.remove("qic-price-host"));
     return;
   }
+  document.querySelectorAll(".qic-price-host").forEach(el => {
+    if (el.parentElement?.closest(SKIP)) el.classList.remove("qic-price-host");
+  });
   passCurrency();
   passCurrencyElements();
   passBareNumbers();
