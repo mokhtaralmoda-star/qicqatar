@@ -98,6 +98,7 @@ const SKIP = [
   ".coverage-card__amount", ".coverage-card__footer",
   ".quote__subcover-price",
   ".policy-limit-card__content",
+  ".plans-table",
   '[data-test="main-input-range"]', ".range__count",
   '[class*="card-number"]', '[class*="otp"]', '[class*="iban"]',
   '[class*="phone"]', '[class*="countdown"]', '[class*="timer"]',
