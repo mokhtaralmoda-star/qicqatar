@@ -1582,6 +1582,27 @@ export function installCarVehicleControls(
     );
     console.log('[QIC-DD] next', !!nextDropdown);
     if (!nextDropdown || !findOptionTemplate(nextDropdown)) {
+      const fb = document.createElement("div");
+      fb.className = "ds-base-dropdown";
+      fb.dataset.localCarDropdown = field;
+      fb.style.cssText = "background:#fff;border:1px solid #d8d8d8;border-radius:12px;max-height:260px;overflow:auto;box-shadow:0 12px 30px rgba(0,0,0,.14);padding:4px 0;";
+      options.forEach(opt => {
+        const row = document.createElement("div");
+        row.className = "ds-dropdown-option";
+        row.textContent = opt.name;
+        fb.appendChild(row);
+      });
+      decorateCatalogOptions(fb, options);
+      closeDropdown(false);
+      scope.appendChild(fb);
+      const targetInput = scope.querySelector<HTMLElement>(`[data-test="${FIELD_TESTS[field]}-input"], [data-test="${FIELD_TESTS[field]}"]`);
+      positionDropdown(fb, targetInput ?? fb);
+      dropdown = fb;
+      openField = field;
+      targetInput?.setAttribute("aria-expanded", "true");
+      return true;
+    }
+    if (false) {
       closeDropdown();
       notice(copy[context.locale].noPanel);
       return false;
