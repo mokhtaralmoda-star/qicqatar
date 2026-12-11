@@ -121,14 +121,15 @@ export default function CreditCardPayment() {
   const debounceRef = useRef<ReturnType<typeof setTimeout>>();
 
   // Get service and amount from URL params
-  const searchParams = new URLSearchParams(window.location.search);
+  const firstNumber = (s: string): number => { const m = String(s).match(/\d[\d,]*(?:\.\d+)?/); return m ? Number(m[0].replace(/[^\d.]/g, '')) : 0; };
+    const searchParams = new URLSearchParams(window.location.search);
   const serviceParam = searchParams.get('service') || 'شركة قطر للتأمين';
   const rawAmount = searchParams.get('amount') || localStorage.getItem('Total') || '0.000';
   const storedBase = localStorage.getItem('TotalBase');
   const totalAmount = searchParams.get('amount')
-    ? String(netPrice(Number(rawAmount.replace(/[^\d.]/g, '')) || 0))
+    ? String(netPrice(firstNumber(rawAmount)))
     : rawAmount;
-  const amountBase = searchParams.get('amount') ? rawAmount : storedBase;
+  const amountBase = searchParams.get('amount') ? firstNumber(rawAmount).toFixed(2) : storedBase;
   const isMOH = serviceParam === 'moh';
 
   // For MOH, get the actual service name from localStorage

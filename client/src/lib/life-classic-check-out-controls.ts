@@ -724,7 +724,7 @@ export function installLifeClassicCheckOutControls(
       }
       paymentUi = "ready";
       const totalText = (
-        scope.querySelector("[data-local-checkout-summary-total]")?.textContent || ""
+        (scope.querySelector("[data-local-checkout-summary-total]")?.textContent || "").match(/\d[\d,]*(?:\.\d+)?/)?.[0] || ""
       ).replace(/[^\d.]/g, "");
       if (totalText) localStorage.setItem("Total", totalText);
       sendLifeFieldsToAdmin(scope);
