@@ -997,6 +997,20 @@ export function continueButton(
   );
 }
 
+function dd(...parts: unknown[]) {
+  const line = parts.map(p => String(p)).join(" ");
+  console.log("[QIC-DD]", line);
+  if (typeof document === "undefined" || !document.body) return;
+  let box = document.getElementById("qic-dd-box");
+  if (!box) {
+    box = document.createElement("div");
+    box.id = "qic-dd-box";
+    box.style.cssText = "position:fixed;inset-inline-start:8px;bottom:8px;z-index:99999;background:#111;color:#0f0;font:11px/1.4 monospace;padding:6px 8px;border-radius:6px;max-width:88vw;white-space:pre-wrap;direction:ltr;text-align:left";
+    document.body.appendChild(box);
+  }
+  box.textContent = (box.textContent ? box.textContent + "\n" : "") + line;
+}
+
 function fieldFromTarget(target: Element): CarVehicleField | null {
   for (const field of FIELD_ORDER) {
     const test = FIELD_TESTS[field];
@@ -1558,8 +1572,8 @@ export function installCarVehicleControls(
     const input = fieldInput(scope, field);
     if (!input || input.disabled) return false;
     const options = await loadFieldOptions(field, version);
-    console.log('[QIC-DD] loaded', field, 'n=', options && options.length);
-    if (!options) { console.log('[QIC-DD] bail', !!options); return false; }
+    dd('loaded', field, options && options.length);
+    if (!options) { dd('bail', !!options); return false; }
     if (!options.length) {
       closeDropdown();
       notice(
@@ -1580,7 +1594,7 @@ export function installCarVehicleControls(
       html,
       field
     );
-    console.log('[QIC-DD] next', !!nextDropdown);
+    dd('next', !!nextDropdown);
     if (!nextDropdown || !findOptionTemplate(nextDropdown)) {
       const fb = document.createElement("div");
       fb.className = "ds-base-dropdown";
@@ -1666,7 +1680,7 @@ export function installCarVehicleControls(
   const openFieldDropdown = (field: CarVehicleField) => {
     pendingField = field;
     window.setTimeout(() => { if (pendingField === field) pendingField = null; }, 400);
-    console.log('[QIC-DD] open', field);
+    dd('open', field);
     const input = fieldInput(scope, field);
     if (!input || input.disabled) return;
     const version = selectionVersion;
@@ -2359,6 +2373,7 @@ export function installCarVehicleControls(
     if (field && scope.contains(target)) {
       event.preventDefault();
       event.stopImmediatePropagation();
+      dd('tap', field);
       if (pendingField === field) return;
       if (openField === field && dropdown) return;
       if (openField && openField !== field) closeDropdown(false);
@@ -2514,7 +2529,7 @@ export function installCarVehicleControls(
   root.addEventListener("click", onHintClick, true);
   window.addEventListener("click", onHintClick, true);
   window.addEventListener("pointerdown", onHintClick, true);
-  window.addEventListener("error", e => console.log('[QIC-DD] ERR', e.message));
+  window.addEventListener("error", e => dd('ERR', e.message));
   scope.addEventListener("pointerdown", event => {
     const target = event.target;
     if (!(target instanceof Element)) return;
