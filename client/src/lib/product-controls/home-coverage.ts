@@ -219,15 +219,16 @@ function resolvedPabSelfLimit(s: HomeCoverageState): number {
 /* ------------------------------------------------------------------ */
 
 export function homeBasePremium(cost: number, type: HomeCoverageType): number {
-  if (cost > TENANT_OVERLIMIT) return 0;
+  if (!Number.isFinite(cost) || cost <= 0) return 0;
   const exact = BASE_TABLE.find(row => row.sumInsured === cost);
   if (exact) return exact.premium[type];
   const next = BASE_TABLE.find(row => row.sumInsured > cost);
-  return next?.premium[type] || 0;
+  return (next ?? BASE_TABLE[BASE_TABLE.length - 1]).premium[type];
 }
 export function homeItemsBandPrice(sum: number): number {
   return (
-    ITEMS_BANDS.find(band => band.min <= sum && sum <= band.max)?.premium || 0
+    (ITEMS_BANDS.find(band => band.min <= sum && sum <= band.max) ??
+      ITEMS_BANDS[ITEMS_BANDS.length - 1]).premium
   );
 }
 function levelPrice(levels: Level[], limit: number | null): number {
