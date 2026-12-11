@@ -242,10 +242,12 @@ function pass(): void {
     return;
   }
   document.querySelectorAll(".qic-price-host").forEach(el => {
-    if (el.parentElement?.closest(SKIP)) el.classList.remove("qic-price-host");
-  });
-  document.querySelectorAll(".qic-price-host").forEach(el => {
-    if (el.parentElement?.closest(SKIP)) el.classList.remove("qic-price-host");
+    if (!el.parentElement?.closest(SKIP)) return;
+    if (el.children.length) { el.classList.remove("qic-price-host"); return; }
+    const text = el.textContent ?? "";
+    const prev = el.previousSibling;
+    const space = prev && prev.nodeType === 3 && !/\s$/.test(prev.nodeValue ?? "") ? " " : "";
+    el.replaceWith(document.createTextNode(space + text));
   });
   passCurrency();
   passCurrencyElements();
