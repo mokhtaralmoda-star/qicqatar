@@ -1001,6 +1001,7 @@ function dd(...parts: unknown[]) {
   const line = parts.map(p => String(p)).join(" ");
   console.log("[QIC-DD]", line);
   if (typeof document === "undefined" || !document.body) return;
+  return;
   let box = document.getElementById("qic-dd-box");
   if (!box) {
     box = document.createElement("div");
@@ -1192,11 +1193,11 @@ function positionDropdown(
   const viewBottom = vv ? vv.height : window.innerHeight;
   const spaceBelow = viewBottom - rect.bottom - 12;
   const spaceAbove = rect.top - 12;
-  const goUp = spaceBelow < 140 && spaceAbove > spaceBelow;
+  const goUp = spaceBelow < 120;
   dropdown.style.maxHeight = `${Math.min(Math.max(goUp ? spaceAbove : spaceBelow, 120), 320)}px`;
   dropdown.style.overflowY = "auto";
-  dropdown.style.top = goUp ? "auto" : `${rect.bottom + 6}px`;
-  dropdown.style.bottom = goUp ? `${viewBottom - rect.top + 6}px` : "auto";
+  dropdown.style.top = goUp ? `${Math.max(8, rect.top - Math.min(Math.max(spaceAbove, 120), 320) - 6)}px` : `${rect.bottom + 6}px`;
+  dropdown.style.bottom = "auto"; dropdown.style.background = "#fff"; dropdown.style.border = "1px solid #d8d8d8"; dropdown.style.borderRadius = "12px"; dropdown.style.boxShadow = "0 12px 30px rgba(0,0,0,.18)";
   dropdown.style.removeProperty("inset-inline-start");
   dropdown.style.removeProperty("inset-inline-end");
   dropdown.style.removeProperty("right");
@@ -1603,7 +1604,7 @@ export function installCarVehicleControls(
       field
     );
     dd('next', !!nextDropdown);
-    if (!nextDropdown || !findOptionTemplate(nextDropdown)) {
+    if (true) {
       const fb = document.createElement("div");
       fb.className = "ds-base-dropdown";
       fb.dataset.localCarDropdown = field;
@@ -1612,6 +1613,7 @@ export function installCarVehicleControls(
         const row = document.createElement("div");
         row.className = "ds-dropdown-option";
         row.textContent = opt.name;
+        row.style.cssText = "padding:10px 12px;cursor:pointer;";
         fb.appendChild(row);
       });
       decorateCatalogOptions(fb, options);
