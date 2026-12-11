@@ -1002,6 +1002,7 @@ function dd(...parts: unknown[]) {
   console.log("[QIC-DD]", line);
   if (typeof document === "undefined" || !document.body) return;
   return;
+  return;
   let box = document.getElementById("qic-dd-box");
   if (!box) {
     box = document.createElement("div");
@@ -1613,6 +1614,7 @@ export function installCarVehicleControls(
         const row = document.createElement("div");
         row.className = "ds-dropdown-option";
         row.textContent = opt.name;
+        row.style.cssText = "padding:10px 12px;cursor:pointer;";
         row.style.cssText = "padding:10px 12px;cursor:pointer;";
         fb.appendChild(row);
       });
