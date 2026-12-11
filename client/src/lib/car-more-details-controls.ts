@@ -405,6 +405,7 @@ export function installCarMoreDetailsControls(
   };
 
   const openFieldPopup = (field: MoreDetailsField) => {
+    if (popup && openField === field) return;
     const input = fieldInput(scope, field);
     if (!input || input.disabled) return;
     const html = sourceFile(context.locale, FIELD_STEMS[field]);
@@ -445,6 +446,26 @@ export function installCarMoreDetailsControls(
     scope.appendChild(nextPopup);
     nextPopup.addEventListener("mousedown", event => event.preventDefault());
     positionPopup(nextPopup, input);
+    const rect = input.getBoundingClientRect();
+    const vv = window.visualViewport;
+    const viewBottom = vv ? vv.height : window.innerHeight;
+    const below = viewBottom - rect.bottom - 12;
+    const above = rect.top - 12;
+    const up = below < 120;
+    nextPopup.style.position = "fixed";
+    nextPopup.style.left = `${rect.left}px`;
+    nextPopup.style.width = `${rect.width}px`;
+    nextPopup.style.bottom = "auto";
+    nextPopup.style.background = "#fff";
+    nextPopup.style.border = "1px solid #d8d8d8";
+    nextPopup.style.borderRadius = "12px";
+    nextPopup.style.boxShadow = "0 12px 30px rgba(0,0,0,.18)";
+    nextPopup.style.zIndex = "10000";
+    nextPopup.style.overflowY = "auto";
+    nextPopup.style.maxHeight = `${Math.min(Math.max(up ? above : below, 120), 320)}px`;
+    nextPopup.style.top = up
+      ? `${Math.max(8, rect.top - Math.min(Math.max(above, 120), 320) - 6)}px`
+      : `${rect.bottom + 6}px`;
     popup = nextPopup;
     openField = field;
     activeOptionIndex = -1;
