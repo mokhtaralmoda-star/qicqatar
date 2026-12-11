@@ -42,7 +42,7 @@ export const HOME_TENANT_QUOTE_ROUTE = "home-insurance/quote";
 /** Source owner contents thresholds (AboutProperty `t`). */
 const CONTENTS_THRESHOLDS = [75e3, 15e4, 25e4, 35e4, 5e5];
 /** Source `lE`: tenant contents above this open the over-limit popup. */
-export const HOME_TENANT_OVERLIMIT = 500000;
+export const HOME_TENANT_OVERLIMIT = Number.MAX_SAFE_INTEGER;
 const ADDRESS_CHAR = /[\u0600-\u06FFa-zA-Z0-9\s&\-.,']/;
 const CALENDAR_WIDTH = 448;
 
