@@ -250,6 +250,10 @@ function passLimitPrices(): void {
     .querySelectorAll(".policy-limit-card__price, .policy-limit-card [class*='price' i]")
     .forEach(el => {
       const box = el as HTMLElement;
+      if (box.classList.contains("qic-price-host")) return;
+      if (box.querySelector(".qic-price-host .qic-price-host")) {
+        box.textContent = (box.textContent ?? "").trim();
+      }
       const txt0 = box.textContent ?? "";
       PRICE_RE.lastIndex = 0;
       const m = PRICE_RE.exec(txt0);
