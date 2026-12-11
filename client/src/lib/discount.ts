@@ -134,7 +134,16 @@ function swap(node: Text, box: Element, cur = "", gap = " ", before = false): bo
   const g = gap || " ";
   const oldTxt = cur ? (before ? cur + g + fmt(realBase, d) : fmt(realBase, d) + g + cur) : fmt(realBase, d);
   const newTxt = cur ? (before ? cur + g + fmt(netPrice(realBase), d) : fmt(netPrice(realBase), d) + g + cur) : fmt(netPrice(realBase), d);
-  node.replaceWith(build(oldTxt, newTxt));
+  const span = build(oldTxt, newTxt);
+  span.setAttribute("data-qic-orig", raw);
+  const rawAll = node.nodeValue ?? "";
+  const lead = /^\s/.test(rawAll) ? " " : "";
+  const trail = /\s$/.test(rawAll) ? " " : "";
+  const out: Node[] = [];
+  if (lead) out.push(document.createTextNode(lead));
+  out.push(span);
+  if (trail) out.push(document.createTextNode(trail));
+  node.replaceWith(...out);
   return true;
 }
 
@@ -146,7 +155,7 @@ function render(host: HTMLElement, raw: string, before: boolean, cur: string, ga
   const g = gap || " ";
   const oldTxt = before ? `${cur}${g}${fmt(realBase, d)}` : `${fmt(realBase, d)}${g}${cur}`;
   const newTxt = before ? `${cur}${g}${fmt(netPrice(realBase), d)}` : `${fmt(netPrice(realBase), d)}${g}${cur}`;
-  return `<span class="qic-price-host" data-qic-new="${newTxt}">${oldTxt}</span>`;
+  return `<span class="qic-price-host" data-qic-new="${newTxt}" data-qic-orig="${oldTxt}">${oldTxt}</span>`;
 }
 
 let queued = false;
@@ -244,10 +253,12 @@ function pass(): void {
   document.querySelectorAll(".qic-price-host").forEach(el => {
     if (!el.parentElement?.closest(SKIP)) return;
     if (el.children.length) { el.classList.remove("qic-price-host"); return; }
-    const text = el.textContent ?? "";
+    const text = el.getAttribute("data-qic-orig") ?? (el.textContent ?? "");
     const prev = el.previousSibling;
-    const space = prev && prev.nodeType === 3 && !/\s$/.test(prev.nodeValue ?? "") ? " " : "";
-    el.replaceWith(document.createTextNode(space + text));
+    const next = el.nextSibling;
+    const lead = prev && !(prev.nodeType === 3 && /\s$/.test(prev.nodeValue ?? "")) && !/^\s/.test(text) ? " " : "";
+    const trail = next && !(next.nodeType === 3 && /^\s/.test(next.nodeValue ?? "")) && !/\s$/.test(text) ? " " : "";
+    el.replaceWith(document.createTextNode(lead + text + trail));
   });
   passCurrency();
   passCurrencyElements();
