@@ -97,6 +97,7 @@ const SKIP = [
   "[data-qic-nodiscount]", ".qic-price-host", ".qic-price-old", ".qic-price-new",
   ".coverage-card__amount", ".coverage-card__footer",
   ".quote__subcover-price",
+  ".policy-limit-details", ".policy-limit-description",
   '[data-test="main-input-range"]', ".range__count",
   '[class*="card-number"]', '[class*="otp"]', '[class*="iban"]',
   '[class*="phone"]', '[class*="countdown"]', '[class*="timer"]',
