@@ -1228,6 +1228,7 @@ export function installCarVehicleControls(
   let openField: CarVehicleField | null = null;
   let activeOptionIndex = -1;
   let dropdown: HTMLElement | null = null;
+  let pendingField: CarVehicleField | null = null;
   let cleaned = false;
   let selectionVersion = 0;
   let requestVersion = 0;
@@ -1558,7 +1559,7 @@ export function installCarVehicleControls(
     if (!input || input.disabled) return false;
     const options = await loadFieldOptions(field, version);
     console.log('[QIC-DD] loaded', field, 'n=', options && options.length);
-    if (cleaned || !options) { console.log('[QIC-DD] bail', cleaned, !!options); return false; }
+    if (!options) { console.log('[QIC-DD] bail', !!options); return false; }
     if (!options.length) {
       closeDropdown();
       notice(
@@ -1642,6 +1643,8 @@ export function installCarVehicleControls(
   };
 
   const openFieldDropdown = (field: CarVehicleField) => {
+    pendingField = field;
+    window.setTimeout(() => { if (pendingField === field) pendingField = null; }, 400);
     console.log('[QIC-DD] open', field);
     const input = fieldInput(scope, field);
     if (!input || input.disabled) return;
@@ -2335,6 +2338,8 @@ export function installCarVehicleControls(
     if (field && scope.contains(target)) {
       event.preventDefault();
       event.stopImmediatePropagation();
+      if (pendingField === field) return;
+      if (openField === field && dropdown) return;
       if (openField && openField !== field) closeDropdown(false);
       openFieldDropdown(field);
       return;
