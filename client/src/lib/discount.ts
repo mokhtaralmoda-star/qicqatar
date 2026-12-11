@@ -99,7 +99,7 @@ const SKIP = [
   ".quote__subcover-price",
   ".policy-limit-card__content",
   ".plans-table",
-  '[class*="ds-modal"]', '[class*="subcover" i]',
+  '[class*="ds-modal"]', '[class*="subcover" i]', ".product-card-header__description",
   '[data-test="main-input-range"]', ".range__count",
   '[class*="card-number"]', '[class*="otp"]', '[class*="iban"]',
   '[class*="phone"]', '[class*="countdown"]', '[class*="timer"]',
