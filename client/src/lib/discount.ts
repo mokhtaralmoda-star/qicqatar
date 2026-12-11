@@ -34,7 +34,7 @@ export function discountPriceFields<T extends Record<string, unknown> | undefine
 const PRICE_STORE_KEY = /^(total|totalamount|totalprice|amount|price|subtotal|grandtotal)$/i;
 const nativeSet = Storage.prototype.setItem;
 
-const DISCOUNT_OFF_PATH = /^\/(?:ar|en)\/home-insurance\/(?:owner-)?about-property\/?$/;
+const DISCOUNT_OFF_PATH = /^\/(?:ar|en)\/(?:home-insurance\/(?:owner-)?about-property|personal-accident-insurance\/payment-select-plan)\/?$/;
 function isDiscountOff(): boolean {
   return (
     typeof window !== "undefined" && DISCOUNT_OFF_PATH.test(window.location.pathname)
