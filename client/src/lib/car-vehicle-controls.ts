@@ -1188,7 +1188,15 @@ function positionDropdown(
 ): void {
   const rect = input.getBoundingClientRect();
   dropdown.style.position = "fixed";
-  dropdown.style.top = `${rect.bottom}px`;
+  const vv = window.visualViewport;
+  const viewBottom = vv ? vv.height : window.innerHeight;
+  const spaceBelow = viewBottom - rect.bottom - 12;
+  const spaceAbove = rect.top - 12;
+  const goUp = spaceBelow < 140 && spaceAbove > spaceBelow;
+  dropdown.style.maxHeight = `${Math.min(Math.max(goUp ? spaceAbove : spaceBelow, 120), 320)}px`;
+  dropdown.style.overflowY = "auto";
+  dropdown.style.top = goUp ? "auto" : `${rect.bottom + 6}px`;
+  dropdown.style.bottom = goUp ? `${viewBottom - rect.top + 6}px` : "auto";
   dropdown.style.removeProperty("inset-inline-start");
   dropdown.style.removeProperty("inset-inline-end");
   dropdown.style.removeProperty("right");
@@ -2530,6 +2538,13 @@ export function installCarVehicleControls(
   window.addEventListener("click", onHintClick, true);
   window.addEventListener("pointerdown", onHintClick, true);
   window.addEventListener("error", e => dd('ERR', e.message));
+  const vvReposition = () => {
+    if (!dropdown || !openField) return;
+    const inp = scope.querySelector<HTMLElement>(`[data-test="${FIELD_TESTS[openField]}-input"], [data-test="${FIELD_TESTS[openField]}"]`);
+    if (inp) positionDropdown(dropdown, inp);
+  };
+  window.visualViewport?.addEventListener("resize", vvReposition);
+  window.visualViewport?.addEventListener("scroll", vvReposition);
   scope.addEventListener("pointerdown", event => {
     const target = event.target;
     if (!(target instanceof Element)) return;
