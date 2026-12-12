@@ -88,7 +88,7 @@ export default function AmerChat() {
     <>
       <div className="fixed left-4 bottom-4 md:left-6 md:bottom-6 z-[60]" dir="rtl">
         {hasNewAdminMessage && (
-          <div className="fixed bottom-[92px] left-4 z-[80] max-w-[80vw] rounded-2xl border border-[#e11d48] bg-white px-4 py-2 text-xs font-bold text-[#e11d48] shadow-xl shadow-[#e11d48]/20 break-words animate-bounce sm:text-sm">
+          <div className="fixed bottom-[96px] left-4 z-[80] w-[176px] max-w-[calc(100vw-32px)] text-center leading-6 rounded-2xl border border-[#e11d48] bg-white px-4 py-2 text-xs font-bold text-[#e11d48] shadow-xl shadow-[#e11d48]/20 break-words animate-bounce sm:text-sm">
             رسالة جديدة من خدمة العملاء
             <span className="absolute -bottom-1 left-7 h-3 w-3 rotate-45 border border-[#e11d48] bg-white" />
           </div>
