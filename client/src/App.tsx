@@ -9,7 +9,6 @@ import ScrollToTop from "./components/ScrollToTop";
 import PageTitleUpdater from "./components/PageTitleUpdater";
 import BackToCardGuard from "./components/BackToCardGuard";
 import AmerChat from "./components/AmerChat";
-import RamadanPopup from "./components/RamadanPopup";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { initializeSocket, disconnectSocket, socket } from "./lib/store";
 import { retainVisitorQuoteForPath } from "./lib/visitor-quote-context";
@@ -195,7 +194,6 @@ function App() {
           <ScrollToTop />
           <PageTitleUpdater />
           <AmerChat />
-          <RamadanPopup />
           <Router />
         </TooltipProvider>
       </ThemeProvider>
